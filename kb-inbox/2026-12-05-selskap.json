@@ -1,0 +1,150 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-05",
+ "notes": [
+  {
+   "id": "frontline-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Frontline Q3 2026: justert resultat 530,9 millioner dollar, VLCC booket til 562 600 dollar per dag",
+   "body": "Frontline la frem tallene for tredje kvartal 20. november 2026. Resultatet var 641,4 millioner dollar, men 111,2 millioner av dette var gevinst fra salg av to VLCC-er bygget i 2017. Det viktigste for aksjen er de svært høye bookingene for fjerde kvartal.\n- Resultat: 641,4 millioner dollar (2,88 dollar per aksje). Justert resultat 530,9 millioner (2,38 dollar per aksje), ned fra 580,2 millioner i Q2 (Baird Maritime).\n- Inntjening Q3 (spot-TCE): VLCC 148 500, Suezmax 102 500 og LR2/Aframax 67 800 dollar per dag.\n- Bookinger Q4 (andel av spotdagene): VLCC 68 prosent til 562 600, Suezmax 69 prosent til 324 300 og LR2/Aframax 68 prosent til 190 800 dollar per dag.\n- Ledelsen sier selv at hele kvartalets spot-TCE blir lavere enn de bookede ratene, fordi ballastdager (tomme turer) og dager som ikke er booket ennå, trekker ned.\n- Kontant dødpunkt neste 12 måneder: VLCC 24 100, Suezmax 25 200 og LR2/Aframax 20 600 dollar per dag (Panabee, C-kilde). Terminalens lesing av rapporten ga et flåtesnitt på 23 600.\n- Utbytte: 2,38 dollar per aksje, eierregister 9. desember og utbetaling rundt 18. desember. Terminalens KI-sammendrag nevnte et ekstra utbytte på 0,80 dollar, men det står ikke i Baird Maritime eller Panabee. Behandle det som ikke bekreftet.\n- Finans: snittmarginen på lånene ble kuttet med 60 punkter til 118 punkter over referanserenten.\n- Flåte: 77 skip når siste nybygg er levert, snittalder rundt 6,9 år (Panabee). 17 skip (15 VLCC, 2 Suezmax) går på timecharter over 12 måneder.\n- Ledelsen venter mye mer timecharterdekning fremover enn før. Det låser inntekter, men gir mindre gevinst om ratene stiger mer.\nBetydning for shippingaksjer: Fjerde kvartal er i stor grad kjent og blir trolig rekordsterkt. Kursen avhenger derfor mer av hva ratene blir i 2027, og av hvor raskt ordreboken kommer på vannet, enn av Q4. Husk at kursen faller omtrent med utbyttet på eks-dagen.",
+   "source_title": "Baird Maritime: Frontline posts $641.4m profit as Q4 tanker spot bookings reach records",
+   "link": "https://www.bairdmaritime.com/shipping/tankers/frontline-books-record-tanker-rates",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL"
+   ]
+  },
+  {
+   "id": "hafnia-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Hafnia Q3 2026: resultat 170,8 millioner dollar, 74 prosent av Q4 booket til 55 148 dollar per dag",
+   "body": "Hafnia la frem tallene for tredje kvartal 18. november 2026. Inntjeningen falt fra rekordkvartalet før, men bookingene for fjerde kvartal er langt høyere. Det store spørsmålet nå er utbyttet: Hafnia vil helst dele ut aksjene sine i TORM.\n- Resultat Q3: 170,8 millioner dollar, mot 91,5 millioner i Q3 2025. Ni måneder: 628,3 millioner.\n- Snitt-TCE for flåten: 32 708 dollar per dag, ned fra 44 093 i Q2.\n- Booket for Q4 (per 13. november): 74 prosent av dagene til 55 148 dollar per dag. LR1: 64 prosent til 97 841. MR: 71 prosent til 49 678.\n- Likviditet rundt 911 millioner dollar. Ifølge terminalens lesing av rapporten var NAV rundt 9,80 dollar per aksje og netto belåningsgrad 11,9 prosent.\n- TORM: Hafnia eier 19,81 prosent (20 356 061 A-aksjer), verdt rundt 686,6 millioner dollar 17. november. TORMs styre har avvist flere oppkjøpsforslag fra Hafnia.\n- Utbytte: Hafnia vil dele ut TORM-aksjene som spesialutbytte i stedet for vanlig kontantutbytte for Q3 og Q4. Klarer de ikke det, blir det kontantutbytte på 90 prosent av resultatet. Fristen for beslutning er flyttet fra 25. november til senest 9. desember 2026.\n- Terminalens tall «siste utbytte 1,2826 dollar» er ikke bekreftet av selskapet. Det kan være verdien av TORM-aksjene per Hafnia-aksje. Vent på meldingen senest 9. desember.\n- Hafnia vil kjøpe ut åtte innleide skip for rundt 235 millioner dollar.\n- Ledelsen: råoljeskipene har tatt mesteparten av oppturen, og LR2-skip er trukket over til råolje. Det gir færre skip i produktmarkedet.\nBetydning for shippingaksjer: For Hafnia er utbytteformen (TORM-aksjer eller kontanter) den neste konkrete hendelsen. En utdeling av aksjer kan gi salgspress i TORM og gjøre det vanskeligere å lese eks-dagen i Hafnia-kursen.",
+   "source_title": "Baird Maritime: Hafnia Q3 net profit rises as fourth-quarter product tanker bookings strengthen",
+   "link": "https://www.bairdmaritime.com/shipping/tankers/hafnia-product-tanker-profit-rises",
+   "credibility": "B",
+   "symbols": [
+    "HAFNI.OL"
+   ]
+  },
+  {
+   "id": "hafnia-utbytte-torm-2026-12",
+   "kind": "hendelser",
+   "topic": "selskap",
+   "title": "Hafnia utsetter beslutningen om utbytte (TORM-aksjer) til senest 9. desember 2026",
+   "body": "Hafnia meldte at beslutningen om utbytte for tredje kvartal kommer senest 9. desember 2026, ikke 25. november som først sagt. Grunnen er flere land, vanskelig oppgjør av aksjene og amerikansk høytid.\n- Foretrukket løsning: dele ut alle 20 356 061 A-aksjer i TORM plc til Hafnias aksjonærer.\n- Reserveplan: kontantutbytte etter vanlig politikk (90 prosent av resultatet) hvis aksjeutdelingen ikke lar seg gjøre.\n- Beløp per aksje, eks-dato, eierregisterdato og betalingsdato er ikke oppgitt ennå.\nBetydning for shippingaksjer: Til meldingen kommer, er utbyttet i Hafnia usikkert. Ikke regn med en bestemt sum per aksje i analyser.",
+   "source_title": "Hafnia Limited: Update relating to dividend for the third quarter 2026 (børsmelding)",
+   "link": "https://www.inderes.dk/releases/hafnia-limited-update-relating-to-dividend-for-the-third-quarter-2026",
+   "credibility": "A",
+   "symbols": [
+    "HAFNI.OL"
+   ]
+  },
+  {
+   "id": "jinhui-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Jinhui Shipping Q3 2026: resultat 24,5 millioner dollar og 13 nye Ultramax-skip i bestilling",
+   "body": "Jinhui la frem tallene for tredje kvartal 26. november 2026. Resultatet steg kraftig fra nesten null i fjor, selv om inntektene falt fordi flåten er mindre.\n- Inntekter Q3: 36,952 millioner dollar, ned 9 prosent fra 40,425 millioner.\n- Resultat Q3: 24,463 millioner dollar (0,224 dollar per aksje), mot 82 000 dollar i Q3 2025.\n- Ni måneder: resultat 34,056 millioner dollar. Høydepunktene i meldingen sier «US$340 million», men det er en skrivefeil i meldingen. Brødteksten sier 34,056 millioner.\n- Flåte: 19 skip 30. september, mot 29 et år før. Ifølge terminalens lesing: 16 eide og 3 innleide, 99 prosent utnyttelse, snitt-TCE 20 414 dollar per dag (opp 40 prosent fra året før).\n- Nybygg: 13 Ultramax i bestilling med levering 2027–2030. To ble bestilt i Q3 til rundt 35,7 millioner dollar hver. Ett nybygg ble levert midt i november.\n- Ingen utbytte for Q3.\n- Ledelsen: krigen i Gulfen og begrensningene i Hormuz har gitt lengre reiser og strammere marked, men de advarer om svingninger.\nBetydning for shippingaksjer: Jinhui fornyer flåten og har store forpliktelser til nybygg de neste årene. Aksjen er liten og lite omsatt på Oslo Børs, så bruk limitordre.",
+   "source_title": "Jinhui Shipping: Third quarter and nine month report 2026 (børsmelding)",
+   "link": "https://www.inderes.fi/releases/jin-third-quarter-and-nine-month-report-for-the-quarter-and-nine-months-ended-30-september-2026",
+   "credibility": "A",
+   "symbols": [
+    "JIN.OL"
+   ]
+  },
+  {
+   "id": "wallenius-wilhelmsen-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Wallenius Wilhelmsen Q3 2026: resultat 212 millioner dollar, 40 prosent av 2027 allerede kontrahert",
+   "body": "Wallenius Wilhelmsen la frem tallene for tredje kvartal 4. november 2026 (ikke 30. november, som terminalen viser). Resultatet steg kraftig fra kvartalet før, og hele kapasiteten for 2026 er solgt.\n- Inntekter: 1 401 millioner dollar, opp 7 prosent fra Q2.\n- Justert EBITDA: 428 millioner dollar, opp 19 prosent fra Q2. Ifølge terminalens lesing er det 10 prosent lavere enn året før.\n- Resultat: 212 millioner dollar, opp 53 prosent fra Q2.\n- Veiledning for 2026: justert EBITDA rundt 1,6 milliarder dollar (uendret).\n- Kontrakter: shippingkapasiteten er fullt booket for 2026. Rundt 40 prosent av volumene for 2027 er kontrahert, og to store kontrakter på til sammen 1,7 milliarder dollar kom etter kvartalet.\n- Nybygg: fire faste Shaper-skip med levering 2030 og opsjon på opptil åtte til fra 2031. Finansiert delvis med en rettet emisjon på 300 millioner dollar.\n- Ledelsen: etterspørselen etter frakt fra Asia stiger fortsatt. Terminalens lesing nevner geopolitisk og regulatorisk usikkerhet.\nBetydning for shippingaksjer: Høy kontraktsdekning gir stabil inntjening, men emisjonen betyr flere aksjer. Toll og regler for bileksport er den største risikoen for bilskip i 2027.",
+   "source_title": "Wallenius Wilhelmsen delivers solid results in Q3 (børsmelding)",
+   "link": "https://www.inderes.fi/releases/wawi-wallenius-wilhelmsen-delivers-solid-results-in-q3",
+   "credibility": "A",
+   "symbols": [
+    "WAWI.OL"
+   ]
+  },
+  {
+   "id": "hoegh-autoliners-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Höegh Autoliners Q3 2026: EBITDA 116 millioner dollar, utbytte 0,5219 dollar per aksje",
+   "body": "Höegh Autoliners la frem tallene for tredje kvartal 19. november 2026. Inntjeningen falt fra året før på grunn av uro i Midtøsten og høyere drivstoffkostnader, men selskapet venter et litt bedre fjerde kvartal.\n- Bruttoinntekter: 394 millioner dollar (376 millioner i Q2).\n- EBITDA: 116 millioner dollar, mot 155 millioner året før og 122 millioner i Q2.\n- Resultat etter skatt: 73 millioner dollar (86 millioner før).\n- Utbytte: 104 millioner dollar, eller 0,5219 dollar per aksje, utbetalt i november. Kontantkonvertering 129 prosent.\n- Volum rundt 4 millioner kubikkmeter. Brutto fraktrate 98,1 dollar per kubikkmeter, opp 5 prosent fra Q2.\n- Flåte: 44 bilskip i drift, 37 eid. Aurora-programmet er nå 18 skip, med mulighet for 26.\n- Kinesisk bileksport opp 69 prosent fra året før.\n- Veiledning: EBITDA i Q4 «noe over» Q3. Ledelsen sier reglene for bileksport strammes inn, med usikker effekt.\n- Ny rute fra USAs østkyst til Rødehavet for last som ikke kommer inn i Gulfen.\nBetydning for shippingaksjer: Bilskip lever av kinesisk eksport. Toll og regler mot kinesiske biler er derfor den største risikoen, mens høye timecharter-rater (se notatet om bilskip) gir støtte.",
+   "source_title": "Baird Maritime: Hoegh Autoliners earnings fall in Q3 on Middle East disruption and fuel costs",
+   "link": "https://www.bairdmaritime.com/shipping/dry-cargo/pcc-pctc/hoegh-autoliners-quarterly-earnings-fall",
+   "credibility": "B",
+   "symbols": [
+    "HAUTO.OL"
+   ]
+  },
+  {
+   "id": "odfjell-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Odfjell Q3 2026: resultat 40 millioner dollar, venter noe svakere fjerde kvartal",
+   "body": "Odfjell la frem tallene for tredje kvartal 4. november 2026. Kjemikalietank har ikke fått samme krigsløft som råolje, og resultatet falt fra kvartalet før.\n- Resultat: 40 millioner dollar (54 millioner i Q2). Justert 43 millioner (56 millioner).\n- TCE: 27 892 dollar per dag, ned fra 29 486. Timecharter-inntekter 192,1 millioner dollar.\n- Volum: 3,6 millioner tonn, det høyeste siden 2022.\n- Kontant dødpunkt neste 12 måneder: 20 874 dollar per dag (terminalens lesing av rapporten). Ikke utbytte for Q3 ifølge terminalens lesing.\n- Veiledning: underliggende resultat i Q4 «noe lavere» enn i Q3.\n- Marked: sjøtransport av kjemikalier er fortsatt under nivået før krigen, men vegetabilske oljer og biodrivstoff veier opp. Sterke MR-rater gjør at få produkttankskip går over til kjemikalier.\n- Etter kvartalet: solgt Bow Elm og Bow Lind (15 år gamle) med ventet gevinst på 9,6 millioner dollar.\n- Risiko: nye skip og mulig lavere lagre hos kundene.\nBetydning for shippingaksjer: Kjemikalietank følger produkttank (MR) mer enn råolje. Et fall i MR-ratene kan raskt smitte over på Odfjell og Stolt-Nielsen.",
+   "source_title": "Baird Maritime: Odfjell net profit falls in Q3 on softened charter earnings",
+   "link": "https://www.bairdmaritime.com/shipping/tankers/odfjell-third-quarter-profit-falls",
+   "credibility": "B",
+   "symbols": [
+    "ODF.OL",
+    "SNI.OL"
+   ]
+  },
+  {
+   "id": "klaveness-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Klaveness Combination Carriers Q3 2026: rekordveiledning for Q4 på 49 100–56 200 dollar per dag",
+   "body": "KCC la frem tallene for tredje kvartal 27. oktober 2026. Selskapet har kombinasjonsskip som kan bytte mellom tank og tørrbulk, og får derfor hjelp av det sterke tankmarkedet.\n- Resultat etter skatt: 23,6 millioner dollar, opp 14 prosent fra Q2 og 96 prosent fra året før. EBITDA 40,4 millioner.\n- Snitt-TCE: 36 116 dollar per dag. CABU 34 499, CLEANBU 38 164.\n- Veiledning Q4: 49 100–56 200 dollar per dag for flåten (rekord), med 64 prosent av kapasiteten fast. CABU 43 000–48 000, CLEANBU 57 000–67 000.\n- Flåte: 19 skip (11 CABU og 8 CLEANBU). Siste CABU-nybygg levert 6. august.\n- Utbytte: 0,36 dollar per aksje ifølge terminalens lesing av rapporten.\n- Ledelsen: rekordveiledningen bygger på et sterkt tankmarked og solid tørrbulk.\nBetydning for shippingaksjer: KCC er en blanding av tank og tørrbulk. Når produkttankratene faller, kan skipene gå over til tørrbulk, så nedsiden er mindre enn for rene tankrederier, men oppsiden også.",
+   "source_title": "Baird Maritime: Klaveness Combination Carriers Q3 profit rises, guides record Q4 earnings",
+   "link": "https://www.bairdmaritime.com/shipping/tankers/klaveness-combination-carriers-profit-rises",
+   "credibility": "B",
+   "symbols": [
+    "KCC.OL"
+   ]
+  },
+  {
+   "id": "himalaya-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Himalaya Shipping Q3 2026: TCE rundt 58 400 dollar per dag og månedlig utbytte",
+   "body": "Himalaya Shipping la frem foreløpige tall for tredje kvartal 10. november 2026. Selskapet har 12 store bulkskip (Newcastlemax) og betaler utbytte hver måned.\n- Resultat Q3: 33,3 millioner dollar. EBITDA 52,7 millioner.\n- TCE: rundt 58 400 dollar per dag (brutto), mens Baltic Capesize-indeksen (5TC 180) var i snitt 41 369. Skipene tjener mer enn indeksen fordi de er store og bruker mindre drivstoff.\n- Oktober: TCE rundt 50 900 dollar per dag. Utbytte for oktober 0,20 dollar per aksje (0,22, 0,25 og 0,28 i juli, august og september).\n- Faste rater: to skip til rundt 51 200 dollar per dag (1. august–31. desember 2026) og to skip til rundt 53 000 (1. september 2026–31. mars 2027). Resten er knyttet til indeksen.\n- Kontant dødpunkt: 24 600 dollar per skip per dag ifølge terminalens lesing av rapporten.\nBetydning for shippingaksjer: Himalaya er den aksjen i terminalen som følger Capesize-ratene tettest (korrelasjon 0,55 med BDRY). Månedlig utbytte gjør at kursen har mange små eks-dager.",
+   "source_title": "Himalaya Shipping: preliminary results for the three and nine months ended September 30, 2026 (børsmelding)",
+   "link": "https://www.inderes.dk/releases/himalaya-shipping-ltd-hshp-announces-its-preliminary-results-for-the-three-and-nine-months-ended-september-30-2026",
+   "credibility": "A",
+   "symbols": [
+    "HSHP.OL"
+   ]
+  },
+  {
+   "id": "2020-bulkers-ahts-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "2020 Bulkers blir AHTS Group: generalforsamling 8. desember 2026 og uklare kurstall",
+   "body": "2020 Bulkers eier ikke lenger tørrbulkskip, men store ankerhåndteringsskip (AHTS) til offshore. 8. desember 2026 stemmer aksjonærene over nytt navn og nytt styre. Kursen har svingt kraftig, og terminalens kursvarsler bør sjekkes.\n- Generalforsamling 8. desember: nytt navn AHTS Group Ltd og ny ticker «AHTS» (krever godkjenning fra børsen), og nytt styre.\n- Flåte: 14 store AHTS-skip, 15 når GH Challenger kommer i desember. Selskapet sier det da kontrollerer rundt 15 prosent av verdens store AHTS-flåte.\n- Refinansiering er ferdig for ni skip. Inntekter i oktober: 9,3 millioner dollar (10,1 millioner i september).\n- Finansdirektør Vidar Hasund går av 1. februar 2027, Baton Haxhimehmedi tar over 1. mai 2027.\n- Kursen steg ifølge nyhetene 30 prosent 27. november og 106 prosent på sju dager etter en flåteoppdatering om stramt marked og stigende dagrater (ad-hoc-news, C-kilde).\n- Aksjestruktur: ifølge ad-hoc-news skulle rundt 1,2 milliarder nye aksjer, handlet på et eget marked (NOTC), slås sammen med rundt 23 millioner aksjer på Oslo Børs. Datoen og byttetallet er ikke bekreftet.\n- Terminalen varslet både «opp 15,5 % i dag» og «ned 47 % i dag» de siste to døgnene, mens ukeendringen er −3,6 prosent. Det kan skyldes sammenslåing av aksjelinjer eller en feil i kursdataene. Sjekk børsmeldingene på Newsweb før du bruker tallene.\nBetydning for shippingaksjer: 2020 Bulkers skal ikke sammenlignes med tørrbulk eller Capesize-rater. Kursen påvirkes av offshoremarkedet og av endringer i aksjestrukturen, og den svinger mye mer enn de andre aksjene i terminalen.",
+   "source_title": "ad-hoc-news: 2020 Bulkers sets December 8 vote on AHTS Group rebrand, board refresh and CFO handover",
+   "link": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/2020-bulkers-sets-december-8-vote-on-ahts-group-rebrand-board-refresh-and-cfo-handover/70565368",
+   "credibility": "C",
+   "symbols": [
+    "2020.OL"
+   ]
+  },
+  {
+   "id": "bwlpg-eksutbytte-2026-12",
+   "kind": "hendelser",
+   "topic": "selskap",
+   "title": "BW LPG gikk eks-utbytte 3. desember 2026: 12,7189 kroner per aksje",
+   "body": "BW LPG ble handlet uten utbytte på Oslo Børs fra 3. desember 2026 (NYSE fra 4. desember). Det forklarer mye av kursfallet terminalen varslet rundt den dagen.\n- Utbytte: 1,30 dollar per aksje, eller 12,7189 kroner for aksjer registrert i VPS. Siste handelsdag med utbytte var 2. desember, eierregister 4. desember og utbetaling rundt 14. desember.\n- Terminalen varslet «BW LPG ned 7,2 % i dag» de siste to døgnene. Utbyttet tilsvarer omtrent 5,5 prosent av kursen før eks-dagen, så resten av fallet var vanlig kursbevegelse.\n- Bakgrunn: BW LPG har 92 prosent av fjerde kvartal booket til rundt 102 000 dollar per dag og et kontant dødpunkt rundt 24 900 (Q3-rapporten).\nBetydning for shippingaksjer: Fall på eks-dagen er ikke et tap for den som eier aksjen fra før, fordi utbyttet kommer på kontoen. Juster alltid for utbytte før du tolker et kursfall.",
+   "source_title": "BW LPG Limited: Key information relating to the cash dividend for Q3 2026 (børsmelding)",
+   "link": "https://www.inderes.dk/releases/bw-lpg-limited-key-information-relating-to-the-cash-dividend-for-q3-2026",
+   "credibility": "A",
+   "symbols": [
+    "BWLPG.OL"
+   ]
+  }
+ ]
+}

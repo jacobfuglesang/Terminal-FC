@@ -1,6 +1,6 @@
 # Fundament: aksjehandel og trading i shippingsektoren
 
-Sist oppdatert: 24.11.2026 (versjon 1, skrevet av Claude). Neste oppdatering: første lørdag i desember 2026.
+Sist oppdatert: 05.12.2026 (versjon 2, skrevet av Claude). Neste oppdatering: første lørdag i januar 2027.
 
 ## Om dette dokumentet
 - Dette er terminalens faste grunnlag for å analysere shippingaksjer. Både KI-modellene (morgenrapporten og KI-analytikeren) og du selv skal kunne bruke det som en felles «lærebok».
@@ -57,7 +57,11 @@ Sist oppdatert: 24.11.2026 (versjon 1, skrevet av Claude). Neste oppdatering: f�
 - **Capesize/Newcastlemax** (ca. 180–210 000 tonn): jernmalm (Australia og Brasil til Kina) og kull. Mest volatile rater.
 - **Panamax/Kamsarmax** (ca. 75–85 000 tonn): kull, korn.
 - **Supramax/Ultramax og Handysize**: mindre bulklast (gjødsel, sement, stål, korn).
-- Selskaper i terminalen: 2020 Bulkers, Himalaya Shipping, Jinhui Shipping og CMB.TECH (som har tatt over Golden Oceans flåte).
+- Selskaper i terminalen: Himalaya Shipping, Jinhui Shipping, Klaveness Combination Carriers (delvis) og CMB.TECH (som har tatt over Golden Oceans flåte).
+
+### Offshore
+- **Ankerhåndteringsskip (AHTS)** sleper og ankrer opp rigger og flytende installasjoner. Ratene styres av boreaktivitet og offshoreprosjekter, ikke av handel med varer.
+- I terminalen: 2020 Bulkers, som har solgt bulkskipene og bygget opp en flåte av store AHTS-skip. Selskapet foreslår nytt navn, AHTS Group, på generalforsamlingen 8. desember 2026. [ad-hoc-news (C)](https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/2020-bulkers-sets-december-8-vote-on-ahts-group-rebrand-board-refresh-and-cfo-handover/70565368)
 
 ### Gass
 - **LNG-skip**: mest langsiktige kontrakter. Spotmarkedet er lite og svært volatilt.
@@ -75,7 +79,8 @@ Sist oppdatert: 24.11.2026 (versjon 1, skrevet av Claude). Neste oppdatering: f�
 - **Rutekoder**: TD3C = Midtøsten–Kina for VLCC. TD20 = Vest-Afrika–Europa for Suezmax. C5 = Australia–Kina for Capesize. TC2 = Europa–USA for MR.
 - **FFA (forward freight agreement)**: en terminkontrakt på fremtidige rater, gjort opp mot Baltic-indeksene. Terminkurven viser hva markedet venter. Ifølge Baltic Exchange kan FFA handles for tørrbulk, tank, LPG, LNG og container. [Baltic Exchange](https://www.balticexchange.com/en/FFAS.html)
 - **Hvordan lese terminkurven**: når terminene for neste kvartal ligger over dagens spot, venter markedet høyere rater (contango). Når de ligger under, venter markedet fall (backwardation). Aksjene følger ofte terminene mer enn spot, fordi de priser fremtiden.
-- **Fondene BDRY og BWET** (tørrbulk- og tankterminer) handles på børs i USA og er en enkel måte å følge terminkurven på i terminalen.
+- **Fondene BDRY og BWET** (tørrbulk- og tankterminer) handles på børs i USA og er en enkel måte å følge terminkurven på i terminalen. Kursene er fondskurser, ikke fraktrater.
+- **Pass på referanseruter som nesten ikke handles.** Under krigen går TD3C (Midtøsten–Kina) gjennom Hormuz, der det gjøres svært få vanlige handler. Baltic-panelet anslår raten med risikopremie, og den kan ligge langt over det rederiene faktisk tjener. Ifølge Lloyd's List prises rundt 90 prosent av terminene i BWET ut fra TD3C, og Clarksons Securities kalte TD3 «upålitelig som markedsindikator». Sammenlign derfor alltid med Atlanterhavsrutene (TD15, TD22, TD20) og med bookingene i kvartalsrapportene. [gCaptain/Bloomberg, november 2026](https://gcaptain.com/nonsense-rate-iran-war-exposes-turmoil-behind-key-tanker-benchmark/) [Lloyd's List](https://www.lloydslist.com/LL1156643/How-imaginary-Middle-East-VLCC-rates-are-having-real-world-effects)
 
 ## Hva driver shippingaksjene
 ### Rater og inntjening
@@ -114,6 +119,7 @@ Sist oppdatert: 24.11.2026 (versjon 1, skrevet av Claude). Neste oppdatering: f�
 - **Tegn på at vi nærmer oss en bunn**: rater under dødpunkt over tid, mye opphugging, nesten ingen bestillinger, aksjer langt under NAV, rederier som kjøper tilbake egne aksjer.
 - **Gammel flåte er en buffer.** Når mange skip er over 20 år, kan opphugging dempe flåteveksten hvis ratene faller.
 - En syklus kan bli forstyrret av sjokk (krig, pandemi, stengte sund). Sjokk gir ofte kraftige, men midlertidige toppunkter.
+- **Hvor lenge varer en ratetopp?** Siden 1990 har VLCC-ratene vært over 100 000 dollar per dag 23 ganger, men bare sju av periodene varte mer enn fire uker, og bare tre varte åtte uker eller mer. Tilbudsdrevne topper (stengte sund, sanksjoner) tar ofte slutt når forstyrrelsen tar slutt. Nærmeste paralleller til 2026 er Suez-krisen 1956–57 og tiden etter 1967. [Lloyd's List, 2026](https://www.lloydslist.com/LL1158100/Tanker-boom-of-2026-now-secondbest-in-history-shows-no-signs-of-abating)
 - Forskningen beskriver fraktmarkedet som preget av svært høy volatilitet, sykluser og sesong. [Alexandridis, Kavussanos m.fl., oversikt over shippingfinans-forskning](https://core.ac.uk/download/155776106.pdf)
 
 ## Sesong
@@ -129,6 +135,8 @@ Sist oppdatert: 24.11.2026 (versjon 1, skrevet av Claude). Neste oppdatering: f�
 - **Krigsrisikoforsikring**: når premien stiger, blir det dyrere å seile i et område, og ratene stiger for de som tør.
 - **Lagre**: når land tapper lagre for å dekke tapt forsyning, faller etterspørselen etter skip på kort sikt. Når lagrene skal fylles opp igjen, kan etterspørselen øke kraftig. BIMCO har pekt på nettopp dette etter at Hormuz åpner igjen. [BIMCO, mai 2026](https://www.bimco.org/news-insights/market-analysis/shipping-market-overview-and-outlook/2026/20260528-smoo-tanker/)
 - **Datokontroll**: geopolitiske fakta blir fort gamle. Skriv alltid dato på dem i en analyse.
+- **Trafikktall bygger ofte på AIS** (skipenes posisjonssendere). I krig slår mange skip av senderen. Lloyd's List har målt at «mørke» passeringer var over 80 prosent av trafikken i Hormuz i en periode i 2026. Tellinger som PortWatch kan derfor vise mye mindre trafikk enn det som faktisk passerer. Sjekk eksporttall og flere kilder. [Lloyd's List](https://www.lloydslist.com/LL1158004/Strait-of-Hormuz-tanker-traffic-in-freefall-as-navigation-crisis-deepens)
+- **Påstander fra krigens parter** (for eksempel at skip har gått på miner) skal merkes som ubekreftet til en uavhengig kilde (UKMTO, IMO, nyhetsbyråer) har bekreftet dem.
 
 ## Hvordan aksjene reagerer på hendelser
 - **Ratehopp**: aksjene reagerer først på store og varige bevegelser. Når spotraten hopper, men terminene ikke følger etter, er reaksjonen ofte liten.
@@ -175,6 +183,8 @@ Dette er beskrivelser av vanlige måter profesjonelle tenker på. Ingen av dem e
 - **Sannsynligheter, ikke ja/nei**: «60 prosent sjanse for at ratene er høyere om en måned» er bedre enn «ratene skal opp».
 - **Mål treffsikkerheten**: Brier-skår måler hvor godt sannsynlighetene traff. Lavere er bedre. [Mellers m.fl., Harvard](https://scholar.harvard.edu/sites/scholar.harvard.edu/files/rzeckhauser/files/improving_the_accuracy_of_geopolitical_risk_assessments.pdf)
 - **Les primærkilder**: selskapets egne rapporter, IEA, EIA, BIMCO og Baltic Exchange før aviser og forum.
+- **Forstå hvordan tallet er laget**: er det en faktisk handel, et anslag fra et panel, en fondskurs eller en telling av AIS-signaler? Samme ord («raten», «trafikken») kan bety svært ulike ting.
+- **Kontroller terminalens egne tall**: automatiske uttrekk og KI-sammendrag kan ha feil dato, feil utbytte eller feil kurs. Sjekk mot selskapets børsmelding før en vurdering bygger på tallet.
 - **Sammenlign med det markedet allerede vet**: et godt argument er ikke nok. Spørsmålet er om det er bedre enn det som allerede er priset inn.
 - **Kjente tankefeil**: bekreftelsesfeil (leter bare etter det som passer), forankring (henger fast i første tall), nylighetsfeil (tror siste uke varer evig), overtro på egen kunnskap.
 
@@ -204,38 +214,74 @@ Dette er beskrivelser av vanlige måter profesjonelle tenker på. Ingen av dem e
 - Å stole på tall fra en KI-modell uten kilde. Den lokale modellen i terminalen kan finne på tall, og derfor er tallsjekken der.
 - Å handle på rykter i sosiale medier. Vent på bekreftelse fra en offisiell eller A/B-kilde.
 - Å tro at krig alltid er bra for tankrater. Hvis lasten forsvinner, kan ratene falle.
+- Å lese et hopp i BWET som et hopp i rederienes inntjening. BWET følger i stor grad TD3C, som under krigen er et anslag.
+- Å tolke et kursfall på eks-utbytte-dagen eller etter en endring i aksjestrukturen som et vanlig kursfall.
 
-## Situasjonen nå (november 2026)
-Dette avsnittet skrives om hver måned. Tallene er hentet 24.11.2026.
+## Situasjonen nå (desember 2026)
+Dette avsnittet skrives om hver måned. Tallene er hentet 5.12.2026.
 ### Krigen og Hormuz
+- Krigen med Iran har vart siden 28. februar 2026, og det er ingen våpenhvile. IMO har bekreftet 151 hendelser med skip og 26 drepte sjøfolk frem til 3. desember: 15 i september, 34 i oktober og 24 i november. UKMTO har registrert 184 sikkerhetshendelser (per 27. november). [gCaptain om IMO](https://gcaptain.com/imo-confirms-more-than-150-ship-incidents-as-attacks-surge-around-strait-of-hormuz/)
+- LNG-skipet Glasgow ble truffet 2. desember. Iran sier tre tankskip gikk på miner natt til 4. desember. Reuters har ikke kunnet bekrefte det. [gCaptain/Reuters](https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/)
+- FNs generalsekretær sier over 20 000 sjøfolk sitter fast og over 2 000 skip er rammet, og foreslår en ordning for trygg passasje lik kornavtalen i Svartehavet. [FN](https://press.un.org/en/2026/sgsm23107.doc.htm)
+- Europa vil øke bordingene av russiske skyggeflåte-tankskip (møte i Paris 4. desember). [Baird Maritime/Reuters](https://www.bairdmaritime.com/security/incidents/piracy/western-allies-consider-more-boarding-operations-targeting-russias-shadow-fleet)
+
+### Olje
+- Brent endte på 91,63 dollar 4. desember og falt rundt 18 prosent i november. Flere banker venter overskudd i 2027, og dieselmarginen har falt fra nesten 120 til rundt 63 dollar fatet. [Rigzone](https://www.rigzone.com/news/wire/oil_ends_week_lower_amid_market_slump-04-dec-2026-185247-article/)
+- OPEC+ vedtok ingen nye mål 29. november og utsatte kvotene for 2027 til møtet 6. juni 2027. Irak og Kasakhstan bestrider kapasitetsvurderingen, og De forente arabiske emirater har gått ut av OPEC. [Oil & Gas Journal](https://www.ogj.com/general-interest/economics-markets/news/55421942/opec-defers-2027-output-decision-amid-production-capacity-disputes)
+- IEA (13. november) venter at etterspørselen faller 2,7 millioner fat per dag i 2026 og at det blir overskudd fra fjerde kvartal. Desemberrapporten var ikke kommet 5. desember. [IEA](https://iea.org/reports/oil-market-report-november-2026)
+
+### Fraktmarkedene
+- Tank: Atlanterhavsrutene for VLCC lå rundt 270 000–280 000 dollar per dag 27. november, mens TD3C gjennom Hormuz ble anslått til 1,1 millioner. Frontline har 68 prosent av VLCC-dagene i fjerde kvartal booket til 562 600 dollar per dag. [Baltic Exchange via The Edge](https://theedgemalaysia.com/node/827720) [Baird Maritime](https://www.bairdmaritime.com/shipping/tankers/frontline-books-record-tanker-rates)
+- BIMCO (26. november) venter fallende tankrater i 2027 og 2028 både om Hormuz åpner og om det forblir stengt. Råoljeordreboken er 137 millioner dwt (28 prosent av flåten), og råoljeflåten vokser 13,1 prosent frem til slutten av 2028. [S&P Global om BIMCO](https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/112626-tanker-rates-face-two-year-decline-regardless-of-middle-east-conflict-bimco)
+- Tørrbulk: BDI 3 229 den 3. desember, Capesize rundt 40 000–45 000 dollar per dag. Ny malm fra Simandou i Guinea gir lange ruter til Kina. [Trading Economics](https://tradingeconomics.com/commodity/baltic/news/604378) [Argus](https://www.argusmedia.com/es/news-and-insights/latest-market-news/2896779-guinean-iron-ore-loadings-hit-new-high-in-october)
+- Container: linjene vender tilbake til Suez, og full retur ventes i første kvartal 2027. [Seatrade Maritime](https://www.seatrade-maritime.com/containers/full-suez-return-for-container-carriers-expected-by-q1-2027)
+- Bil: rekordhøye leierater (80 000 dollar per dag for to år for et nytt 7 000 CEU-skip) og mange nye bestillinger. [Lloyd's List](https://www.lloydslist.com/LL1158010/Atlas-and-EMF-clinch-highest-time-charter-deal-for-last-PCTC)
+
+### Renter, valuta og handel
+- USA mistet 6 000 jobber i november, og arbeidsledigheten var 4,0 prosent. [BLS](https://www.bls.gov/news.release/archives/empsit_12042026.htm)
+- Fed (3,75–4 prosent) bestemmer seg 9. desember. 30. november priset rentemarkedet tre hevinger frem til mars. [MarketWatch via Morningstar](https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december)
+- Norges Bank (4,5 prosent) kommer med rentebeslutning og ny rapport 17. desember. USD/NOK var 9,93 den 4. desember. [Norges Bank](https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/)
+- Pausen i USAs avgifter på kinesiskbygde skip og handelsvåpenhvilen med Kina gjelder til 9.–10. januar 2027. [Sandler, Travis & Rosenberg](https://www.strtrade.com/trade-news-resources/str-trade-report/november/u-s-extends-trade-truce-with-china-for-two-months)
+- IMO vedtok ikke global klimaavgift på MEPC 85. Vedtak er trolig utsatt til 2027. [Ship & Bunker](https://shipandbunker.com/news/world/649629-no-net-zero-framework-vote-this-week-as-imo-extends-mepc-85-into-friday)
+
+### Hva det betyr (tolkning, ikke råd)
+- Tank: fjerde kvartal blir rekordsterkt, men BIMCO venter fallende rater i 2027 og 2028, ordreboken er rekordstor og rederiene selger eldre skip med store gevinster. Det er klassiske tegn på sen syklus. Markedet har vent seg til angrepene, så nye angrep flytter oljeprisen mindre enn før.
+- Tørrbulk: sterkt nå på lange ruter, men flere Capesize-skip kommer fra 2027.
+- Container og bil: retur til Suez og toll er de største risikoene for 2027. Lange kontrakter (MPCC, Wallenius Wilhelmsen) demper risikoen på kort sikt.
+- Renter: svake jobbtall i USA gjør desembermøtene mer usikre. Kronen har svekket seg litt, noe som løfter kursene i kroner for rederier som tjener dollar.
+
+## Arkiv: tidligere situasjonsbilder
+- Her flyttes «Situasjonen nå» fra tidligere måneder, ett ###-avsnitt per måned (for eksempel «### November 2026»). Eldste måned slettes først hvis dokumentet når taket på 5 prosent av lagringen.
+
+### November 2026
+Situasjonsbildet fra 24.11.2026, flyttet hit 05.12.2026.
+**Krigen og Hormuz**
 - Krigen med Iran og Irans erklærte stenging av Hormuz begynte i slutten av februar 2026. Våpenhvilen fra april brøt sammen, og kampene startet igjen i juli. USA blokkerer iranske havner. [Kongressens forskningstjeneste (CRS)](https://www.congress.gov/crs-product/R45281)
 - UKMTO (britisk marine) har registrert 88 treff av prosjektiler siden kampene startet igjen i juli, og minst 11 skip ble angrepet i uken til 6. november, ifølge Gulf News. UKMTO advarer om at mange angrep ikke blir meldt. [Gulf News om UKMTO](https://gulfnews.com/world/mena/hormuz-shipping-below-normal-but-not-stalled-ukmto-1.500741839)
 - Ifølge Lloyd's List Intelligence var det 550 passeringer av skip uten tilknytning til Iran i oktober, mot 504 i september, og 442 av dem var tank- og gasskip. Det er langt under normalen før krigen. [Lloyd's List Intelligence](https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-19-november-2026)
 - Ifølge BIMCO er rundt 4 prosent av tørrbulklasten normalt innom sundet, og rundt 210 bulkskip (om lag 1 prosent av flåten) ble fanget i Persiagulfen. [BIMCO via InterManager](https://intermanager.org/?p=4624)
 
-### Olje
+**Olje**
 - IEA (13. november) venter at oljeetterspørselen faller med 2,7 millioner fat per dag i 2026 til 102,3 millioner, før den øker med 2 millioner fat per dag i 2027. Lagrene steg med 52 millioner fat i oktober, den første økningen siden juni, fordi oljen på skip økte med 86 millioner fat. IEA venter overskudd i markedet fra fjerde kvartal 2026 og et større overskudd i 2027. [IEA Oil Market Report november 2026](https://iea.org/reports/oil-market-report-november-2026)
 - EIA (10. november) venter at Brent ligger rundt 100 dollar fatet ut 2026 og i snitt 86 dollar i 2027. EIA peker på at et stramt tankmarked holder forskjellen mellom Brent og WTI bred. [EIA STEO](https://www.eia.gov/outlooks/steo/report/?r=electricity) [Oil & Gas Journal](https://www.ogj.com/general-interest/economics-markets/news/55418180/eia-sees-brent-near-100-bbl-through-yearend-2026-as-middle-east-supply-constraints-persist)
 - Verdensbanken (28. oktober) venter at energiprisene stiger 32 prosent i 2026 og faller 12 prosent i 2027, med Brent i snitt 91 dollar i 2026. [Policy Edge om Verdensbanken](https://www.policyedge.in/p/world-bank-sees-commodity-prices-jump-23-in-2026-but-food-prices-rising-again-in-2027)
 
-### Handel og renter
+**Handel og renter**
 - WTO (8. oktober) venter at varehandelen vokser 3,9 prosent i 2026 og 4,1 prosent i 2027, drevet av KI-investeringer, og at verdens BNP vokser 2,6 prosent i 2026. [WTO](https://www.wto.org/english/news_e/news26_e/stat_08oct26_510_e.htm)
 - Norges Bank holdt styringsrenten på 4,5 prosent 5. november etter en heving i september. Neste møte med nye prognoser er 17. desember. [Norges Bank](https://www.norges-bank.no/tema/pengepolitikk/Rentemoter/2026/november-2026/)
 - Federal Reserve holdt renten i intervallet 3,75–4 prosent 28. oktober. To medlemmer ville heve. Neste møte er 8.–9. desember. [Federal Reserve](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm)
 
-### Flåte og ordrebok
+**Flåte og ordrebok**
 - Ifølge Seatrade Maritime (september) er VLCC-ordreboken rundt 38 prosent av flåten, og verftene begrenser videre vekst. [Seatrade Maritime](https://seatrade-maritime.com/tankers/vlcc-newbuild-order-surge-set-to-stall-as-yards-max-out)
 - MSI anslår at om lag 83 prosent av VLCC-ene bestilt i første halvår 2026 skal leveres i 2028 og 2029. Megleren BRS har VLCC-leveranser på 60 i 2027 og 127 i 2028. [Seatrade Maritime](https://www.seatrade-maritime.com/tankers/record-vlcc-orders-raise-fears-of-2028-tanker-squeeze)
 - S&P Global CERA anslår at et fem år gammelt VLCC var verdt om lag 185 millioner dollar, rundt 40 millioner over nybyggingsprisen, og venter at skipsverdiene faller når leveransene kommer. [S&P Global](https://www.spglobal.com/energy/en/news-research/latest-news/shipping/110326-tanker-fleet-growth-threatens-freight-boom-bullish-secondhand-markets-analysts)
 - BIMCO (november) venter at tørrbulkbalansen svekkes gradvis i 2027 og 2028, fra et høyt nivå, når leveransene øker, særlig for Capesize. [BIMCO via Cyprus Shipping News](https://cyprusshippingnews.com/2026/11/02/bimco-dry-bulk-shipping-market-overview-outlook-3/)
 
-### Hva det betyr (tolkning, ikke råd)
+**Hva det betyr (tolkning, ikke råd)**
 - Tank: krigen gir høye rater og lange ruter nå, men ordreboken er historisk stor og leveransene topper seg i 2028. Det er klassiske tegn på at syklusen er sen. Gjenåpning av Hormuz kan gi en kort topp (lageroppfylling) før tilbudet tar over.
 - Tørrbulk: sterkt nå, men BIMCO venter svakere balanse fra 2027.
 - Renter: både Norges Bank og Fed er i en strammende fase. Det kan dempe risikoviljen i aksjemarkedet.
 
-## Arkiv: tidligere situasjonsbilder
-- Her flyttes «Situasjonen nå» fra tidligere måneder, ett ###-avsnitt per måned (for eksempel «### November 2026»). Eldste måned slettes først hvis dokumentet når taket på 5 prosent av lagringen.
 
 ## Kilder
 - IEA Oil Market Report (A): https://iea.org/reports/oil-market-report-november-2026
@@ -256,3 +302,11 @@ Dette avsnittet skrives om hver måned. Tallene er hentet 24.11.2026.
 - Alexandridis, Kavussanos m.fl. (B): https://core.ac.uk/download/155776106.pdf
 - Seatrade Maritime (B): https://www.seatrade-maritime.com/tankers/record-vlcc-orders-raise-fears-of-2028-tanker-squeeze
 - Norges Rederiforbund, Konjunkturrapport 2026 (B): https://www.rederi.no/globalassets/dokumenter/alle/rapporter/kr2026-no.pdf
+- BIMCO via S&P Global (B): https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/112626-tanker-rates-face-two-year-decline-regardless-of-middle-east-conflict-bimco
+- Lloyd's List om VLCC-historikk (B): https://www.lloydslist.com/LL1158100/Tanker-boom-of-2026-now-secondbest-in-history-shows-no-signs-of-abating
+- gCaptain/Bloomberg om TD3C (B): https://gcaptain.com/nonsense-rate-iran-war-exposes-turmoil-behind-key-tanker-benchmark/
+- IMO-hendelser via gCaptain (B): https://gcaptain.com/imo-confirms-more-than-150-ship-incidents-as-attacks-surge-around-strait-of-hormuz/
+- FNs generalsekretær (A): https://press.un.org/en/2026/sgsm23107.doc.htm
+- BLS sysselsetting november 2026 (A): https://www.bls.gov/news.release/archives/empsit_12042026.htm
+- OPEC+ via Oil & Gas Journal (B): https://www.ogj.com/general-interest/economics-markets/news/55421942/opec-defers-2027-output-decision-amid-production-capacity-disputes
+- Baltic Exchange ukesrapport via The Edge (A): https://theedgemalaysia.com/node/827720

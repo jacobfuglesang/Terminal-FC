@@ -1,18 +1,87 @@
 {
   "_om": "Fast reserve for bookinganslaget: antall skip og dødpunkt per rederi og segment, fra selskapenes egne rapporter. Brukes bare når kvartalsrapporten i terminalen mangler tallet. Dine egne tall på Bookinger-siden går alltid foran. breakeven_kind: cash = kontant dødpunkt (drift, renter og avdrag), opex = bare driftskostnad (nedre grense, gir for høyt overskudd). Oppdateres av Claude på lørdager.",
-  "updated": "2026-11-28",
+  "updated": "2026-12-05",
   "rows": [
-    {"symbol": "OET.OL", "segment": "VLCC", "vessels": 8, "breakeven": 9936, "breakeven_kind": "opex",
-     "source": "Okeanis Q3 2026 (flåte) og Q2 2026 (daglig opex 9 936 USD)", "url": "https://www.stocktitan.net/sec-filings/ECO/6-k-okeanis-eco-tankers-corp-current-report-foreign-issuer-51cc7bde5eaf.html"},
-    {"symbol": "OET.OL", "segment": "Suezmax", "vessels": 10, "breakeven": 9936, "breakeven_kind": "opex",
-     "source": "Okeanis Q3 2026 (flåte) og Q2 2026 (daglig opex 9 936 USD)", "url": "https://www.stocktitan.net/sec-filings/ECO/6-k-okeanis-eco-tankers-corp-current-report-foreign-issuer-51cc7bde5eaf.html"},
-    {"symbol": "HAFNI.OL", "segment": "flåtesnitt", "vessels": 112, "breakeven": 13000, "breakeven_kind": "cash",
-     "source": "Hafnia Q3 2026: 101 eide og 11 innleide skip. Dødpunkt under 13 000 USD (HC Andersen Capital, betalt analyse)", "url": "https://www.businesswire.com/news/home/20261117261551/en/Hafnia-Limited-Announces-Financial-Results-For-The-Three-and-Nine-Months-Ended-30-September-2026"},
-    {"symbol": "BWLPG.OL", "segment": "flåtesnitt", "vessels": 46, "breakeven": 24900, "breakeven_kind": "cash",
-     "source": "BW LPG Q3 2026: 46 VLGC (inkl. 7 i BW LPG India), all-in kontant dødpunkt ca. 24 900 USD", "url": "https://storage.mfn.se/f998eb44-a643-4ff1-968a-12778b34affc/bw-lpg-q3-2026-interim-financial-report.pdf"},
-    {"symbol": "CMBTO.OL", "segment": "VLCC", "vessels": 4, "breakeven": null, "breakeven_kind": null,
-     "source": "CMB.TECH Q3 2026: 4 VLCC (+1 nybygg) på vannet. Dødpunkt ikke oppgitt", "url": "https://cmb.tech/public/Q3-2026-Earnings-release.pdf"},
-    {"symbol": "CMBTO.OL", "segment": "Suezmax", "vessels": 14, "breakeven": null, "breakeven_kind": null,
-     "source": "CMB.TECH Q3 2026: 14 Suezmax på vannet, noen solgt med levering i Q4. Dødpunkt ikke oppgitt", "url": "https://cmb.tech/public/Q3-2026-Earnings-release.pdf"}
+    {
+      "symbol": "OET.OL",
+      "segment": "VLCC",
+      "vessels": 8,
+      "breakeven": 9936,
+      "breakeven_kind": "opex",
+      "source": "Okeanis Q3 2026 (flåte) og Q2 2026 (daglig opex 9 936 USD)",
+      "url": "https://www.stocktitan.net/sec-filings/ECO/6-k-okeanis-eco-tankers-corp-current-report-foreign-issuer-51cc7bde5eaf.html"
+    },
+    {
+      "symbol": "OET.OL",
+      "segment": "Suezmax",
+      "vessels": 10,
+      "breakeven": 9936,
+      "breakeven_kind": "opex",
+      "source": "Okeanis Q3 2026 (flåte) og Q2 2026 (daglig opex 9 936 USD)",
+      "url": "https://www.stocktitan.net/sec-filings/ECO/6-k-okeanis-eco-tankers-corp-current-report-foreign-issuer-51cc7bde5eaf.html"
+    },
+    {
+      "symbol": "HAFNI.OL",
+      "segment": "flåtesnitt",
+      "vessels": 112,
+      "breakeven": 13000,
+      "breakeven_kind": "cash",
+      "source": "Hafnia Q3 2026: 101 eide og 11 innleide skip. Dødpunkt under 13 000 USD (HC Andersen Capital, betalt analyse)",
+      "url": "https://www.businesswire.com/news/home/20261117261551/en/Hafnia-Limited-Announces-Financial-Results-For-The-Three-and-Nine-Months-Ended-30-September-2026"
+    },
+    {
+      "symbol": "BWLPG.OL",
+      "segment": "flåtesnitt",
+      "vessels": 46,
+      "breakeven": 24900,
+      "breakeven_kind": "cash",
+      "source": "BW LPG Q3 2026: 46 VLGC (inkl. 7 i BW LPG India), all-in kontant dødpunkt ca. 24 900 USD",
+      "url": "https://storage.mfn.se/f998eb44-a643-4ff1-968a-12778b34affc/bw-lpg-q3-2026-interim-financial-report.pdf"
+    },
+    {
+      "symbol": "CMBTO.OL",
+      "segment": "VLCC",
+      "vessels": 4,
+      "breakeven": null,
+      "breakeven_kind": null,
+      "source": "CMB.TECH Q3 2026: 4 VLCC (+1 nybygg) på vannet. Dødpunkt ikke oppgitt",
+      "url": "https://cmb.tech/public/Q3-2026-Earnings-release.pdf"
+    },
+    {
+      "symbol": "CMBTO.OL",
+      "segment": "Suezmax",
+      "vessels": 14,
+      "breakeven": null,
+      "breakeven_kind": null,
+      "source": "CMB.TECH Q3 2026: 14 Suezmax på vannet, noen solgt med levering i Q4. Dødpunkt ikke oppgitt",
+      "url": "https://cmb.tech/public/Q3-2026-Earnings-release.pdf"
+    },
+    {
+      "symbol": "HSHP.OL",
+      "segment": "Newcastlemax",
+      "vessels": 12,
+      "breakeven": 24600,
+      "breakeven_kind": "cash",
+      "source": "Himalaya Shipping Q3 2026: 12 skip i drift (selskapets melding 10.11.2026). Kontant dødpunkt 24 600 USD per skip per dag (Q3-rapporten, lest av terminalen)",
+      "url": "https://www.inderes.dk/releases/himalaya-shipping-ltd-hshp-announces-its-preliminary-results-for-the-three-and-nine-months-ended-september-30-2026"
+    },
+    {
+      "symbol": "KCC.OL",
+      "segment": "flåtesnitt",
+      "vessels": 19,
+      "breakeven": null,
+      "breakeven_kind": null,
+      "source": "KCC Q3 2026: 19 kombinasjonsskip (11 CABU, 8 CLEANBU). Dødpunkt ikke oppgitt i kilden",
+      "url": "https://www.bairdmaritime.com/shipping/tankers/klaveness-combination-carriers-profit-rises"
+    },
+    {
+      "symbol": "JIN.OL",
+      "segment": "flåtesnitt",
+      "vessels": 19,
+      "breakeven": null,
+      "breakeven_kind": null,
+      "source": "Jinhui Q3 2026: 19 skip per 30.09.2026 (16 eide og 3 innleide ifølge terminalens lesing). Dødpunkt ikke oppgitt",
+      "url": "https://www.inderes.fi/releases/jin-third-quarter-and-nine-month-report-for-the-quarter-and-nine-months-ended-30-september-2026"
+    }
   ]
 }

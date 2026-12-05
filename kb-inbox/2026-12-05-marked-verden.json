@@ -1,0 +1,299 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-05",
+ "notes": [
+  {
+   "id": "tankrater-uke49-2026",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Tankratene i starten av desember 2026: rolig VLCC-marked, sterke Suezmax og LR2",
+   "body": "Baltic Exchange-tallene fra 27. november viser fortsatt svært høye tankrater, men VLCC-markedet ble stille i uke 49. Fearnleys skrev 3. desember at VLCC-markedet de siste dagene var «like spennende som å se maling tørke». Meglere venter på at mange laster skal komme samtidig («ketchup-effekten»), ifølge TradeWinds.\n- VLCC (27. november, Baltic via The Edge): TD3C Midtøsten–Kina WS 1033,75, omregnet 1 100 100 dollar per dag. TD34 Oman-bukta–Kina 336 098. TD15 Vest-Afrika–Kina 279 851. TD22 USA–Kina 270 834.\n- Viktig: TD3C går gjennom Hormuz der nesten ingen handler gjøres. Tallet er et anslag, ikke en vanlig rate (se notatet om TD3C).\n- Suezmax: TD20 Nigeria–Europa rundt 197 600, TD27 Guyana–Europa rundt 206 400, TD6 Svartehavet–Italia rundt 334 900 dollar per dag.\n- Aframax: TD7 Nordsjøen rundt 253 300, TD19 Middelhavet rundt 163 100, TD25 USA–Europa rundt 147 489 dollar per dag (falt kraftig før Thanksgiving).\n- Produkt: LR2 TC1 Midtøsten–Japan 309 400. LR1 TC5 206 900. MR TC2 Europa–USA bare 6 600, men TC14 USA–Europa 44 800. Atlanterhavsbasket for MR 52 300.\n- Terminalens BWET (tankterminer) var 829,49 dollar 4. desember: −1,2 prosent på uken og +19,9 prosent på en måned.\nBetydning for shippingaksjer: Ratene utenfor Gulfen (Atlanterhavet, Vest-Afrika) er de som rederiene faktisk tjener mest på nå. De er høye, men langt under TD3C. Bruk TD15, TD22 og bookingene i rapportene, ikke bare TD3C, når du vurderer inntjeningen.",
+   "source_title": "The Edge Malaysia: Baltic Exchange weekly round-up, 27 November 2026",
+   "link": "https://theedgemalaysia.com/node/827720",
+   "credibility": "A",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "td3c-referanserute-problem",
+   "kind": "metode",
+   "topic": "fraktmarked",
+   "title": "TD3C og BWET: hvorfor den mest kjente VLCC-raten er upålitelig under krigen",
+   "body": "TD3C (Ras Tanura–Ningbo) er den viktigste referanseraten for VLCC, men den går gjennom Hormuz. Under krigen gjøres det nesten ingen vanlige handler der, så Baltic Exchange-panelet anslår en rate med risikopremie. Det gjør tallet lite egnet som mål på hva rederiene tjener.\n- Bloomberg (via gCaptain, 10. november): Baltic fortsatte å publisere TD3C etter at trafikken nesten stoppet 28. februar. Et panelmedlem kalte raten «complete nonsense», og Baltics egen ratesjef skrev «Nonsense rate» i et internt dokument.\n- Handelshuset Mercuria saksøkte Baltic i London i april og vil ha retten til å si at ruten burde vært stanset fra mars til juli. Dom kan ta måneder.\n- Lloyd's List: rundt 90 prosent av FFA-ene som fondet BWET kjøper, prises ut fra TD3C. Clarksons Securities kalte TD3 «upålitelig som markedsindikator» og bruker TD15 i stedet.\n- Børsnoterte rederier som Frontline og Okeanis henter mest last i Atlanterhavet, der ratene er langt lavere enn TD3C.\n- TD3C var 1 100 100 dollar per dag 27. november, mens Frontlines bookede VLCC-rate for Q4 var 562 600.\nBetydning for shippingaksjer: Terminalen bruker BWET som mål på tankfrakt. BWET følger i stor grad TD3C og kan bevege seg uten at rederienes inntjening gjør det samme. Sammenlign alltid med Atlanterhavsrutene (TD15, TD22, TD20) og med bookingene i kvartalsrapportene før du tolker et hopp i BWET.",
+   "source_title": "gCaptain (Bloomberg): 'Nonsense Rate': Iran War Exposes Turmoil Behind Key Tanker Benchmark",
+   "link": "https://gcaptain.com/nonsense-rate-iran-war-exposes-turmoil-behind-key-tanker-benchmark/",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "bimco-tank-2026-11-26",
+   "kind": "rapport",
+   "topic": "fraktmarked",
+   "title": "BIMCO (26. november 2026): tankratene ventes å falle i 2027 og 2028, med eller uten fred",
+   "body": "BIMCO la 26. november frem en ny prognose for tankmarkedet. Hovedbudskapet er at ratene ventes å falle både i 2027 og 2028, uansett om Hormuz, Rødehavet og Russland-handelen normaliseres eller ikke.\n- Scenario «Hormuz åpner» (forstyrrelsene avtar og er borte i 2028): råoljeratene svekkes i 2027 når risikopremien forsvinner, og holder seg rundt det nivået i 2028. Etterspørselen etter råoljeskip øker 10–12 prosent i 2027 og 5,5–7,5 prosent i 2028.\n- Scenario «Hormuz stengt» (alle tre forstyrrelser varer): etterspørselen øker bare 2,5–4,5 prosent i 2027 og −0,5 til +1,5 prosent i 2028, og ratene faller begge år.\n- Produkttank: ratene faller i 2027 og 2028 i begge scenarier.\n- Tilbud: råoljeflåten vokser 13,1 prosent fra utgangen av 2026 til utgangen av 2028. Ordreboken for råoljeskip er rekordhøye 137 millioner dwt (28 prosent av flåten). For produkttank 47 millioner dwt (22 prosent).\n- Hittil i år: etterspørselen etter råoljeskip er ned 13 prosent, produktvolumene ned 11 prosent og eksporten fra Midtøsten ned 39 prosent.\n- Lavere rater vil trolig presse timecharter-ratene og skipsverdiene ned.\nBetydning for shippingaksjer: En fagfellekilde (B) venter fallende tankrater uansett utfall av krigen. Det er et sterkt argument for at tanksyklusen er sen, selv om fjerde kvartal 2026 blir rekordsterkt.",
+   "source_title": "S&P Global: Tanker rates face two-year decline regardless of Middle East conflict: BIMCO",
+   "link": "https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/112626-tanker-rates-face-two-year-decline-regardless-of-middle-east-conflict-bimco",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "vlcc-topp-historikk",
+   "kind": "forskning",
+   "topic": "historie",
+   "title": "Historikk: hvor lenge varer VLCC-rater over 100 000 dollar per dag?",
+   "body": "Lloyd's List gikk i august 2026 gjennom historiske perioder med svært høye VLCC-rater. Tallene gir en grunnrate («utsiden») for hvor lenge slike topper pleier å vare.\n- Siden 1990 har VLCC-ratene gått over 100 000 dollar per dag 23 ganger. Bare sju av periodene varte mer enn fire uker, og bare tre varte åtte uker eller mer.\n- Oppturen i 2026 er den nest største i historien, etter superperioden 2004–2008, som var lengst.\n- Forskjellen: 2004–2008 var drevet av etterspørsel (Kina). 2026 er drevet av tilbud: stengte sund (Hormuz, Rødehavet, Svartehavet) og sanksjoner.\n- Nærmeste historiske paralleller er Suez-krisen 1956–57 og perioden etter seksdagerskrigen i 1967.\n- Lloyd's List skriver at tilbudsdrevne topper pleier å ta slutt når forstyrrelsen tar slutt, og at ordreboken nå er like stor i tonn som på 2000-tallet.\nBetydning for shippingaksjer: Bruk dette som startpunkt når du vurderer hvor lenge høye rater kan vare. Den spesielle saken (krigen) kan forlenge perioden, men historien sier at de fleste toppene er korte.",
+   "source_title": "Lloyd's List: Tanker boom of 2026, now second-best in history, shows no signs of abating",
+   "link": "https://www.lloydslist.com/LL1158100/Tanker-boom-of-2026-now-secondbest-in-history-shows-no-signs-of-abating",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "torrbulk-uke49-2026",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Tørrbulk uke 49 2026: BDI over 3 200, Capesize rundt 40 000–45 000 dollar per dag",
+   "body": "Tørrbulkmarkedet holder seg sterkt. BDI steg til 3 229 den 3. desember, det høyeste på over to måneder, etter en svak start på uken. Lloyd's List skriver at tørrbulk har «et veldig godt år» i skyggen av tankboomen.\n- BDI: 3 049 den 1. desember, 3 140 den 2. desember og 3 229 den 3. desember (Trading Economics og terminalens tall). Terminalen viser +2,9 prosent siste uke.\n- Capesize: Baltic 5TC 182 var 45 558 dollar per dag 27. november (Baltic via The Edge), og 39 509 den 1. desember (Trading Economics). Capesize-indeksen steg 4 prosent til 5 155 den 3. desember.\n- Panamax: 21 311 dollar per dag 1. desember, det høyeste siden midten av oktober. Supramax-indeksen 1 846 den 3. desember.\n- BDRY (tørrbulkterminer) steg 11,0 prosent på uken til 14,25 dollar (terminalen). BDRY er en fondskurs, ikke en fraktrate.\n- Jernmalm (62 prosent) 92,58 dollar per tonn, opp 2,1 prosent på uken (terminalen).\n- Drivere ifølge nyhetene: bauksitt fra Guinea, malm fra Simandou, kinesisk import av kalkstein for Panamax, og lengre reiser.\nBetydning for shippingaksjer: Sterke Capesize-rater støtter Himalaya Shipping og bulkdelen av CMB.TECH. Sesongmessig er tørrbulk ofte svakere rundt kinesisk nyttår (februar 2027).",
+   "source_title": "Trading Economics: Baltic Dry Index",
+   "link": "https://tradingeconomics.com/commodity/baltic/news/604378",
+   "credibility": "B",
+   "symbols": [
+    "HSHP.OL",
+    "JIN.OL",
+    "KCC.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "guinea-simandou-2026",
+   "kind": "hendelser",
+   "topic": "råvarer",
+   "title": "Simandou i Guinea: ny jernmalm på lange ruter til Kina",
+   "body": "Den nye jernmalmgruven Simandou i Guinea har økt utskipingen i høst. Lasten går den lange veien fra Vest-Afrika til Kina og gir mange tonnmil for Capesize-skip.\n- Lastingen fra Morebaya var 4,53 millioner tonn 1.–27. oktober, opp 20 prosent fra september (Argus).\n- Argus venter at Guinea eksporterer 32 millioner tonn jernmalm i 2026, altså rundt 5–6 millioner tonn i måneden i november og desember.\n- Frakten Guinea–Nord-Kina var 35,25 dollar per tonn 27. oktober, under snittet i september (42,92).\n- Kinas havnelagre av jernmalm er høye, og prisen på malm med 65 prosent jern var i snitt 105,52 dollar per tonn i oktober.\nBetydning for shippingaksjer: Lengre malmruter (Guinea og Brasil i stedet for Australia) gir flere tonnmil og støtter Capesize-ratene. Høye lagre i Kina er en motvekt.",
+   "source_title": "Argus: Guinean iron ore loadings hit new high in October",
+   "link": "https://www.argusmedia.com/es/news-and-insights/latest-market-news/2896779-guinean-iron-ore-loadings-hit-new-high-in-october",
+   "credibility": "B",
+   "symbols": [
+    "HSHP.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "container-uke49-2026",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Container i desember 2026: ratene opp igjen, men full retur til Suez er ventet tidlig i 2027",
+   "body": "Containerratene steg igjen i begynnelsen av desember. Samtidig er linjerederiene på vei tilbake gjennom Rødehavet og Suez, noe som frigjør skip og kan presse ratene senere.\n- Drewry WCI: 4 308 dollar per 40-fots container 3. desember, opp 6,8 prosent på uken (terminalens tall). SCFI 3 569,5 den 27. november, opp 1,9 prosent.\n- Linerlytica venter full retur til Suez innen første kvartal 2027 (Seatrade, oktober). BIMCO anslo at omveien rundt Afrika økte etterspørselen etter containerskip med rundt 10 prosent, og at effekten nå forsvinner raskt.\n- Ifølge Lloyd's List (4. desember) er passeringene i Rødehavet på det høyeste siden krisen startet, til tross for houthienes trusler mot havner.\n- USAs sjøfartsmyndighet FMC har startet sak mot MSC og ZIM for en samarbeidsavtale som ikke ble meldt inn (gCaptain og Splash, 3.–4. desember).\n- MPC Container Ships har 100 prosent av 2026 og rundt 90 prosent av 2027 dekket med kontrakter (Q3-rapporten).\nBetydning for shippingaksjer: MPCC er skjermet av lange kontrakter. Risikoen er nye kontrakter fra 2028 hvis flere skip og kortere ruter gir lavere leierater.",
+   "source_title": "Seatrade Maritime: Full Suez return for container carriers expected by Q1 2027",
+   "link": "https://www.seatrade-maritime.com/containers/full-suez-return-for-container-carriers-expected-by-q1-2027",
+   "credibility": "B",
+   "symbols": [
+    "MPCC.OL"
+   ]
+  },
+  {
+   "id": "bilskip-pctc-2026-12",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Bilskip (PCTC) i desember 2026: rekordhøye timecharter-rater og nye store bestillinger",
+   "body": "Bilskipmarkedet er fortsatt sterkt, drevet av kinesisk bileksport. Leieratene for nye skip er høye, og flere rederier bestiller.\n- Atlas Maritime og EMF har leid ut et nytt 7 000 CEU-skip (dual-fuel) i to år til 80 000 dollar per dag til en kinesisk operatør (Lloyd's List). Det er den høyeste raten i EMFs portefølje.\n- Ifølge terminalens sammendrag av Höeghs resultatpresentasjon er timecharter-raten rundt 100 000 dollar per dag for 6 500 CEU-skip, og kinesisk eksport steg 69 prosent i Q3 (The Globe and Mail, C-kilde).\n- Grimaldi har bestilt fem bilskip for rundt 600 millioner dollar, med levering fra 2030 (TradeWinds, overskrift).\n- Wallenius Wilhelmsen har bestilt fire Shaper-skip (2030) og Höegh har 18 Aurora-skip i programmet.\n- Risiko: strengere regler og toll mot kinesiske biler, og ny amerikansk toll fra 2027.\nBetydning for shippingaksjer: Høye rater og lang kontraktsdekning støtter WAWI og Höegh nå. Mange nye bestillinger med levering 2028–2031 er et klassisk tegn på at syklusen kan snu om noen år.",
+   "source_title": "Lloyd's List: Atlas and EMF clinch highest time charter deal for last PCTC",
+   "link": "https://www.lloydslist.com/LL1158010/Atlas-and-EMF-clinch-highest-time-charter-deal-for-last-PCTC",
+   "credibility": "B",
+   "symbols": [
+    "WAWI.OL",
+    "HAUTO.OL"
+   ]
+  },
+  {
+   "id": "hormuz-uke49-2026",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Hormuz uke 49 2026: 151 bekreftede angrep siden februar, nye påstander om miner",
+   "body": "Krigen i og rundt Hormuz fortsetter uten våpenhvile. IMO har nå bekreftet over 150 hendelser med skip siden krigen startet 28. februar, og Iran sier at flere tankskip har gått på miner denne uken.\n- IMO (3. desember): 151 bekreftede hendelser med skip siden 28. februar og 26 drepte sjøfolk. September 15, oktober 34 og november 24 hendelser (gCaptain).\n- UKMTO: 184 sikkerhetshendelser per 27. november, blant dem 151 meldinger om skader på skip og 14 nesten-treff. UKMTO teller bredere enn IMO.\n- LNG-skipet Glasgow (Liberia-flagg) ble truffet av et ukjent prosjektil i sundet onsdag 2. desember. Mannskapet er i god behold.\n- Iran (IRGC) sier at tre tankskip gikk på miner natt til 4. desember, to nord for Khasab og ett utenfor Musandam, og at to andre snudde. Reuters har ikke kunnet bekrefte det. Skipene er ikke navngitt.\n- FNs generalsekretær: over 20 000 sjøfolk sitter fast og over 2 000 skip er rammet av risiko og restriksjoner.\n- Trafikk: terminalens PortWatch-tall viser 2 skip per dag (siste 7 dager til 29. november) mot 55 samme tid i fjor. Lloyd's List har påpekt at de fleste passeringene skjer med AIS avslått, så slike tall undervurderer trolig trafikken.\n- Eksport: ANZ anslo Gulf-eksporten av råolje til 12,5 millioner fat per dag i uken til 27. november.\nBetydning for shippingaksjer: Angrepene holder risikopremien oppe for tank og LNG. Samtidig viser oljeprisen at markedet har vent seg til angrepene, så nye angrep flytter mindre enn før.",
+   "source_title": "gCaptain: IMO Confirms More Than 150 Ship Incidents as Attacks Surge Around Strait of Hormuz",
+   "link": "https://gcaptain.com/imo-confirms-more-than-150-ship-incidents-as-attacks-surge-around-strait-of-hormuz/",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL",
+    "BWLPG.OL"
+   ]
+  },
+  {
+   "id": "hormuz-ais-telling",
+   "kind": "metode",
+   "topic": "analysemetode",
+   "title": "Trafikktall fra Hormuz: hvorfor AIS-tellinger kan villede",
+   "body": "Terminalen henter trafikktall for sundene fra IMF PortWatch, som bygger på AIS-signaler fra skipene. I Hormuz slår mange skip av AIS for å unngå angrep, så tallene kan vise mye mindre trafikk enn det som faktisk passerer.\n- Lloyd's List: «mørke» passeringer (AIS avslått) utgjorde 82 prosent av passeringene i en periode i sommer, rundt fem måneder inn i krigen.\n- PortWatch viste 2 skip per dag i Hormuz i uken til 29. november, mot 55 samme tid i fjor. ANZ anslo samtidig Gulf-eksporten av råolje til 12,5 millioner fat per dag.\n- Tallene i terminalen er også ofte flere dager gamle (merket «GAMLE TALL»).\n- Bruk flere kilder: Lloyd's List Intelligence (Hormuz Brief), UKMTO, eksporttall fra Kpler eller Vortexa, og selskapenes egne kommentarer.\nBetydning for shippingaksjer: Et fall i PortWatch-tallene for Hormuz betyr ikke nødvendigvis at mindre olje fraktes. Sjekk eksporttall før du konkluderer om tankmarkedet.",
+   "source_title": "Lloyd's List: Strait of Hormuz tanker traffic in freefall as navigation crisis deepens",
+   "link": "https://www.lloydslist.com/LL1158004/Strait-of-Hormuz-tanker-traffic-in-freefall-as-navigation-crisis-deepens",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "opec-pluss-29-november-2026",
+   "kind": "hendelser",
+   "topic": "råvarer",
+   "title": "OPEC+ 29. november 2026: ingen nye kvoter, beslutning om 2027 utsatt til juni",
+   "body": "OPEC+ møttes 29. november 2026 og vedtok ingen nye produksjonsmål. Beslutningen om kvotene for 2027 er utsatt til neste ministermøte 6. juni 2027, eller tidligere hvis markedet krever det.\n- Gruppen godtok en uavhengig vurdering av hvor mye hvert land kan produsere, som grunnlag for kvotene fra 2027. Noen land vil ha mer konsultasjon, som skal være ferdig innen utgangen av mars 2027.\n- Irak bestrider at kapasiteten er 4,9 millioner fat per dag og vil ha kvote på 5,9 millioner. Kasakhstan har også protestert.\n- De forente arabiske emirater gikk ut av OPEC og OPEC+ fra 1. mai 2026.\n- Ifølge Oil & Gas Journal oversteg frakt- og forsikringskostnadene en tredjedel av verdien av lasten for sju produsenter.\n- Brent og WTI falt rundt 18 og 19 prosent i november.\nBetydning for shippingaksjer: Uendrede mål betyr ingen ny last fra OPEC+ på kort sikt. Uenigheten om kvoter kan gi mer produksjon i 2027, noe som er positivt for tankvolumene, men negativt for oljeprisen.",
+   "source_title": "Oil & Gas Journal: OPEC+ defers 2027 output decision amid production capacity disputes",
+   "link": "https://www.ogj.com/general-interest/economics-markets/news/55421942/opec-defers-2027-output-decision-amid-production-capacity-disputes",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "brent-uke49-2026",
+   "kind": "hendelser",
+   "topic": "råvarer",
+   "title": "Oljeprisen uke 49 2026: Brent 91,63 dollar, ned på uken tross angrep",
+   "body": "Brent endte fredag 4. desember på 91,63 dollar fatet, ned 1,4 prosent på dagen og ned for uken. Angrep i Hormuz ga oppgang midt i uken, men frykt for overskudd og svake amerikanske jobbtall trakk prisen ned.\n- Brent (februar) 91,63 og WTI (januar) 83,15 dollar 4. desember (Rigzone). Terminalen viser Brent 91,72, ned 3,9 prosent på uken.\n- Trading Economics skrev at Brent var opp rundt 3 prosent på uken. Det stemmer ikke med sluttkursen forrige fredag (rundt 95 dollar). Rigzone og terminalen er mer troverdige her.\n- Drivere ned: amerikanske jobbtall, lagre i USA som har steget fire uker på rad, dieselprisen på laveste siden juli, og Macquarie som venter et overskudd på rundt 3 millioner fat per dag neste år (i likhet med IEA, Goldman Sachs og JPMorgan).\n- Dieselmarginen (crack) har falt til rundt 63 dollar fatet fra nesten 120 i september.\n- Drivere opp: angrep fra Iran og houthiene på tankskip og anlegg.\n- USAs kommersielle oljelagre: 422,2 millioner fat 27. november, opp 0,8 prosent (terminalen). Gass TTF 80,88 euro, ned 2,8 prosent.\nBetydning for shippingaksjer: Lavere dieselmarginer kan dempe produkttankmarkedet. Overskudd av olje og lageroppbygging er historisk positivt for tankvolumene, men krigspremien i ratene kan falle samtidig.",
+   "source_title": "Rigzone: Oil Ends Week Lower Amid Market Slump (4. desember 2026)",
+   "link": "https://www.rigzone.com/news/wire/oil_ends_week_lower_amid_market_slump-04-dec-2026-185247-article/",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "usa-jobber-november-2026",
+   "kind": "rapport",
+   "topic": "makro",
+   "title": "USA: 6 000 færre jobber i november 2026, arbeidsledigheten 4,0 prosent",
+   "body": "Det amerikanske arbeidsdepartementet (BLS) meldte 4. desember at antallet jobber utenfor landbruket falt med 6 000 i november. Tidligere måneder ble også justert ned.\n- Sysselsetting: −6 000 i november («omtrent uendret»).\n- Arbeidsledighet: 4,0 prosent (6,9 millioner arbeidsledige).\n- Revisjoner: september fra +60 000 til +3 000, oktober fra +165 000 til +144 000. Til sammen 78 000 færre enn først meldt.\n- Timelønn: 38,10 dollar, opp 3,0 prosent fra året før.\n- Før jobbtallene (30. november) priset rentemarkedet tre rentehevinger fra Fed frem til mars, til 4,5–4,75 prosent. Toårsrenten var rundt 4,74 og tiårsrenten 4,9 prosent (MarketWatch).\nBetydning for shippingaksjer: Svakere jobbtall kan gjøre Fed mer forsiktig og trekke ned oljeprisen. Det er dårlig for etterspørselen etter frakt, men lavere renter er bra for rederier med mye gjeld.",
+   "source_title": "BLS: Employment Situation, November 2026",
+   "link": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+   "credibility": "A",
+   "symbols": []
+  },
+  {
+   "id": "fed-desember-2026",
+   "kind": "hendelser",
+   "topic": "makro",
+   "title": "Federal Reserve 8.–9. desember 2026: markedet ventet heving, men jobbtallene skaper tvil",
+   "body": "Federal Reserve har rentemøte 8.–9. desember 2026 med beslutning 9. desember. Renten er nå 3,75–4 prosent. Etter sterke tall i oktober ventet markedet en heving, men jobbtallene for november var svake.\n- 30. november priset rentemarkedet (CME FedWatch) tre hevinger frem til mars, til 4,5–4,75 prosent (MarketWatch).\n- Referatet fra oktober viste at nesten alle i komiteen så for seg en heving i desember (forrige ukes notat).\n- 4. desember: sysselsettingen falt med 6 000, og tidligere måneder ble justert ned med 78 000 (BLS). Arbeidsledigheten falt likevel til 4,0 prosent og lønnsveksten var 3,0 prosent.\n- Vi har ikke funnet en troverdig kilde for markedsprisingen etter jobbtallene. Sjekk FedWatch før møtet.\nBetydning for shippingaksjer: En heving kan gi sterkere dollar (bra for inntekter omregnet til kroner) og høyere finanskostnader. Et overraskende «nei» kan gi bedre risikovilje i aksjemarkedet.",
+   "source_title": "MarketWatch via Morningstar: Bond traders are betting on more Fed rate hikes beyond December",
+   "link": "https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "norges-bank-desember-2026",
+   "kind": "hendelser",
+   "topic": "makro",
+   "title": "Norges Bank: rentemøte og ny pengepolitisk rapport 17. desember 2026",
+   "body": "Norges Bank offentliggjør rentebeslutningen og ny pengepolitisk rapport torsdag 17. desember 2026 klokken 10.00, med pressekonferanse klokken 10.30.\n- Styringsrenten er 4,5 prosent etter en heving i september. I november sa banken at den er klar til å heve igjen.\n- Kronen har svekket seg litt: USD/NOK var 9,9253 ved stengning 4. desember, mot 9,8061 fredagen før (Pound Sterling Live). Terminalen viser 9,91, opp 1,6 prosent på uken.\n- Fed (9. desember) og ECB kommer før Norges Bank og kan påvirke kronen.\nBetydning for shippingaksjer: En svakere krone gir høyere kurser i kroner for rederier som tjener dollar. En renteheving i Norge kan styrke kronen og trekke ned kursene i kroner, selv om inntjeningen i dollar er den samme.",
+   "source_title": "Norges Bank: kalender, rentebeslutning 17. desember 2026",
+   "link": "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/",
+   "credibility": "A",
+   "symbols": []
+  },
+  {
+   "id": "handel-usa-kina-2026-12",
+   "kind": "hendelser",
+   "topic": "verdensøkonomi",
+   "title": "Handel USA–Kina: våpenhvilen og pausen i havneavgifter for kinesiske skip varer til 9.–10. januar 2027",
+   "body": "USA forlenget i november handelsvåpenhvilen med Kina med to måneder. Det gjelder også pausen i de omstridte avgiftene på kinesiskeide og kinesiskbygde skip i amerikanske havner.\n- 178 varer er fortsatt unntatt fra toll etter paragraf 301 til 9. januar 2027.\n- USTR har forlenget pausen i avgifter på kinesiskeide, kinesiskdrevne og kinesiskbygde skip, og i 100 prosent toll på visse kinesiske havnekraner, til samme dato.\n- Handelsdepartementet har forlenget pausen i en eksportregel for datterselskaper til 10. januar 2027.\n- Amerikanske tjenestemenn sier Kina må gjennomføre sine løfter, ellers kan våpenhvilen ta slutt.\n- I tillegg varslet USA 25. november ny toll på opptil 20 prosent mot 14 land fra tidlig 2027 (forrige ukes notat). Norge er unntatt.\nBetydning for shippingaksjer: Hvis havneavgiftene for kinesiskbygde skip kommer tilbake etter 9. januar, rammer det rederier med mange kinesiskbygde skip og kan endre hvilke skip som brukes til USA. Følg med i begynnelsen av januar.",
+   "source_title": "Sandler, Travis & Rosenberg: U.S. Extends Trade Truce with China for Two Months",
+   "link": "https://www.strtrade.com/trade-news-resources/str-trade-report/november/u-s-extends-trade-truce-with-china-for-two-months",
+   "credibility": "B",
+   "symbols": [
+    "MPCC.OL",
+    "WAWI.OL",
+    "HAUTO.OL"
+   ]
+  },
+  {
+   "id": "imo-mepc85-2026",
+   "kind": "hendelser",
+   "topic": "regulering og miljø",
+   "title": "IMO MEPC 85 (30. november–4. desember 2026): ingen avstemning om klimaavgift, trolig utsatt til 2027",
+   "body": "IMOs miljøkomité (MEPC 85) møttes 30. november–4. desember 2026 uten å stemme over Net-Zero Framework, det globale systemet for klimaavgift på skip.\n- Arbeidsgruppen ble ikke enige om en tekst. Flere land mener en ordning med obligatoriske innbetalinger ligger utenfor MARPOL Annex VI (Ship & Bunker).\n- Det beste realistiske utfallet var en prinsippavtale, en ny tekst eller en arbeidsplan, med vedtak trolig i 2027.\n- Ifølge TradeWinds sier amerikanske kritikere at strategien er «død i vannet», og at president Trump har sagt det ikke blir en global karbonavgift.\n- Forskere sier forsinkelsene øker risikoen for skipseiere, og at flere regionale ordninger (som EU ETS) kan komme i stedet (TradeWinds, 4. desember).\nBetydning for shippingaksjer: Utsettelse betyr mindre press for å bytte ut eldre skip raskt. Det kan gi mindre opphugging og flere gamle skip i markedet. Rederier som har bestilt dyre skip på nytt drivstoff (for eksempel CMB.TECH med ammoniakk) får mindre hjelp fra regelverket på kort sikt.",
+   "source_title": "Ship & Bunker: No Net-Zero Framework vote this week as IMO extends MEPC 85 into Friday",
+   "link": "https://shipandbunker.com/news/world/649629-no-net-zero-framework-vote-this-week-as-imo-extends-mepc-85-into-friday",
+   "credibility": "B",
+   "symbols": [
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "skyggeflaten-paris-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Skyggeflåten: Europa vil borde flere russiske tankskip (Paris-møte 4. desember 2026)",
+   "body": "Frankrike og Storbritannia ledet et ministermøte i Paris fredag 4. desember 2026 om den russiske skyggeflåten. Et forberedende dokument sier at landene vil øke antallet bordinger og kontroller.\n- Europeiske land har beslaglagt over et dusin mistenkte skyggeflåte-tankskip siden starten av 2026 (Reuters via Baird Maritime, 1. desember).\n- Dokumentet peker på at skip bytter flagg oftere, og vil presse flaggstater til å avregistrere mistenkte skip.\n- Ifølge nyhetene (Lloyd's List, gCaptain) gjør Russland det raskere å registrere skip i eget register, og Estland advarer om at Russland kan miste tilgangen til Østersjøen i en krig.\n- Europeiske mariner mangler skip og folk, og en konfrontasjon med Russland er en risiko.\nBetydning for shippingaksjer: Strengere tiltak mot skyggeflåten kan flytte mer russisk olje over til vanlige tankskip eller gjøre den dyrere å frakte. Det kan støtte Aframax- og Suezmax-ratene, men øker også risikoen for hendelser i Østersjøen.",
+   "source_title": "Baird Maritime: Western allies consider more boarding operations targeting Russia's shadow fleet",
+   "link": "https://www.bairdmaritime.com/security/incidents/piracy/western-allies-consider-more-boarding-operations-targeting-russias-shadow-fleet",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "panama-torke-2026-12",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Panamakanalen: ifølge nyhetene ny grense for dypgang etter rekordtørr november 2026",
+   "body": "Ifølge nyhetene (gCaptain og Splash247, 3.–4. desember) må Panamakanalen senke maksimal dypgang for de største skipene etter den tørreste november som er målt. Vi har ikke lest kanalens egen melding.\n- Ifølge gCaptains sammendrag senkes grensen for Neopanamax-slusene fra 50 til 49 fot (14,94 meter) fra 27. desember 2026.\n- Terminalens tall 2. desember: Gatunsjøen 86,2 fot, maks dypgang Neopanamax 50,0 fot.\n- Tidligere i år kuttet kanalen grensen til 47,5 fot (fra 3. september) på grunn av El Niño, før den ble hevet igjen.\n- Terminalen viser 27 passeringer per dag siste uke (til 29. november), mot 33 samme tid i fjor.\nBetydning for shippingaksjer: Lavere dypgang betyr mindre last per skip eller omveier for LPG, container og bulk fra USA til Asia. Det kan gi flere tonnmil for VLGC (BW LPG) og Panamax.",
+   "source_title": "Panama Canal Authority: tidligere justeringer av dypgang (august 2026)",
+   "link": "https://pancanal.com/en/panama-canal-announces-new-draft-adjustments-for-neopanamax-locks/",
+   "credibility": "C",
+   "symbols": [
+    "BWLPG.OL",
+    "MPCC.OL"
+   ]
+  },
+  {
+   "id": "verdensbanken-iea-kalender-2026-12",
+   "kind": "hendelser",
+   "topic": "råvarer",
+   "title": "Viktige rapporter i desember 2026: IEA, EIA og BIMCO",
+   "body": "Flere viktige rapporter for oljemarkedet og shipping kommer i løpet av desember. Denne uken kom det ingen ny IEA- eller EIA-rapport.\n- IEA Oil Market Report for desember 2026 er varslet, men ikke publisert ennå. Novemberrapporten (13. november) gjelder fortsatt: etterspørselen faller 2,7 millioner fat per dag i 2026, og overskudd ventes fra fjerde kvartal.\n- EIA Short-Term Energy Outlook: novemberutgaven (Brent rundt 100 dollar ut 2026, 86 dollar i snitt 2027) er siste versjon vi har lest.\n- BIMCO: ny tankprognose 26. november (se eget notat).\n- UNCTAD (via FreightWaves, 4. desember): sjøhandelen ventes å stå stille i 2026 og vokse 3,2 prosent i 2027, ifølge terminalens sammendrag.\nBetydning for shippingaksjer: Nye prognoser for oljeetterspørsel og overskudd kan flytte tankaksjene. Sjekk IEA- og EIA-rapportene når de kommer.",
+   "source_title": "IEA: Oil Market Report – December 2026 (kalender)",
+   "link": "https://www.iea.org/events/oil-market-report-december-2026",
+   "credibility": "A",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  }
+ ]
+}
