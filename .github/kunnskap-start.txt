@@ -1,2 +1,2 @@
 data
-# Skriv «data» for bare eksport av datagrunnlaget til Claude, eller et tall (minutter) for lesing med den lokale modellen.
+# eksport startet av Claude 2026-12-05 00:32 UTC
