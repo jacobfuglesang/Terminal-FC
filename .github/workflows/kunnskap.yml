@@ -87,6 +87,9 @@ jobs:
         run: |
           cd /tmp/kb-data
           printf '# Datagrunnlag for Claude\n\nEksportert av arbeidsflyten Kunnskapsbank. Bare markedsdata.\n' > README.md
+          # Grenen har ingen nettside: be Vercel la være å bygge den (ellers kommer feilmail hver gang).
+          printf '{"git":{"deploymentEnabled":false}}\n' > vercel.json
+          mkdir -p web && cp vercel.json web/vercel.json
           git init -q -b kb-data
           git add -A
           git -c user.name=terminal-fc-bot -c user.email=terminal-fc-bot@users.noreply.github.com commit -qm "Datagrunnlag $(date -u +%F)"
