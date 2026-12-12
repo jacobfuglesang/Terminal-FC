@@ -1,0 +1,367 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-12",
+ "notes": [
+  {
+   "id": "brent-uke50-2026",
+   "kind": "hendelser",
+   "topic": "råvarer",
+   "title": "Oljeprisen uke 50 2026: Brent 84,77 dollar, laveste siden august",
+   "body": "Brent falt 6 prosent fredag 11. desember og endte på 84,77 dollar fatet ifølge Reuters. Fallet på uken var 7,49 prosent. Markedet priser nå inn mulig nedtrapping i krigen med Iran, i tillegg til ventet overskudd av olje i 2027.\n- Brent 84,77 dollar (−5,41 dollar fredag). WTI 77,20 dollar (−4,71). Begge på laveste nivå siden august (Reuters).\n- Utløsere: Representantenes hus i USA stemte torsdag knapt for en resolusjon om å stoppe krigen uten godkjenning fra Kongressen. Gadi Eisenkot tok over som statsminister i Israel etter Netanyahu.\n- SEB (Bjarne Schieldrop): risikoen for et israelsk alenegangsangrep på Iran har ligget over markedet, og den er nå lavere.\n- Phillip Nova: markedet priser muligheten for fred, ikke fred. Trafikken i Hormuz er ikke normal.\n- Annet press: amerikanske råoljelagre +2,4 millioner fat og bensin +4,4 millioner. Kina har kuttet råoljeimporten 14 prosent de første 11 månedene. Fed hevet renten.\n- Terminalens snapshot viser Brent 83,39 (−9,0 prosent på uken). Det avviker fra Reuters-sluttkursen på 84,77, trolig fordi tallet er hentet på et annet tidspunkt eller fra en annen kontrakt. Bruk Reuters-tallet som referanse.\nBetydning for shippingaksjer: Lavere oljepris på grunn av fredshåp er ikke det samme som lavere etterspørsel etter tankskip i dag. Men markedet handler fremtiden: tankaksjene falt sammen med oljen (Frontline −4,9 prosent på uken).",
+   "source_title": "Reuters via Euronext: Oil falls on US House vote to curb Iran war, Netanyahu departure (11.12.2026)",
+   "link": "https://live.euronext.com/en/financial-news/oil-falls-us-house-vote-curb-iran-war-netanyahu-departure",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "iea-omr-desember-2026",
+   "kind": "rapport",
+   "topic": "råvarer",
+   "title": "IEA (11. desember 2026): overskuddet i 2027 mindre enn ventet, 2,5 millioner fat per dag",
+   "body": "IEA la frem Oil Market Report for desember 11. desember. Byrået venter fortsatt et stort overskudd av olje i 2027, men kuttet anslaget fordi angrep på tankskip og energianlegg holder tilbudet nede.\n- Overskudd 2027: rundt 2,5 millioner fat per dag, ned fra 3,8 millioner i forrige rapport.\n- Tilbud november 2026: ned 2,3 millioner fat per dag til 103,1 millioner. Lavere produksjon i Midtøsten sto for over halvparten.\n- Tilbud 2027: kuttet med 1,3 millioner til 106,9 millioner fat per dag.\n- Etterspørsel: fall på 2,7 millioner fat per dag i 2026. Oppgang på 2,2 millioner i 2027 til 104,4 millioner, fortsatt under nivået i 2025.\n- Tallene er hentet fra en nyhetsartikkel om rapporten (Celsmar) og bekreftet for overskuddet av Reuters. Selve rapporten er betalt.\nBetydning for shippingaksjer: Et overskudd betyr ofte lageroppbygging og mer frakt på kort sikt (gunstig for tank). Lavere etterspørsel og høy oljepris har samtidig fått Kina til å importere mindre, som trekker ned tonnmilene på sikt.",
+   "source_title": "Celsmar: Brent falls 4.73% to $84 as IEA trims 2027 oversupply forecast",
+   "link": "https://celsmar.com/en/news/2026/12/brent-falls-4-73-to-84-as-iea-trims-2027-oversupply-forecast",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "eia-steo-desember-2026",
+   "kind": "rapport",
+   "topic": "råvarer",
+   "title": "EIA STEO desember 2026: Brent 85 dollar i snitt i 2027 og store lageroppbygginger",
+   "body": "EIAs korttidsprognose for desember (omtalt 8. desember) venter at oljeprisen faller gjennom 2027 fordi lagrene bygges opp. Tilbudet fra Midtøsten ventes å komme tilbake til nivået før krigen innen andre kvartal 2027, unntatt Iran.\n- Brent: snitt 96 dollar i 2026 og 85 dollar i 2027. Rundt 95 dollar i desember, under 90 i andre kvartal 2027 og 77 dollar i fjerde kvartal 2027.\n- Lagre: oppbygging på over 1,2 millioner fat per dag i fjerde kvartal 2026 og 3,4 millioner fat per dag i første halvår 2027.\n- Stengt produksjon i Midtøsten: 3,2 millioner fat per dag i november, opp fra 1,8 millioner i oktober (toppen var 10,9 millioner i mai). Saudi-Arabia 1,3 og Iran 1,1 millioner.\n- USA: råoljeproduksjon 13,9 millioner fat per dag i 2026 og 14,3 millioner i 2027.\n- EIA venter at strømmene gjennom Hormuz fortsatt kan bli forstyrret. Rørledninger, skip-til-skip-overføringer og ny rørkapasitet i UAE ventes å hjelpe i 2027.\nBetydning for shippingaksjer: Lageroppbygging og økt eksport fra USA og Midtøsten gir last til tankskip. Lavere oljepris kan også øke kjøpelysten i Asia. Men EIA og IEA ser begge for seg en mer normal verden i 2027, noe som tar bort krigspremien i ratene.",
+   "source_title": "Oil & Gas Journal: EIA: Brent to average $85/bbl in 2027 as global oil inventories build (8.12.2026)",
+   "link": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build",
+   "credibility": "A",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "fed-desember-2026",
+   "kind": "hendelser",
+   "topic": "makro",
+   "title": "Federal Reserve 9. desember 2026: renten opp 0,25 til 4–4,25 prosent",
+   "body": "Fed hevet styringsrenten med 0,25 prosentpoeng til 4–4,25 prosent 9. desember. Beslutningen var enstemmig (12–0). Markedet hadde ventet heving før de svake jobbtallene for november.\n- Begrunnelse: «Inflasjonen er fortsatt høy». Hevingen skal bidra til at inflasjonen kommer tilbake til målet på 2 prosent.\n- Arbeidsmarkedet: Fed skriver at jobbveksten har holdt tritt med arbeidsstyrken og at ledigheten er lite endret.\n- Uttalelsen nevner ikke energi eller Midtøsten, bare at geopolitikken gir høy usikkerhet.\n- Ifølge nyhetene viser prognosene flere hevinger i 2027 (ikke sjekket mot Feds egne tabeller).\nBetydning for shippingaksjer: Høyere dollarrente gir dyrere gjeld for rederier med flytende rente og en sterkere dollar. Sterkere dollar mot kronen gir isolert sett høyere kurser i kroner for rederier som tjener dollar. Renteøkning kan også dempe verdensøkonomien og etterspørselen etter frakt.",
+   "source_title": "Federal Reserve: pressemelding 9. desember 2026",
+   "link": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "credibility": "A",
+   "symbols": []
+  },
+  {
+   "id": "norges-bank-desember-2026",
+   "kind": "hendelser",
+   "topic": "makro",
+   "title": "Norges Bank 17. desember 2026: ny pengepolitisk rapport, banken har varslet at heving er mulig",
+   "body": "Norges Bank har neste rentemøte 17. desember 2026, med ny pengepolitisk rapport og nye prognoser. Styringsrenten er 4,5 prosent.\n- I november (beslutning 5. november) ble renten holdt på 4,5 prosent enstemmig.\n- Banken skrev at det trolig er behov for å holde renten oppe en tid, og at komiteen er «forberedt på å sette renten opp» hvis inflasjonsutsiktene tilsier det.\n- Fed hevet renten 9. desember. USD/NOK var 9,96 i terminalens snapshot, en svakere krone enn uken før.\n- Oljeprisen har falt kraftig de siste ukene, noe som kan svekke kronen ytterligere.\nBetydning for shippingaksjer: En svak krone gir høyere kurser i kroner for dollarinntjenende rederier. En renteheving i Norge kan styrke kronen og gi motsatt effekt. Rentemøtet kan gi store bevegelser i kronekursen samme dag.",
+   "source_title": "Norges Bank: rentemøte november 2026",
+   "link": "https://www.norges-bank.no/tema/pengepolitikk/Rentemoter/2026/november-2026/",
+   "credibility": "A",
+   "symbols": []
+  },
+  {
+   "id": "israel-eisenkot-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Israel: Gadi Eisenkot ny statsminister (desember 2026), lavere risiko for nye israelske angrep på Iran",
+   "body": "Tidligere hærsjef Gadi Eisenkot overtok som statsminister etter Benjamin Netanyahu torsdag 10. desember, med en skjør mindretallsregjering (Reuters). Analytikere venter en mer forsiktig linje overfor Iran.\n- Eisenkot meldte 6.–7. desember at han hadde dannet regjering. Partiet hans Yashar har 21 av 120 seter (NPR).\n- Regjeringen er et smalt mindretall med partier fra sentrum-høyre og venstre. Lieberman er forsvarsminister, Lapid utenriksminister.\n- Eisenkot har sagt at Netanyahu presset på for militær handling mot Iran for å holde seg ved makten. Han og Trump er enige om at Iran aldri skal få atomvåpen.\n- SEB mener risikoen for et israelsk alenegangsangrep på Iran er redusert.\n- Regjeringen er et mindretall og kan falle.\nBetydning for shippingaksjer: Lavere risiko for opptrapping trekker ned krigspremien i olje og tankrater. Tankaksjer kan falle på fredshåp før ratene faller.",
+   "source_title": "NPR/OPB: Gadi Eisenkot is set to become Israel's next prime minister (7.12.2026)",
+   "link": "https://www.opb.org/article/2026/12/07/who-is-gadi-eisenkot-israel-s-likely-next-prime-minister/",
+   "credibility": "C",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "usa-kongress-iran-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "USA: Representantenes hus stemte igjen for å stanse Iran-krigen (10. desember 2026), men det er ikke lov ennå",
+   "body": "Representantenes hus stemte torsdag 10. desember knapt for en resolusjon om å stoppe krigen mot Iran uten godkjenning fra Kongressen (Reuters). Lignende vedtak er gjort flere ganger før uten at krigen har stanset.\n- Huset har stemt for slike resolusjoner også i juni og juli 2026. Vi har ikke funnet at Senatet har vedtatt dem, og presidenten kan legge ned veto mot et vedtak.\n- Nytt nå: ifølge Reuters gir mellomvalget demokratene flertall i Kongressen fra neste år. Det kan gjøre slike vedtak mer bindende i 2027.\n- Oljeprisen falt 6 prosent fredag, blant annet på grunn av vedtaket.\n- USA presser samtidig rederiene til å seile mer gjennom Hormuz, men tilbyr ikke mer militær beskyttelse (Lloyd's List, gCaptain 10. desember, ifølge nyhetene).\nBetydning for shippingaksjer: Politisk press mot krigen øker sannsynligheten for nedtrapping i 2027. Det er negativt for krigspremien i tankratene, men en vedtatt fred er ikke på plass.",
+   "source_title": "CBS News: House Iran war powers vote (bakgrunn) og Reuters 11.12.2026",
+   "link": "https://www.cbsnews.com/news/house-iran-war-powers-4th-vote-trump/",
+   "credibility": "C",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "hormuz-uke50-2026",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Hormuz uke 50 2026: angrepene sprer seg til Fujairah og Omanbukta",
+   "body": "Iran har flyttet mange av angrepene ut av selve Hormuzstredet til ankringsplassene utenfor Fujairah, Dibba og Khor Fakkan i UAE. Der ligger skip som venter eller driver skip-til-skip-overføringer. JMIC hevet trusselnivået for Omanbukta til «substantial» 6. desember.\n- 4.–6. desember: fem angrep ved ankringsplassene i UAE. Det indiske tankskipet Desh Viraat fikk brann (slukket). Nave Andromeda ble ifølge bransjen truffet, med én død og to hardt skadde (ikke bekreftet av gCaptain).\n- 7. desember: UKMTO meldte at et tankskip i Hormuz ble truffet av et ukjent prosjektil, uten skader. Samme dag ble LNG-skipet Umm Slal angrepet. Qatar sier Iran sto bak.\n- USA: CENTCOM satte LPG-skipet Fogas ut av spill for å bryte blokaden av iranske havner. 166 skip er vist bort og sju satt ut av spill siden juli. USA har ødelagt et nytt iransk ubemannet fartøy som la ut miner.\n- Trafikk: rundt 33 USA-assisterte passeringer per dag 3.–5. desember (gCaptain).\n- Ankringsplassen ved Fujairah: over 40 færre skip mellom 3. og 6. desember, men rundt 120 lå der fortsatt (Bloomberg).\n- Qatars LNG-skipninger i desember er rundt to tredjedeler av nivået før krigen (Kpler via Bloomberg).\n- Ifølge nyhetene vil Iran forby skip som anløper Israel fra å seile gjennom Hormuz i to år (Lloyd's List, Splash247).\nBetydning for shippingaksjer: Angrep mot ankringsplassene rammer «skytteltrafikken» der små skip frakter olje ut til VLCC-er. Det kan gi mer direkte seiling gjennom stredet eller via Oman, men også at flere rederier holder seg unna.",
+   "source_title": "gCaptain: Six Tankers Attacked in Four Days (7.12.2026), med tall fra UKMTO, JMIC og CENTCOM",
+   "link": "https://gcaptain.com/six-tankers-attacked-in-four-days-as-u-s-disables-blockade-runner-and-loses-f-16-near-hormuz/",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL",
+    "BWLPG.OL"
+   ]
+  },
+  {
+   "id": "hormuz-trafikk-tre-maleverk",
+   "kind": "metode",
+   "topic": "analysemetode",
+   "title": "Hormuz-trafikken: tre kilder gir tre ulike svar (desember 2026)",
+   "body": "Trafikken gjennom Hormuz måles på svært ulike måter, og tallene spriker kraftig. Terminalen viser IMF PortWatch, som gir det laveste tallet. Det er viktig å vite hva hvert tall måler.\n- IMF PortWatch (AIS-basert): 2–3 passeringer per dag i starten av desember mot 56 samme tid i fjor (terminalens snapshot, siste dato 6. desember). Mange skip slår av AIS, så tallet undervurderer trafikken.\n- Lloyd's List Intelligence: 113 passeringer uten iransk tilknytning i uken 16.–22. november (foreløpig), opp fra 100 uken før. 75 av dem var tankskip og gasskip.\n- USA (via gCaptain): rundt 33 USA-assisterte kommersielle passeringer per dag 3.–5. desember.\n- Tallene måler ulike ting: synlige skip, skip uten iransk tilknytning, og skip med amerikansk eskorte eller veiledning.\n- Straits.live (KI-basert tjeneste) viste 78 AIS-synlige skip som lå og ventet i og rundt stredet 9. desember.\nBetydning for shippingaksjer: Bruk aldri ett trafikktall alene. Kombiner AIS-telling med eksporttall (Kpler, Vortexa), bransjedata (Lloyd's List) og offisielle meldinger. Lav AIS-telling kan bety mørk trafikk, ikke stengt sund.",
+   "source_title": "Lloyd's List Intelligence: Strait of Hormuz Brief 3. desember 2026",
+   "link": "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "rodehavet-uke50-2026",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Rødehavet desember 2026: flest passeringer siden krisen startet, men fortsatt langt under normalt",
+   "body": "Trafikken gjennom Bab el-Mandeb og Suezkanalen var i november den høyeste siden krisen startet, men fortsatt rundt 30–40 prosent under nivået før krisen (FDD 9. desember). Houthiene angriper nå først og fremst saudiske skip.\n- Bab el-Mandeb: 1 380 passeringer i november mot et snitt på 2 280 før krisen.\n- Suezkanalen: 1 388 passeringer i november mot 2 010 før krisen.\n- Houthiene sier de gir «trygg passasje-tillatelser» og har lovet USA at bare saudiske skip er mål. De innførte en blokade mot Saudi-Arabia i juli og har angrepet tankskip med saudisk olje.\n- Adenbukta: ifølge nyhetene tre piratforsøk mot et gresk tankskip på to uker. Væpnede vakter svarte med ild (TradeWinds 11. desember).\n- Terminalens PortWatch-tall: Suez 48 skip per dag siste 7 dager mot 40 samme tid i fjor (siste dato 6. desember).\nBetydning for shippingaksjer: Full retur til Suez frigjør containerskip og kortere tankruter. Det er negativt for container- og tankrater på sikt. Angrep på saudiske skip holder risikoen oppe for tankskip som går til Rødehavet.",
+   "source_title": "FDD: Red Sea traffic is recovering, but the Houthis aren't committed to freedom of navigation (9.12.2026)",
+   "link": "https://www.fdd.org/analysis/policy-briefs/red-sea-traffic-is-recovering-but-the-houthis-arent-committed-to-freedom-of-navigation/",
+   "credibility": "C",
+   "symbols": [
+    "MPCC.OL",
+    "FRO.OL",
+    "HAFNI.OL"
+   ]
+  },
+  {
+   "id": "svartehavet-russland-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Svartehavet og skyggeflåten desember 2026: Putin truer med global sjøkrig",
+   "body": "Ukraina har økt angrepene med sjødroner mot russiske tankskip i skyggeflåten. Ifølge nyhetene har Putin truet med å svare med angrep på skip langt unna, også i Øst-Asia (Splash247 11. desember).\n- Ifølge Splash247 gikk 56,4 prosent av Russlands sjøbårne råoljeeksport i november med skip som er sanksjonert av EU.\n- Tysklands forbundskansler Merz sier Tyskland skal ta en hardere linje mot skyggeflåten (TradeWinds 10. desember, ifølge nyhetene).\n- Russiske tankskip med olje fra Vostok Oil går nå lengre ruter via Suez i stedet for nordøstpassasjen (TradeWinds 11. desember).\n- PortWatch: Bosporus 36 skip per dag siste 7 dager mot 93 samme tid i fjor (terminalens snapshot). Det tyder på mye lavere trafikk ut av Svartehavet.\nBetydning for shippingaksjer: Sanksjoner og angrep holder en del av tankflåten utenfor det vanlige markedet, som støtter ratene for lovlige skip. Opptrapping mot handelsskip utenfor Svartehavet vil øke forsikringskostnadene.",
+   "source_title": "Splash247: Putin threatens to take maritime war global (11.12.2026)",
+   "link": "https://splash247.com/putin-threatens-to-take-maritime-war-global/",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "handel-usa-kina-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Handel USA–Kina uke 50: Trump vil forlenge våpenhvilen, møter Xi på G20 i Miami",
+   "body": "Trump sa 10. desember at USA og Kina vil forlenge handelsvåpenhvilen som går ut 10. januar. Han oppga ikke hvor lenge. Han skal møte Xi Jinping på G20-toppmøtet i Miami mandag (Al Jazeera).\n- Trump: «Vi forlenger den … De kommer til å kjøpe mye mer soyabønner og andre ting.»\n- Pausen i USAs havneavgifter for kinesiskbygde og kinesiskopererte skip gjelder til 9. januar 2027 kl. 23.59 (USTR, via gCaptain). Kina har tilsvarende pause for amerikanske skip til 10. januar.\n- Det er ikke bekreftet at havneavgiftene inngår i den nye forlengelsen.\n- Maersk har flagget om fem containerskip til USA før fristen (FreightWaves, ifølge nyhetene).\n- Al Jazeera skriver at den nye tollen fra november rammer Kina med 20 prosent i tillegg til 25 prosent fra Trumps første periode.\nBetydning for shippingaksjer: Havneavgiftene rammer særlig container- og bilskip med kinesisk tilknytning. En forlengelse fjerner en risiko i januar. Utfallet av G20-møtet kan gi store kursbevegelser for container og bil.",
+   "source_title": "Al Jazeera: Trump says US will extend trade truce with China (10.12.2026)",
+   "link": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
+   "credibility": "C",
+   "symbols": [
+    "MPCC.OL",
+    "WAWI.OL",
+    "HAUTO.OL"
+   ]
+  },
+  {
+   "id": "panama-torke-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Panamakanalen: maks dypgang 49 fot fra 27. desember 2026 etter rekordtørr november",
+   "body": "Panamakanalen kunngjorde 2. desember at maks dypgang i Neopanamax-slusene senkes fra 50 til 49 fot (14,94 meter) fra 27. desember. November 2026 var den tørreste måneden i kanalens målinger.\n- Gatunsjøen var 86,29 fot ved kunngjøringen. Terminalen viser 86,6 fot 11. desember.\n- Tiltaket er del av kanalens vannstrategi og skal møte utfordringene fra El Niño.\n- Ifølge nyhetene (gCaptain) ventes en rekordsterk El Niño å vare til mars 2027.\n- PortWatch: 28 passeringer per dag siste 7 dager mot 33 samme tid i fjor (terminalens snapshot).\nBetydning for shippingaksjer: Lavere dypgang betyr mindre last per skip eller omveier, særlig for container, LPG fra USA til Asia og korn. Omveier gir flere tonnmil og kan støtte ratene for VLGC og tørrbulk.",
+   "source_title": "Panama Canal Authority: draft adjustment (2.12.2026)",
+   "link": "https://pancanal.com/en/the-panama-canal-announces-draft-adjustment-as-part-of-its-operational-water-strategy/",
+   "credibility": "A",
+   "symbols": [
+    "BWLPG.OL",
+    "MPCC.OL",
+    "HSHP.OL"
+   ]
+  },
+  {
+   "id": "jernmalm-firearslav-2026-12",
+   "kind": "hendelser",
+   "topic": "råvarer",
+   "title": "Jernmalm på laveste nivå siden 2022: under 10 prosent av kinesiske stålverk tjener penger",
+   "body": "Jernmalmprisen i Kina falt under 640 yuan per tonn 11. desember, det laveste siden november 2022 (Trading Economics). Svak stålsektor og mye ny malm presser prisen.\n- Under 10 prosent av kinesiske stålverk går med overskudd, mot over en tredjedel for ett år siden.\n- Havnelagrene i Kina er rundt 10 prosent høyere enn for ett år siden (8. desember).\n- Kinas stålproduksjon falt 1,6 prosent til 70,83 millioner tonn i oktober.\n- Økt produksjon fra Simandou i Guinea gir mer tilbud.\n- Port Hedland eksporterte 42,6 millioner tonn i november, ned 11 prosent fra året før (Pilbara Ports via Hellenic Shipping News, ifølge nyhetene).\n- Terminalens snapshot: jernmalm 62 prosent 90,98 dollar (−1,7 prosent på uken).\nBetydning for shippingaksjer: Lav malmpris presser australske og brasilianske gruver. Flere tonn fra Guinea på lange ruter er bra for Capesize, men svak stålproduksjon i Kina er en risiko for volumene i 2027.",
+   "source_title": "Trading Economics: Iron Ore Sinks to Four-Year Low (11.12.2026)",
+   "link": "https://tradingeconomics.com/commodity/iron-ore-cny/news/601447",
+   "credibility": "C",
+   "symbols": [
+    "HSHP.OL",
+    "JIN.OL",
+    "KCC.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "torrbulk-uke50-2026",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Tørrbulk uke 50 2026: BDI rundt 3 250, rolig uke og stor flåtevekst i vente",
+   "body": "Baltic Dry Index falt litt denne uken og endte på 3 247 fredag 11. desember (3 273 den 10. desember). Markedet har vært sterkt i 2026, men flere skip er på vei.\n- BDI: 3 273 den 10. desember (−0,8 prosent på uken ifølge terminalen) og 3 247 den 11. desember.\n- Siste rater vi har bekreftet: Capesize 39 509 dollar per dag og Panamax 21 311 den 1. desember (Trading Economics). Vi fant ikke bekreftede Capesize-rater for denne uken.\n- BDRY (fond, ikke rate): 13,91 dollar, flatt på uken.\n- Flåtevekst: ifølge en analyse gjengitt av Hellenic Shipping News kommer 53,5 millioner dwt nye skip i 2027 og 52,3 millioner i 2028. Ordreboken for Capesize og større er doblet til 82,4 millioner dwt (20,7 prosent av segmentet).\n- Lloyd's List (11. desember) skriver at styrken i 2026 bygger på skjøre ineffektiviteter i markedet mer enn på grunnleggende etterspørsel.\n- Ifølge nyhetene har Himalayas Newcastlemax-skip tjent over indeksen i november (TradeWinds).\nBetydning for shippingaksjer: Ratene er fortsatt gode, men lav jernmalmpris og en stor ordrebok for Capesize er tegn på at toppen kan være nær. Himalaya følger BDRY tettest av aksjene i terminalen.",
+   "source_title": "Trading Economics: Baltic Dry Index (1.12.2026) og terminalens data",
+   "link": "https://tradingeconomics.com/commodity/baltic/news/606041",
+   "credibility": "C",
+   "symbols": [
+    "HSHP.OL",
+    "JIN.OL",
+    "KCC.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "tankrater-uke50-2026",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Tankratene i uke 50 2026: VLCC svakere, særlig i Atlanterhavet",
+   "body": "VLCC-markedet var svakt denne uken, med mest press i Atlanterhavet (Affinity 11. desember). Tankfondet BWET falt 16,5 prosent på uken. Vi fant ikke fullstendige Baltic-tall for denne uken, så de siste bekreftede rutetallene er fra 30. november.\n- Affinity: «VLCC-stemningen er fortsatt myk inn mot helgen, med mer press i Atlanterhavet enn øst for Suez.» En last Brasil–Øst ble booket til WS 242,5.\n- Kpler 4. desember: TD3C 28,81 dollar per fat (−1,34), TD22 USA–Kina 16,21 (−2,23). Aframax USA–Europa (TD25) +4,37 til 19,07 og Cross Med +2,63 til 8,35.\n- Baltic 30. november (Optima): Dirty Tanker Index 5 040. VLCC-snitt 539 370 dollar per dag. TD3C 1 077 775, TD15 273 930, TD22 266 405, TD34 328 033. Suezmax-snitt 261 879. Aframax-snitt 211 550.\n- BWET 690 dollar (−16,5 prosent på uken, +27 prosent på en måned). BWET er en fondskurs knyttet til VLCC-terminer, ikke en rate.\n- Ifølge nyhetene har d'Amico og DIS booket produkttankskip på høye rater og på tidscerteparti, fordi spotratene stiger (Splash247, TradeWinds 10. desember).\nBetydning for shippingaksjer: Fjerde kvartal er i stor grad booket for Frontline og Okeanis. Svakere rater nå betyr mest for første kvartal 2027. Fredshåp og svakere VLCC-rater kom samtidig denne uken.",
+   "source_title": "Hellenic Shipping News: Affinity Tanker Weekly, 11 December 2026",
+   "link": "https://www.hellenicshippingnews.com/affinity-tanker-weekly-11-december-2026/",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "vlcc-skipsverdier-2026-12",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "VLCC-verdier desember 2026: et fem år gammelt skip koster 63 prosent mer enn et nytt",
+   "body": "Brukte VLCC-er er nå mye dyrere enn nybygg. Det er et klassisk tegn på et svært stramt marked, og ofte på en sen fase i syklusen (Signal Group, 4. desember).\n- Fem år gammel VLCC: 214,2 millioner dollar (27. november), opp 81,5 prosent på ett år og 38 prosent siden 28. august.\n- Nybygg: 131,5 millioner dollar, opp 5,3 prosent på ett år.\n- Forholdet brukt/nytt er 1,62 mot 0,94 ett år tidligere. Snittet per år 2016–2025 var 0,69–0,91.\n- Videresalg av tankskip under bygging steg 42 prosent: 61 avtaler, 33 før levering (Hellenic Shipping News, ifølge nyhetene).\n- Ukens salg: Suezmax Zenith Spirit solgt for 96 millioner dollar (VesselsValue-verdi 93,3), ifølge Hellenic Shipping News 10. desember.\n- TradeWinds (11. desember): fred i Hormuz og en voksende ordrebok blir en «dårlig cocktail» for VLCC-verdiene (ABG, ifølge nyhetene).\nBetydning for shippingaksjer: Høye skipsverdier gir høy NAV og store salgsgevinster (Frontline og CMB.TECH har solgt). Men verdiene kan falle raskt hvis ratene normaliseres. Sjekk hvor mye av kursen som hviler på skipsverdier som kan falle.",
+   "source_title": "AJOT/Signal: VLCC Asset Values Keep Rising While Freight Moves Sideways (4.12.2026)",
+   "link": "https://www.ajot.com/news/signal-weekly-tanker-market-monitor-2026-week-48",
+   "credibility": "C",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "tank-ordrebok-2026-12",
+   "kind": "forskning",
+   "topic": "fraktmarked",
+   "title": "Ordreboken for tankskip desember 2026: rekordmange VLCC-er kommer i 2028–2029",
+   "body": "Ordreboken for råoljetankskip er den største på mange tiår. Selv rederne er blitt mer forsiktige på mellomlang sikt (S&P Global 27. november, Splash247 26. oktober).\n- VLCC: ordreboken er 33 prosent av flåten (CMB.TECH-sjef Alexander Saverys). Hartland teller 319 VLCC-er i bestilling (34 prosent, 42 prosent uten sanksjonerte skip). BRS teller 351.\n- Leveranser: over 100 VLCC-er per år i 2028 og 2029 (Hartland). Rekorden er 116 i 1974.\n- Flåtevekst: VLCC 4 prosent og Suezmax 7 prosent i 2026, 7 og 9 prosent i 2027 (Saverys). BIMCO venter 13,1 prosent vekst i råoljeflåten fra utgangen av 2026 til utgangen av 2028.\n- Motvekt: 47 prosent av flåten i Frontlines segmenter er minst 15 år gamle (Frontline-sjef Lars Barstad). Horizons venter mye opphugging hvis VLCC-ratene faller under 20 000 dollar per dag.\n- Saverys: ordreboken er grunnen til at CMB.TECH er forsiktig på mellomlang sikt. Barstad: «Historisk ville vi sagt at festen er over, men det er nyanser.»\nBetydning for shippingaksjer: Ordreboken er det sikreste tallet vi har om 2028–2029. Den taler for lavere rater da. Hvor mye eldre skip som hugges opp, avgjør hvor hardt fallet blir.",
+   "source_title": "S&P Global: Strong crude tanker rates meet a growing shipyard orderbook (27.11.2026)",
+   "link": "https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/112726-strong-crude-tanker-rates-meet-a-growing-shipyard-orderbook",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "container-uke50-2026",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "Container uke 50 2026: rekordvolumer, ratene litt opp og nye store bestillinger",
+   "body": "Containerratene steg litt denne uken, og volumene er på rekordnivå. Samtidig bestiller rederiene mange nye skip, og BIMCO venter at tilbudet vokser raskere enn etterspørselen i 2027.\n- Drewry WCI: 4 358 dollar per 40-fots container 10. desember, +1,2 prosent på uken (terminalens data). SCFI 3 606,4 den 4. desember (+1,0 prosent).\n- Globale volumer: rekordhøye 17,89 millioner TEU i oktober, +5,5 prosent hittil i år (FreightWaves, ifølge nyhetene).\n- OOCL bestiller 27 nye skip (240 600 TEU) for over 4 milliarder dollar med levering 2028–2030 (gCaptain, Splash247).\n- BIMCO (september): flåten 34 millioner TEU, vekst 4,6 prosent i 2026 og 9 prosent i 2027. Ordreboken er over 14 millioner TEU (42 prosent av flåten). Full retur til Suez kan gi 10 prosent lavere etterspørsel etter skip.\n- MPC Container Ships (Q3): leierater på fireårshøyde og lavest tilgjengelighet av skip fremover siden 2005.\nBetydning for shippingaksjer: MPCC leier ut skip på faste kontrakter (100 prosent dekket i 2026 og 90 prosent i 2027), så kortsiktige rater betyr mindre. Ordreboken og Suez-retur er de store risikoene for leieratene fra 2027.",
+   "source_title": "BIMCO via Hellenic Shipping News: Supply pressure is mounting in the container shipping market",
+   "link": "https://www.hellenicshippingnews.com/?p=1149247",
+   "credibility": "B",
+   "symbols": [
+    "MPCC.OL"
+   ]
+  },
+  {
+   "id": "lpg-vlgc-2026-12",
+   "kind": "hendelser",
+   "topic": "fraktmarked",
+   "title": "LPG desember 2026: Dorian har over 99 prosent av Q4 booket til over 116 000 dollar per dag",
+   "body": "VLGC-ratene er fortsatt svært høye. Dorian LPG meldte 11. desember at over 99 prosent av kalenderdagene i kvartalet som slutter 31. desember er booket til over 116 000 dollar per dag.\n- Dorian: tallet er uten liggetidspenger (demurrage) og verdijusteringer (Hellenic Shipping News, Dorians egen melding).\n- BW LPG hadde ved Q3-rapporten 92 prosent av Q4 booket til rundt 102 000 dollar per dag og et kontant dødpunkt på rundt 24 900 dollar per dag (BW LPG Q3).\n- Lloyd's List har tidligere skrevet at VLGC-ratene er rundt fem ganger høyere enn i 2025, men lavere enn toppen under Hormuz-krisen.\n- Navigator Gas og Milaha planlegger et felleseid selskap for ammoniakkfrakt (Splash247, ifølge nyhetene).\n- Lengre seilingstid gjennom Panama (lavere dypgang fra 27. desember) kan gi flere tonnmil på ruten USA–Asia.\nBetydning for shippingaksjer: Dorian er en god indikator for BW LPG fordi begge er store VLGC-eiere. Fjerde kvartal ser svært sterkt ut. Risikoen er at ratene faller når Midtøsten-eksporten normaliseres.",
+   "source_title": "Dorian LPG: Forward Chartering Estimates for Quarter Ending December 31, 2026 (via Hellenic Shipping News)",
+   "link": "https://www.hellenicshippingnews.com/dorian-lpg-ltd-announces-forward-chartering-estimates-for-quarter-ending-december-31-2026/",
+   "credibility": "A",
+   "symbols": [
+    "BWLPG.OL"
+   ]
+  },
+  {
+   "id": "datakvalitet-terminal-uke50",
+   "kind": "metode",
+   "topic": "analysemetode",
+   "title": "Kildekritikk uke 50: feil og fallgruver i terminalens egne data",
+   "body": "Ukens gjennomgang fant flere steder der terminalens data gir et misvisende bilde. Den største er et kursfall på 82 prosent i 2020 Bulkers som trolig bare skyldes at aksjen har fått nytt navn og ticker.\n- 2020 Bulkers / AHTS Group: terminalen viser −82,2 prosent på en uke (varsler om −53,7 og −27,9 prosent). Selskapet byttet ticker fra «2020» til «AHTS» på Oslo Børs 10. desember. Kursdataene for den gamle tickeren er trolig ikke koblet riktig. Vi fant ingen melding om aksjespleis eller utbetaling som forklarer fallet. Sjekk kursen på Newsweb eller Euronext før du tolker tallet.\n- Brent: snapshot viser 83,39 (−9,0 prosent), mens Reuters oppgir sluttkurs 84,77 (−7,5 prosent på uken).\n- Hafnia: «siste utbytte 1,2826» i bookingtabellen er utdatert. Utbyttet for Q3 og Q4 blir TORM-aksjer, rundt 1,40 dollar per Hafnia-aksje (se eget notat).\n- CMB.TECH: bookingtallene i tabellen er merket med «(?)» av terminalen. Bruk dem forsiktig.\n- Okeanis: bookingtabellen viser VLCC 87 prosent til 430 300 dollar, mens selskapets Q3-melding (11. november) oppga VLCC-bookinger til 688 800 dollar per dag. Det kan skyldes ulik definisjon (spotdager mot alle dager), men det er ikke avklart.\n- MPCC: selskapsprofilen sier 51 skip. Q3-rapporten oppgir 64 skip.\n- Hormuz-trafikk fra PortWatch (2–3 skip per dag) er langt lavere enn tall fra Lloyd's List og USA (se eget notat).\n- Nyhetsfeeden: flere KI-sammendrag sier «ingen tekst å oppsummere». Les originalsaken.\nBetydning for shippingaksjer: Et ekstremt kurstall i terminalen bør alltid sjekkes mot børsens meldinger før det brukes i en vurdering.",
+   "source_title": "Splash247: 2020 Bulkers completes offshore switch with AHTS Group rebrand",
+   "link": "https://splash247.com/2020-bulkers-completes-offshore-switch-with-ahts-group-rebrand/",
+   "credibility": "B",
+   "symbols": [
+    "2020.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "hendelseskalender-uke51-2026",
+   "kind": "hendelser",
+   "topic": "hendelser",
+   "title": "Hendelser for shippingaksjene 14. desember 2026–10. januar 2027",
+   "body": "Kalenderen viser hendelser som kan gi store kursbevegelser de neste ukene. Datoene er hentet fra selskapene, sentralbankene og nyheter.\n- 14. desember (mandag): Trump møter Xi på G20 i Miami (Al Jazeera). Ifølge terminalens Yahoo-kalender rapporterer AHTS Group (tidligere 2020 Bulkers) denne dagen. Ikke bekreftet av selskapet.\n- 16. desember: siste handelsdag med rett til Hafnias TORM-utbytte på Oslo Børs. 17. desember eks-dag.\n- 17. desember: Norges Bank, rentebeslutning og pengepolitisk rapport. Rundt denne datoen betaler MPCC ut 0,04 dollar per aksje.\n- 18. desember: eierregister for Hafnia-utbyttet.\n- 27. desember: maks dypgang i Panamakanalen senkes til 49 fot.\n- Slutten av desember: AHTS Group venter godkjenning av prospekt og børsnotering av nye aksjer.\n- Rundt 5. januar 2027: TORM-aksjene leveres til Hafnia-aksjonærene.\n- 9.–10. januar 2027: pausen i USAs havneavgifter og våpenhvilen med Kina går ut, hvis ikke den forlenges.\n- Midten av januar: nye rapporter fra IEA, EIA og OPEC.\nBetydning for shippingaksjer: Eks-dager gir kursfall som ikke er tap. Hafnia faller trolig med verdien av TORM-aksjene 17. desember. Planlegg posisjoner før rentemøter og G20.",
+   "source_title": "Al Jazeera, Hafnia, MPCC, Panamakanalen",
+   "link": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
+   "credibility": "B",
+   "symbols": [
+    "HAFNI.OL",
+    "MPCC.OL",
+    "2020.OL"
+   ]
+  },
+  {
+   "id": "metode-fredsrisiko-tankaksjer",
+   "kind": "metode",
+   "topic": "shippingtrading",
+   "title": "Fredsrisiko: hvorfor tankaksjene faller før ratene når krigen kan ta slutt",
+   "body": "Denne uken falt Brent 7,5 prosent og Frontline 4,9 prosent på fredshåp, selv om Frontline har 68 prosent av fjerde kvartal booket til rekordrater. Det viser hvordan aksjene priser fremtiden, ikke dagens inntjening.\n- Aksjekursen er nåverdien av mange års inntjening. Et kvartal med rekordrater betyr lite hvis markedet tror ratene faller fra 2027.\n- Krigspremien ligger i flere ledd: høye rater, høye skipsverdier og forventninger om høye utbytter. Fredshåp kan trekke ned alle tre samtidig.\n- Samtidig kan fred gi mer last på kort sikt: lagrene skal fylles, og Midtøsten-eksporten øker. EIA venter lageroppbygging på 3,4 millioner fat per dag i første halvår 2027.\n- Vær kritisk til hva som faktisk er nytt: Representantenes hus har stemt for å stoppe krigen flere ganger før. Nytt nå er demokratisk flertall fra januar og ny statsminister i Israel.\n- Tegn på at fredshåpet er reelt: våpenhvile, færre angrep (UKMTO, JMIC), økt trafikk i Hormuz og lavere krigsforsikring.\n- TradeWinds (11. desember, ifølge nyhetene): ABG mener fred og en voksende ordrebok blir en «dårlig cocktail» for VLCC-verdier.\nBetydning for shippingaksjer: Fredsrisiko er en av de viktigste risikoene for tankaksjer nå. For kort holdetid er nyhetsflyten om forhandlinger like viktig som ratene.",
+   "source_title": "Reuters via Euronext (11.12.2026) og egen analyse",
+   "link": "https://live.euronext.com/en/financial-news/oil-falls-us-house-vote-curb-iran-war-netanyahu-departure",
+   "credibility": "B",
+   "symbols": [
+    "FRO.OL",
+    "OET.OL",
+    "HAFNI.OL",
+    "CMBTO.OL"
+   ]
+  },
+  {
+   "id": "begrep-utbytte-i-aksjer",
+   "kind": "begrep",
+   "topic": "aksjemarked",
+   "title": "Begrep: utbytte i aksjer (in-kind) – slik fungerer Hafnias TORM-utbytte",
+   "body": "Et utbytte kan betales i aksjer i et annet selskap i stedet for kontanter. Hafnia gjør dette i desember 2026: aksjonærene får TORM-aksjer i stedet for kontantutbytte for Q3 og Q4.\n- Antallet aksjer er fast, ikke beløpet. Verdien endrer seg med TORM-kursen frem til levering.\n- Eks-dagen: Hafnia-aksjen faller normalt med omtrent verdien av TORM-aksjene du ikke lenger får. Det er ikke et tap.\n- Brøkdeler betales ut i kontanter.\n- Skatt: utbytte i aksjer skattlegges som utbytte, men du får ingen kontanter å betale skatten med. Banken kan selge noen av aksjene for å dekke kildeskatt.\n- Praktisk: TORM-aksjene er notert i USA og leveres gjennom DTC. Sjekk at banken din kan ta imot amerikanske aksjer.\n- Etterpå eier du to aksjer. TORM-aksjen gir eget utbytte og egen risiko.\nBetydning for shippingaksjer: Utbytte i aksjer kan gi salgspress i aksjen som deles ut, fordi mange mottakere selger. Sjekk dato, forhold og skatt før eks-dagen.",
+   "source_title": "Inderes: Hafnia – TORM-aksjene deles ut som ekstra utbytte (analytikerkommentar)",
+   "link": "https://www.inderes.dk/en/analyst-comments/hafnia-torm-shares-to-be-distributed-as-special-dividend-value-of-usd-140-per-share",
+   "credibility": "C",
+   "symbols": [
+    "HAFNI.OL"
+   ]
+  }
+ ]
+}
