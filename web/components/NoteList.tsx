@@ -14,7 +14,7 @@ export default function NoteList({ notes, open = false, empty }: { notes: Note[]
           </summary>
           <div style={{ whiteSpace: "pre-wrap", marginTop: 6, lineHeight: 1.5 }}>{n.body}</div>
           <div className="src" style={{ marginTop: 6 }}>
-            Kilde: {n.link ? <a href={n.link} target="_blank" rel="noreferrer" style={{ color: "#F5A524" }}>{n.source}</a> : n.source}
+            Kilde: {n.link ? <a href={n.link} target="_blank" rel="noreferrer" style={{ color: "#E8EEF5" }}>{n.source}</a> : n.source}
             {" · "}{n.model === "utregnet" ? "regnet ut fra data" : `skrevet av ${n.model}`}
             {n.unverified > 0 ? ` · ${n.unverified} punkter fjernet fordi tallene ikke stod i kilden` : ""}
           </div>

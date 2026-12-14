@@ -9,7 +9,7 @@ export const FOUNDATION_SHARE = 0.05; // fundamentet (i koden) får bruke høyst
 export const ALARM = 0.92; // lagringsvakten rydder over dette (eldste notater fra lesingen først)
 
 const GROUPS: { id: string; label: string; color: string; tables: RegExp; about: string }[] = [
-  { id: "kb", label: "Kunnskapsbank (lørdagslesingen)", color: "#F5A524", tables: /^(knowledge|kb_sources|society_reports)$/, about: "Notater, kildeliste og ukens samfunnsrapport. Eldste notater slettes først hvis det blir trangt." },
+  { id: "kb", label: "Kunnskapsbank (lørdagslesingen)", color: "#E8EEF5", tables: /^(knowledge|kb_sources|society_reports)$/, about: "Notater, kildeliste og ukens samfunnsrapport. Eldste notater slettes først hvis det blir trangt." },
   { id: "ki", label: "KI-rapporter", color: "#B38CFF", tables: /^(reports|broker_reports|briefs)$/, about: "Kvartalsrapporter og meglerrapporter lest av KI, og morgenrapporter" },
   { id: "kurs", label: "Kurser og nøkkeltall", color: "#3DDC97", tables: /^(price_daily|price_intraday|quotes|fundamentals|shorts)$/, about: "Dagskurser, intradag, nøkkeltall og short" },
   { id: "frakt", label: "Frakt, trafikk og skip", color: "#5BC0FF", tables: /^(freight|chokepoints|port_activity|ais_.*|bunkers|weather_events|panama)$/, about: "Fraktrater, sund, havner, AIS-skip, bunkers og vær" },

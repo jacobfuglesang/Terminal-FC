@@ -409,3 +409,20 @@ export const getWorldBrief = () =>
       kort: d.kort ?? "", topp: d.topp ?? [], temaer: d.temaer ?? [], titler: d.titler ?? {},
     } as WorldBrief;
   }, null as WorldBrief | null);
+
+export type RunCell = { source: string; hour: string; n: number; okN: number };
+
+// Hentinger siste 24 timer, gruppert per kilde og time (for stripen på Datakilder)
+export const getRuns24 = () =>
+  safe(async () => {
+    const rows = await sql()`SELECT source, date_trunc('hour', ts) AS hour, count(*)::int AS n, count(*) FILTER (WHERE ok)::int AS ok_n
+      FROM source_runs WHERE ts > now() - interval '24 hours' GROUP BY 1, 2`;
+    return (rows as Row[]).map((r) => ({ source: String(r.source), hour: new Date(String(r.hour)).toISOString(), n: Number(r.n), okN: Number(r.ok_n) }));
+  }, [] as RunCell[]);
+
+export const getRunLogStart = () =>
+  safe(async () => {
+    const rows = await sql()`SELECT min(ts) AS t FROM source_runs`;
+    const t = (rows as Row[])[0]?.t;
+    return t ? new Date(String(t)).toISOString() : null;
+  }, null as string | null);

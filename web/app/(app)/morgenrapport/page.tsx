@@ -22,8 +22,8 @@ export default async function Morgenrapport({ searchParams }: { searchParams: Pr
         <div className="ph" style={{ flexWrap: "wrap", gap: 8 }}>
           <h2 id="h-mr">{b ? `Morgenrapport ${longDay(b.day)}` : "Morgenrapport"}</h2>
           <span className="src">
-            {older && <Link href={`/morgenrapport?dag=${older.day}`} style={{ color: "#F5A524", marginRight: 12 }}>← Forrige dag</Link>}
-            {newer && <Link href={idx - 1 === 0 ? "/morgenrapport" : `/morgenrapport?dag=${newer.day}`} style={{ color: "#F5A524" }}>Neste dag →</Link>}
+            {older && <Link href={`/morgenrapport?dag=${older.day}`} style={{ color: "#E8EEF5", marginRight: 12 }}>← Forrige dag</Link>}
+            {newer && <Link href={idx - 1 === 0 ? "/morgenrapport" : `/morgenrapport?dag=${newer.day}`} style={{ color: "#E8EEF5" }}>Neste dag →</Link>}
           </span>
         </div>
         {b ? (
@@ -48,7 +48,7 @@ export default async function Morgenrapport({ searchParams }: { searchParams: Pr
         <section className="panel" aria-labelledby="h-mr-rep">
           <div className="ph">
             <h2 id="h-mr-rep">Kvartalsrapporter KI har lest siste dager</h2>
-            <Link href="/rapporter" className="src" style={{ color: "#F5A524" }}>Alle rapporter →</Link>
+            <Link href="/rapporter" className="src" style={{ color: "#E8EEF5" }}>Alle rapporter →</Link>
           </div>
           {fresh.map((r) => <ReportCard key={r.key} r={r} compact />)}
         </section>
@@ -60,7 +60,7 @@ export default async function Morgenrapport({ searchParams }: { searchParams: Pr
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             {briefs.map((x, i) => (
               <Link key={x.day} href={i === 0 ? "/morgenrapport" : `/morgenrapport?dag=${x.day}`} className="chip"
-                style={i === idx ? { borderColor: "#F5A524", color: "#F5A524" } : undefined}>
+                style={i === idx ? { borderColor: "#E8EEF5", color: "#E8EEF5" } : undefined}>
                 {new Date(`${x.day}T12:00:00Z`).toLocaleDateString("nb-NO", { weekday: "short", day: "numeric", month: "short" })}
               </Link>
             ))}

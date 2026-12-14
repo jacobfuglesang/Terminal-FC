@@ -4,7 +4,7 @@ import { fmt, osloTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-const ALERT: Record<string, [string, string]> = { red: ["Rødt", "#E5484D"], orange: ["Oransje", "#FFA94D"], green: ["Grønt", "#3DDC97"] };
+const ALERT: Record<string, [string, string]> = { red: ["Rødt", "#FF6B6B"], orange: ["Oransje", "#FFA94D"], green: ["Grønt", "#3DDC97"] };
 
 // Typiske sesongmønstre i shipping (generelle tendenser, ikke prognoser)
 const SEASONS: { months: number[]; title: string; text: string; seg: string }[] = [
@@ -41,7 +41,7 @@ export default async function Vaer() {
         <td className="m">{fmt(s.lat, 1)}, {fmt(s.lon, 1)}</td>
         <td>{s.near ? `${s.near} (${fmt(s.nearKm, 0)} km)` : <span className="src">Langt fra hovedruter</span>}</td>
         <td className="m">{osloTime(s.from)} – {osloTime(s.to)}</td>
-        <td>{s.url ? <a href={s.url} target="_blank" rel="noreferrer" style={{ color: "#F5A524" }}>GDACS</a> : ""}</td>
+        <td>{s.url ? <a href={s.url} target="_blank" rel="noreferrer" style={{ color: "#E8EEF5" }}>GDACS</a> : ""}</td>
       </tr>
     );
   };
@@ -89,17 +89,17 @@ export default async function Vaer() {
         <div className="ph"><h2 id="h-sesong">Sesongkalender</h2><span className="src">Typiske mønstre, ikke prognoser. Nå: {MONTHS[month - 1]}</span></div>
         <div style={{ overflowX: "auto" }}>
           <table className="tbl" style={{ minWidth: 820 }}>
-            <thead><tr><th>Sesong</th><th>Segment</th>{MONTHS.map((m, i) => <th key={m} style={{ textAlign: "center", color: i + 1 === month ? "#F5A524" : undefined }}>{m}</th>)}</tr></thead>
+            <thead><tr><th>Sesong</th><th>Segment</th>{MONTHS.map((m, i) => <th key={m} style={{ textAlign: "center", color: i + 1 === month ? "#E8EEF5" : undefined }}>{m}</th>)}</tr></thead>
             <tbody>
               {SEASONS.map((s) => {
                 const on = s.months.includes(month);
                 return (
-                  <tr key={s.title} style={on ? { background: "rgba(245,165,36,0.07)" } : undefined}>
+                  <tr key={s.title} style={on ? { background: "rgba(232,238,245,0.06)" } : undefined}>
                     <td><b>{s.title}</b><div className="src" style={{ maxWidth: 360 }}>{s.text}</div></td>
                     <td className="src">{s.seg}</td>
                     {MONTHS.map((_, i) => (
                       <td key={i} style={{ textAlign: "center" }}>
-                        {s.months.includes(i + 1) ? <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: 3, background: i + 1 === month ? "#F5A524" : "#3A3F48" }} /> : null}
+                        {s.months.includes(i + 1) ? <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: 3, background: i + 1 === month ? "#E8EEF5" : "#3A3F48" }} /> : null}
                       </td>
                     ))}
                   </tr>

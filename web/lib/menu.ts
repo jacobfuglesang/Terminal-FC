@@ -35,7 +35,7 @@ export const TOOLS: MenuItem[] = [
   { href: "/analytiker", label: "Analytiker", sub: "Spør KI om dataene, rapportene og nyhetene", icon: "M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" },
   { href: "/varsler", label: "Varsler", sub: "Det som har skjedd som er verdt å se på", icon: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4" },
   { href: "/notater", label: "Notater", sub: "Dine notater, sortert i mapper", icon: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" },
-  { href: "/status", label: "Systemstatus", sub: "Datakilder og siste henting", icon: "M3 12h4l3-7 4 14 3-7h4" },
+  { href: "/datakilder", label: "Datakilder", sub: "Hvor dataene kommer fra, status og feil siste døgn", icon: "M3 12h4l3-7 4 14 3-7h4" },
 ];
 
 export const COMPANY_ICON = "M3 17h18l-2 4H5zM6 17V9h12v8M9 9V5h6v4";

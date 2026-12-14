@@ -35,7 +35,7 @@ const nf = (v: number, d = 0) => v.toLocaleString("nb-NO", { maximumFractionDigi
 const usd = (v: number | null) => (v === null ? "–" : `${nf(v)}`);
 const musd = (v: number | null) => (v === null ? "–" : `${v >= 0 ? "" : "−"}${nf(Math.abs(v) / 1e6, 1)}`);
 const pct = (v: number | null, d = 0) => (v === null || !Number.isFinite(v) ? "–" : `${nf(v * 100, d)} %`);
-const col = (v: number | null) => (v === null ? undefined : v > 0 ? "#3DDC97" : v < 0 ? "#E5484D" : undefined);
+const col = (v: number | null) => (v === null ? undefined : v > 0 ? "#3DDC97" : v < 0 ? "#FF6B6B" : undefined);
 const input = { background: "var(--inset)", color: "var(--text)", border: "1px solid var(--line)", borderRadius: 6, padding: "4px 6px", width: 92 } as const;
 const num = (s: string) => {
   const t = s.replace(/\s/g, "").replace(",", ".");
@@ -173,7 +173,7 @@ export default function BookingApp({ cos, inputs, usdnok, proxies }: {
           <span className="src">Rate for dagene som ikke er booket:</span>
           {MODES.map((m) => (
             <button key={m.id} type="button" className="chip" title={m.help} onClick={() => setMode(m.id)}
-              style={mode === m.id ? { borderColor: "#F5A524", color: "#F5A524" } : undefined}>{m.label}</button>
+              style={mode === m.id ? { borderColor: "#E8EEF5", color: "#E8EEF5" } : undefined}>{m.label}</button>
           ))}
         </div>
         <div className="src" style={{ marginBottom: 8 }}>{MODES.find((m) => m.id === mode)?.help}</div>
@@ -242,7 +242,7 @@ export default function BookingApp({ cos, inputs, usdnok, proxies }: {
               <h2 id={`h-${c.id}`}>{c.name} · {c.bookPeriod}</h2>
               <span className="src">
                 Fra rapporten for {r.period} ({r.published.slice(0, 10)}){r.reading ? " · leses på nytt nå" : ""}{r.byRule ? " · bookingtall lest med faste regler" : ""} ·{" "}
-                <Link href={`/rapporter?selskap=${c.id}`} style={{ color: "#F5A524" }}>se rapporten</Link>
+                <Link href={`/rapporter?selskap=${c.id}`} style={{ color: "#E8EEF5" }}>se rapporten</Link>
               </span>
             </div>
             <div style={{ overflowX: "auto" }}>

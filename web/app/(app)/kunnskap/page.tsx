@@ -17,7 +17,7 @@ export default async function Kunnskap({ searchParams }: { searchParams: Promise
   const total = stats?.kinds.reduce((a, k) => a + k.n, 0) ?? 0;
   const used = stats ? stats.dbBytes / stats.limitBytes : 0;
   const chip = (href: string, label: string, on: boolean) => (
-    <Link key={href} href={href} className="chip" style={on ? { borderColor: "#F5A524", color: "#F5A524" } : undefined}>{label}</Link>
+    <Link key={href} href={href} className="chip" style={on ? { borderColor: "#E8EEF5", color: "#E8EEF5" } : undefined}>{label}</Link>
   );
 
   return (
@@ -38,7 +38,7 @@ export default async function Kunnskap({ searchParams }: { searchParams: Promise
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
             <div className="kpi"><div className="l">Database brukt</div><div className="v m">{mb(stats.dbBytes)}</div>
               <div style={{ height: 6, background: "var(--inset)", borderRadius: 3, marginTop: 6, position: "relative" }}>
-                <div style={{ width: `${Math.min(100, used * 100)}%`, height: 6, background: used > CAP ? "#E5484D" : "#3DDC97", borderRadius: 3 }} />
+                <div style={{ width: `${Math.min(100, used * 100)}%`, height: 6, background: used > CAP ? "#FF6B6B" : "#3DDC97", borderRadius: 3 }} />
                 <div title={`Tak: ${Math.round(CAP * 100)} %`} style={{ position: "absolute", left: `${CAP * 100}%`, top: -3, height: 12, width: 2, background: "#F5C451" }} />
               </div>
               <div className="src">{(used * 100).toFixed(0)} % av {mb(stats.limitBytes)}, tak {Math.round(CAP * 100)} %</div>

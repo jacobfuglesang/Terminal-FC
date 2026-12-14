@@ -28,7 +28,7 @@ export default async function Artikkel({ params }: { params: Promise<{ id: strin
 
   return (
     <article className="panel" style={{ maxWidth: 820 }}>
-      <Link href="/nyheter" className="src" style={{ color: "#F5A524" }}>← Alle nyheter</Link>
+      <Link href="/nyheter" className="src" style={{ color: "#E8EEF5" }}>← Alle nyheter</Link>
       <div className="src" style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "14px 0 6px" }}>
         <span style={{ color: "var(--accent)" }}>{n.category}</span>
         <span>{n.source}</span>

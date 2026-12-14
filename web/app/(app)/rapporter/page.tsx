@@ -15,7 +15,7 @@ export default async function Rapporter({ searchParams }: { searchParams: Promis
     return !seg || c?.segment === seg;
   });
   const chip = (href: string, label: string, on: boolean) => (
-    <Link key={href} href={href} className="chip" style={on ? { borderColor: "#F5A524", color: "#F5A524" } : undefined}>{label}</Link>
+    <Link key={href} href={href} className="chip" style={on ? { borderColor: "#E8EEF5", color: "#E8EEF5" } : undefined}>{label}</Link>
   );
 
   return (
@@ -35,7 +35,7 @@ export default async function Rapporter({ searchParams }: { searchParams: Promis
           {chip("/rapporter", "Alle", !seg && !co)}
           {SEGMENTS.map((s) => chip(`/rapporter?seg=${encodeURIComponent(s)}`, s, seg === s && !co))}
         </div>
-        {co && <div className="src" style={{ marginBottom: 8 }}>Viser bare {co.name}. <Link href="/rapporter" style={{ color: "#F5A524" }}>Vis alle</Link></div>}
+        {co && <div className="src" style={{ marginBottom: 8 }}>Viser bare {co.name}. <Link href="/rapporter" style={{ color: "#E8EEF5" }}>Vis alle</Link></div>}
         {list.length === 0 ? (
           <div className="empty">Ingen leste rapporter her ennå. Rapportleseren går gjennom køen ved hver kjøring.</div>
         ) : (

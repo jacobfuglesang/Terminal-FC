@@ -17,7 +17,7 @@ function Ok({ ok }: { ok?: boolean }) {
   );
 }
 
-const TONE: Record<string, string> = { positiv: "#3DDC97", nøytral: "#A0A7B2", negativ: "#E5484D" };
+const TONE: Record<string, string> = { positiv: "#3DDC97", nøytral: "#A0A7B2", negativ: "#FF6B6B" };
 
 function RateTable({ title, rows, share }: { title: string; rows?: RepRate[]; share?: boolean }) {
   const list = (rows ?? []).filter((r) => r.rate !== null && r.rate !== undefined);
@@ -55,7 +55,7 @@ export default function ReportCard({ r, showCompany = true, compact = false }: {
   return (
     <article style={{ borderTop: "1px solid var(--line2)", padding: "14px 0" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-        {showCompany && co && <Link href={`/selskap/${co.id}`} style={{ fontWeight: 600, color: "#F5A524" }}>{co.name}</Link>}
+        {showCompany && co && <Link href={`/selskap/${co.id}`} style={{ fontWeight: 600, color: "#E8EEF5" }}>{co.name}</Link>}
         <span style={{ fontWeight: 600 }}>{r.period}</span>
         <span className="src">{day(r.published)} · {co?.segment}</span>
         {tone && TONE[tone] && <span className="tag" style={{ color: TONE[tone], borderColor: TONE[tone] }}>Tone: {tone}</span>}
@@ -92,9 +92,9 @@ export default function ReportCard({ r, showCompany = true, compact = false }: {
 
       <div className="src" style={{ marginTop: 8, display: "flex", gap: 12, flexWrap: "wrap" }}>
         <span>Kilder:</span>
-        {r.messageIds.map((id) => <Link key={id} href={`/melding/${id}`} style={{ color: "#F5A524" }}>Børsmelding {id}</Link>)}
+        {r.messageIds.map((id) => <Link key={id} href={`/melding/${id}`} style={{ color: "#E8EEF5" }}>Børsmelding {id}</Link>)}
         {(d.files ?? []).filter((f) => f.name.toLowerCase().endsWith(".pdf")).map((f) => (
-          <a key={f.url} href={f.url} target="_blank" rel="noreferrer" style={{ color: "#F5A524" }}>{f.name}</a>
+          <a key={f.url} href={f.url} target="_blank" rel="noreferrer" style={{ color: "#E8EEF5" }}>{f.name}</a>
         ))}
       </div>
       {d.check && (

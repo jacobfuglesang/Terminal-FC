@@ -242,3 +242,7 @@ CREATE TABLE IF NOT EXISTS world_news (id TEXT PRIMARY KEY, title TEXT NOT NULL,
   published TIMESTAMPTZ, excerpt TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS world_news_pub_idx ON world_news (published DESC);
 CREATE TABLE IF NOT EXISTS world_brief (id SERIAL PRIMARY KEY, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), model TEXT, n_items INT, data JSONB NOT NULL);
+
+-- Logg over hver henting (for 24-timers-stripen på Datakilder). Ryddes etter 7 dager.
+CREATE TABLE IF NOT EXISTS source_runs (id BIGSERIAL PRIMARY KEY, ts TIMESTAMPTZ NOT NULL DEFAULT now(), source TEXT NOT NULL, ok BOOLEAN, rows INT, message TEXT);
+CREATE INDEX IF NOT EXISTS source_runs_ts_idx ON source_runs (ts DESC);

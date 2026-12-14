@@ -42,4 +42,12 @@ def set_status(conn, source: str, ok: bool, rows: int = 0, message: str = "") ->
             """,
             (source, ok, ok, rows, message[:500]),
         )
+        # Logg hver henting for Datakilder-siden. Tabellen kan mangle før skjemaet er kjørt; da hoppes loggen over.
+        try:
+            cur.execute("SAVEPOINT runlog")
+            cur.execute("INSERT INTO source_runs (source, ok, rows, message) VALUES (%s, %s, %s, %s)", (source, ok, rows, message[:300]))
+            cur.execute("DELETE FROM source_runs WHERE ts < now() - interval '7 days'")
+            cur.execute("RELEASE SAVEPOINT runlog")
+        except Exception:  # noqa: BLE001
+            cur.execute("ROLLBACK TO SAVEPOINT runlog")
     conn.commit()

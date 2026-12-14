@@ -10,8 +10,8 @@ const GROUPS: Record<string, RegExp> = {
   Container: /container|teu|feeder/i,
   Gass: /lpg|lng|vlgc|gas/i,
 };
-const DIR: Record<string, [string, string]> = { opp: ["▲", "#3DDC97"], ned: ["▼", "#E5484D"], flat: ["▬", "#A0A7B2"], blandet: ["◆", "#F5C451"] };
-const SENT: Record<string, string> = { positiv: "#3DDC97", negativ: "#E5484D", "nøytral": "#A0A7B2", blandet: "#F5C451" };
+const DIR: Record<string, [string, string]> = { opp: ["▲", "#3DDC97"], ned: ["▼", "#FF6B6B"], flat: ["▬", "#A0A7B2"], blandet: ["◆", "#F5C451"] };
+const SENT: Record<string, string> = { positiv: "#3DDC97", negativ: "#FF6B6B", "nøytral": "#A0A7B2", blandet: "#F5C451" };
 
 export default async function Meglerrapporter({ searchParams }: { searchParams: Promise<{ seg?: string }> }) {
   const { seg } = await searchParams;
@@ -40,16 +40,16 @@ export default async function Meglerrapporter({ searchParams }: { searchParams: 
             <div key={m.g} className="kpi" style={{ minWidth: 160 }}>
               <div className="l">{m.g} siste 7 dager</div>
               <div className="v m" style={{ fontSize: 15 }}>
-                <span style={{ color: "#3DDC97" }}>▲ {m.upN}</span> <span style={{ color: "#E5484D", marginLeft: 8 }}>▼ {m.down}</span>
+                <span style={{ color: "#3DDC97" }}>▲ {m.upN}</span> <span style={{ color: "#FF6B6B", marginLeft: 8 }}>▼ {m.down}</span>
                 <span className="src" style={{ marginLeft: 8 }}>av {m.n}</span>
               </div>
             </div>
           ))}
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
-          <Link href="/meglerrapporter" className="chip" style={!seg ? { borderColor: "#F5A524", color: "#F5A524" } : undefined}>Alle</Link>
+          <Link href="/meglerrapporter" className="chip" style={!seg ? { borderColor: "#E8EEF5", color: "#E8EEF5" } : undefined}>Alle</Link>
           {Object.keys(GROUPS).map((g) => (
-            <Link key={g} href={`/meglerrapporter?seg=${encodeURIComponent(g)}`} className="chip" style={seg === g ? { borderColor: "#F5A524", color: "#F5A524" } : undefined}>{g}</Link>
+            <Link key={g} href={`/meglerrapporter?seg=${encodeURIComponent(g)}`} className="chip" style={seg === g ? { borderColor: "#E8EEF5", color: "#E8EEF5" } : undefined}>{g}</Link>
           ))}
         </div>
         <p className="note" style={{ marginTop: 0 }}>▲/▼ teller hvor mange segmentvurderinger i ukens rapporter som sier at ratene gikk opp eller ned. KI kan ta feil; les kilden før du bruker et tall.</p>
@@ -58,7 +58,7 @@ export default async function Meglerrapporter({ searchParams }: { searchParams: 
           return (
             <article key={r.url} style={{ borderTop: "1px solid var(--line2)", padding: "14px 0" }}>
               <div style={{ display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
-                <b style={{ color: "#F5A524" }}>{d.broker || r.broker}</b>
+                <b style={{ color: "#E8EEF5" }}>{d.broker || r.broker}</b>
                 {d.week && <span>{d.week}</span>}
                 <span className="src">{osloTime(r.published)}</span>
                 {d.sentiment && <span className="tag" style={{ color: SENT[d.sentiment] ?? "#A0A7B2", borderColor: SENT[d.sentiment] ?? "#A0A7B2" }}>{d.sentiment}</span>}
@@ -88,7 +88,7 @@ export default async function Meglerrapporter({ searchParams }: { searchParams: 
                 {d.sale_purchase && <div>Brukte skip: {d.sale_purchase}</div>}
                 {d.newbuilding && <div>Nybygg: {d.newbuilding}</div>}
                 {d.demolition && <div>Opphugging: {d.demolition}</div>}
-                <a href={r.url} target="_blank" rel="noreferrer" style={{ color: "#F5A524" }}>Les hele rapporten hos kilden</a> · lest av {r.model}
+                <a href={r.url} target="_blank" rel="noreferrer" style={{ color: "#E8EEF5" }}>Les hele rapporten hos kilden</a> · lest av {r.model}
               </div>
             </article>
           );

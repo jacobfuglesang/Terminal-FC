@@ -4,7 +4,7 @@ import { COMPANIES, MARKET_NAME } from "@/lib/universe";
 
 export const dynamic = "force-dynamic";
 
-const PALETTE = ["#F5A524", "#5BA8FF", "#B98CFF", "#4FD1C5", "#F2C94C", "#7BE3A6", "#FF6B9A", "#9CC8FF", "#FFC75A", "#C3E88D", "#89DDFF", "#F78C6C", "#D4BFFF", "#FFCB6B", "#82AAFF"];
+const PALETTE = ["#E8EEF5", "#5BA8FF", "#B98CFF", "#4FD1C5", "#F2C94C", "#7BE3A6", "#FF6B9A", "#9CC8FF", "#FFC75A", "#C3E88D", "#89DDFF", "#F78C6C", "#D4BFFF", "#FFCB6B", "#82AAFF"];
 
 export default async function Sammenlign() {
   const syms = [...COMPANIES.map((c) => c.symbol), "BWET", "BDRY", "BZ=F", "TIO=F", "OSEBX.OL"];

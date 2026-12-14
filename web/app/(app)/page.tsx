@@ -107,7 +107,7 @@ export default async function Oversikt({ searchParams }: { searchParams: Promise
         <section className="panel" style={{ flex: "999 1 520px" }} aria-labelledby="h-brief">
           <div className="ph">
             <h2 id="h-brief">Morgenrapport</h2>
-            <Link href="/morgenrapport" className="src" style={{ color: "#F5A524" }}>Hele rapporten og arkiv →</Link>
+            <Link href="/morgenrapport" className="src" style={{ color: "#E8EEF5" }}>Hele rapporten og arkiv →</Link>
           </div>
           {brief ? (
             <>
@@ -122,7 +122,7 @@ export default async function Oversikt({ searchParams }: { searchParams: Promise
         <section className="panel" style={{ flex: "1 1 320px" }} aria-labelledby="h-alerts">
           <div className="ph">
             <h2 id="h-alerts">Siste varsler</h2>
-            <Link href="/varsler" className="src" style={{ color: "#F5A524" }}>Alle →</Link>
+            <Link href="/varsler" className="src" style={{ color: "#E8EEF5" }}>Alle →</Link>
           </div>
           {alerts.length === 0 ? <div className="empty">Ingen varsler ennå.</div> : alerts.map((a) => (
             <div key={a.key} style={{ padding: "8px 0", borderTop: "1px solid var(--line2)" }}>
@@ -137,7 +137,7 @@ export default async function Oversikt({ searchParams }: { searchParams: Promise
         <section className="panel" aria-labelledby="h-kvartal">
           <div className="ph">
             <h2 id="h-kvartal">Siste kvartalsrapporter, lest av KI</h2>
-            <Link href="/rapporter" className="src" style={{ color: "#F5A524" }}>Alle med booking, dagrater og dødpunkt →</Link>
+            <Link href="/rapporter" className="src" style={{ color: "#E8EEF5" }}>Alle med booking, dagrater og dødpunkt →</Link>
           </div>
           {reports.map((r) => {
             const c = COMPANIES.find((x) => x.symbol === r.symbol);
@@ -156,7 +156,7 @@ export default async function Oversikt({ searchParams }: { searchParams: Promise
       <section className="panel" aria-labelledby="h-rederier">
         <div className="ph">
           <h2 id="h-rederier">Rederiene i dag</h2>
-          <Link href="/selskaper" className="src" style={{ color: "#F5A524" }}>Full tabell med utbytte, P/E og short →</Link>
+          <Link href="/selskaper" className="src" style={{ color: "#E8EEF5" }}>Full tabell med utbytte, P/E og short →</Link>
         </div>
         <ScreenerTable rows={rows} compact />
       </section>
@@ -176,14 +176,14 @@ export default async function Oversikt({ searchParams }: { searchParams: Promise
         <section className="panel" style={{ flex: "999 1 520px" }} aria-labelledby="h-snews">
           <div className="ph">
             <h2 id="h-snews">Siste nyheter</h2>
-            <Link href="/nyheter" className="src" style={{ color: "#F5A524" }}>Alle nyheter →</Link>
+            <Link href="/nyheter" className="src" style={{ color: "#E8EEF5" }}>Alle nyheter →</Link>
           </div>
           <NewsList items={news} filters={false} />
         </section>
         <section className="panel" style={{ flex: "1 1 300px" }} aria-labelledby="h-kilder">
           <div className="ph">
             <h2 id="h-kilder">Datakilder</h2>
-            <Link href="/status" className="src" style={{ color: "#F5A524" }}>Systemstatus →</Link>
+            <Link href="/datakilder" className="src" style={{ color: "#E8EEF5" }}>Datakilder →</Link>
           </div>
           {status.length === 0 ? <div className="empty">Ingen hentinger registrert ennå.</div> : status.map((s) => (
             <div key={s.source} style={{ display: "flex", justifyContent: "space-between", gap: 8, padding: "7px 0", borderBottom: "1px solid #1C1F25", fontSize: 12 }}>
