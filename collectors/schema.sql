@@ -236,3 +236,9 @@ ALTER TABLE knowledge ADD COLUMN IF NOT EXISTS credibility TEXT;
 -- Terminalens egne utregninger (intern:) merkes «egen beregning» (E), ikke «offisiell kilde» (28.11.2026)
 UPDATE knowledge SET credibility = 'E' WHERE url LIKE 'intern:%' AND url NOT LIKE 'intern:hendelser:%' AND url NOT LIKE 'intern:syntese:%' AND credibility IS DISTINCT FROM 'E';
 UPDATE knowledge SET credibility = 'B' WHERE url LIKE 'intern:syntese:%' AND credibility = 'A';
+
+-- Verdens- og finansnyheter (nyhetssiden)
+CREATE TABLE IF NOT EXISTS world_news (id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT, source TEXT, grade TEXT, category TEXT,
+  published TIMESTAMPTZ, excerpt TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS world_news_pub_idx ON world_news (published DESC);
+CREATE TABLE IF NOT EXISTS world_brief (id SERIAL PRIMARY KEY, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), model TEXT, n_items INT, data JSONB NOT NULL);

@@ -375,3 +375,37 @@ export const getBrokerReports = (limit = 80) =>
     return (rows as Row[]).map((r) => ({ url: String(r.url), title: String(r.title ?? ""), broker: String(r.broker ?? ""),
       published: new Date(String(r.published)).toISOString(), data: (r.data as BrokerData) ?? {}, model: String(r.model ?? "") }));
   }, [] as BrokerReport[]);
+
+// Verdens- og finansnyheter (nyhetssiden)
+export type WorldItem = { id: string; title: string; url: string; source: string; grade: string; category: string; published: string };
+export type WorldBrief = {
+  created_at: string; model: string; n_items: number;
+  kort: string; topp: { id: string; tittel: string; hvorfor: string; merker: string[] }[];
+  temaer: { navn: string; antall: number }[]; titler: Record<string, string>;
+};
+
+export const getWorldNews = (days = 1, category?: string) =>
+  safe(async () => {
+    const rows = category
+      ? await sql()`SELECT id, title, url, source, grade, category, published FROM world_news
+          WHERE category = ${category} AND published > now() - make_interval(days => ${days}) ORDER BY published DESC LIMIT 300`
+      : await sql()`SELECT id, title, url, source, grade, category, published FROM world_news
+          WHERE published > now() - make_interval(days => ${days}) ORDER BY published DESC LIMIT 400`;
+    return rows.map((r: Row): WorldItem => ({
+      id: String(r.id), title: String(r.title), url: String(r.url ?? ""), source: String(r.source ?? ""),
+      grade: String(r.grade ?? "C"), category: String(r.category ?? ""),
+      published: r.published ? new Date(r.published as string).toISOString() : "",
+    }));
+  }, [] as WorldItem[]);
+
+export const getWorldBrief = () =>
+  safe(async () => {
+    const rows = await sql()`SELECT created_at, model, n_items, data FROM world_brief ORDER BY created_at DESC LIMIT 1`;
+    if (!rows.length) return null;
+    const r = rows[0] as Row;
+    const d = (r.data ?? {}) as Partial<WorldBrief>;
+    return {
+      created_at: new Date(r.created_at as string).toISOString(), model: String(r.model ?? ""), n_items: Number(r.n_items ?? 0),
+      kort: d.kort ?? "", topp: d.topp ?? [], temaer: d.temaer ?? [], titler: d.titler ?? {},
+    } as WorldBrief;
+  }, null as WorldBrief | null);

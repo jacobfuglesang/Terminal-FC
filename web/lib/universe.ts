@@ -78,6 +78,9 @@ export const MARKET_NAME: Record<string, string> = {
   "NOK=X": "USD/NOK",
   "EURNOK=X": "EUR/NOK",
   "OSEBX.OL": "Oslo Børs (OSEBX)",
+  "^GSPC": "S&P 500",
+  "^TNX": "USA 10 år rente",
+  "GC=F": "Gull",
 };
 
 export const FREIGHT_NAME: Record<string, { name: string; unit: string; source: string }> = {

@@ -1,7 +1,7 @@
 """Starter innsamlerne.
 
 Bruk: python run.py <jobb>[,<jobb>...] [--backfill]
-Jobber: prices, announcements, news, shorts, fundamentals, freight, portwatch, ais, reports, alerts, brief, knowledge
+Jobber: prices, announcements, news, world, shorts, fundamentals, freight, portwatch, ais, reports, alerts, brief, knowledge
 Grupper: market (kurser, børsmeldinger, nyheter, AIS, varsler), daily (short, nøkkeltall, frakt, sund, AIS, varsler),
          morning (som daily + analytikerrapport), all (alt)
 """
@@ -17,6 +17,7 @@ import db
 import freight
 import fundamentals
 import news
+import world
 import portwatch
 import bunkers
 import brokers
@@ -33,6 +34,7 @@ JOBS = {
     "prices": ("Yahoo Finance (kurser og fraktfutures)", lambda c, bf: prices.run(c, backfill=bf)),
     "announcements": ("Oslo Børs Newsweb (børsmeldinger)", lambda c, bf: announcements.run(c, days=200 if bf else 10, max_bodies=300 if bf else 60)),
     "news": ("Nyheter (RSS)", lambda c, bf: news.run(c, quick=QUICK)),
+    "world": ("Verdens- og finansnyheter", world.run),
     "shorts": ("Finanstilsynet (short)", lambda c, bf: shorts.run(c)),
     "fundamentals": ("Yahoo Finance (konsensus, utbytte og nøkkeltall)", lambda c, bf: fundamentals.run(c)),
     "freight": ("Fraktrater (Drewry, SCFI, BDI, EIA)", lambda c, bf: freight.run(c, backfill=bf)),
@@ -52,19 +54,19 @@ JOBS = {
     "knowledge": ("Kunnskapsbank (lokal KI)", lambda c, bf: knowledge.run(c, minutes=float(os.environ.get("KNOWLEDGE_MINUTES", "30")))),
 }
 GROUPS = {
-    "market": ["prices", "announcements", "news", "ais", "weather", "alerts", "reports", "brokers"],
+    "market": ["prices", "announcements", "news", "world", "ais", "weather", "alerts", "reports", "brokers"],
     "daily": ["prices", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais", "alerts", "storage"],
     # Morgenrapporten skrives før rapportleseren, så den alltid får den beste KI-modellen
-    "morning": ["prices", "announcements", "news", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+    "morning": ["prices", "announcements", "news", "world", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
                 "alerts", "brief", "reports", "brokers", "storage"],
-    "all": ["prices", "announcements", "news", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+    "all": ["prices", "announcements", "news", "world", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
             "alerts", "brief", "reports", "brokers", "storage"],
 }
 QUICK = False  # markedskjøringer hvert 15. minutt: korte KI-jobber, så kjøringen blir ferdig før neste starter
 
 # I markedskjøringene (hvert 15. minutt) trengs ikke alt hver gang. Minutter mellom hver gang jobben kjøres der.
 # Morgen- og dagskjøringene kjører alt som før.
-THROTTLE_MIN = {"ais": 55, "weather": 55, "brokers": 175}
+THROTTLE_MIN = {"world": 55, "ais": 55, "weather": 55, "brokers": 175}
 
 SOFT = (ais.MissingKey, brief.MissingKey, reports.MissingKey, brokers.MissingKey, knowledge.ai.MissingKey, weather.SourceDown)
 

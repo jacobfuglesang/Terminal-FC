@@ -38,6 +38,10 @@ MARKET = {
     "NOK=X": ("USD/NOK", "NOK"),
     "EURNOK=X": ("EUR/NOK", "NOK"),
     "OSEBX.OL": ("Oslo Børs hovedindeks", "NOK"),
+    # Nyhetssiden: markedet nå
+    "^GSPC": ("S&P 500", "USD"),
+    "^TNX": ("USA 10 år rente (%)", "PCT"),
+    "GC=F": ("Gull", "USD"),
     # Arbitrasje og raffineringsmarginer
     "CL=F": ("Råolje WTI", "USD"),
     "RB=F": ("Bensin RBOB (USD/gallon)", "USD"),

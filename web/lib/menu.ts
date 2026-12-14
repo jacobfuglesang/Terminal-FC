@@ -15,7 +15,7 @@ export const MARKET: MenuItem[] = [
   { href: "/ravarer", label: "Råvarer og makro", sub: "Olje, gass, jernmalm, metaller, korn og valuta", icon: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" },
   { href: "/selskaper", label: "Alle rederier", sub: "Sammenlign kurs, avkastning, utbytte og short", icon: "M4 6h16M4 12h16M4 18h16" },
   { href: "/sammenlign", label: "Sammenlign", sub: "Aksjer mot fraktrater, indeksert", icon: "M4 19h16M5 15l4-5 4 3 6-7" },
-  { href: "/nyheter", label: "Nyheter", sub: "Shipping, geopolitikk og børsmeldinger", icon: "M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5" },
+  { href: "/nyheter", label: "Nyheter", sub: "Det viktigste fra verden og finans, pluss shipping", icon: "M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5" },
   { href: "/kalender", label: "Kalender", sub: "Rapporter, utbytte og faste datautgivelser", icon: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" },
 ];
 
@@ -46,6 +46,7 @@ export function findPage(pathname: string): { label: string; sub: string } {
   if (soc) return { label: soc.href === "/samfunn" ? "Samfunnssituasjon" : `Samfunnssituasjon · ${soc.label}`, sub: soc.sub };
   const hit = all.find((m) => m.href === pathname);
   if (hit) return hit;
+  if (pathname === "/nyheter/shipping") return { label: "Nyheter", sub: "Shipping, selskaper og børsmeldinger" };
   if (pathname.startsWith("/nyheter/")) return { label: "Nyheter", sub: "Hele saken" };
   if (pathname.startsWith("/melding/")) return { label: "Børsmelding", sub: "Fra Oslo Børs Newsweb" };
   const co = COMPANIES.find((c) => pathname === `/selskap/${c.id}`);
