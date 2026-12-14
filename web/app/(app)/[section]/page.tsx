@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
-import { MARKET, TOOLS } from "@/lib/menu";
+import { MARKET, MINE, SHIPPING, TOOLS } from "@/lib/menu";
 
 export const dynamic = "force-dynamic";
 
 export default async function Section({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
-  const item = [...MARKET, ...TOOLS].find((m) => m.href === `/${section}`);
+  const item = [...MINE, ...MARKET, ...SHIPPING, ...TOOLS].find((m) => m.href === `/${section}`);
   if (!item || !item.phase) notFound();
   return (
     <section className="panel">

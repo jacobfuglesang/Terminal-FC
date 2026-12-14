@@ -1,20 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
+import { FACTORS } from "@/lib/factors";
 import { type FactorFit, type Series, type TradeIn, fitStock, positions, stressed } from "@/lib/pfmath";
 
-export type Co = { symbol: string; name: string; segment: string; id: string };
+export { FACTORS };
+
+export type Co = { symbol: string; name: string; segment: string; id: string; currency?: string };
 export type Q = { price: number; change_pct: number | null };
 
-export const FACTORS: { sym: string; label: string; short: string }[] = [
-  { sym: "BWET", label: "Tankfrakt (BWET, VLCC-futures)", short: "Tankfrakt" },
-  { sym: "BDRY", label: "Tørrbulkfrakt (BDRY, futures)", short: "Tørrbulk" },
-  { sym: "BZ=F", label: "Brent", short: "Brent" },
-  { sym: "NOK=X", label: "USD/NOK (opp = svakere krone)", short: "USD/NOK" },
-  { sym: "OSEBX.OL", label: "Oslo Børs (OSEBX)", short: "OSEBX" },
-  { sym: "TIO=F", label: "Jernmalm", short: "Jernmalm" },
-  { sym: "TTF=F", label: "Gass Europa (TTF)", short: "Gass TTF" },
-];
 
 // Ferdige scenarier (prosent). Bare utgangspunkt: du kan justere alle tallene selv.
 const PRESETS: { name: string; shocks: Record<string, number> }[] = [
@@ -36,15 +31,15 @@ function daysSince(day: string | null) {
   return Math.max(0, Math.round((Date.now() - new Date(`${day}T12:00:00Z`).getTime()) / 864e5));
 }
 
-export default function PortfolioApp({ initial, quotes, series, companies }: {
-  initial: TradeIn[]; quotes: Record<string, Q>; series: Record<string, Series>; companies: Co[];
+export default function PortfolioApp({ initial, quotes, series, companies, fx = {} }: {
+  initial: TradeIn[]; quotes: Record<string, Q>; series: Record<string, Series>; companies: Co[]; fx?: Record<string, number>;
 }) {
   const [trades, setTrades] = useState<TradeIn[]>(initial);
   const [err, setErr] = useState("");
   const [form, setForm] = useState({ day: new Date().toISOString().slice(0, 10), symbol: companies[0]?.symbol ?? "", side: "kjøp", qty: "", price: "", fee: "0", note: "" });
   const [del, setDel] = useState<number | null>(null);
-  const [sel, setSel] = useState<string[]>(["BWET", "BDRY", "BZ=F", "OSEBX.OL"]);
-  const [shock, setShock] = useState<Record<string, number>>({ BWET: -20, BDRY: 0, "BZ=F": 0, "NOK=X": 0, "OSEBX.OL": 0, "TIO=F": 0, "TTF=F": 0 });
+  const [sel, setSel] = useState<string[]>(["OSEBX.OL", "^GSPC", "BZ=F", "NOK=X"]);
+  const [shock, setShock] = useState<Record<string, number>>({ BWET: 0, BDRY: 0, "BZ=F": 0, "NOK=X": 0, "OSEBX.OL": -10, "^GSPC": 0, "^TNX": 0, "TIO=F": 0, "TTF=F": 0 });
   const [freq, setFreq] = useState<"uke" | "dag">("uke");
   const [win, setWin] = useState<"6m" | "1y" | "2y">("1y");
 
@@ -53,18 +48,20 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
   const open = Object.values(pos).filter((p) => p.qty > 0);
   const rows = open.map((p) => {
     const q = quotes[p.symbol];
+    const k = fx[p.symbol] ?? 1; // kroner per enhet av aksjens valuta (dagens kurs)
     const price = q?.price ?? p.avg;
-    const value = price * p.qty;
-    const unreal = value - p.cost;
+    const value = price * p.qty * k;
+    const costNok = p.cost * k;
+    const unreal = value - costNok;
     const day = q?.change_pct != null ? value - value / (1 + q.change_pct / 100) : 0;
-    return { ...p, price, value, unreal, unrealPct: p.cost > 0 ? unreal / p.cost : null, day, days: daysSince(p.since) };
+    return { ...p, cost: costNok, price, value, unreal, unrealPct: costNok > 0 ? unreal / costNok : null, day, days: daysSince(p.since) };
   });
   const total = rows.reduce((s, r) => s + r.value, 0);
   const cost = rows.reduce((s, r) => s + r.cost, 0);
   const unreal = rows.reduce((s, r) => s + r.unreal, 0);
   const dayChg = rows.reduce((s, r) => s + r.day, 0);
-  const realized = Object.values(pos).reduce((s, p) => s + p.realized, 0);
-  const realizedYear = Object.values(pos).reduce((s, p) => s + p.realizedYear, 0);
+  const realized = Object.values(pos).reduce((s, p) => s + p.realized * (fx[p.symbol] ?? 1), 0);
+  const realizedYear = Object.values(pos).reduce((s, p) => s + p.realizedYear * (fx[p.symbol] ?? 1), 0);
 
   const bySeg: Record<string, number> = {};
   for (const r of rows) {
@@ -138,11 +135,11 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
         ) : (
           <div style={{ overflowX: "auto" }}>
             <table className="tbl">
-              <thead><tr><th>Selskap</th><th>Antall</th><th>Snittkost</th><th>Kurs nå</th><th>Verdi</th><th>Andel</th><th>I dag</th><th>Gevinst/tap</th><th>Dager eid</th></tr></thead>
+              <thead><tr><th>Aksje</th><th>Antall</th><th>Snittkost</th><th>Kurs nå</th><th>Verdi (kr)</th><th>Andel</th><th>I dag</th><th>Gevinst/tap</th><th>Dager eid</th></tr></thead>
               <tbody>
                 {rows.sort((a, b) => b.value - a.value).map((r) => (
                   <tr key={r.symbol}>
-                    <td>{name(r.symbol)}</td>
+                    <td><Link href={`/aksje/${encodeURIComponent(r.symbol)}`} style={{ color: "var(--text)" }}>{name(r.symbol)}</Link> <span className="src">KI-side →</span></td>
                     <td className="m">{kr(r.qty)}</td>
                     <td className="m">{kr(r.avg, 2)}</td>
                     <td className="m">{kr(r.price, 2)}</td>
@@ -272,10 +269,10 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
       </section>
 
       <section className="panel" aria-labelledby="h-trade">
-        <div className="ph"><h2 id="h-trade">Registrer handel</h2><span className="src">Kurs og kurtasje i kroner. Snittkostmetoden brukes.</span></div>
+        <div className="ph"><h2 id="h-trade">Registrer handel</h2><span className="src">Kurs og kurtasje i aksjens valuta. Verdiene regnes om til kroner med dagens valutakurs. Snittkostmetoden brukes.</span></div>
         <form onSubmit={addTrade} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
           <label className="src" style={{ display: "grid", gap: 4 }}>Dato<input type="date" value={form.day} onChange={(e) => setForm({ ...form, day: e.target.value })} style={input} required /></label>
-          <label className="src" style={{ display: "grid", gap: 4 }}>Selskap
+          <label className="src" style={{ display: "grid", gap: 4 }}>Aksje
             <select value={form.symbol} onChange={(e) => setForm({ ...form, symbol: e.target.value, price: quotes[e.target.value]?.price ? String(quotes[e.target.value].price) : form.price })} style={input}>
               {companies.map((c) => <option key={c.symbol} value={c.symbol}>{c.name}</option>)}
             </select>
@@ -284,10 +281,10 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
             <select value={form.side} onChange={(e) => setForm({ ...form, side: e.target.value })} style={input}><option value="kjøp">Kjøp</option><option value="salg">Salg</option></select>
           </label>
           <label className="src" style={{ display: "grid", gap: 4 }}>Antall<input inputMode="decimal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} style={{ ...input, width: 100 }} required /></label>
-          <label className="src" style={{ display: "grid", gap: 4 }}>Kurs (kr)
+          <label className="src" style={{ display: "grid", gap: 4 }}>Kurs ({companies.find((c) => c.symbol === form.symbol)?.currency?.replace("GBp", "pence") ?? "kr"})
             <input inputMode="decimal" value={form.price} placeholder={quotes[form.symbol]?.price ? String(quotes[form.symbol].price) : ""} onChange={(e) => setForm({ ...form, price: e.target.value })} style={{ ...input, width: 110 }} required />
           </label>
-          <label className="src" style={{ display: "grid", gap: 4 }}>Kurtasje (kr)<input inputMode="decimal" value={form.fee} onChange={(e) => setForm({ ...form, fee: e.target.value })} style={{ ...input, width: 90 }} /></label>
+          <label className="src" style={{ display: "grid", gap: 4 }}>Kurtasje<input inputMode="decimal" value={form.fee} onChange={(e) => setForm({ ...form, fee: e.target.value })} style={{ ...input, width: 90 }} /></label>
           <label className="src" style={{ display: "grid", gap: 4, flex: "1 1 180px" }}>Notat (valgfritt)<input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} style={input} maxLength={500} /></label>
           <button type="submit" className="btn">Lagre</button>
         </form>

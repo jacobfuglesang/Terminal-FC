@@ -48,6 +48,11 @@ MARKET = {
     "HO=F": ("Diesel/fyringsolje (USD/gallon)", "USD"),
     "JKM=F": ("LNG Asia JKM (USD/MMBtu)", "USD"),
     "EURUSD=X": ("EUR/USD", "USD"),
+    # Omregning til kroner for aksjer i watchlist og portefølje
+    "SEKNOK=X": ("SEK/NOK", "NOK"),
+    "DKKNOK=X": ("DKK/NOK", "NOK"),
+    "GBPNOK=X": ("GBP/NOK", "NOK"),
+    "CHFNOK=X": ("CHF/NOK", "NOK"),
 }
 
 SYMBOLS = {c["symbol"]: c["name"] for c in COMPANIES}

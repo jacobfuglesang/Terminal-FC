@@ -12,9 +12,10 @@ export type SourceInfo = {
   freq: Freq;
   used: string;
   weak?: string;
+  pack?: "shipping"; // hoppes over når sektorpakken er av
 };
 
-export const GROUPS = ["Kurser og nøkkeltall", "Selskap", "Nyheter", "Shipping", "KI", "Intern"] as const;
+export const GROUPS = ["Kurser og nøkkeltall", "Selskap", "Nyheter", "KI", "Shipping", "Intern"] as const;
 
 export const FREQ_TEXT: Record<Freq, string> = {
   kvarter: "Hvert 15. min i børstiden",
@@ -27,20 +28,22 @@ export const FREQ_TEXT: Record<Freq, string> = {
 
 export const SOURCES: SourceInfo[] = [
   { label: "Yahoo Finance (kurser og fraktfutures)", name: "Yahoo Finance", group: "Kurser og nøkkeltall", what: "Kurser, indekser, råvarer og valuta", quality: "B", freq: "kvarter", used: "Oversikt · Selskap · Portefølje", weak: "Uoffisiell · forsinket" },
-  { label: "Yahoo Finance (konsensus, utbytte og nøkkeltall)", name: "Yahoo Finance", group: "Kurser og nøkkeltall", what: "Konsensus, kursmål, utbytte og rapportdatoer", quality: "B", freq: "daglig", used: "Selskap · Kalender", weak: "Uoffisiell" },
+  { label: "Yahoo Finance (konsensus, utbytte og nøkkeltall)", name: "Yahoo Finance", group: "Kurser og nøkkeltall", what: "Konsensus, kursmål, anbefalinger, innsidehandel og rapportdatoer", quality: "B", freq: "daglig", used: "Selskap · Kalender", weak: "Uoffisiell" },
   { label: "Oslo Børs Newsweb (børsmeldinger)", name: "Oslo Børs Newsweb", group: "Selskap", what: "Børsmeldinger og innsidehandel", quality: "A", freq: "kvarter", used: "Selskap · Varsler · Kalender" },
   { label: "Finanstilsynet (short)", name: "Finanstilsynet", group: "Selskap", what: "Shortposisjoner", quality: "A", freq: "daglig", used: "Selskap · Oversikt" },
   { label: "Verdens- og finansnyheter", name: "Verden og finans", group: "Nyheter", what: "Google News, BBC, CNBC, Federal Reserve og ECB", quality: "B", freq: "time", used: "Nyheter", weak: "Google News gir bare lenker" },
-  { label: "Nyheter (RSS)", name: "Shippingnyheter", group: "Nyheter", what: "Splash247, gCaptain, Maritime Executive, TradeWinds, DN, E24 m.fl.", quality: "B", freq: "kvarter", used: "Nyheter · Oversikt" },
-  { label: "Fraktrater (Drewry, SCFI, BDI, EIA)", name: "Fraktrater og oljelagre", group: "Shipping", what: "Drewry, SCFI, Baltic Dry og EIA", quality: "B", freq: "daglig", used: "Frakt · Råvarer", weak: "Baltic Dry er annenhånd" },
-  { label: "Bunkerpriser (BunkerEx via Hellenic Shipping News)", name: "Bunkerpriser", group: "Shipping", what: "Drivstoffpriser i store havner", quality: "C", freq: "daglig", used: "Bunkers", weak: "Annenhånd" },
-  { label: "IMF PortWatch (sund)", name: "IMF PortWatch – sund", group: "Shipping", what: "Skip gjennom viktige sund", quality: "A", freq: "daglig", used: "Trafikk · Oversikt", weak: "Noen dagers forsinkelse" },
-  { label: "IMF PortWatch (havner)", name: "IMF PortWatch – havner", group: "Shipping", what: "Aktivitet i store havner", quality: "A", freq: "daglig", used: "Trafikk" },
-  { label: "aisstream.io (skip i nøkkelområder)", name: "aisstream.io", group: "Shipping", what: "Skipsposisjoner i nøkkelområder", quality: "B", freq: "time", used: "Trafikk · Kart" },
-  { label: "Vær (GDACS stormer, Panamakanalen)", name: "GDACS og Panamakanalen", group: "Shipping", what: "Stormer og vannstand i kanalen", quality: "A", freq: "time", used: "Vær" },
+  { label: "Nyheter (RSS)", name: "Shippingnyheter", group: "Nyheter", what: "Splash247, gCaptain, Maritime Executive, TradeWinds, DN, E24 m.fl.", quality: "B", freq: "kvarter", used: "Nyheter · Oversikt" , pack: "shipping" },
+  { label: "Fraktrater (Drewry, SCFI, BDI, EIA)", name: "Fraktrater og oljelagre", group: "Shipping", what: "Drewry, SCFI, Baltic Dry og EIA", quality: "B", freq: "daglig", used: "Frakt · Råvarer", weak: "Baltic Dry er annenhånd" , pack: "shipping" },
+  { label: "Bunkerpriser (BunkerEx via Hellenic Shipping News)", name: "Bunkerpriser", group: "Shipping", what: "Drivstoffpriser i store havner", quality: "C", freq: "daglig", used: "Bunkers", weak: "Annenhånd" , pack: "shipping" },
+  { label: "IMF PortWatch (sund)", name: "IMF PortWatch – sund", group: "Shipping", what: "Skip gjennom viktige sund", quality: "A", freq: "daglig", used: "Trafikk · Oversikt", weak: "Noen dagers forsinkelse" , pack: "shipping" },
+  { label: "IMF PortWatch (havner)", name: "IMF PortWatch – havner", group: "Shipping", what: "Aktivitet i store havner", quality: "A", freq: "daglig", used: "Trafikk" , pack: "shipping" },
+  { label: "aisstream.io (skip i nøkkelområder)", name: "aisstream.io", group: "Shipping", what: "Skipsposisjoner i nøkkelområder", quality: "B", freq: "time", used: "Trafikk · Kart" , pack: "shipping" },
+  { label: "Vær (GDACS stormer, Panamakanalen)", name: "GDACS og Panamakanalen", group: "Shipping", what: "Stormer og vannstand i kanalen", quality: "A", freq: "time", used: "Vær" , pack: "shipping" },
+  { label: "KI-selskapssider (watchlist og portefølje)", name: "KI-selskapssider", group: "KI", what: "Sider for aksjene dine, med nyhetsoverskrifter fra Google News", quality: "–", freq: "kvarter", used: "Aksjesider · Watchlist · Oversikt", weak: "Kan ta feil" },
+  { label: "KI-porteføljeoppsummering", name: "Porteføljeoppsummering", group: "KI", what: "Hva som skjer med porteføljen, risiko og felles drivere", quality: "–", freq: "kvarter", used: "Portefølje · Oversikt", weak: "Kan ta feil" },
   { label: "KI-analytiker (morgenrapport)", name: "Morgenrapport", group: "KI", what: "KI skriver dagens rapport ut fra dataene", quality: "–", freq: "morgen", used: "Morgenrapport · Oversikt", weak: "Kan ta feil" },
-  { label: "KI-rapportleser (kvartalsrapporter)", name: "Rapportleser", group: "KI", what: "KI leser kvartalsrapporter", quality: "–", freq: "kvarter", used: "Kvartalsrapporter · Bookinger", weak: "Kan ta feil" },
-  { label: "KI-meglerrapporter (ukentlige)", name: "Meglerrapporter", group: "KI", what: "KI leser ukentlige meglerrapporter", quality: "–", freq: "time", used: "Meglerrapporter", weak: "Kan ta feil" },
+  { label: "KI-rapportleser (kvartalsrapporter)", name: "Rapportleser", group: "KI", what: "KI leser kvartalsrapporter", quality: "–", freq: "kvarter", used: "Kvartalsrapporter · Bookinger", weak: "Kan ta feil" , pack: "shipping" },
+  { label: "KI-meglerrapporter (ukentlige)", name: "Meglerrapporter", group: "KI", what: "KI leser ukentlige meglerrapporter", quality: "–", freq: "time", used: "Meglerrapporter", weak: "Kan ta feil" , pack: "shipping" },
   { label: "Varsler", name: "Varsler", group: "Intern", what: "Lager varsler fra dataene over", quality: "–", freq: "kvarter", used: "Varsler · Oversikt" },
   { label: "Lagring (databasestørrelse)", name: "Lagring", group: "Intern", what: "Måler hvor full databasen er", quality: "–", freq: "daglig", used: "Datakilder" },
   { label: "Kunnskapsbank (lokal KI)", name: "Kunnskapsbank", group: "Intern", what: "Lørdagslesing av fagstoff", quality: "–", freq: "ukentlig", used: "Kunnskapsbank" },

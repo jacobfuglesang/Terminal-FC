@@ -1,4 +1,4 @@
-"""Ukens samfunnssituasjon: en rapport om verden, økonomien og geopolitikken, og hva det betyr for shipping.
+"""Ukens samfunnssituasjon: en rapport om verden, økonomien og geopolitikken, og hva det betyr for aksjemarkedet.
 
 Skrives hver lørdag (når Groq er satt av til kunnskapsbanken) ut fra kunnskapsbanken, ukens nyheter og markedsdata.
 Skrives bare av en skymodell. Tall som ikke står i materialet, fjernes.
@@ -17,8 +17,8 @@ WORLD_RE = (r"war|krig|iran|israel|hormuz|red sea|rødehavet|houthi|suez|panama|
             r"china|kina|russia|russland|ukraine|opec|oil price|oljepris|inflation|rente|interest rate|fed\b|recession|resesjon|"
             r"gdp|bnp|election|valg|venezuela|taiwan|india|lng|gas|energy|energi|imf|wto|world bank")
 
-PROMPT = """Du skriver «Samfunnssituasjonen uke {week}» på norsk bokmål for en privat shippingterminal. Leseren handler shippingaksjer
-på Oslo Børs og holder dem fra 1 dag til 1 måned. Bruk BARE materialet under (kunnskapsbanken, ukens nyheter og markedsdata).
+PROMPT = """Du skriver «Samfunnssituasjonen uke {week}» på norsk bokmål for en privat aksjeterminal. Leseren handler aksjer
+på Oslo Børs og i utlandet og holder dem fra 1 dag til 1 måned. Bruk BARE materialet under (kunnskapsbanken, ukens nyheter og markedsdata).
 Skriv tall nøyaktig slik de står i materialet, og ikke finn på noe. Ingen kjøps- eller salgsråd og ingen kursmål.
 Skill tydelig mellom det som har skjedd, og det som er usikkert. Skriv enkelt og konkret.
 Notatene er merket med kildetype: stol mest på [offisiell kilde], deretter [forskning]. Bruk [oppslagsverk] (Wikipedia) bare
@@ -30,8 +30,8 @@ Bruk disse overskriftene (markdown ##):
 ## Verdensøkonomi og renter
 ## Handel og toll
 ## Energi og råvarer
-## Hva det betyr for shipping (tank, tørrbulk, container og bil, gass – kort per segment)
-## Scenarier de neste ukene (2–3 scenarier, hva som utløser dem og hvordan de slår ut for shipping)
+## Hva det betyr for aksjemarkedet (Oslo Børs, USA og Europa, og de viktigste sektorene – kort)
+## Scenarier de neste ukene (2–3 scenarier, hva som utløser dem og hvordan de slår ut for aksjemarkedet)
 ## Følg med på (konkrete hendelser og datapunkter)
 Maks 750 ord.
 

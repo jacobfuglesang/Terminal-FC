@@ -246,3 +246,19 @@ CREATE TABLE IF NOT EXISTS world_brief (id SERIAL PRIMARY KEY, created_at TIMEST
 -- Logg over hver henting (for 24-timers-stripen på Datakilder). Ryddes etter 7 dager.
 CREATE TABLE IF NOT EXISTS source_runs (id BIGSERIAL PRIMARY KEY, ts TIMESTAMPTZ NOT NULL DEFAULT now(), source TEXT NOT NULL, ok BOOLEAN, rows INT, message TEXT);
 CREATE INDEX IF NOT EXISTS source_runs_ts_idx ON source_runs (ts DESC);
+
+-- Aksjeterminal: selskaper du følger (watchlist). Aksjer du eier legges inn her automatisk når du registrerer et kjøp.
+-- targets: kursmål du har lagt inn selv fra analytikere [{price, who, date, note}]
+CREATE TABLE IF NOT EXISTS followed (symbol TEXT PRIMARY KEY, name TEXT, sector TEXT, industry TEXT, exchange TEXT, currency TEXT,
+  targets JSONB NOT NULL DEFAULT '[]', added_at TIMESTAMPTZ NOT NULL DEFAULT now());
+-- Innstillinger, f.eks. hvilke sektorpakker som er slått på: key='packs', value={"shipping": true}
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+-- KI-selskapssider: siste oppsummering per aksje. tier = eier (dyp, 4 ganger om dagen) eller folger (enklere, 2 ganger)
+CREATE TABLE IF NOT EXISTS company_ai (symbol TEXT PRIMARY KEY, tier TEXT, model TEXT, data JSONB NOT NULL, context_chars INT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+-- Nyhetsoverskrifter per fulgt selskap (Google News). Ryddes etter 30 dager.
+CREATE TABLE IF NOT EXISTS company_news (id TEXT PRIMARY KEY, symbol TEXT NOT NULL, title TEXT NOT NULL, url TEXT, source TEXT, grade TEXT,
+  published TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS company_news_sym_idx ON company_news (symbol, published DESC);
+-- KI-porteføljeoppsummering. Bare andeler i prosent, aldri beløp. Ryddes etter 14 dager.
+CREATE TABLE IF NOT EXISTS portfolio_ai (id SERIAL PRIMARY KEY, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), model TEXT, data JSONB NOT NULL);

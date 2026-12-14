@@ -3,25 +3,41 @@ import re
 
 import requests
 
+import follow
 from universe import COMPANIES
 
 URL = "https://ssr.finanstilsynet.no/api/v2/instruments"
 
 
-def match(issuer: str) -> str | None:
+_SUFFIX = re.compile(r"[\s,.]+(asa|as|ab|plc|ltd|limited|inc|se|sa|nv|holding|group)\.?$", re.I)
+
+
+def _norm(name: str) -> str:
+    n = (name or "").lower().strip()
+    for _ in range(2):
+        n = _SUFFIX.sub("", n).strip()
+    return n
+
+
+def match(issuer: str, extra: dict[str, str] | None = None) -> str | None:
     for c in COMPANIES:
         if re.search(c["ssr"], issuer or "", re.I):
             return c["symbol"]
+    n = _norm(issuer)
+    for name, sym in (extra or {}).items():
+        if n and name and (n == name or n.startswith(name + " ")):
+            return sym
     return None
 
 
 def run(conn) -> int:
     data = requests.get(URL, headers={"User-Agent": "TerminalFC/1.0"}, timeout=60).json()
+    extra = {_norm(f["name"]): f["symbol"] for f in follow.followed(conn) if f["symbol"].upper().endswith(".OL") and f["name"] != f["symbol"]}
     batch = []
     found = set()
     with conn.cursor() as cur:
         for inst in data:
-            sym = match(inst.get("issuerName") or inst.get("name") or "")
+            sym = match(inst.get("issuerName") or inst.get("name") or "", extra)
             if not sym:
                 continue
             found.add(sym)

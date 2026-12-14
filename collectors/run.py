@@ -29,6 +29,9 @@ import shorts
 import knowledge
 import storage
 import export
+import company_ai
+import portfolio_ai
+import follow
 
 JOBS = {
     "prices": ("Yahoo Finance (kurser og fraktfutures)", lambda c, bf: prices.run(c, backfill=bf)),
@@ -48,20 +51,25 @@ JOBS = {
     "weather": ("Vær (GDACS stormer, Panamakanalen)", lambda c, bf: weather.run(c, bf)),
     "ports": ("IMF PortWatch (havner)", lambda c, bf: ports.run(c, bf)),
     "brief": ("KI-analytiker (morgenrapport)", lambda c, bf: brief.run(c)),
+    # Aksjeterminalen: KI-sider for watchlist og portefølje (eide aksjer får mest kvote)
+    "companies": ("KI-selskapssider (watchlist og portefølje)", lambda c, bf: company_ai.run(c, quick=QUICK)),
+    "portfolio": ("KI-porteføljeoppsummering", lambda c, bf: portfolio_ai.run(c, quick=QUICK)),
     # Egen arbeidsflyt (kunnskap.yml): lokal KI leser i KNOWLEDGE_MINUTES minutter
     "storage": ("Lagring (databasestørrelse)", lambda c, bf: storage.run(c)),
     "export": ("Eksport av datagrunnlag til Claude", lambda c, bf: export.run(c, os.environ.get("KB_DATA_DIR", "../kb-data"))),
     "knowledge": ("Kunnskapsbank (lokal KI)", lambda c, bf: knowledge.run(c, minutes=float(os.environ.get("KNOWLEDGE_MINUTES", "30")))),
 }
 GROUPS = {
-    "market": ["prices", "announcements", "news", "world", "ais", "weather", "alerts", "reports", "brokers"],
-    "daily": ["prices", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais", "alerts", "storage"],
+    "market": ["prices", "announcements", "companies", "portfolio", "news", "world", "ais", "weather", "alerts", "reports", "brokers"],
+    "daily": ["prices", "shorts", "fundamentals", "companies", "portfolio", "freight", "portwatch", "ports", "bunkers", "weather", "ais", "alerts", "storage"],
     # Morgenrapporten skrives før rapportleseren, så den alltid får den beste KI-modellen
-    "morning": ["prices", "announcements", "news", "world", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+    "morning": ["prices", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
                 "alerts", "brief", "reports", "brokers", "storage"],
-    "all": ["prices", "announcements", "news", "world", "shorts", "fundamentals", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+    "all": ["prices", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
             "alerts", "brief", "reports", "brokers", "storage"],
 }
+# Jobber som bare trengs når sektorpakken Shipping er slått på
+SHIPPING_JOBS = {"news", "freight", "portwatch", "ports", "bunkers", "ais", "weather", "reports", "brokers"}
 QUICK = False  # markedskjøringer hvert 15. minutt: korte KI-jobber, så kjøringen blir ferdig før neste starter
 
 # I markedskjøringene (hvert 15. minutt) trengs ikke alt hver gang. Minutter mellom hver gang jobben kjøres der.
@@ -96,6 +104,13 @@ def main() -> int:
     failed = 0
     with db.connect() as conn:
         db.ensure_schema(conn)
+        packs = follow.packs(conn)
+    if not packs.get("shipping", True):
+        # Shipping-pakken er slått av under Innstillinger: hopp over shippingdata og shipping-KI, så kvoten går til aksjene dine
+        skip = SHIPPING_JOBS & set(names)
+        names = [n for n in names if n not in SHIPPING_JOBS]
+        if skip:
+            print(f"Shipping-pakken er av: hopper over {', '.join(sorted(skip))}")
     # Ny tilkobling per jobb: Neon lukker tilkoblinger som står ubrukt lenge (f.eks. mens KI leser en rapport)
     for name in names:
         label, fn = JOBS[name]

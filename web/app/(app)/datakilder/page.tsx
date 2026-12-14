@@ -3,11 +3,12 @@ import { getRunLogStart, getRuns24, getStatus } from "@/lib/db";
 import { osloTime } from "@/lib/format";
 import { FREQ_TEXT, GROUPS, SOURCES, type SourceInfo, WEAKNESSES, isLate } from "@/lib/sources";
 import { storageInfo } from "@/lib/storage";
+import { getPacks } from "@/lib/follow";
 
 export const dynamic = "force-dynamic";
 
-type State = "ok" | "late" | "fail" | "none";
-const STATE_TEXT: Record<State, string> = { ok: "OK", late: "Forsinket", fail: "Feil", none: "Ikke kjørt ennå" };
+type State = "ok" | "late" | "fail" | "none" | "pause";
+const STATE_TEXT: Record<State, string> = { ok: "OK", late: "Forsinket", fail: "Feil", none: "Ikke kjørt ennå", pause: "På pause (sektorpakken er av)" };
 
 function Flow({ counts }: { counts: { group: string; n: number }[] }) {
   const W = 760, H = 60 + counts.length * 60;
@@ -49,7 +50,7 @@ function Flow({ counts }: { counts: { group: string; n: number }[] }) {
 }
 
 export default async function Datakilder() {
-  const [status, runs, logStart, storage] = await Promise.all([getStatus(), getRuns24(), getRunLogStart(), storageInfo()]);
+  const [status, runs, logStart, storage, packs] = await Promise.all([getStatus(), getRuns24(), getRunLogStart(), storageInfo(), getPacks()]);
   const byLabel = Object.fromEntries(status.map((s) => [s.source, s]));
   const now = new Date();
 
@@ -59,10 +60,10 @@ export default async function Datakilder() {
   const all = [...SOURCES, ...extra];
   const rows = all.map((src) => {
     const st = byLabel[src.label];
-    const state: State = !st ? "none" : st.ok === false ? "fail" : isLate(src.freq, st.last_run, now) ? "late" : "ok";
+    const state: State = src.pack && !packs[src.pack] ? "pause" : !st ? "none" : st.ok === false ? "fail" : isLate(src.freq, st.last_run, now) ? "late" : "ok";
     return { src, st, state };
   });
-  const ext = rows.filter((r) => r.src.group !== "Intern");
+  const ext = rows.filter((r) => r.src.group !== "Intern" && r.state !== "pause");
   const nOk = ext.filter((r) => r.state === "ok").length;
   const late = ext.filter((r) => r.state === "late");
   const fail = ext.filter((r) => r.state === "fail");
@@ -120,6 +121,7 @@ export default async function Datakilder() {
                         {src.quality !== "–" && <span className="chip2 q">Kvalitet {src.quality}</span>}
                         <span className="chip2">{FREQ_TEXT[src.freq]}</span>
                         {src.weak && <span className="chip2 w">{src.weak}</span>}
+                        {state === "pause" && <span className="chip2">Pause</span>}
                       </div>
                       {state === "fail" && st?.message && <div className="errline m">{st.message}</div>}
                       <div className="src" style={{ marginTop: 4 }}>Brukes på: {src.used}</div>

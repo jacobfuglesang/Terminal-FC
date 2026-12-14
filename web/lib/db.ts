@@ -178,7 +178,7 @@ export const getAnnouncement = (id: number) =>
 type Est = { avg?: number | null; low?: number | null; high?: number | null; numberOfAnalysts?: number | null; yearAgoEps?: number | null; yearAgoRevenue?: number | null; growth?: number | null; currency?: string };
 export type Fundamentals = {
   fetched: string;
-  info: { marketCap?: number | null; enterpriseValue?: number | null; fullTimeEmployees?: number | null; currency?: string; financialCurrency?: string; trailingPE?: number | null; forwardPE?: number | null; dividendYield?: number | null; sharesOutstanding?: number | null };
+  info: { marketCap?: number | null; enterpriseValue?: number | null; fullTimeEmployees?: number | null; currency?: string; financialCurrency?: string; trailingPE?: number | null; forwardPE?: number | null; dividendYield?: number | null; sharesOutstanding?: number | null; priceToBook?: number | null };
   eps: Record<string, Est>;
   revenue: Record<string, Est>;
   eps_trend: Record<string, Record<string, number | null>>;
@@ -186,6 +186,13 @@ export type Fundamentals = {
   next_report: { date: string; eps_estimate: number | null } | null;
   dividends?: { date: string; value: number | null }[];
   ex_dividend?: string | null;
+  // Bare for aksjer i watchlist og portefølje
+  targets?: { current?: number | null; low?: number | null; high?: number | null; mean?: number | null; median?: number | null; analysts?: number | null; fetched?: string } | null;
+  recommendations?: Partial<Record<"strongBuy" | "buy" | "hold" | "sell" | "strongSell", number>>;
+  insiders?: { date: string | null; insider: string; position: string; text: string; shares: number | null; value: number | null }[];
+  profile?: { longName?: string; sector?: string; industry?: string; country?: string; website?: string; summary?: string | null;
+    fiftyTwoWeekHigh?: number | null; fiftyTwoWeekLow?: number | null; beta?: number | null; profitMargins?: number | null;
+    returnOnEquity?: number | null; debtToEquity?: number | null; revenueGrowth?: number | null; freeCashflow?: number | null };
 };
 
 export const getFundamentals = (symbol: string) =>

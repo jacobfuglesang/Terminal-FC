@@ -4,6 +4,7 @@ import AutoLock from "@/components/AutoLock";
 import Sidebar from "@/components/Sidebar";
 import TopBar, { type TickerItem } from "@/components/TopBar";
 import { getQuotes } from "@/lib/db";
+import { getFollowed, getPacks } from "@/lib/follow";
 import { fmt, pct, up } from "@/lib/format";
 import { COMPANIES } from "@/lib/menu";
 import { MARKET_NAME } from "@/lib/universe";
@@ -15,26 +16,33 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const token = (await cookies()).get(COOKIE)?.value;
   if (!(await verifySession(token))) redirect("/login");
 
-  const quotes = await getQuotes();
+  const [quotes, fol, packs] = await Promise.all([getQuotes(), getFollowed(), getPacks()]);
   const bySym = Object.fromEntries(quotes.map((q) => [q.symbol, q]));
 
-  // Fraktfutures og råvarer først, så rederiene
+  // Markedet først, så aksjene dine (eide først), så rederiene hvis shipping-pakken er på
   const ticker: TickerItem[] = [];
-  for (const [sym, label, dec] of [["BWET", "Tankfrakt", 2], ["BDRY", "Tørrbulkfrakt", 2], ["BZ=F", "Brent", 2], ["TIO=F", "Jernmalm", 2], ["NOK=X", "USD/NOK", 3]] as const) {
+  for (const [sym, label, dec] of [["OSEBX.OL", "OSEBX", 0], ["^GSPC", "S&P 500", 0], ["BZ=F", "Brent", 2], ["GC=F", "Gull", 0], ["NOK=X", "USD/NOK", 3], ["EURNOK=X", "EUR/NOK", 3]] as const) {
     const q = bySym[sym];
     if (q) ticker.push({ label: label || MARKET_NAME[sym], price: fmt(q.price, dec), change: pct(q.change_pct), up: up(q.change_pct) });
   }
-  for (const c of COMPANIES) {
-    const q = bySym[c.symbol];
-    if (q) ticker.push({ label: c.ticker, price: fmt(q.price), change: pct(q.change_pct), up: up(q.change_pct) });
+  for (const f of fol) {
+    const q = bySym[f.symbol];
+    if (q) ticker.push({ label: f.symbol.replace(/\.OL$/, ""), price: fmt(q.price), change: pct(q.change_pct), up: up(q.change_pct) });
+  }
+  if (packs.shipping) {
+    for (const c of COMPANIES) {
+      const q = bySym[c.symbol];
+      if (q && !fol.some((f) => f.symbol === c.symbol)) ticker.push({ label: c.ticker, price: fmt(q.price), change: pct(q.change_pct), up: up(q.change_pct) });
+    }
   }
 
-  const changes = Object.fromEntries(COMPANIES.map((c) => [c.symbol, bySym[c.symbol]?.change_pct ?? null]));
+  const changes = Object.fromEntries([...COMPANIES.map((c) => c.symbol), ...fol.map((f) => f.symbol)].map((s) => [s, bySym[s]?.change_pct ?? null]));
+  const mine = fol.map((f) => ({ symbol: f.symbol, name: f.name, owned: f.owned }));
 
   return (
     <div className="shell">
       <AutoLock idleMinutes={idleMinutes()} />
-      <Sidebar changes={changes} />
+      <Sidebar changes={changes} mine={mine} packs={packs} />
       <div className="content">
         <TopBar ticker={ticker} />
         <main>{children}</main>

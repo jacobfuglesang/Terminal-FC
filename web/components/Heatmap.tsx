@@ -4,7 +4,7 @@ import { pct } from "@/lib/format";
 const short = (v: number | null) => (v === null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`);
 import { treemap } from "@/lib/treemap";
 
-export type HeatItem = { id: string; ticker: string; name: string; size: number; change: number | null };
+export type HeatItem = { id: string; ticker: string; name: string; size: number; change: number | null; href?: string };
 
 // Grønn skala for opp, rød for ned. Terskler i prosent, så kartet kan leses uten å se tallene.
 function color(ch: number | null, scale: number) {
@@ -31,7 +31,7 @@ export default function Heatmap({ items, scale = 3, height = 300, label }: { ite
           <Link
             key={c.id}
             role="listitem"
-            href={`/selskap/${c.id}`}
+            href={c.href ?? `/selskap/${c.id}`}
             className="cell"
             title={`${c.name}: ${c.change === null ? "ingen endring registrert" : pct(c.change)}`}
             style={{ left: `${c.x}%`, top: `${c.y}%`, width: `${c.w}%`, height: `${c.h}%`, background: color(c.change, scale) }}

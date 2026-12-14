@@ -12,9 +12,19 @@ import requests
 
 BASE = "https://api3.oslo.oslobors.no/v1/newsreader"
 H = {"User-Agent": "Mozilla/5.0 (Terminal FC; privat terminal)", "Accept": "application/json"}
+import follow
 from universe import COMPANIES
 
 ISSUERS = {c["newsweb"]: c["symbol"] for c in COMPANIES}
+
+
+def issuers(conn) -> dict[str, str]:
+    """Rederiene pluss alle Oslo-aksjer du følger eller eier (utstederkoden er tickeren uten .OL)."""
+    out = dict(ISSUERS)
+    for f in follow.followed(conn):
+        if f["symbol"].upper().endswith(".OL"):
+            out.setdefault(f["symbol"][:-3].upper(), f["symbol"])
+    return out
 
 
 def kind_of(title: str, cats: list[str]) -> str:
@@ -57,7 +67,7 @@ def run(conn, days: int = 45, max_bodies: int = 60) -> int:
     seen_slots = set()
     span = {"fromDate": frm.isoformat(), "toDate": (today + timedelta(days=1)).isoformat()}
     everything = None
-    for issuer, sym in ISSUERS.items():
+    for issuer, sym in issuers(conn).items():
         js = _get(f"{BASE}/list", {"issuer": issuer, **span})
         msgs = (js.get("data") or {}).get("messages") or []
         if not msgs:
