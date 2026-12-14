@@ -19,7 +19,7 @@ import earnings
 def run(conn, folder: str = "../kb-data") -> int:
     out = pathlib.Path(folder)
     out.mkdir(parents=True, exist_ok=True)
-    snap = brief.snapshot(conn)
+    snap = brief.snapshot(conn, private=False)  # aldri watchlist eller portefølje i den offentlige grenen
     (out / "snapshot.md").write_text(f"# Datagrunnlag {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n\n{snap}\n", encoding="utf-8")
     with conn.cursor() as cur:
         cur.execute("""SELECT title, body, url FROM knowledge WHERE kind = 'mønster' ORDER BY title""")

@@ -1,19 +1,16 @@
-"""KI-analytikerens daglige rapport. Bygger et kompakt bilde av dataene og ber Groq skrive en kort oversikt.
+"""KI-analytikerens daglige morgenrapport om markedet og aksjene dine (watchlist og portefølje).
+
+Bygger et kompakt bilde av dataene og ber KI skrive en kort oversikt. Porteføljen beskrives bare med andeler i prosent.
 
 Rapporten beskriver data og nyheter. Den gir aldri kjøps- eller salgsråd.
 Bildet (snapshot) lagres også, slik at «Spør analytikeren» på nettsiden kan bruke det.
 """
-import os
 import re
 from datetime import date, timedelta
 
-import requests
-
 import ai
-import earnings
 import numcheck
 import knowledge
-from universe import COMPANIES, MARKET
 
 
 MissingKey = ai.MissingKey
@@ -47,124 +44,113 @@ def age_note(d, max_days: int) -> str:
     return f" – GAMLE TALL ({days} dager)" if days > max_days else ""
 
 
-def snapshot(conn) -> str:
+def _ch(cur, sym: str, days: int):
+    _, _, w = series_change(cur, "SELECT day, close FROM price_daily WHERE symbol = %s ORDER BY day DESC LIMIT 400", (sym,), days)
+    return w
+
+
+def snapshot(conn, private: bool = True) -> str:
+    """Datagrunnlaget for morgenrapporten.
+
+    private=True: med watchlist og portefølje (bare andeler i prosent, aldri beløp). Lagres bare i databasen.
+    private=False: bare markedsdata. Brukes av eksporten til den offentlige grenen kb-data.
+    """
+    import follow
+    import society
+
     out = [f"Dato: {date.today():%d.%m.%Y}"]
     with conn.cursor() as cur:
-        out.append("\n## Frakt")
-        for sym in ("BWET", "BDRY"):
-            q = "SELECT day, close FROM price_daily WHERE symbol = %s ORDER BY day DESC LIMIT 40"
-            d, v, w = series_change(cur, q, (sym,), 7)
-            _, _, m = series_change(cur, q, (sym,), 30)
-            if v:
-                out.append(f"- {MARKET[sym][0]}: {v:.2f} USD ({d}), 1 uke {fp(w)}, 1 mnd {fp(m)}{age_note(d, 4)}")
-        for s, label in (("BDI", "Baltic Dry Index"), ("WCI", "Drewry WCI (USD/40ft)"), ("SCFI", "SCFI"), ("US_CRUDE", "USAs kommersielle oljelagre (mill. fat)")):
-            q = "SELECT day, value FROM freight WHERE series = %s ORDER BY day DESC LIMIT 60"
-            d, v, w = series_change(cur, q, (s,), 6)
-            if v:
-                out.append(f"- {label}: {v:,.1f} ({d}), endring siste uke {fp(w)}{age_note(d, 4 if s == 'BDI' else 10)}")
+        out.append("\n## Markedet (siste handelsdag / 1 uke / 1 mnd)")
+        for sym, label, dec in (("OSEBX.OL", "Oslo Børs (OSEBX)", 0), ("^GSPC", "S&P 500", 0), ("^TNX", "USA 10 år rente (%)", 2),
+                                ("BZ=F", "Brent (USD)", 2), ("TTF=F", "Gass TTF (EUR)", 2), ("GC=F", "Gull (USD)", 0),
+                                ("NOK=X", "USD/NOK", 3), ("EURNOK=X", "EUR/NOK", 3)):
+            cur.execute("SELECT price, change_pct, market_time FROM quotes WHERE symbol = %s", (sym,))
+            q = cur.fetchone()
+            if q and q[0] is not None:
+                out.append(f"- {label}: {float(q[0]):,.{dec}f} ({fp(q[1])} / {fp(_ch(cur, sym, 7))} / {fp(_ch(cur, sym, 30))})"
+                           + (age_note(q[2], 4) if q[2] else ""))
 
-        out.append("\n## Råvarer og valuta (endring 1 uke)")
-        for sym in ("BZ=F", "TTF=F", "TIO=F", "HG=F", "NOK=X"):
-            d, v, w = series_change(cur, "SELECT day, close FROM price_daily WHERE symbol = %s ORDER BY day DESC LIMIT 15", (sym,), 7)
-            if v:
-                out.append(f"- {MARKET[sym][0]}: {v:,.2f} ({fp(w)})")
+        if private:
+            items = follow.followed(conn)
+            w = follow.weights(conn, items)
+            cur.execute("SELECT symbol, tier, data, created_at FROM company_ai")
+            cai = {r[0]: r for r in cur.fetchall()}
+            cur.execute("SELECT symbol, data FROM fundamentals WHERE symbol = ANY(%s)", ([f["symbol"] for f in items],))
+            fund = dict(cur.fetchall())
+            cur.execute("SELECT symbol, price, change_pct FROM quotes WHERE symbol = ANY(%s)", ([f["symbol"] for f in items],))
+            qq = {s: (pr, c) for s, pr, c in cur.fetchall()}
+            if not items:
+                out.append("\n## Aksjene dine\n- Ingen aksjer i watchlist eller portefølje ennå.")
+            for title, group in (("Porteføljen din (aksjer du eier, andel av porteføljen)", [f for f in items if f["owned"]]),
+                                 ("Aksjer du følger (watchlist)", [f for f in items if not f["owned"]])):
+                if not group:
+                    continue
+                out.append(f"\n## {title}")
+                for f in sorted(group, key=lambda x: -(w.get(x["symbol"]) or 0)):
+                    s = f["symbol"]
+                    pr, c = qq.get(s, (None, None))
+                    tg = ((fund.get(s) or {}).get("targets") or {}).get("mean")
+                    line = (f"- {f['name']} ({s})" + (f" · andel {w[s]:.1f} %" if s in w else "")
+                            + (f" · kurs {float(pr):,.2f} {f.get('currency') or ''}" if pr is not None else "")
+                            + f" · {fp(c)} i dag / {fp(_ch(cur, s, 7))} 1 uke / {fp(_ch(cur, s, 30))} 1 mnd"
+                            + (f" · analytikernes snittkursmål {float(tg):,.2f} ({fp(pct(float(tg), float(pr)))} fra kurs)" if tg and pr else ""))
+                    out.append(line)
+                    a = cai.get(s)
+                    if a and a[2]:
+                        d = a[2]
+                        out.append(f"  KI-side ({a[3]:%d.%m %H:%M}): {(d.get('kort') or '')[: 320 if f['owned'] else 180]}")
+                        drv = "; ".join(f"{x['tittel']} ({x['retning']})" for x in (d.get("drivere") or [])[: 4 if f["owned"] else 2])
+                        if drv:
+                            out.append(f"  Drivere: {drv}")
+            if w:
+                cur.execute("SELECT data, created_at FROM portfolio_ai ORDER BY created_at DESC LIMIT 1")
+                pa = cur.fetchone()
+                if pa:
+                    d = pa[0]
+                    out.append(f"\n## Porteføljeoppsummering fra KI ({pa[1]:%d.%m %H:%M})")
+                    out.append(f"- {d.get('idag', '')}")
+                    if d.get("risiko"):
+                        out.append(f"- Risiko: {d['risiko']}")
+                    for x in (d.get("felles_drivere") or [])[:4]:
+                        out.append(f"- Felles driver: {x.get('driver')} ({x.get('styrke')}, {x.get('retning')}) for {', '.join(x.get('aksjer') or [])}")
 
-        out.append("\n## Trafikk i sundene (IMF PortWatch, skip per dag)")
-        cur.execute("SELECT DISTINCT portid, name FROM chokepoints")
-        for pid, name in cur.fetchall():
-            cur.execute("SELECT day, n_total, n_tanker FROM chokepoints WHERE portid = %s ORDER BY day DESC LIMIT 29", (pid,))
-            r = cur.fetchall()
-            if len(r) < 8:
-                continue
-            last7 = sum(x[1] or 0 for x in r[:7]) / 7
-            prev = sum(x[1] or 0 for x in r[7:]) / max(1, len(r[7:]))
-            cur.execute("SELECT avg(n_total) FROM chokepoints WHERE portid = %s AND day BETWEEN %s AND %s",
-                        (pid, r[0][0] - timedelta(days=372), r[0][0] - timedelta(days=358)))
-            ly = cur.fetchone()[0]
-            out.append(f"- {name}: snitt siste 7 dager {last7:.0f} (forrige 3 uker {prev:.0f}, samme tid i fjor {float(ly):.0f}" if ly else
-                       f"- {name}: snitt siste 7 dager {last7:.0f} (forrige 3 uker {prev:.0f}")
-            out[-1] += f"), siste dato {r[0][0]}{age_note(r[0][0], 5)}"
+            syms = [f["symbol"] for f in items]
+            names = {f["symbol"]: f["name"] for f in items}
+            soon = []
+            for s in syms:
+                fu = fund.get(s) or {}
+                nr = (fu.get("next_report") or {}).get("date")
+                for d_, k in ((nr, "rapport"), (fu.get("ex_dividend"), "eks-utbytte")):
+                    if d_ and date.today() <= date.fromisoformat(str(d_)[:10]) <= date.today() + timedelta(days=14):
+                        soon.append((str(d_)[:10], names[s], k))
+            if soon:
+                out.append("\n## Kommende 14 dager for aksjene dine (Yahoo)")
+                out += [f"- {d_}: {n} ({k})" for d_, n, k in sorted(soon)]
 
-        out.append("\n## Rederiene (kurs i NOK, endring 1 uke / 1 mnd)")
-        for c in COMPANIES:
-            q = "SELECT day, close FROM price_daily WHERE symbol = %s ORDER BY day DESC LIMIT 40"
-            d, v, w = series_change(cur, q, (c["symbol"],), 7)
-            _, _, m = series_change(cur, q, (c["symbol"],), 30)
-            if v:
-                out.append(f"- {c['name']} ({c['segment']}): {v:.2f} ({fp(w)} / {fp(m)})")
+            if syms:
+                cur.execute("""SELECT symbol, kind, title, published FROM announcements WHERE symbol = ANY(%s)
+                               AND published > now() - interval '36 hours' ORDER BY published DESC LIMIT 15""", (syms,))
+                ann = cur.fetchall()
+                if ann:
+                    out.append("\n## Børsmeldinger siste 36 timer for aksjene dine")
+                    out += [f"- {names.get(s, s)} ({k}): {t}" for s, k, t, _ in ann]
+                cur.execute("""SELECT symbol, title, source FROM company_news WHERE symbol = ANY(%s) AND published > now() - interval '30 hours'
+                               ORDER BY published DESC LIMIT 15""", (syms,))
+                cn = cur.fetchall()
+                if cn:
+                    out.append("\n## Nyheter om aksjene dine siste døgn (overskrifter)")
+                    out += [f"- {names.get(s, s)}: {t} ({so})" for s, t, so in cn]
 
-        cur.execute("SELECT symbol, data->'next_report'->>'date' FROM fundamentals WHERE data->'next_report'->>'date' IS NOT NULL")
-        soon = [(s, d) for s, d in cur.fetchall() if d and date.today() <= date.fromisoformat(d) <= date.today() + timedelta(days=21)]
-        if soon:
-            names = {c["symbol"]: c["name"] for c in COMPANIES}
-            out.append("\n## Rapporter neste tre uker (Yahoo)")
-            out += [f"- {names.get(s, s)}: {d}" for s, d in sorted(soon, key=lambda x: x[1])]
-
-        cur.execute("""SELECT symbol, period, data FROM reports WHERE (status = 'ok' OR (status = 'pending' AND data ? 'v')) AND published > now() - interval '10 days'
-                       ORDER BY published DESC LIMIT 8""")
-        reps = cur.fetchall()
-        if reps:
-            names = {c["symbol"]: c["name"] for c in COMPANIES}
-            out.append("\n## Kvartalsrapporter lest av KI siste 10 dager")
-            for sym, period, d in reps:
-                line = f"- {names.get(sym, sym)} {period}: {d.get('headline', '')}"
-                bk = "; ".join(f"{b.get('segment')} {b.get('share_pct')} % booket til {b.get('rate')} {b.get('unit', '')} for {b.get('period')}"
-                               for b in (d.get("bookings") or [])[:3] if b.get("rate"))
-                be = "; ".join(f"dødpunkt {b.get('segment')} {b.get('rate')} {b.get('unit', '')}" for b in (d.get("breakeven") or [])[:2] if b.get("rate"))
-                out.append(line + (f" Booking: {bk}." if bk else "") + (f" {be}." if be else ""))
-
-        # Meglerrapporter siste 7 dager (KI-sammendrag)
         try:
-            cur.execute("""SELECT data FROM broker_reports WHERE status = 'ok' AND published > now() - interval '7 days'
-                           ORDER BY published DESC LIMIT 6""")
-            brs = [r[0] for r in cur.fetchall()]
-            if brs:
-                out.append("\n## Meglerrapporter siste uke (KI-sammendrag)")
-                for d in brs:
-                    segs = "; ".join(f"{s.get('segment')} {s.get('direction')}" for s in (d.get("segments") or [])[:5])
-                    out.append(f"- {d.get('broker')}: {d.get('headline', '')} ({segs})")
+            cur.execute("SELECT data, created_at FROM world_brief ORDER BY created_at DESC LIMIT 1")
+            wb = cur.fetchone()
+            if wb:
+                d = wb[0]
+                out.append(f"\n## Verden og finans (KI-utvalg av nyhetene, {wb[1]:%d.%m %H:%M})")
+                out.append(f"- {d.get('kort', '')}")
+                out += [f"- {t.get('tittel')}: {t.get('hvorfor')}" for t in (d.get("topp") or [])[:6]]
         except Exception:  # noqa: BLE001
             conn.rollback()
-
-        # Bunkers og vær
-        try:
-            cur.execute("""SELECT port, grade, price FROM bunkers WHERE day = (SELECT max(day) FROM bunkers)
-                           AND port IN ('Singapore','Rotterdam','Fujairah') ORDER BY port, grade""")
-            b = cur.fetchall()
-            if b:
-                out.append("\n## Bunkers (USD/tonn)")
-                by = {}
-                for port, grade, price in b:
-                    by.setdefault(port, {})[grade] = price
-                for port, g in by.items():
-                    spread = (g.get("VLSFO") or 0) - (g.get("HSFO") or 0) if g.get("VLSFO") and g.get("HSFO") else None
-                    out.append(f"- {port}: VLSFO {g.get('VLSFO')}, HSFO {g.get('HSFO')}, MGO {g.get('MGO')}"
-                               + (f", scrubberspread {spread:.0f}" if spread else ""))
-            cur.execute("""SELECT name, alert, near, near_km FROM weather_events WHERE near IS NOT NULL AND to_date > now() - interval '2 days'""")
-            w = cur.fetchall()
-            cur.execute("SELECT day, gatun_ft, draft_neo_ft FROM panama ORDER BY day DESC LIMIT 1")
-            p = cur.fetchone()
-            if w or p:
-                out.append("\n## Vær")
-                for name, alert, near, dist in w:
-                    out.append(f"- Storm {name} ({alert}) ca. {dist:.0f} km fra {near}")
-                if p:
-                    out.append(f"- Panamakanalen {p[0]}: Gatun {p[1]} fot, maks dypgang Neopanamax {p[2]} fot")
-        except Exception:  # noqa: BLE001
-            conn.rollback()
-
-        # Bookingtabellen: hvor mye av kvartalet som er booket og anslått overskudd (samme regning som på nettsiden)
-        try:
-            bl = earnings.lines(conn)
-            if bl:
-                out.append("\n## Bookinger og anslått inntjening (fra kvartalsrapportene, grovt anslag, resten antatt til samme rate)")
-                out += bl
-        except Exception as e:  # noqa: BLE001
-            conn.rollback()
-            print(f"  ! Bookingtabellen: {e}")
-
-        # Ukens samfunnssituasjon (skrevet lørdag): bare «Kort fortalt»
-        import society
 
         sr = society.latest(conn)
         if sr:
@@ -173,63 +159,46 @@ def snapshot(conn) -> str:
             out.append(f"\n## Samfunnssituasjonen (ukens rapport, uke {int(sr[0].split('-')[1])})")
             out.append(short)
 
-        cur.execute("SELECT title FROM alerts WHERE created_at > now() - interval '2 days' ORDER BY created_at DESC LIMIT 12")
-        al = [r[0] for r in cur.fetchall()]
-        if al:
-            out.append("\n## Varsler siste to døgn")
-            out += [f"- {t}" for t in al]
+        if private:
+            cur.execute("SELECT title FROM alerts WHERE created_at > now() - interval '2 days' ORDER BY created_at DESC LIMIT 10")
+            al = [r[0] for r in cur.fetchall()]
+            if al:
+                out.append("\n## Varsler siste to døgn")
+                out += [f"- {t}" for t in al]
 
-        cur.execute("""SELECT title, source, coalesce(summary, left(coalesce(nullif(excerpt,''), body, ''), 240)) FROM news
-                       WHERE published > now() - interval '36 hours' AND body_status IS DISTINCT FROM 'blocked'
-                       ORDER BY published DESC LIMIT 20""")
-        nw = cur.fetchall()
-        # Kunnskapsbanken: bakgrunn som passer til dagens nyheter, pluss sektormønstrene
-        bg = knowledge.search(conn, " ".join(t for t, _, _ in nw) + " tankrater tørrbulk fraktrater", limit=4)
-        pat = knowledge.get(conn, "intern:mønster:marked") + knowledge.get(
-            conn, "intern:syntese:verdensøkonomien-og-geopolitikken-hva-driver-fraktratene-nå")
-        if bg or pat:
+        # Kunnskapsbanken: bakgrunn om markedene og aksjeanalyse (ikke dagens tall)
+        pat = knowledge.get(conn, "intern:syntese:verdensøkonomien-og-markedene-hva-driver-aksjekursene-nå") + knowledge.get(
+            conn, "intern:syntese:hvordan-kursene-reagerer-på-rapporter-nyheter-og-renter")
+        if pat:
             out.append("\n## Bakgrunn fra kunnskapsbanken (lest tidligere, ikke dagens tall)")
-            for title, body, _ in pat + [b for b in bg if b not in pat]:
-                out.append(f"- {title}: {re.sub(r'\s+', ' ', body)[:450]}")
-        # Fundamentet: kjerneprinsippene og avsnittene som passer best til dagens nyheter
-        import foundation
-
-        fnd = foundation.relevant(" ".join(t for t, _, _ in nw) + " tank tørrbulk frakt", 1800)
-        if fnd:
-            out.append("\n## Fra fundamentet (fast rammeverk for analyse av shippingaksjer)")
-            out.append(fnd)
-        if nw:
-            out.append("\n## Nyheter siste 36 timer")
-            out += [f"- {t} ({s}): {(x or '').strip()[:240]}" for t, s, x in nw]
+            for title, body, _ in pat:
+                out.append(f"- {title}: {re.sub(r'\s+', ' ', body)[:500]}")
     return "\n".join(out)
 
 
 PROMPT = (
-    "Du er analytiker for en privat shippingterminal. Skriv en kort morgenrapport på norsk bokmål for en privatinvestor "
-    "som holder shippingaksjer på Oslo Børs i uker til måneder. Bruk BARE tallene og nyhetene i dataene under, og ikke finn på noe. "
-    "Gi ingen kjøps- eller salgsråd, ingen kursmål og ikke gjengi analytikeres anbefalinger. "
-    "Bruk disse overskriftene (markdown ##): «Kort fortalt» (tre punkter), «Tank», «Tørrbulk», «Container, bil og gass», "
-    "«Geopolitikk og trafikk», «Følg med på» (kommende rapporter og datapunkter). Har KI lest nye kvartalsrapporter, "
-    "nevn det viktigste fra dem (booking for neste kvartal og dødpunkt) under riktig segment. Bruk fundamentet som rammeverk for vurderingene. Bruk samfunnssituasjonen som bakgrunn under «Geopolitikk og trafikk». Bruk bookingtabellen til å si "
-    "kort hva bookingene betyr for inntjeningen dette kvartalet, og si at det er grove anslag. Bruk kunnskapsbanken bare som "
-    "bakgrunn for å forklare sammenhenger; dagens tall skal komme fra dataene. Maks 450 ord. "
-    "Oppgi tall med enhet og retning. Si det kort hvis data mangler for et område. Skriv enkelt og konkret. "
-    "VIKTIG om begreper: BWET og BDRY er kursen på fond som følger fraktfutures (i dollar per andel), ikke fraktrater. "
-    "Skriv «BWET-kursen» eller «tankfraktfondet BWET», aldri «BWET-rate». Merknader merket [egen beregning] er terminalens egne "
-    "utregninger, ikke offisielle tall. Står det at et tall er gammelt (eldre enn noen dager), si det.\n\nDATA:\n"
+    "Du er analytiker for en privat aksjeterminal. Skriv en kort morgenrapport på norsk bokmål for en privatinvestor "
+    "som eier aksjer på Oslo Børs og i utlandet og holder dem fra dager til måneder. Bruk BARE tallene og nyhetene i dataene under, "
+    "og ikke finn på noe. Gi ingen kjøps-, salgs- eller holdråd og ingen egne kursmål. Analytikernes kursmål kan nevnes som andres meninger. "
+    "Bruk disse overskriftene (markdown ##): «Kort fortalt» (tre punkter), «Markedet» (Oslo Børs, USA, renter, olje, gull og krone), "
+    "«Porteføljen din» (hva som har skjedd med aksjene han eier og hvorfor, største bevegelser, felles drivere og risiko; bruk andeler "
+    "i prosent, aldri kronebeløp), «Aksjene du følger» (kort, bare de som har noe nytt eller beveget seg mye), «Verden og makro» "
+    "(det viktigste fra verden og finans og samfunnssituasjonen, og hva det kan bety for aksjene hans), «Følg med på» (rapporter, "
+    "eks-utbytte, rentemøter og datapunkter de neste dagene). Mangler en gruppe (f.eks. ingen aksjer i porteføljen), skriv én kort "
+    "setning om det i stedet for avsnittet. Bruk kunnskapsbanken bare som bakgrunn for å forklare sammenhenger; dagens tall skal komme "
+    "fra dataene. Maks 500 ord. Oppgi tall med enhet og retning. Skriv enkelt og konkret. Står det at et tall er gammelt, si det.\n\nDATA:\n"
 )
 
 
 LOCAL_PROMPT = (
-    "Du er analytiker for en privat shippingterminal. Skriv en kort morgenrapport på norsk bokmål for en privatinvestor som holder "
-    "shippingaksjer på Oslo Børs i uker til måneder. VIKTIG: Tallene vises allerede i en egen tabell over teksten din. Skriv derfor "
-    "INGEN tall selv (ingen prosenter, priser, rater eller datoer). Beskriv retning og betydning med ord, for eksempel «steg kraftig», "
-    "«falt litt», «uendret», «høyere enn i fjor». Bruk bare det som står i dataene, og ikke finn på noe. Ingen kjøps- eller salgsråd. "
-    "Bruk overskriftene (markdown ##): «Kort fortalt» (tre punkter), «Tank», «Tørrbulk», «Container, bil og gass», "
-    "«Geopolitikk og trafikk», «Følg med på». Maks 300 ord.\n\nDATA:\n"
+    "Du er analytiker for en privat aksjeterminal. Skriv en kort morgenrapport på norsk bokmål for en privatinvestor. VIKTIG: Tallene "
+    "vises allerede i en egen tabell over teksten din. Skriv derfor INGEN tall selv (ingen prosenter, priser, kurser eller datoer). "
+    "Beskriv retning og betydning med ord, for eksempel «steg kraftig», «falt litt», «uendret». Bruk bare det som står i dataene, "
+    "og ikke finn på noe. Ingen kjøps- eller salgsråd. Bruk overskriftene (markdown ##): «Kort fortalt» (tre punkter), «Markedet», "
+    "«Porteføljen din», «Aksjene du følger», «Verden og makro», «Følg med på». Maks 300 ord.\n\nDATA:\n"
 )
 
-NUMBER_SECTIONS = ("Frakt", "Råvarer og valuta", "Bookinger og anslått inntjening")
+NUMBER_SECTIONS = ("Markedet", "Porteføljen din", "Aksjer du følger")
 
 
 def sections(snap: str, names: tuple[str, ...]) -> str:

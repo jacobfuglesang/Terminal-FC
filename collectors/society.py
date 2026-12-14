@@ -67,7 +67,7 @@ def material(conn) -> tuple[str, list[str]]:
     try:
         import brief
 
-        snap = brief.snapshot(conn)
+        snap = brief.snapshot(conn, private=False)  # samfunnsrapporten handler om verden, ikke porteføljen
         parts.append("### Markedsdata\n" + brief.sections(snap, ("Frakt", "Råvarer og valuta", "Trafikk i sundene")))
     except Exception as e:  # noqa: BLE001
         conn.rollback()
