@@ -55,4 +55,23 @@ MARKET = {
     "CHFNOK=X": ("CHF/NOK", "NOK"),
 }
 
+# Store selskaper fra ulike sektorer, til sammenligning i porteføljens stresstest (symbol: navn, sektor, valuta).
+# Holdes i takt med REFERENCE i web/lib/universe.ts.
+REFERENCE = {
+    "EQNR.OL": ("Equinor", "Energi", "NOK"),
+    "DNB.OL": ("DNB Bank", "Bank og finans", "NOK"),
+    "NHY.OL": ("Norsk Hydro", "Metaller", "NOK"),
+    "MOWI.OL": ("Mowi", "Sjømat", "NOK"),
+    "KOG.OL": ("Kongsberg Gruppen", "Forsvar og industri", "NOK"),
+    "TEL.OL": ("Telenor", "Telekom", "NOK"),
+    "ORK.OL": ("Orkla", "Forbruksvarer", "NOK"),
+    "YAR.OL": ("Yara", "Kjemikalier og gjødsel", "NOK"),
+    "AAPL": ("Apple", "Teknologi", "USD"),
+    "MSFT": ("Microsoft", "Teknologi", "USD"),
+    "NVDA": ("Nvidia", "Halvledere", "USD"),
+    "JPM": ("JPMorgan Chase", "Bank og finans", "USD"),
+    "NOVO-B.CO": ("Novo Nordisk", "Helse", "DKK"),
+    "ASML.AS": ("ASML", "Halvledere", "EUR"),
+}
+
 SYMBOLS = {c["symbol"]: c["name"] for c in COMPANIES}

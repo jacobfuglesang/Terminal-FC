@@ -91,3 +91,21 @@ export const FREIGHT_NAME: Record<string, { name: string; unit: string; source: 
   US_GASOLINE: { name: "USAs bensinlagre", unit: "millioner fat", source: "EIA" },
   US_DISTILLATE: { name: "USAs lagre av diesel og fyringsolje", unit: "millioner fat", source: "EIA" },
 };
+
+// Store selskaper fra ulike sektorer, til sammenligning i porteføljens stresstest. Holdes i takt med REFERENCE i collectors/universe.py.
+export const REFERENCE: { symbol: string; name: string; sector: string; currency: string }[] = [
+  { symbol: "EQNR.OL", name: "Equinor", sector: "Energi", currency: "NOK" },
+  { symbol: "DNB.OL", name: "DNB Bank", sector: "Bank og finans", currency: "NOK" },
+  { symbol: "NHY.OL", name: "Norsk Hydro", sector: "Metaller", currency: "NOK" },
+  { symbol: "MOWI.OL", name: "Mowi", sector: "Sjømat", currency: "NOK" },
+  { symbol: "KOG.OL", name: "Kongsberg Gruppen", sector: "Forsvar og industri", currency: "NOK" },
+  { symbol: "TEL.OL", name: "Telenor", sector: "Telekom", currency: "NOK" },
+  { symbol: "ORK.OL", name: "Orkla", sector: "Forbruksvarer", currency: "NOK" },
+  { symbol: "YAR.OL", name: "Yara", sector: "Kjemikalier og gjødsel", currency: "NOK" },
+  { symbol: "AAPL", name: "Apple", sector: "Teknologi", currency: "USD" },
+  { symbol: "MSFT", name: "Microsoft", sector: "Teknologi", currency: "USD" },
+  { symbol: "NVDA", name: "Nvidia", sector: "Halvledere", currency: "USD" },
+  { symbol: "JPM", name: "JPMorgan Chase", sector: "Bank og finans", currency: "USD" },
+  { symbol: "NOVO-B.CO", name: "Novo Nordisk", sector: "Helse", currency: "DKK" },
+  { symbol: "ASML.AS", name: "ASML", sector: "Halvledere", currency: "EUR" },
+];

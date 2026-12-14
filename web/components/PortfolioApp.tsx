@@ -1,25 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { FACTORS } from "@/lib/factors";
+import StockPicker, { type Pick } from "@/components/StockPicker";
+import { FACTORS, PRESETS } from "@/lib/factors";
 import { type FactorFit, type Series, type TradeIn, fitStock, positions, stressed } from "@/lib/pfmath";
 
 export { FACTORS };
 
-export type Co = { symbol: string; name: string; segment: string; id: string; currency?: string };
+export type Co = { symbol: string; name: string; segment: string; id: string; currency?: string; kind?: "mine" | "ref" | "ship" };
 export type Q = { price: number; change_pct: number | null };
 
 
-// Ferdige scenarier (prosent). Bare utgangspunkt: du kan justere alle tallene selv.
-const PRESETS: { name: string; shocks: Record<string, number> }[] = [
-  { name: "Hormuz stenges", shocks: { "BZ=F": 25, BWET: 40, "OSEBX.OL": -5, "NOK=X": 3 } },
-  { name: "Global resesjon", shocks: { "BZ=F": -25, BWET: -20, BDRY: -30, "OSEBX.OL": -15, "TIO=F": -20, "NOK=X": 8 } },
-  { name: "Tankrally", shocks: { BWET: 30 } },
-  { name: "Tørrbulkfall", shocks: { BDRY: -25, "TIO=F": -15 } },
-  { name: "Sterk krone", shocks: { "NOK=X": -8 } },
-  { name: "Børsfall", shocks: { "OSEBX.OL": -10 } },
-];
 
 const kr = (v: number, d = 0) => v.toLocaleString("nb-NO", { maximumFractionDigits: d, minimumFractionDigits: d });
 const pc = (v: number | null, d = 1) => (v === null || !Number.isFinite(v) ? "–" : `${v > 0 ? "+" : ""}${(v * 100).toLocaleString("nb-NO", { maximumFractionDigits: d, minimumFractionDigits: d })} %`);
@@ -31,12 +24,21 @@ function daysSince(day: string | null) {
   return Math.max(0, Math.round((Date.now() - new Date(`${day}T12:00:00Z`).getTime()) / 864e5));
 }
 
-export default function PortfolioApp({ initial, quotes, series, companies, fx = {} }: {
-  initial: TradeIn[]; quotes: Record<string, Q>; series: Record<string, Series>; companies: Co[]; fx?: Record<string, number>;
+const VALID = /^[A-Z0-9][A-Z0-9.\-^=]{0,19}$/;
+const SUFFIX: [string, string][] = [[".OL", "NOK"], [".ST", "SEK"], [".CO", "DKK"], [".HE", "EUR"], [".L", "GBp"], [".DE", "EUR"], [".PA", "EUR"], [".AS", "EUR"], [".SW", "CHF"], [".TO", "CAD"]];
+const guessCur = (s: string) => SUFFIX.find(([suf]) => s.toUpperCase().endsWith(suf))?.[1] ?? "USD";
+const round2 = (v: number) => String(Math.round(v * 100) / 100);
+
+export default function PortfolioApp({ initial, quotes, series, companies, fx = {}, shipping = true }: {
+  initial: TradeIn[]; quotes: Record<string, Q>; series: Record<string, Series>; companies: Co[]; fx?: Record<string, number>; shipping?: boolean;
 }) {
+  const router = useRouter();
+  const factors = FACTORS.filter((f) => f.group === "marked" || shipping);
+  const presets = PRESETS.filter((p) => p.group === "marked" || shipping);
+  const [pick, setPick] = useState<Pick | null>(null);
   const [trades, setTrades] = useState<TradeIn[]>(initial);
   const [err, setErr] = useState("");
-  const [form, setForm] = useState({ day: new Date().toISOString().slice(0, 10), symbol: companies[0]?.symbol ?? "", side: "kjøp", qty: "", price: "", fee: "0", note: "" });
+  const [form, setForm] = useState({ day: new Date().toISOString().slice(0, 10), symbol: "", side: "kjøp", qty: "", price: "", fee: "0", note: "" });
   const [del, setDel] = useState<number | null>(null);
   const [sel, setSel] = useState<string[]>(["OSEBX.OL", "^GSPC", "BZ=F", "NOK=X"]);
   const [shock, setShock] = useState<Record<string, number>>({ BWET: 0, BDRY: 0, "BZ=F": 0, "NOK=X": 0, "OSEBX.OL": -10, "^GSPC": 0, "^TNX": 0, "TIO=F": 0, "TTF=F": 0 });
@@ -75,7 +77,7 @@ export default function PortfolioApp({ initial, quotes, series, companies, fx = 
     d.setUTCMonth(d.getUTCMonth() - (win === "6m" ? 6 : win === "1y" ? 12 : 24));
     return d.toISOString().slice(0, 10);
   }, [win]);
-  const chosen = FACTORS.filter((f) => sel.includes(f.sym) && series[f.sym]);
+  const chosen = factors.filter((f) => sel.includes(f.sym) && series[f.sym]);
   const fits = useMemo(() => {
     const out: Record<string, FactorFit> = {};
     for (const c of companies) {
@@ -95,13 +97,15 @@ export default function PortfolioApp({ initial, quotes, series, companies, fx = 
   async function addTrade(e: React.FormEvent) {
     e.preventDefault();
     setErr("");
+    if (!pick || !VALID.test(form.symbol)) return setErr("Velg en aksje i søkefeltet først");
     const r = await fetch("/api/portfolio", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...form, qty: Number(form.qty.replace(",", ".")), price: Number(form.price.replace(",", ".")), fee: Number(form.fee.replace(",", ".") || 0) }) });
+      body: JSON.stringify({ ...form, name: pick.name, qty: Number(form.qty.replace(",", ".")), price: Number(form.price.replace(",", ".")), fee: Number(form.fee.replace(",", ".") || 0) }) });
     const d = await r.json().catch(() => ({}));
     if (r.status === 401) return void (window.location.href = "/login?neste=/portefolje");
     if (!r.ok) return setErr(d.error || "Kunne ikke lagre handelen");
     setTrades((t) => [...t, d as TradeIn]);
     setForm((f) => ({ ...f, qty: "", price: "", note: "" }));
+    router.refresh(); // nye aksjer kommer inn i watchlisten og får navn, kurs og KI-side
   }
 
   async function removeTrade(id: number) {
@@ -111,8 +115,8 @@ export default function PortfolioApp({ initial, quotes, series, companies, fx = 
   }
 
   function preset(p: (typeof PRESETS)[number]) {
-    setSel(FACTORS.filter((f) => f.sym in p.shocks).map((f) => f.sym));
-    setShock(Object.fromEntries(FACTORS.map((f) => [f.sym, p.shocks[f.sym] ?? 0])));
+    setSel(factors.filter((f) => f.sym in p.shocks).map((f) => f.sym));
+    setShock(Object.fromEntries(factors.map((f) => [f.sym, p.shocks[f.sym] ?? 0])));
   }
 
   const kpi = (l: string, v: string, c?: string) => (
@@ -185,10 +189,10 @@ export default function PortfolioApp({ initial, quotes, series, companies, fx = 
         <div className="ph"><h2 id="h-stress">Stresstest</h2><span className="src">Velg faktorer og hvor mye de beveger seg. Anslagene bygger på historiske sammenhenger.</span></div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
           <span className="src" style={{ alignSelf: "center" }}>Scenarier:</span>
-          {PRESETS.map((p) => <button key={p.name} type="button" className="chip" onClick={() => preset(p)}>{p.name}</button>)}
+          {presets.map((p) => <button key={p.name} type="button" className="chip" onClick={() => preset(p)}>{p.name}</button>)}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 10, marginBottom: 10 }}>
-          {FACTORS.map((f) => {
+          {factors.map((f) => {
             const on = sel.includes(f.sym);
             return (
               <div key={f.sym} style={{ border: "1px solid var(--line2)", borderRadius: 8, padding: 10, opacity: on ? 1 : 0.6 }}>
@@ -233,7 +237,7 @@ export default function PortfolioApp({ initial, quotes, series, companies, fx = 
               <table className="tbl">
                 <thead>
                   <tr>
-                    <th>Selskap</th>
+                    <th>Aksje</th>
                     {chosen.map((f) => <th key={f.sym} title={`Beta mot ${f.label}`}>β {f.short}</th>)}
                     <th title="Hvor mye av kursbevegelsene faktorene forklarer historisk">Forklart</th>
                     <th>Anslag</th>
@@ -241,19 +245,26 @@ export default function PortfolioApp({ initial, quotes, series, companies, fx = 
                   </tr>
                 </thead>
                 <tbody>
-                  {companies.map((c) => {
-                    const fit = fits[c.symbol];
-                    const est = effect(c.symbol);
-                    const held = stressRows.find((r) => r.symbol === c.symbol);
-                    return (
-                      <tr key={c.symbol} style={held ? { background: "rgba(232,238,245,0.06)" } : undefined}>
-                        <td>{c.name}{held ? " ●" : ""}</td>
-                        {chosen.map((f, i) => <td key={f.sym} className="m">{fit ? fit.beta[i].toFixed(2).replace(".", ",") : "–"}</td>)}
-                        <td className="m" style={{ color: fit && fit.r2 < 0.15 ? "#F5C451" : undefined }}>{fit ? `${Math.round(fit.r2 * 100)} %` : "–"}</td>
-                        <td className="m" style={{ color: col(est) }}>{pc(est)}</td>
-                        <td className="m" style={{ color: col(held?.kr ?? null) }}>{held?.kr != null ? `${held.kr >= 0 ? "+" : ""}${kr(held.kr)} kr` : ""}</td>
-                      </tr>
-                    );
+                  {([["mine", "Dine aksjer"], ["ref", "Store selskaper fra ulike sektorer (til sammenligning)"], ["ship", "Rederier du har handlet"]] as const).map(([kind, title]) => {
+                    const list = companies.filter((c) => (c.kind ?? "mine") === kind);
+                    if (!list.length) return null;
+                    return [
+                      <tr key={`h-${kind}`}><td colSpan={chosen.length + 4} className="src" style={{ paddingTop: 14, color: "var(--text)", fontWeight: 600 }}>{title}</td></tr>,
+                      ...list.map((c) => {
+                        const fit = fits[c.symbol];
+                        const est = effect(c.symbol);
+                        const held = stressRows.find((r) => r.symbol === c.symbol);
+                        return (
+                          <tr key={c.symbol} style={held ? { background: "rgba(232,238,245,0.06)" } : undefined}>
+                            <td>{c.name}{held ? " ●" : ""}{kind === "ref" ? <span className="src"> · {c.segment}</span> : null}</td>
+                            {chosen.map((f, i) => <td key={f.sym} className="m">{fit ? fit.beta[i].toFixed(2).replace(".", ",") : "–"}</td>)}
+                            <td className="m" style={{ color: fit && fit.r2 < 0.15 ? "#F5C451" : undefined }}>{fit ? `${Math.round(fit.r2 * 100)} %` : "–"}</td>
+                            <td className="m" style={{ color: col(est) }}>{pc(est)}</td>
+                            <td className="m" style={{ color: col(held?.kr ?? null) }}>{held?.kr != null ? `${held.kr >= 0 ? "+" : ""}${kr(held.kr)} kr` : ""}</td>
+                          </tr>
+                        );
+                      }),
+                    ];
                   })}
                 </tbody>
               </table>
@@ -272,17 +283,21 @@ export default function PortfolioApp({ initial, quotes, series, companies, fx = 
         <div className="ph"><h2 id="h-trade">Registrer handel</h2><span className="src">Kurs og kurtasje i aksjens valuta. Verdiene regnes om til kroner med dagens valutakurs. Snittkostmetoden brukes.</span></div>
         <form onSubmit={addTrade} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
           <label className="src" style={{ display: "grid", gap: 4 }}>Dato<input type="date" value={form.day} onChange={(e) => setForm({ ...form, day: e.target.value })} style={input} required /></label>
-          <label className="src" style={{ display: "grid", gap: 4 }}>Aksje
-            <select value={form.symbol} onChange={(e) => setForm({ ...form, symbol: e.target.value, price: quotes[e.target.value]?.price ? String(quotes[e.target.value].price) : form.price })} style={input}>
-              {companies.map((c) => <option key={c.symbol} value={c.symbol}>{c.name}</option>)}
-            </select>
-          </label>
+          <div className="src" style={{ display: "grid", gap: 4, flex: "1 1 260px" }}>
+            <label htmlFor="trade-stock">Aksje (søk blant alle aksjer)</label>
+            <StockPicker id="trade-stock" value={pick} known={companies.map((c) => ({ symbol: c.symbol, name: c.name, currency: c.currency }))}
+              onPick={(p) => {
+                const cur = companies.find((c) => c.symbol === p.symbol)?.currency ?? p.currency ?? guessCur(p.symbol);
+                setPick({ ...p, currency: cur });
+                setForm({ ...form, symbol: p.symbol, price: quotes[p.symbol]?.price ? round2(quotes[p.symbol].price) : form.price });
+              }} />
+          </div>
           <label className="src" style={{ display: "grid", gap: 4 }}>Type
             <select value={form.side} onChange={(e) => setForm({ ...form, side: e.target.value })} style={input}><option value="kjøp">Kjøp</option><option value="salg">Salg</option></select>
           </label>
           <label className="src" style={{ display: "grid", gap: 4 }}>Antall<input inputMode="decimal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} style={{ ...input, width: 100 }} required /></label>
-          <label className="src" style={{ display: "grid", gap: 4 }}>Kurs ({companies.find((c) => c.symbol === form.symbol)?.currency?.replace("GBp", "pence") ?? "kr"})
-            <input inputMode="decimal" value={form.price} placeholder={quotes[form.symbol]?.price ? String(quotes[form.symbol].price) : ""} onChange={(e) => setForm({ ...form, price: e.target.value })} style={{ ...input, width: 110 }} required />
+          <label className="src" style={{ display: "grid", gap: 4 }}>Kurs ({(pick?.currency ?? "NOK").replace("GBp", "pence")})
+            <input inputMode="decimal" value={form.price} placeholder={quotes[form.symbol]?.price ? round2(quotes[form.symbol].price) : ""} onChange={(e) => setForm({ ...form, price: e.target.value })} style={{ ...input, width: 110 }} required />
           </label>
           <label className="src" style={{ display: "grid", gap: 4 }}>Kurtasje<input inputMode="decimal" value={form.fee} onChange={(e) => setForm({ ...form, fee: e.target.value })} style={{ ...input, width: 90 }} /></label>
           <label className="src" style={{ display: "grid", gap: 4, flex: "1 1 180px" }}>Notat (valgfritt)<input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} style={input} maxLength={500} /></label>

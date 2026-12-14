@@ -18,8 +18,6 @@ export async function POST(req: Request) {
   const symbol = String(b.symbol ?? "").toUpperCase();
   if (!VALID_SYMBOL.test(symbol)) return bad("Ukjent aksje");
   const fq = await fdb();
-  const known = COMPANIES.some((c) => c.symbol === symbol) || ((await fq`SELECT 1 FROM followed WHERE symbol = ${symbol}`) as unknown[]).length > 0;
-  if (!known) return bad("Legg aksjen i watchlisten først");
   const side = b.side === "salg" ? "salg" : b.side === "kjøp" ? "kjøp" : null;
   if (!side) return bad("Velg kjøp eller salg");
   const qty = Number(b.qty), price = Number(b.price), fee = Number(b.fee ?? 0);
@@ -34,7 +32,8 @@ export async function POST(req: Request) {
   if (side === "kjøp") {
     // Aksjer du eier følges alltid, så de får KI-side og kalender
     const co = COMPANIES.find((c) => c.symbol === symbol);
-    await fq`INSERT INTO followed (symbol, name, currency) VALUES (${symbol}, ${co?.name ?? symbol}, ${guessCurrency(symbol)}) ON CONFLICT (symbol) DO NOTHING`;
+    const nm = co?.name ?? (typeof b.name === "string" && b.name.trim() ? b.name.trim().slice(0, 120) : symbol);
+    await fq`INSERT INTO followed (symbol, name, currency) VALUES (${symbol}, ${nm}, ${guessCurrency(symbol)}) ON CONFLICT (symbol) DO NOTHING`;
   }
   const rows = await q`INSERT INTO pf_trades (day, symbol, side, qty, price, fee, note) VALUES (${day}, ${symbol}, ${side}, ${qty}, ${price}, ${fee}, ${note})
     RETURNING id, day::text AS day, symbol, side, qty, price, fee, note`;

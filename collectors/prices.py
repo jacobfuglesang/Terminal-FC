@@ -8,10 +8,10 @@ import pandas as pd
 import yfinance as yf
 
 import follow
-from universe import COMPANIES, MARKET
+from universe import COMPANIES, MARKET, REFERENCE
 
-SYMBOLS = {**{c["symbol"]: c["name"] for c in COMPANIES}, **{k: v[0] for k, v in MARKET.items()}}
-CURRENCY = {**{c["symbol"]: "NOK" for c in COMPANIES}, **{k: v[1] for k, v in MARKET.items()}}
+SYMBOLS = {**{c["symbol"]: c["name"] for c in COMPANIES}, **{k: v[0] for k, v in MARKET.items()}, **{k: v[0] for k, v in REFERENCE.items()}}
+CURRENCY = {**{c["symbol"]: "NOK" for c in COMPANIES}, **{k: v[1] for k, v in MARKET.items()}, **{k: v[2] for k, v in REFERENCE.items()}}
 INTRADAY = [c["symbol"] for c in COMPANIES] + ["BWET", "BDRY", "BZ=F", "NOK=X"]
 
 
@@ -79,9 +79,10 @@ def run(conn, backfill: bool = False) -> int:
         syms.setdefault(f["symbol"], f["name"])
         cur_of.setdefault(f["symbol"], f["currency"] or follow.guess_currency(f["symbol"]))
     with conn.cursor() as cur:
-        cur.execute("SELECT DISTINCT symbol FROM price_daily WHERE symbol = ANY(%s)", ([f["symbol"] for f in fol],))
+        want = list(dict.fromkeys([f["symbol"] for f in fol] + list(REFERENCE)))
+        cur.execute("SELECT symbol FROM price_daily WHERE symbol = ANY(%s) GROUP BY symbol HAVING count(*) > 30", (want,))
         have = {r[0] for r in cur.fetchall()}
-    new = [f["symbol"] for f in fol if f["symbol"] not in have]
+    new = [s_ for s_ in want if s_ not in have]
     df = fetch("2y" if backfill else "5d", list(syms))
     if new and not backfill:
         try:
