@@ -244,7 +244,7 @@ export default function NotesApp({ initial }: { initial: { folders: Folder[]; no
     {saveState === "utlogget" && (
       <div role="alert" style={{ ...banner, borderColor: "#F5C451" }}>
         Du er logget ut. Det du skrev er tatt vare på i denne nettleseren og lagres automatisk når du logger inn igjen.{" "}
-        <a href="/login?neste=/notater" style={{ color: "#FF8A5B" }}>Logg inn igjen</a>
+        <a href="/login?neste=/notater" style={{ color: "#F5A524" }}>Logg inn igjen</a>
       </div>
     )}
     {restored > 0 && (
@@ -315,7 +315,7 @@ export default function NotesApp({ initial }: { initial: { folders: Folder[]; no
         {typeof view === "number" && renaming === null && (
           <div style={{ display: "flex", gap: 10, marginBottom: 8 }}>
             <button type="button" className="src" style={{ background: "none", border: 0, padding: 0, color: "var(--muted)" }} onClick={() => setRenaming(folderName ?? "")}>Gi nytt navn</button>
-            <button type="button" className="src" style={{ background: "none", border: 0, padding: 0, color: "#FF6B6B" }} onClick={() => void deleteFolder()}>Slett mappe</button>
+            <button type="button" className="src" style={{ background: "none", border: 0, padding: 0, color: "#E5484D" }} onClick={() => void deleteFolder()}>Slett mappe</button>
           </div>
         )}
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søk i notater" aria-label="Søk i notater" style={{ ...input, width: "100%", boxSizing: "border-box", marginBottom: 8 }} />
@@ -362,7 +362,7 @@ export default function NotesApp({ initial }: { initial: { folders: Folder[]; no
               {confirmDel ? (
                 <span style={{ display: "flex", gap: 8 }}>
                   <button type="button" className="btn" onClick={() => setConfirmDel(false)}>Avbryt</button>
-                  <button type="button" className="btn" style={{ borderColor: "#FF6B6B", color: "#FF6B6B" }} onClick={() => void removeNote()}>Slett for godt</button>
+                  <button type="button" className="btn" style={{ borderColor: "#E5484D", color: "#E5484D" }} onClick={() => void removeNote()}>Slett for godt</button>
                 </span>
               ) : (
                 <button type="button" className="btn" onClick={() => setConfirmDel(true)}>Slett notat</button>
@@ -370,7 +370,7 @@ export default function NotesApp({ initial }: { initial: { folders: Folder[]; no
             </div>
           </>
         )}
-        {err && <p className="note" style={{ color: "#FF6B6B" }}>{err}</p>}
+        {err && <p className="note" style={{ color: "#E5484D" }}>{err}</p>}
       </section>
     </div>
     </>

@@ -9,7 +9,7 @@ function inline(text: string, key: string) {
     const k = `${key}-${i}`;
     if (p.startsWith("**") && p.endsWith("**")) return <strong key={k}>{p.slice(2, -2)}</strong>;
     const m = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(p);
-    if (m) return <a key={k} href={m[2]} target="_blank" rel="noreferrer" style={{ color: "#FF8A5B" }}>{m[1]}</a>;
+    if (m) return <a key={k} href={m[2]} target="_blank" rel="noreferrer" style={{ color: "#F5A524" }}>{m[1]}</a>;
     return <span key={k}>{p}</span>;
   });
 }
@@ -60,7 +60,7 @@ export default function Fundament() {
       </section>
       {secs.map((s) => (
         <section key={s.id} id={s.id} className="panel" aria-labelledby={`h-${s.id}`}>
-          <div className="ph"><h2 id={`h-${s.id}`}>{s.title}</h2><a href="#h-fund" className="src" style={{ color: "#FF8A5B" }}>Til toppen</a></div>
+          <div className="ph"><h2 id={`h-${s.id}`}>{s.title}</h2><a href="#h-fund" className="src" style={{ color: "#F5A524" }}>Til toppen</a></div>
           <Body text={s.text} id={s.id} />
         </section>
       ))}

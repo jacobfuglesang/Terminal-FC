@@ -28,7 +28,7 @@ const PRESETS: { name: string; shocks: Record<string, number> }[] = [
 
 const kr = (v: number, d = 0) => v.toLocaleString("nb-NO", { maximumFractionDigits: d, minimumFractionDigits: d });
 const pc = (v: number | null, d = 1) => (v === null || !Number.isFinite(v) ? "–" : `${v > 0 ? "+" : ""}${(v * 100).toLocaleString("nb-NO", { maximumFractionDigits: d, minimumFractionDigits: d })} %`);
-const col = (v: number | null) => (v === null ? undefined : v > 0 ? "#3DDC97" : v < 0 ? "#FF6B6B" : undefined);
+const col = (v: number | null) => (v === null ? undefined : v > 0 ? "#3DDC97" : v < 0 ? "#E5484D" : undefined);
 const input = { background: "var(--inset)", color: "var(--text)", border: "1px solid var(--line)", borderRadius: 6, padding: "7px 10px" } as const;
 
 function daysSince(day: string | null) {
@@ -168,7 +168,7 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
               {Object.entries(bySeg).sort((a, b) => b[1] - a[1]).map(([seg, v]) => (
                 <div key={seg} style={{ marginBottom: 6 }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}><span>{seg}</span><span className="m">{kr((v / total) * 100, 1)} %</span></div>
-                  <div style={{ height: 6, background: "var(--inset)", borderRadius: 3 }}><div style={{ width: `${(v / total) * 100}%`, height: 6, background: "#FF8A5B", borderRadius: 3 }} /></div>
+                  <div style={{ height: 6, background: "var(--inset)", borderRadius: 3 }}><div style={{ width: `${(v / total) * 100}%`, height: 6, background: "#F5A524", borderRadius: 3 }} /></div>
                 </div>
               ))}
             </div>
@@ -249,7 +249,7 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
                     const est = effect(c.symbol);
                     const held = stressRows.find((r) => r.symbol === c.symbol);
                     return (
-                      <tr key={c.symbol} style={held ? { background: "rgba(255,138,91,0.07)" } : undefined}>
+                      <tr key={c.symbol} style={held ? { background: "rgba(245,165,36,0.07)" } : undefined}>
                         <td>{c.name}{held ? " ●" : ""}</td>
                         {chosen.map((f, i) => <td key={f.sym} className="m">{fit ? fit.beta[i].toFixed(2).replace(".", ",") : "–"}</td>)}
                         <td className="m" style={{ color: fit && fit.r2 < 0.15 ? "#F5C451" : undefined }}>{fit ? `${Math.round(fit.r2 * 100)} %` : "–"}</td>
@@ -291,7 +291,7 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
           <label className="src" style={{ display: "grid", gap: 4, flex: "1 1 180px" }}>Notat (valgfritt)<input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} style={input} maxLength={500} /></label>
           <button type="submit" className="btn">Lagre</button>
         </form>
-        {err && <p className="note" style={{ color: "#FF6B6B" }}>{err}</p>}
+        {err && <p className="note" style={{ color: "#E5484D" }}>{err}</p>}
       </section>
 
       <section className="panel" aria-labelledby="h-handler">
@@ -309,7 +309,7 @@ export default function PortfolioApp({ initial, quotes, series, companies }: {
                       {del === t.id ? (
                         <span style={{ display: "flex", gap: 6 }}>
                           <button type="button" className="btn" onClick={() => setDel(null)}>Avbryt</button>
-                          <button type="button" className="btn" style={{ color: "#FF6B6B", borderColor: "#FF6B6B" }} onClick={() => void removeTrade(t.id)}>Slett</button>
+                          <button type="button" className="btn" style={{ color: "#E5484D", borderColor: "#E5484D" }} onClick={() => void removeTrade(t.id)}>Slett</button>
                         </span>
                       ) : <button type="button" className="btn" onClick={() => setDel(t.id)}>Slett</button>}
                     </td>

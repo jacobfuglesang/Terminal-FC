@@ -46,7 +46,7 @@ export default function AskBox() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
         {EXAMPLES.map((e) => <button key={e} type="button" className="btn" style={{ fontSize: 12 }} onClick={() => { setQ(e); void ask(e); }} disabled={busy}>{e}</button>)}
       </div>
-      {err && <p className="note" style={{ color: "#FF6B6B" }}>{err}</p>}
+      {err && <p className="note" style={{ color: "#E5484D" }}>{err}</p>}
       <div aria-live="polite">
         {log.map((x, i) => (
           <div key={i} style={{ borderTop: "1px solid var(--line2)", marginTop: 12, paddingTop: 12 }}>

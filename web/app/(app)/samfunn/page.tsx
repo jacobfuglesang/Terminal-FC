@@ -26,8 +26,8 @@ export default async function Samfunn({ searchParams }: { searchParams: Promise<
         <div className="ph" style={{ flexWrap: "wrap", gap: 8 }}>
           <h2 id="h-sr">{r ? `Samfunnssituasjonen ${weekLabel(r.week)}` : "Samfunnssituasjonen"}</h2>
           <span className="src">
-            {reports[idx + 1] && <Link href={`/samfunn?uke=${reports[idx + 1].week}`} style={{ color: "#FF8A5B", marginRight: 12 }}>← Forrige uke</Link>}
-            {idx > 0 && <Link href={idx === 1 ? "/samfunn" : `/samfunn?uke=${reports[idx - 1].week}`} style={{ color: "#FF8A5B" }}>Neste uke →</Link>}
+            {reports[idx + 1] && <Link href={`/samfunn?uke=${reports[idx + 1].week}`} style={{ color: "#F5A524", marginRight: 12 }}>← Forrige uke</Link>}
+            {idx > 0 && <Link href={idx === 1 ? "/samfunn" : `/samfunn?uke=${reports[idx - 1].week}`} style={{ color: "#F5A524" }}>Neste uke →</Link>}
           </span>
         </div>
         {r ? (
@@ -85,7 +85,7 @@ export default async function Samfunn({ searchParams }: { searchParams: Promise<
       </section>
 
       <section className="panel" aria-labelledby="h-new">
-        <div className="ph"><h2 id="h-new">Nytt fra lesejobben</h2><Link href="/kunnskap" className="src" style={{ color: "#FF8A5B" }}>Hele kunnskapsbanken →</Link></div>
+        <div className="ph"><h2 id="h-new">Nytt fra lesejobben</h2><Link href="/kunnskap" className="src" style={{ color: "#F5A524" }}>Hele kunnskapsbanken →</Link></div>
         <NoteList notes={fresh} empty="Ingen notater ennå. Lesejobben går hver lørdag." />
       </section>
     </>

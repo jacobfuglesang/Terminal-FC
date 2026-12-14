@@ -7,7 +7,7 @@ import { MARKET_NAME } from "@/lib/universe";
 export const dynamic = "force-dynamic";
 
 const ITEMS: { sym: string; unit: string; why: string; color: string; dec: number }[] = [
-  { sym: "BZ=F", unit: "USD per fat", why: "Høy oljepris og bratt kurve gir mer handel og lagring på sjøen. Påvirker også bunkerskostnaden.", color: "#FF8A5B", dec: 2 },
+  { sym: "BZ=F", unit: "USD per fat", why: "Høy oljepris og bratt kurve gir mer handel og lagring på sjøen. Påvirker også bunkerskostnaden.", color: "#F5A524", dec: 2 },
   { sym: "TIO=F", unit: "USD per tonn", why: "Jernmalm er den største lasten for Capesize-skipene (Brasil og Australia til Kina).", color: "#5BA8FF", dec: 2 },
   { sym: "TTF=F", unit: "EUR per MWh", why: "Europeisk gasspris. Påvirker LNG-handelen og etterspørselen etter LNG- og LPG-skip.", color: "#4FD1C5", dec: 2 },
   { sym: "NG=F", unit: "USD per MMBtu", why: "Amerikansk gasspris. Billig gass gir mye eksport av LPG og LNG fra USA.", color: "#B98CFF", dec: 3 },

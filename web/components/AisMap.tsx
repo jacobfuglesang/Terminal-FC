@@ -15,7 +15,7 @@ const ZONES: Record<string, [number, number, number]> = {
   Panama: [9.15, -79.8, 9],
   "Kapp det gode håp": [-34.6, 18.7, 7],
 };
-const COLOR: Record<string, string> = { tank: "#FF8A5B", last: "#5BA8FF", annet: "#6E7581", ukjent: "#6E7581" };
+const COLOR: Record<string, string> = { tank: "#F5A524", last: "#5BA8FF", annet: "#6E7581", ukjent: "#6E7581" };
 
 export default function AisMap({ ships }: { ships: AisPos[] }) {
   const el = useRef<HTMLDivElement>(null);

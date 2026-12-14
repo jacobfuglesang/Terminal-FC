@@ -18,7 +18,7 @@ export default async function Analytiker() {
       <section className="panel" aria-labelledby="h-kort">
         <div className="ph">
           <h2 id="h-kort">Dagens morgenrapport, kort</h2>
-          <Link href="/morgenrapport" className="src" style={{ color: "#FF8A5B" }}>Hele rapporten, opplesning og arkiv →</Link>
+          <Link href="/morgenrapport" className="src" style={{ color: "#F5A524" }}>Hele rapporten, opplesning og arkiv →</Link>
         </div>
         {today ? <Markdown text={today.text} limitSections={1} /> : <div className="empty">Første rapport skrives ved neste morgenkjøring.</div>}
       </section>

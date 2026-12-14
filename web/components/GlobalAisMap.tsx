@@ -11,7 +11,7 @@ const VIEWS: Record<string, [number, number, number]> = {
   "Kina øst": [31, 122, 6], "Nord-Europa": [52.5, 3.5, 6], "US Gulf": [28.5, -93, 6], Panama: [9.15, -79.7, 8], Brasil: [-21, -40.5, 6],
   "Australia vest": [-20, 117.5, 6], "Kapp det gode håp": [-34.6, 18.7, 6],
 };
-const COLOR: Record<string, string> = { tank: "#FF8A5B", last: "#5BA8FF", ukjent: "#7A818C" };
+const COLOR: Record<string, string> = { tank: "#F5A524", last: "#5BA8FF", ukjent: "#7A818C" };
 const TYPE: Record<string, string> = { tank: "Tankskip", last: "Lasteskip", ukjent: "Ukjent type" };
 const SIZES = ["VLCC", "Suezmax", "Aframax/LR2", "MR/LR1", "Liten tanker", "Capesize/ULCV", "Panamax/Kamsarmax", "Supramax/Ultramax", "Handysize", "Lite lasteskip"];
 
@@ -143,7 +143,7 @@ export default function GlobalAisMap() {
       <style>{`.osm-dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}`}</style>
       <div ref={el} style={{ height: 560, borderRadius: 8, background: "#0F1114" }} role="img" aria-label="Kart over tank- og lasteskip" />
       <div className="src" style={{ display: "flex", gap: 14, marginTop: 8, flexWrap: "wrap" }}>
-        {err ? <span style={{ color: "#FF6B6B" }}>{err}</span> : ships === null ? <span>Henter skip …</span> : (
+        {err ? <span style={{ color: "#E5484D" }}>{err}</span> : ships === null ? <span>Henter skip …</span> : (
           <>
             <span>{shown.length.toLocaleString("nb-NO")} skip vist</span>
             <span><span style={{ color: COLOR.tank }}>●</span> {count("tank")} tank</span>

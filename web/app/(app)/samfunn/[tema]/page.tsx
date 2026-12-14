@@ -24,7 +24,7 @@ export default async function Tema({ params }: { params: Promise<{ tema: string 
       <section className="panel" aria-labelledby="h-t">
         <div className="ph" style={{ flexWrap: "wrap", gap: 8 }}>
           <h2 id="h-t">{t.label}</h2>
-          <Link href="/samfunn" className="src" style={{ color: "#FF8A5B" }}>← Samfunnssituasjon</Link>
+          <Link href="/samfunn" className="src" style={{ color: "#F5A524" }}>← Samfunnssituasjon</Link>
         </div>
         <p className="note" style={{ marginTop: 0 }}>{t.sub}. Notatene er skrevet av KI ut fra kildene (IMF, IEA, WTO, Verdensbanken, UNCTAD, SEC, forskning og Wikipedia) og sjekket mot dem. Ikke investeringsråd.</p>
       </section>

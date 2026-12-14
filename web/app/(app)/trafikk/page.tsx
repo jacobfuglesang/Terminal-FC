@@ -170,7 +170,7 @@ export default async function Trafikk() {
           <>
             <div className="ph" style={{ marginTop: 14 }}>
               <h2>Panamakanalen</h2>
-              <Link href="/vaer" className="src" style={{ color: "#FF8A5B" }}>Mer om vær og vannstand →</Link>
+              <Link href="/vaer" className="src" style={{ color: "#F5A524" }}>Mer om vær og vannstand →</Link>
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <div className="kpi"><div className="l">Vannstand Gatun-sjøen</div><div className="v m">{fmt(pan.gatun, 1)} fot</div>

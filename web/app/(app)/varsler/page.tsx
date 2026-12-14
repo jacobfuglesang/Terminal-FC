@@ -15,7 +15,7 @@ export default async function Varsler() {
           <span className="m src" style={{ minWidth: 110 }}>{new Date(a.created).toLocaleString("nb-NO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Oslo" })}</span>
           <span className="chip">{a.kind}</span>
           <span style={{ flex: "1 1 320px" }}>
-            {a.url ? <Link href={a.url} style={{ color: a.level >= 2 ? "#FFB08F" : "var(--text)" }}>{a.title}</Link> : <span style={{ color: a.level >= 2 ? "#FFB08F" : undefined }}>{a.title}</span>}
+            {a.url ? <Link href={a.url} style={{ color: a.level >= 2 ? "#FFC75A" : "var(--text)" }}>{a.title}</Link> : <span style={{ color: a.level >= 2 ? "#FFC75A" : undefined }}>{a.title}</span>}
             {a.body && <div className="src">{a.body}</div>}
           </span>
           {a.symbol && name[a.symbol] && <Link href={`/selskap/${name[a.symbol].id}`} className="src">{name[a.symbol].name} →</Link>}

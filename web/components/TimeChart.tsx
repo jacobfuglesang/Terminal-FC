@@ -19,7 +19,7 @@ export default function TimeChart({
   intraday = [],
   periods = ["1D", "1U", "1M", "3M", "6M", "1Å"],
   initial = "6M",
-  color = "#FF8A5B",
+  color = "#F5A524",
   height = 220,
   decimals = 1,
 }: {
@@ -72,7 +72,7 @@ export default function TimeChart({
     const chg = (last / first - 1) * 100;
     body = (
       <>
-        <div className="m" style={{ fontSize: 12, marginBottom: 6, color: chg >= 0 ? "#3DD68C" : "#FF6B6B" }}>
+        <div className="m" style={{ fontSize: 12, marginBottom: 6, color: chg >= 0 ? "#1FB59B" : "#E5484D" }}>
           {chg >= 0 ? "▲" : "▼"} {Math.abs(chg).toFixed(2).replace(".", ",")} % i perioden
         </div>
         <div style={{ display: "flex", gap: 8 }}>

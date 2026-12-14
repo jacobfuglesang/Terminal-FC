@@ -56,7 +56,7 @@ export default async function Company({ params }: { params: Promise<{ id: string
   const trend0 = fund?.eps_trend?.["0y"];
 
   const series: Series[] = [
-    { id: co.symbol, name: co.name, color: "#FF8A5B", pts },
+    { id: co.symbol, name: co.name, color: "#F5A524", pts },
     ...(proxy ? [{ id: proxy.id, name: proxy.name, color: "#F4F5F7", dash: "6 4", pts: proxyPts }] : []),
     { id: "OSEBX.OL", name: "Oslo Børs", color: "#6E7581", dash: "1 3", pts: daily["OSEBX.OL"] ?? [] },
   ];
@@ -97,7 +97,7 @@ export default async function Company({ params }: { params: Promise<{ id: string
       <section className="panel" aria-labelledby="h-kvr">
         <div className="ph">
           <h2 id="h-kvr">Siste kvartalsrapport, lest av KI</h2>
-          {reps.length > 0 && <Link href={`/rapporter?selskap=${co.id}`} className="src" style={{ color: "#FF8A5B" }}>Alle {reps.length} perioder →</Link>}
+          {reps.length > 0 && <Link href={`/rapporter?selskap=${co.id}`} className="src" style={{ color: "#F5A524" }}>Alle {reps.length} perioder →</Link>}
         </div>
         {reps[0] ? (
           <>
@@ -187,7 +187,7 @@ export default async function Company({ params }: { params: Promise<{ id: string
       {sh.length > 1 && (
         <section className="panel" aria-labelledby="h-short">
           <div className="ph"><h2 id="h-short">Shortandel</h2><span className="src">Finanstilsynet · posisjoner over 0,5 % per aktør</span></div>
-          <TimeChart daily={sh.map((s) => ({ t: `${s.day}T12:00:00Z`, v: s.pct }))} periods={["3M", "6M", "1Å"]} initial="1Å" color="#FF6B6B" decimals={2} height={150} />
+          <TimeChart daily={sh.map((s) => ({ t: `${s.day}T12:00:00Z`, v: s.pct }))} periods={["3M", "6M", "1Å"]} initial="1Å" color="#E5484D" decimals={2} height={150} />
           <p className="note">Nå {fmt(shortNow?.pct, 2)} % fordelt på {shortNow?.holders ?? 0} aktører.</p>
         </section>
       )}

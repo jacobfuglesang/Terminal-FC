@@ -1,15 +1,17 @@
 import Link from "next/link";
+import Heatmap from "@/components/Heatmap";
 import Markdown from "@/components/Markdown";
 import NewsList from "@/components/NewsList";
+import QuoteTiles from "@/components/QuoteTiles";
 import ReadAloud from "@/components/ReadAloud";
 import ScreenerTable from "@/components/ScreenerTable";
 import TimeChart from "@/components/TimeChart";
 import { change } from "@/lib/calc";
 import { staleLabel } from "@/lib/dates";
-import { getAlerts, getBriefs, getChokepoints, getDaily, getFreight, getIntraday, getNews, getQuotes, getReports, getStatus } from "@/lib/db";
+import { getAlerts, getAllFundamentals, getBriefs, getChokepoints, getDaily, getFreight, getIntraday, getNews, getQuotes, getReports, getStatus } from "@/lib/db";
 import { fmt, osloTime, pct, up } from "@/lib/format";
 import { screenRows } from "@/lib/screen";
-import { COMPANIES } from "@/lib/universe";
+import { COMPANIES, MARKET_NAME } from "@/lib/universe";
 
 export const dynamic = "force-dynamic";
 
@@ -23,10 +25,19 @@ function Kpi({ label, value, sub, ch }: { label: string; value: string; sub: str
   );
 }
 
-export default async function Oversikt() {
-  const [quotes, rows, freight, chokes, bwet, bdry, bwetI, bdryI, alerts, briefs, news, status, reports] = await Promise.all([
+const PERIODS = { dag: { label: "I dag", scale: 3 }, uke: { label: "Uke", scale: 6 }, maned: { label: "Måned", scale: 12 } } as const;
+type Period = keyof typeof PERIODS;
+
+// Børsverdi i NOK, så selskaper notert i ulike valutaer kan sammenlignes i varmekartet
+const CUR_NOK = (cur: string | undefined, usd: number | null, eur: number | null) =>
+  !cur || cur === "NOK" ? 1 : cur === "USD" ? usd : cur === "EUR" ? eur : cur === "DKK" && eur ? eur / 7.46 : cur === "SEK" && eur ? eur / 11.2 : null;
+
+export default async function Oversikt({ searchParams }: { searchParams: Promise<{ kart?: string }> }) {
+  const valgt = (await searchParams).kart;
+  const kart: Period = valgt && valgt in PERIODS ? (valgt as Period) : "dag";
+  const [quotes, rows, freight, chokes, bwet, bdry, bwetI, bdryI, alerts, briefs, news, status, reports, funds] = await Promise.all([
     getQuotes(), screenRows(), getFreight(["BDI", "SCFI", "WCI"]), getChokepoints(60), getDaily("BWET", 400), getDaily("BDRY", 400),
-    getIntraday("BWET"), getIntraday("BDRY"), getAlerts(8), getBriefs(1), getNews(6), getStatus(), getReports({ limit: 5 }),
+    getIntraday("BWET"), getIntraday("BDRY"), getAlerts(8), getBriefs(1), getNews(6), getStatus(), getReports({ limit: 5 }), getAllFundamentals(),
   ]);
   const q = Object.fromEntries(quotes.map((x) => [x.symbol, x]));
   const pts = (d: { day: string; close: number }[]) => d.map((x) => ({ t: `${x.day}T16:00:00Z`, v: x.close }));
@@ -37,6 +48,25 @@ export default async function Oversikt() {
   const avg = (a: typeof hz) => (a.length ? a.reduce((s, x) => s + x.total, 0) / a.length : null);
   const hzA = avg(hz7), hzB = avg(hzPrev);
   const brief = briefs[0];
+
+  const tile = (sym: string, label?: string, decimals = 2, suffix = "") => ({ label: label ?? MARKET_NAME[sym] ?? sym, price: q[sym]?.price ?? null, change: q[sym]?.change_pct ?? null, decimals, suffix });
+  const tiles = [
+    tile("OSEBX.OL", "OSEBX", 0), tile("^GSPC", "S&P 500", 0), tile("BZ=F", "Brent", 2, " $"), tile("GC=F", "Gull", 0, " $"),
+    tile("EURNOK=X", "EUR/NOK", 3), tile("NOK=X", "USD/NOK", 3), tile("^TNX", "USA 10 år", 2, " %"), tile("TTF=F", "Gass TTF", 2, " €"),
+  ];
+
+  const usd = q["NOK=X"]?.price ?? null, eur = q["EURNOK=X"]?.price ?? null;
+  const heat = rows.map((r) => {
+    const c = COMPANIES.find((x) => x.id === r.id)!;
+    const info = funds[c.symbol]?.info;
+    const rate = CUR_NOK(info?.currency, usd, eur);
+    const cap = info?.marketCap && rate ? info.marketCap * rate : null;
+    return { id: r.id, ticker: r.ticker, name: r.name, size: cap ?? 0, change: kart === "dag" ? r.d1 : kart === "uke" ? r.w1 : r.m1 };
+  });
+  // Mangler børsverdi: gi feltet minste størrelse i stedet for å skjule selskapet
+  const caps = heat.map((h) => h.size).filter((v) => v > 0);
+  const minCap = caps.length ? Math.min(...caps) * 0.6 : 1;
+  for (const h of heat) if (!h.size) h.size = minCap;
 
   return (
     <>
@@ -50,10 +80,34 @@ export default async function Oversikt() {
       </div>
 
       <div className="row">
+        <section className="panel" style={{ flex: "1 1 420px" }} aria-labelledby="h-tiles">
+          <div className="ph"><h2 id="h-tiles">Kursfliser</h2><span className="src">Blå = opp i dag · rød = ned</span></div>
+          <QuoteTiles tiles={tiles} />
+        </section>
+        <section className="panel" style={{ flex: "1 1 420px" }} aria-labelledby="h-heat">
+          <div className="ph">
+            <h2 id="h-heat">Varmekart · rederiene</h2>
+            <nav className="pills" aria-label="Periode for varmekartet">
+              {(Object.keys(PERIODS) as Period[]).map((k) => (
+                <Link key={k} href={k === "dag" ? "/" : `/?kart=${k}`} className={k === kart ? "on" : ""} aria-current={k === kart ? "true" : undefined}>{PERIODS[k].label}</Link>
+              ))}
+            </nav>
+          </div>
+          <Heatmap items={heat} scale={PERIODS[kart].scale} height={260} label={`Varmekart over rederiene, endring ${PERIODS[kart].label.toLowerCase()}`} />
+          <div className="legend" aria-hidden="true">
+            <span>−{PERIODS[kart].scale} %</span>
+            {["#A3242A", "#7A2226", "#4A1F22", "#25282D", "#1A3F31", "#145C3E", "#0F7A4F"].map((c) => <i key={c} style={{ background: c }} />)}
+            <span>+{PERIODS[kart].scale} %</span>
+            <span style={{ marginLeft: "auto" }}>Størrelse = børsverdi · trykk for selskapsside</span>
+          </div>
+        </section>
+      </div>
+
+      <div className="row">
         <section className="panel" style={{ flex: "999 1 520px" }} aria-labelledby="h-brief">
           <div className="ph">
             <h2 id="h-brief">Morgenrapport</h2>
-            <Link href="/morgenrapport" className="src" style={{ color: "#FF8A5B" }}>Hele rapporten og arkiv →</Link>
+            <Link href="/morgenrapport" className="src" style={{ color: "#F5A524" }}>Hele rapporten og arkiv →</Link>
           </div>
           {brief ? (
             <>
@@ -68,12 +122,12 @@ export default async function Oversikt() {
         <section className="panel" style={{ flex: "1 1 320px" }} aria-labelledby="h-alerts">
           <div className="ph">
             <h2 id="h-alerts">Siste varsler</h2>
-            <Link href="/varsler" className="src" style={{ color: "#FF8A5B" }}>Alle →</Link>
+            <Link href="/varsler" className="src" style={{ color: "#F5A524" }}>Alle →</Link>
           </div>
           {alerts.length === 0 ? <div className="empty">Ingen varsler ennå.</div> : alerts.map((a) => (
             <div key={a.key} style={{ padding: "8px 0", borderTop: "1px solid var(--line2)" }}>
               <div className="src">{a.kind} · {osloTime(a.created)}</div>
-              {a.url ? <Link href={a.url} style={{ color: a.level >= 2 ? "#FFB08F" : "var(--text)" }}>{a.title}</Link> : <span style={{ color: a.level >= 2 ? "#FFB08F" : undefined }}>{a.title}</span>}
+              {a.url ? <Link href={a.url} style={{ color: a.level >= 2 ? "#FFC75A" : "var(--text)" }}>{a.title}</Link> : <span style={{ color: a.level >= 2 ? "#FFC75A" : undefined }}>{a.title}</span>}
             </div>
           ))}
         </section>
@@ -83,7 +137,7 @@ export default async function Oversikt() {
         <section className="panel" aria-labelledby="h-kvartal">
           <div className="ph">
             <h2 id="h-kvartal">Siste kvartalsrapporter, lest av KI</h2>
-            <Link href="/rapporter" className="src" style={{ color: "#FF8A5B" }}>Alle med booking, dagrater og dødpunkt →</Link>
+            <Link href="/rapporter" className="src" style={{ color: "#F5A524" }}>Alle med booking, dagrater og dødpunkt →</Link>
           </div>
           {reports.map((r) => {
             const c = COMPANIES.find((x) => x.symbol === r.symbol);
@@ -102,7 +156,7 @@ export default async function Oversikt() {
       <section className="panel" aria-labelledby="h-rederier">
         <div className="ph">
           <h2 id="h-rederier">Rederiene i dag</h2>
-          <Link href="/selskaper" className="src" style={{ color: "#FF8A5B" }}>Full tabell med utbytte, P/E og short →</Link>
+          <Link href="/selskaper" className="src" style={{ color: "#F5A524" }}>Full tabell med utbytte, P/E og short →</Link>
         </div>
         <ScreenerTable rows={rows} compact />
       </section>
@@ -122,14 +176,14 @@ export default async function Oversikt() {
         <section className="panel" style={{ flex: "999 1 520px" }} aria-labelledby="h-snews">
           <div className="ph">
             <h2 id="h-snews">Siste nyheter</h2>
-            <Link href="/nyheter" className="src" style={{ color: "#FF8A5B" }}>Alle nyheter →</Link>
+            <Link href="/nyheter" className="src" style={{ color: "#F5A524" }}>Alle nyheter →</Link>
           </div>
           <NewsList items={news} filters={false} />
         </section>
         <section className="panel" style={{ flex: "1 1 300px" }} aria-labelledby="h-kilder">
           <div className="ph">
             <h2 id="h-kilder">Datakilder</h2>
-            <Link href="/status" className="src" style={{ color: "#FF8A5B" }}>Systemstatus →</Link>
+            <Link href="/status" className="src" style={{ color: "#F5A524" }}>Systemstatus →</Link>
           </div>
           {status.length === 0 ? <div className="empty">Ingen hentinger registrert ennå.</div> : status.map((s) => (
             <div key={s.source} style={{ display: "flex", justifyContent: "space-between", gap: 8, padding: "7px 0", borderBottom: "1px solid #1C1F25", fontSize: 12 }}>

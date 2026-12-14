@@ -1,6 +1,6 @@
 // Enkle SVG-grafer uten eksterne biblioteker.
 
-export function LineChart({ values, labels, height = 220, color = "#FF8A5B" }: { values: number[]; labels: string[]; height?: number; color?: string }) {
+export function LineChart({ values, labels, height = 220, color = "#F5A524" }: { values: number[]; labels: string[]; height?: number; color?: string }) {
   if (values.length < 2) return <div className="empty">For lite data til graf ennå.</div>;
   const lo = Math.min(...values);
   const hi = Math.max(...values);
@@ -41,7 +41,7 @@ export function Bars({ items }: { items: { label: string; value: number; sub?: s
         {items.map((it) => (
           <div key={it.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", gap: 4, height: "100%" }}>
             <span className="m" style={{ fontSize: 10, color: "#A0A7B2" }}>{it.value.toFixed(1).replace(".", ",")}</span>
-            <div style={{ width: "100%", maxWidth: 52, height: `${Math.max(4, ((it.value - lo) / (hi - lo || 1)) * 100)}%`, background: it.highlight ? "#FF8A5B" : "#3A3F48", borderRadius: "3px 3px 0 0" }} />
+            <div style={{ width: "100%", maxWidth: 52, height: `${Math.max(4, ((it.value - lo) / (hi - lo || 1)) * 100)}%`, background: it.highlight ? "#F5A524" : "#3A3F48", borderRadius: "3px 3px 0 0" }} />
           </div>
         ))}
       </div>

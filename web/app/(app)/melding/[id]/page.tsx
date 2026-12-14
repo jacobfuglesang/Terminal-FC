@@ -12,7 +12,7 @@ export default async function Melding({ params }: { params: Promise<{ id: string
   const co = COMPANIES.find((c) => c.symbol === m.symbol);
   return (
     <article className="panel" style={{ maxWidth: 820 }}>
-      {co && <Link href={`/selskap/${co.id}`} className="src" style={{ color: "#FF8A5B" }}>← {co.name}</Link>}
+      {co && <Link href={`/selskap/${co.id}`} className="src" style={{ color: "#F5A524" }}>← {co.name}</Link>}
       <div className="src" style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "14px 0 6px" }}>
         <span style={{ color: "var(--accent)" }}>{m.kind}</span>
         <span>{co?.name}</span>
