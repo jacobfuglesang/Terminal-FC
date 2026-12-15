@@ -405,6 +405,13 @@ def run(conn, quick: bool = False) -> int:
     if not ai.available():
         raise ai.MissingKey("Venter på en KI-nøkkel")
     w = follow.weights(conn, items)
+    with conn.cursor() as cur:
+        cur.execute("SELECT symbol FROM quotes WHERE symbol = ANY(%s) AND price IS NOT NULL", ([f["symbol"] for f in items],))
+        priced = {r[0] for r in cur.fetchall()}
+    missing = [f["symbol"] for f in items if f["symbol"] not in priced]
+    if missing:
+        print(f"  Hopper over aksjer uten kurser (sjekk tickeren): {', '.join(missing)}")
+    items = [f for f in items if f["symbol"] in priced]
     now = datetime.now(timezone.utc)
     todo = due(conn, items, now)
     # Markedskjøringene (hvert 15. min) tar få om gangen, så kjøringen blir ferdig før neste starter

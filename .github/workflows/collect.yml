@@ -106,6 +106,7 @@ jobs:
           git rm -rq --cached . || true
           rm -rf ./* .github .gitignore 2>/dev/null || true
           cp /tmp/log/* .
-          git add run.log meta.txt
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json  # Vercel skal ikke bygge logg-grenen
+          git add run.log meta.txt vercel.json
           git commit -qm "logg [skip ci]"
           git push -f origin run-log

@@ -7,6 +7,8 @@ import time
 
 import requests
 
+import weather
+
 BASE = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
 DATA = f"{BASE}/Daily_Ports_Data/FeatureServer/0/query"
 DB = f"{BASE}/PortWatch_ports_database/FeatureServer/0/query"
@@ -43,7 +45,8 @@ def lookup() -> dict[str, tuple[str, str]]:
 def run(conn, backfill: bool = False) -> int:
     ports = lookup()
     if not ports:
-        raise RuntimeError("Fant ingen havner i PortWatch")
+        # PortWatch svarer av og til tomt. Det skal ikke stoppe resten av innsamlingen.
+        raise weather.SourceDown("PortWatch svarte uten havnedata (prøver igjen neste gang)")
     with conn.cursor() as cur:
         cur.execute("SELECT max(day) FROM port_activity")
         last = cur.fetchone()[0]

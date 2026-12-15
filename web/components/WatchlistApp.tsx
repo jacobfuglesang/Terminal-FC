@@ -110,7 +110,7 @@ export default function WatchlistApp({ rows }: { rows: WRow[] }) {
                       <div className="src">{r.symbol}{r.sector ? ` · ${r.sector}` : ""}</div>
                       {r.kort && <div className="src" style={{ marginTop: 3, whiteSpace: "normal", lineHeight: 1.4 }}>{r.kort.length > 150 ? `${r.kort.slice(0, 150)} …` : r.kort}</div>}
                     </td>
-                    <td className="m">{nb(r.price)} <span className="src">{r.currency.replace("GBp", "pence")}</span></td>
+                    <td className="m">{r.price === null ? <span className="chip2 w" title="Yahoo Finance har ingen kurser for denne tickeren. Kommer det ikke kurser innen neste henting, er tickeren trolig feil.">Ingen kurs – sjekk tickeren</span> : <>{nb(r.price)} <span className="src">{r.currency.replace("GBp", "pence")}</span></>}</td>
                     <td className="m" style={{ color: col(r.d1) }}>{pc(r.d1)}</td>
                     <td className="m" style={{ color: col(r.m1) }}>{pc(r.m1)}</td>
                     <td className="m">{r.target ? <>{nb(r.target)}<div className="src">{r.price ? pc((r.target / r.price - 1) * 100) : ""} fra kurs</div></> : "–"}</td>

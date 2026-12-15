@@ -6,7 +6,7 @@ Rapporten beskriver data og nyheter. Den gir aldri kjøps- eller salgsråd.
 Bildet (snapshot) lagres også, slik at «Spør analytikeren» på nettsiden kan bruke det.
 """
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import ai
 import numcheck
@@ -37,7 +37,7 @@ def series_change(cur, table_sql: str, params: tuple, days: int):
 def age_note(d, max_days: int) -> str:
     """Merker tall som er eldre enn normalt, så KI-en og leseren ikke tror de er ferske."""
     try:
-        dd = d if isinstance(d, date) else date.fromisoformat(str(d)[:10])
+        dd = d.date() if isinstance(d, datetime) else d if isinstance(d, date) else date.fromisoformat(str(d)[:10])
     except Exception:  # noqa: BLE001
         return ""
     days = (date.today() - dd).days
