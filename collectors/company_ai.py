@@ -332,12 +332,15 @@ def due(conn, items: list[dict], now: datetime) -> list[tuple[dict, str, str]]:
         ann = dict(cur.fetchall())
         cur.execute("SELECT symbol, change_pct FROM quotes")
         chg = dict(cur.fetchall())
+    force = follow.force_at(conn)
     out = []
     for f in items:
         tier = "eier" if f["owned"] else "folger"
         prev, ptier = last.get(f["symbol"], (None, None))
         if prev is None or ptier != tier:
             out.append((f, tier, "ny" if prev is None else "nytt nivå"))
+        elif force and prev < force:
+            out.append((f, tier, "ekstra runde"))
         elif prev < last_slot(tier, now):
             out.append((f, tier, "planlagt"))
         elif tier == "eier" and prev < now - timedelta(minutes=45):

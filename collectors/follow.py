@@ -113,3 +113,23 @@ def packs(conn) -> dict:
         except ValueError:
             v = None
     return {"shipping": True, **(v if isinstance(v, dict) else {})}
+
+
+def force_at(conn) -> "datetime | None":
+    """Tidspunktet Big J sist trykket «Oppdater KI nå». Alle KI-sider eldre enn dette tas på nytt."""
+    from datetime import datetime
+    with conn.cursor() as cur:
+        if not _table_exists(cur, "settings"):
+            return None
+        cur.execute("SELECT value FROM settings WHERE key = 'ai_force'")
+        r = cur.fetchone()
+    v = r[0] if r else None
+    if isinstance(v, str):
+        try:
+            v = json.loads(v)
+        except ValueError:
+            v = None
+    try:
+        return datetime.fromisoformat(str((v or {}).get("at")).replace("Z", "+00:00")) if v else None
+    except ValueError:
+        return None

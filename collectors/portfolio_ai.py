@@ -83,7 +83,10 @@ def run(conn, quick: bool = False) -> int:
         last = cur.fetchone()[0]
         cur.execute("SELECT max(created_at) FROM company_ai WHERE tier = 'eier'")
         last_co = cur.fetchone()[0]
-    if last and last >= last_slot("eier", now) and not (last_co and last_co > last and last < now - timedelta(minutes=45)):
+    force = follow.force_at(conn)
+    if force and last and last < force:
+        pass  # ekstra runde bestilt
+    elif last and last >= last_slot("eier", now) and not (last_co and last_co > last and last < now - timedelta(minutes=45)):
         print("  Porteføljeoppsummeringen er oppdatert")
         return 0
     br = breakdown(conn, items, w)

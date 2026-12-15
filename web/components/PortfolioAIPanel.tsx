@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AIRefreshButton from "@/components/AIRefreshButton";
 import type { PortfolioAI } from "@/lib/follow";
 import { nextUpdate } from "@/lib/follow";
 import { osloTime } from "@/lib/format";
@@ -31,6 +32,7 @@ export default function PortfolioAIPanel({ ai, names }: { ai: PortfolioAI | null
         <div className="ph"><h2 id="h-pfai">Porteføljen i dag</h2><span className="src">KI ({ai.model}) {osloTime(ai.created_at)} · neste {nextUpdate("eier")} · ikke investeringsråd</span></div>
         <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6 }}>{d.idag}</p>
         {d.siden_sist && <p className="note" style={{ fontSize: 12 }}><b style={{ color: "var(--text)" }}>Nytt siden sist:</b> {d.siden_sist}</p>}
+        <div style={{ marginTop: 10 }}><AIRefreshButton /></div>
       </section>
       <div className="row">
         <section className="panel" style={{ flex: "1 1 380px" }} aria-labelledby="h-pfrisk">

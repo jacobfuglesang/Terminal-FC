@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import AIRefreshButton from "@/components/AIRefreshButton";
 
 export type WRow = {
   symbol: string; name: string; owned: boolean; sector: string | null; currency: string;
@@ -95,6 +96,7 @@ export default function WatchlistApp({ rows }: { rows: WRow[] }) {
 
       <section className="panel" aria-labelledby="h-wl">
         <div className="ph"><h2 id="h-wl">Dine aksjer</h2><span className="src">{rows.filter((r) => r.owned).length} eier · {rows.filter((r) => !r.owned).length} følger</span></div>
+        {rows.length > 0 && <div style={{ marginBottom: 10 }}><AIRefreshButton /></div>}
         {rows.length === 0 ? <div className="empty">Ingen aksjer ennå. Søk over for å legge til den første.</div> : (
           <div style={{ overflowX: "auto" }}>
             <table className="tbl" style={{ minWidth: 860 }}>
