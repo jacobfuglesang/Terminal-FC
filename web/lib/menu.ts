@@ -1,7 +1,7 @@
 import { THEMES } from "@/lib/themes";
 import { COMPANIES as UNIVERSE } from "@/lib/universe";
 
-export type MenuItem = { href: string; label: string; icon: string; phase?: number; sub: string };
+export type MenuItem = { href: string; label: string; icon: string; phase?: number; sub: string; pack?: string };
 
 export const COMPANIES = UNIVERSE;
 
@@ -39,7 +39,7 @@ export const SHIPPING: MenuItem[] = [
 // Samfunnssituasjon: det lesejobben finner ut om verden, økonomien og analyse, pluss ukens rapport
 export const SOCIETY: MenuItem[] = [
   { href: "/samfunn", label: "Oversikt", sub: "Ukens samfunnsrapport, indikatorer og nyheter om verden", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
-  ...THEMES.map((t) => ({ href: `/samfunn/${t.id}`, label: t.label, sub: t.sub, icon: t.icon })),
+  ...THEMES.map((t) => ({ href: `/samfunn/${t.id}`, label: t.label, sub: t.sub, icon: t.icon, pack: t.pack })),
 ];
 
 export const TOOLS: MenuItem[] = [

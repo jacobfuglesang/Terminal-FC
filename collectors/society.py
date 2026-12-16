@@ -51,9 +51,9 @@ def material(conn) -> tuple[str, list[str]]:
                        WHERE topic IN ('geopolitikk', 'verdensøkonomi', 'makro', 'råvarer', 'hendelser', 'nå') AND kind <> 'syntese'
                        ORDER BY CASE credibility WHEN 'A' THEN 0 WHEN 'B' THEN 1 ELSE 2 END, created_at DESC LIMIT 16""")
         notes = cur.fetchall()
-        cur.execute("""SELECT published::date, title, coalesce(summary, left(coalesce(nullif(excerpt,''), body, ''), 260)) FROM news
-                       WHERE published > now() - interval '7 days' AND body_status IS DISTINCT FROM 'blocked'
-                       AND (title ~* %s OR coalesce(summary, '') ~* %s) ORDER BY published DESC LIMIT 40""", (WORLD_RE, WORLD_RE))
+        # Verdensnyhetene (Verden, Finans og makro, Norge), samlet uansett sektorpakke
+        cur.execute("""SELECT published::date, title, coalesce(source, '') FROM world_news
+                       WHERE published > now() - interval '7 days' ORDER BY (grade = 'A') DESC, published DESC LIMIT 60""")
         news = cur.fetchall()
     for t, b, u in syn:
         parts.append(f"### Sammenfatning: {t}\n{b[:1500]}")
@@ -62,13 +62,13 @@ def material(conn) -> tuple[str, list[str]]:
         parts.append(f"### {t}\n{b[:900]}")
         used.append(u)
     if news:
-        parts.append("### Ukens nyheter\n" + "\n".join(f"- {d} {t}: {(x or '').strip()[:240]}" for d, t, x in news))
+        parts.append("### Ukens nyheter\n" + "\n".join(f"- {d} {t} ({x})" for d, t, x in news))
     # Markedsdata: samme avsnitt som morgenrapporten (regnet ut, ikke KI)
     try:
         import brief
 
         snap = brief.snapshot(conn, private=False)  # samfunnsrapporten handler om verden, ikke porteføljen
-        parts.append("### Markedsdata\n" + brief.sections(snap, ("Frakt", "Råvarer og valuta", "Trafikk i sundene")))
+        parts.append("### Markedsdata\n" + brief.sections(snap, ("Markedet",)))
     except Exception as e:  # noqa: BLE001
         conn.rollback()
         print(f"  ! Markedsdata til samfunnsrapporten: {e}")

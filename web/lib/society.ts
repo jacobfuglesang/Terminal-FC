@@ -50,8 +50,8 @@ export const INDICATORS: { sym: string; label: string; unit: string; group: stri
   { sym: "BDRY", label: "Tørrbulkfrakt (BDRY)", unit: "USD", group: "shipping" },
 ];
 
-export async function indicators(group?: string): Promise<Indicator[]> {
-  const list = INDICATORS.filter((i) => !group || i.group === group);
+export async function indicators(group?: string, exclude: string[] = []): Promise<Indicator[]> {
+  const list = INDICATORS.filter((i) => (!group || i.group === group) && !exclude.includes(i.group));
   const daily = await getAllDaily(list.map((i) => i.sym));
   return list.map((i) => {
     const pts = daily[i.sym] ?? [];

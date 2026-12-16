@@ -251,7 +251,7 @@ CREATE INDEX IF NOT EXISTS source_runs_ts_idx ON source_runs (ts DESC);
 -- targets: kursmål du har lagt inn selv fra analytikere [{price, who, date, note}]
 CREATE TABLE IF NOT EXISTS followed (symbol TEXT PRIMARY KEY, name TEXT, sector TEXT, industry TEXT, exchange TEXT, currency TEXT,
   targets JSONB NOT NULL DEFAULT '[]', added_at TIMESTAMPTZ NOT NULL DEFAULT now());
--- Innstillinger, f.eks. hvilke sektorpakker som er slått på: key='packs', value={"shipping": true}
+-- Innstillinger, f.eks. hvilke sektorpakker som er slått på: key='sector_packs', value={"shipping": false}
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
 -- KI-selskapssider: siste oppsummering per aksje. tier = eier (dyp, 4 ganger om dagen) eller folger (enklere, 2 ganger)
 CREATE TABLE IF NOT EXISTS company_ai (symbol TEXT PRIMARY KEY, tier TEXT, model TEXT, data JSONB NOT NULL, context_chars INT,

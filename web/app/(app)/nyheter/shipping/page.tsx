@@ -8,7 +8,7 @@ export default async function Nyheter() {
   const [news, blocked] = await Promise.all([getNews(300), getBlockedCount()]);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-    <NewsTabs active="shipping" />
+    <NewsTabs active="shipping" shipping />
     <section className="panel" aria-labelledby="h-nyheter">
       <div className="ph">
         <h2 id="h-nyheter">Shippingnyheter</h2>

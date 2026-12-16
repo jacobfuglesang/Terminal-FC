@@ -99,10 +99,11 @@ export const getFollowed = () =>
 export const getPacks = () =>
   safe(async () => {
     const q = await fdb();
-    const r = (await q`SELECT value FROM settings WHERE key = 'packs'`) as Row[];
+    // Ny nøkkel (des. 2026): shipping er AV til du slår den på under Innstillinger
+    const r = (await q`SELECT value FROM settings WHERE key = 'sector_packs'`) as Row[];
     const v = asJson(r[0]?.value);
-    return { shipping: true, ...(v && typeof v === "object" ? (v as Record<string, boolean>) : {}) };
-  }, { shipping: true } as Record<string, boolean>);
+    return { shipping: false, ...(v && typeof v === "object" ? (v as Record<string, boolean>) : {}) };
+  }, { shipping: false } as Record<string, boolean>);
 
 export const getCompanyAI = (symbol: string) =>
   safe(async () => {
@@ -137,3 +138,11 @@ export function nextUpdate(tier: "eier" | "folger", now = new Date()): string {
 }
 
 export const tierText = (t: "eier" | "folger") => (t === "eier" ? "Dyp analyse · 4 ganger om dagen" : "Enkel analyse · 2 ganger om dagen");
+
+// Varsler som hører til shipping-pakken: frakt, vær og trafikk, og rederier du ikke følger
+const SHIP_KINDS = new Set(["Frakt", "Vær", "Trafikk"]);
+export function visibleAlert(a: { kind: string; symbol: string | null }, ship: boolean, mine: Set<string>, shipSyms: Set<string>) {
+  if (ship) return true;
+  if (SHIP_KINDS.has(a.kind)) return false;
+  return !a.symbol || mine.has(a.symbol) || !shipSyms.has(a.symbol);
+}

@@ -10,9 +10,9 @@ export default async function Analytiker() {
   return (
     <>
       <section className="panel" aria-labelledby="h-ask">
-        <div className="ph"><h2 id="h-ask">Spør analytikeren</h2><span className="src">KI (Groq) som svarer ut fra dataene, kvartalsrapportene og nyhetene i terminalen</span></div>
+        <div className="ph"><h2 id="h-ask">Spør analytikeren</h2><span className="src">KI (Groq) som svarer ut fra dataene, aksjene dine og nyhetene i terminalen</span></div>
         <AskBox />
-        <p className="note">Svarene bygger på siste morgenrapports datagrunnlag, dagens kurser, siste kvartalsrapport per rederi og nyhetene fra de siste tre dagene. KI kan ta feil, og gir ikke investeringsråd.</p>
+        <p className="note">Svarene bygger på siste morgenrapports datagrunnlag, dagens kurser, kunnskapsbanken, ukens samfunnsrapport og nyhetene fra de siste tre dagene. KI kan ta feil, og gir ikke investeringsråd.</p>
       </section>
 
       <section className="panel" aria-labelledby="h-kort">

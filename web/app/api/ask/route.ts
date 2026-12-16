@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { bookingLines } from "@/lib/bookingdata";
 import { relevantSections } from "@/lib/foundation";
 import { sql } from "@/lib/db";
+import { getFollowed, getPacks } from "@/lib/follow";
 import { CRED, searchKnowledge } from "@/lib/knowledge";
+import { COMPANIES } from "@/lib/universe";
 import { societyReports } from "@/lib/society";
 import { authed, deny } from "@/lib/notes";
 
@@ -33,14 +35,26 @@ export async function POST(req: Request) {
   if (question.length < 3) return NextResponse.json({ error: "Skriv et spørsmål." }, { status: 400 });
 
   const db = sql();
+  // Shipping-pakken styrer om rederier, fraktdata, kvartalsrapporter og shippingnyheter tas med
+  const [packs, fol] = await Promise.all([getPacks(), getFollowed()]);
+  const ship = !!packs.shipping;
+  const mine = new Set(fol.map((f) => f.symbol));
+  const shipSyms = new Set(COMPANIES.map((c) => c.symbol).concat(["BWET", "BDRY"]));
   const [snap] = (await db`SELECT snapshot, day::text AS day FROM briefs ORDER BY day DESC LIMIT 1`) as { snapshot: string; day: string }[];
-  const quotes = (await db`SELECT name, symbol, price, change_pct FROM quotes ORDER BY name`) as { name: string; symbol: string; price: number; change_pct: number | null }[];
-  const news = (await db`SELECT title, source, coalesce(summary, left(coalesce(nullif(excerpt,''), body, ''), 220)) AS s FROM news
+  const quotes = ((await db`SELECT name, symbol, price, change_pct FROM quotes ORDER BY name`) as { name: string; symbol: string; price: number; change_pct: number | null }[])
+    .filter((q) => ship || mine.has(q.symbol) || !shipSyms.has(q.symbol));
+  let world: { title: string; source: string }[] = [];
+  if (!ship) try {
+    world = (await db`SELECT title, source FROM world_news WHERE published > now() - interval '3 days' ORDER BY published DESC LIMIT 40`) as { title: string; source: string }[];
+  } catch {
+    world = [];
+  }
+  const news = !ship ? [] : (await db`SELECT title, source, coalesce(summary, left(coalesce(nullif(excerpt,''), body, ''), 220)) AS s FROM news
     WHERE published > now() - interval '3 days' AND body_status IS DISTINCT FROM 'blocked' ORDER BY published DESC LIMIT 30`) as { title: string; source: string; s: string }[];
   // Siste kvartalsrapport per selskap, lest av KI-rapportleseren (kort form)
   type Rep = { symbol: string; period: string; data: { headline?: string; outlook?: string; bookings?: { segment?: string; period?: string; share_pct?: number; rate?: number; unit?: string }[]; breakeven?: { segment?: string; rate?: number; unit?: string }[]; dividend?: { per_share?: number; unit?: string } } };
   let reps: Rep[] = [];
-  try {
+  if (ship) try {
     reps = (await db`SELECT DISTINCT ON (symbol) symbol, period, data FROM reports WHERE (status = 'ok' OR (status = 'pending' AND data ? 'v')) ORDER BY symbol, published DESC`) as Rep[];
   } catch {
     reps = []; // tabellen finnes ikke før rapportleseren har kjørt første gang
@@ -53,28 +67,29 @@ export async function POST(req: Request) {
     return `- ${r.symbol} ${r.period}: ${d.headline ?? ""}${bk ? ` Booket: ${bk}.` : ""}${be ? ` Dødpunkt: ${be}.` : ""}${dv ? ` ${dv}.` : ""}${d.outlook ? ` Utsikter: ${d.outlook}` : ""}`;
   }).join("\n").slice(0, 3500);
   // Bookingtabellen (samme regning som på bookingsiden) og kunnskapsbanken (notater som passer til spørsmålet)
-  const [books, notes, soc] = await Promise.all([bookingLines().catch(() => [] as string[]), searchKnowledge(question, 6), societyReports(1)]);
+  const [books, notes, soc] = await Promise.all([ship ? bookingLines().catch(() => [] as string[]) : Promise.resolve([] as string[]), searchKnowledge(question, 6), societyReports(1)]);
   const noteText = notes.map((n) => `### ${n.title} (${n.source || n.kind}) [${CRED[n.credibility]?.label ?? "ukjent kilde"}]\n${n.body.slice(0, 900)}`).join("\n\n").slice(0, 4500);
   // Morgenrapportens datagrunnlag har egne avsnitt for bookinger og kunnskap; de hentes ferskt over, så de kuttes her
   const snapText = snap ? snap.snapshot.replace(/\n## (Bookinger|Bakgrunn fra kunnskapsbanken)[\s\S]*?(?=\n## |$)/g, "") : "";
   const context = [
-    (() => { const f = relevantSections(question, 3000); return f ? `Fra fundamentet (fast grunnlag om trading i shipping):\n${f}\n` : ""; })(),
+    ship && (() => { const f = relevantSections(question, 3000); return f ? `Fra fundamentet (fast grunnlag om trading i shipping):\n${f}\n` : ""; })(),
     soc[0] ? `Ukens samfunnssituasjon (uke ${soc[0].week}, skrevet lørdag):\n${soc[0].text.slice(0, 2500)}` : "",
     noteText ? `\nFra kunnskapsbanken (bakgrunn lest tidligere, ikke dagens tall):\n${noteText}` : "",
     books.length ? `\nBookinger og anslått inntjening (grovt anslag fra kvartalsrapportene, resten av dagene antatt til samme rate):\n${books.join("\n")}` : "",
     snap ? `\nDatagrunnlag fra ${snap.day}:\n${snapText}` : "Ingen morgenrapport ennå.",
     "\nSiste kurser:\n" + quotes.map((q) => `- ${q.name} (${q.symbol}): ${q.price} (${q.change_pct === null ? "–" : q.change_pct.toFixed(2)} % i dag)`).join("\n"),
     repText ? `\nSiste kvartalsrapporter (lest av KI):\n${repText}` : "",
-    "\nNyheter siste 3 dager:\n" + news.map((n) => `- ${n.title} (${n.source}): ${(n.s ?? "").trim()}`).join("\n"),
-  ].join("\n").slice(0, 19000);
+    news.length ? "\nShippingnyheter siste 3 dager:\n" + news.map((n) => `- ${n.title} (${n.source}): ${(n.s ?? "").trim()}`).join("\n") : "",
+    world.length ? "\nNyheter fra verden, finans og Norge siste 3 dager (bare titler):\n" + world.map((n) => `- ${n.title} (${n.source})`).join("\n") : "",
+  ].filter(Boolean).join("\n").slice(0, 19000);
 
   const system =
-    "Du er analytiker i en privat aksjeterminal. Dataene viser markedet, aksjene brukeren følger og eier (porteføljen som andeler i prosent) og eventuelt shipping. Svar på norsk bokmål, kort og konkret, ut fra dataene du får. " +
+    "Du er analytiker i en privat aksjeterminal. Dataene viser markedet, aksjene brukeren følger og eier (porteføljen som andeler i prosent)" + (ship ? " og shipping" : "") + ". Svar på norsk bokmål, kort og konkret, ut fra dataene du får. " +
     "Hvis dataene ikke dekker spørsmålet, si det tydelig i stedet for å gjette. Ikke finn på tall. " +
     "Gi aldri kjøps- eller salgsråd, egne kursmål eller personlige investeringsråd. Analytikernes kursmål i dataene kan nevnes som andres meninger. " +
     "Du kan forklare sammenhenger, hva tallene betyr og hva som kan påvirke dem. " +
-    "Fundamentet gjelder shipping; bruk det bare for shippingspørsmål. Bruk kunnskapsbanken til å forklare begreper og mønstre, og si fra når noe bygger på den. Bookinganslagene er grove; si det når du bruker dem. " +
-    "BWET og BDRY er kursen på fond som følger fraktfutures, ikke fraktrater. Notater merket [Egen beregning] er terminalens egne utregninger, ikke offisielle tall. " +
+    (ship ? "Fundamentet gjelder shipping; bruk det bare for shippingspørsmål. Bookinganslagene er grove; si det når du bruker dem. BWET og BDRY er kursen på fond som følger fraktfutures, ikke fraktrater. " : "") +
+    "Bruk kunnskapsbanken til å forklare begreper og mønstre, og si fra når noe bygger på den. Notater merket [Egen beregning] er terminalens egne utregninger, ikke offisielle tall. " +
     "Hvis et tall er merket som gammelt, si hvor gammelt det er.";
 
   for (const model of await models(key)) {

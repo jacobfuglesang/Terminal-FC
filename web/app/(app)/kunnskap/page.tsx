@@ -28,7 +28,7 @@ export default async function Kunnskap({ searchParams }: { searchParams: Promise
           <span className="src">{total} notater{stats?.last ? ` · sist skrevet ${stats.last.slice(0, 16).replace("T", " ")} UTC` : ""}</span>
         </div>
         <p className="note" style={{ marginTop: 0 }}>
-          KI leser om shipping og shippingtrading, verdensøkonomien og geopolitikken, råvarer, aksjemarkedet og hvordan proffe analytikere jobber, og skriver korte notater med kilde. Kildene er blant annet IMF, IEA, WTO, Verdensbanken, UNCTAD, årsrapporter hos SEC, forskning (arXiv) og Wikipedia.
+          KI leser om aksjeanalyse og aksjemarkedet, verdensøkonomien og geopolitikken, råvarer og hvordan proffe analytikere jobber (notatene om shipping er fra tidligere), og skriver korte notater med kilde. Kildene er blant annet IMF, IEA, WTO, Verdensbanken, UNCTAD, årsrapporter hos SEC, forskning (arXiv) og Wikipedia.
           Hvert notat sjekkes mot kilden, og punkter med tall som ikke står der fjernes. Kursmønstrene er regnet ut fra kursdataene, ikke skrevet av KI.
           Morgenrapporten og analytikeren søker her for å forklare sammenhenger. Hvert notat er merket med kildetype:{" "}
           {Object.values(CRED).map((c) => <span key={c.label} title={c.help} style={{ color: c.color, marginRight: 8 }}>{c.label}</span>)}

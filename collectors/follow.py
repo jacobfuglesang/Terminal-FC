@@ -100,11 +100,11 @@ def weights(conn, items: list[dict] | None = None) -> dict[str, float]:
 
 
 def packs(conn) -> dict:
-    """Sektorpakker som er slått på. Shipping er på til du slår den av under Innstillinger."""
+    """Sektorpakker som er slått på. Shipping er AV til du slår den på under Innstillinger (ny nøkkel fra des. 2026)."""
     with conn.cursor() as cur:
         if not _table_exists(cur, "settings"):
-            return {"shipping": True}
-        cur.execute("SELECT value FROM settings WHERE key = 'packs'")
+            return {"shipping": False}
+        cur.execute("SELECT value FROM settings WHERE key = 'sector_packs'")
         r = cur.fetchone()
     v = r[0] if r else None
     if isinstance(v, str):  # tåler verdier som er lagret som JSON-tekst
@@ -112,7 +112,7 @@ def packs(conn) -> dict:
             v = json.loads(v)
         except ValueError:
             v = None
-    return {"shipping": True, **(v if isinstance(v, dict) else {})}
+    return {"shipping": False, **(v if isinstance(v, dict) else {})}
 
 
 def force_at(conn) -> "datetime | None":

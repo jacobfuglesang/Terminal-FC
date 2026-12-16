@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 const EXAMPLES = [
-  "Hvorfor har tankaksjene beveget seg slik den siste uken?",
-  "Hva betyr trafikken gjennom Hormuz for Frontline og Okeanis?",
+  "Hva har drevet aksjene mine den siste uken?",
   "Hvilke rapporter kommer de neste to ukene, og hva venter analytikerne?",
-  "Forklar forskjellen på BWET og Baltic Dry Index.",
+  "Hva betyr høyere renter for porteføljen min?",
+  "Forklar forskjellen på P/E og EV/EBITDA.",
 ];
 
 type QA = { q: string; a: string; model?: string; notes?: string[] };
@@ -39,7 +39,7 @@ export default function AskBox() {
   return (
     <div>
       <form onSubmit={(e) => { e.preventDefault(); void ask(q); }} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Spør om frakt, trafikk, rederiene eller nyhetene …" aria-label="Spørsmål til analytikeren"
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Spør om aksjene dine, markedet, nøkkeltall eller nyhetene …" aria-label="Spørsmål til analytikeren"
           style={{ flex: "1 1 320px", background: "var(--inset)", color: "var(--text)", border: "1px solid var(--line)", borderRadius: 6, padding: "9px 12px", fontSize: 14 }} />
         <button type="submit" className="btn" disabled={busy}>{busy ? "Tenker …" : "Spør"}</button>
       </form>

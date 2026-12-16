@@ -12,7 +12,7 @@ import { getAlerts, getAllDaily, getAllFundamentals, getBriefs, getWorldBrief, g
 import { fmt, osloTime, pct, up } from "@/lib/format";
 import { screenRows } from "@/lib/screen";
 import { COMPANIES, MARKET_NAME } from "@/lib/universe";
-import { fxToNok, getAllCompanyAI, getFollowed, getPacks, getPortfolioAI } from "@/lib/follow";
+import { fxToNok, getAllCompanyAI, getFollowed, getPacks, getPortfolioAI, visibleAlert } from "@/lib/follow";
 
 export const dynamic = "force-dynamic";
 
@@ -39,10 +39,13 @@ export default async function Oversikt({ searchParams }: { searchParams: Promise
   const kart: Period = valgt && valgt in PERIODS ? (valgt as Period) : "dag";
   const [fol, packs, pai, cai, wb, wn] = await Promise.all([getFollowed(), getPacks(), getPortfolioAI(), getAllCompanyAI(), getWorldBrief(), getWorldNews(1)]);
   const wById = Object.fromEntries(wn.map((x) => [x.id, x]));
-  const [quotes, rows, freight, chokes, bwet, bdry, bwetI, bdryI, alerts, briefs, news, status, reports, funds, folDaily] = await Promise.all([
+  const [quotes, rows, freight, chokes, bwet, bdry, bwetI, bdryI, alertsAll, briefs, news, status, reports, funds, folDaily] = await Promise.all([
     getQuotes(), screenRows(), getFreight(["BDI", "SCFI", "WCI"]), getChokepoints(60), getDaily("BWET", 400), getDaily("BDRY", 400),
-    getIntraday("BWET"), getIntraday("BDRY"), getAlerts(8), getBriefs(1), getNews(6), getStatus(), getReports({ limit: 5 }), getAllFundamentals(), getAllDaily(fol.map((f) => f.symbol)),
+    getIntraday("BWET"), getIntraday("BDRY"), getAlerts(40), getBriefs(1), getNews(6), getStatus(), getReports({ limit: 5 }), getAllFundamentals(), getAllDaily(fol.map((f) => f.symbol)),
   ]);
+  const mineSet = new Set(fol.map((f) => f.symbol));
+  const shipSet = new Set(COMPANIES.map((c) => c.symbol));
+  const alerts = alertsAll.filter((a) => visibleAlert(a, !!packs.shipping, mineSet, shipSet)).slice(0, 8);
   const q = Object.fromEntries(quotes.map((x) => [x.symbol, x]));
   const pts = (d: { day: string; close: number }[]) => d.map((x) => ({ t: `${x.day}T16:00:00Z`, v: x.close }));
   const fpts = (s: string) => (freight[s] ?? []).map((x) => ({ t: `${x.day}T12:00:00Z`, v: x.value }));
@@ -101,14 +104,14 @@ export default async function Oversikt({ searchParams }: { searchParams: Promise
         </section>
         <section className="panel" style={{ flex: "1 1 420px" }} aria-labelledby="h-heat">
           <div className="ph">
-            <h2 id="h-heat">Varmekart · {useMine ? "dine aksjer" : "rederiene"}</h2>
+            <h2 id="h-heat">Varmekart · {useMine || !packs.shipping ? "dine aksjer" : "rederiene"}</h2>
             <nav className="pills" aria-label="Periode for varmekartet">
               {(Object.keys(PERIODS) as Period[]).map((k) => (
                 <Link key={k} href={k === "dag" ? "/" : `/?kart=${k}`} className={k === kart ? "on" : ""} aria-current={k === kart ? "true" : undefined}>{PERIODS[k].label}</Link>
               ))}
             </nav>
           </div>
-          <Heatmap items={heat} scale={PERIODS[kart].scale} height={260} label={`Varmekart over ${useMine ? "aksjene dine" : "rederiene"}, endring ${PERIODS[kart].label.toLowerCase()}`} />
+          <Heatmap items={heat} scale={PERIODS[kart].scale} height={260} label={`Varmekart over ${useMine || !packs.shipping ? "aksjene dine" : "rederiene"}, endring ${PERIODS[kart].label.toLowerCase()}`} />
           <div className="legend" aria-hidden="true">
             <span>−{PERIODS[kart].scale} %</span>
             {["#A3242A", "#7A2226", "#4A1F22", "#25282D", "#1A3F31", "#145C3E", "#0F7A4F"].map((c) => <i key={c} style={{ background: c }} />)}

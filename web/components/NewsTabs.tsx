@@ -8,10 +8,10 @@ const TABS = [
   { key: "shipping", label: "Shipping og selskaper", href: "/nyheter/shipping" },
 ];
 
-export default function NewsTabs({ active }: { active: string }) {
+export default function NewsTabs({ active, shipping = false }: { active: string; shipping?: boolean }) {
   return (
     <nav aria-label="Nyhetsfaner" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-      {TABS.map((t) => (
+      {TABS.filter((t) => t.key !== "shipping" || shipping || active === "shipping").map((t) => (
         <Link
           key={t.key}
           href={t.href}

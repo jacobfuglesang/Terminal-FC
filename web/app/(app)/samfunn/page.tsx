@@ -3,6 +3,7 @@ import IndicatorTable from "@/components/IndicatorTable";
 import Markdown from "@/components/Markdown";
 import NoteList from "@/components/NoteList";
 import ReadAloud from "@/components/ReadAloud";
+import { getPacks } from "@/lib/follow";
 import { notesByTopic, noteByUrl } from "@/lib/knowledge";
 import { indicators, societyReports, worldNews } from "@/lib/society";
 import { SYN, THEMES } from "@/lib/themes";
@@ -11,11 +12,14 @@ export const dynamic = "force-dynamic";
 
 export default async function Samfunn({ searchParams }: { searchParams: Promise<{ uke?: string }> }) {
   const { uke } = await searchParams;
+  const packs = await getPacks();
+  const ship = !!packs.shipping;
   const [reports, ind, news, world, fresh] = await Promise.all([
-    societyReports(20), indicators(), worldNews(undefined, 7, 25),
-    noteByUrl(SYN("Verdensøkonomien og geopolitikken: hva driver fraktratene nå")),
-    notesByTopic(["geopolitikk", "verdensøkonomi", "makro", "råvarer", "hendelser", "shippingtrading", "analysemetode"], 12, ["syntese"]),
+    societyReports(20), indicators(undefined, ship ? [] : ["shipping"]), worldNews(undefined, 7, 25),
+    noteByUrl(SYN(ship ? "Verdensøkonomien og geopolitikken: hva driver fraktratene nå" : "Verdensøkonomien og markedene: hva driver aksjekursene nå")),
+    notesByTopic(["geopolitikk", "verdensøkonomi", "makro", "råvarer", "hendelser", "aksjeanalyse", "analysemetode", ...(ship ? ["shippingtrading"] : [])], 12, ["syntese"]),
   ]);
+  const themes = THEMES.filter((t) => !t.pack || packs[t.pack]);
   const idx = Math.max(0, uke ? reports.findIndex((r) => r.week === uke) : 0);
   const r = reports[idx];
   const weekLabel = (w: string) => `uke ${Number(w.split("-")[1])}, ${w.split("-")[0]}`;
@@ -48,7 +52,7 @@ export default async function Samfunn({ searchParams }: { searchParams: Promise<
       <section className="panel" aria-labelledby="h-th">
         <div className="ph"><h2 id="h-th">Temaer</h2><span className="src">Det lesejobben har funnet ut, sortert</span></div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
-          {THEMES.map((t) => (
+          {themes.map((t) => (
             <Link key={t.id} href={`/samfunn/${t.id}`} style={{ border: "1px solid var(--line2)", borderRadius: 8, padding: 12, color: "inherit", textDecoration: "none" }}>
               <b>{t.label}</b>
               <div className="src" style={{ marginTop: 4 }}>{t.sub}</div>
@@ -59,13 +63,13 @@ export default async function Samfunn({ searchParams }: { searchParams: Promise<
 
       {world && (
         <section className="panel" aria-labelledby="h-world">
-          <div className="ph"><h2 id="h-world">Hva driver fraktratene nå</h2><span className="src">Sammenfatning fra kunnskapsbanken</span></div>
+          <div className="ph"><h2 id="h-world">{ship ? "Hva driver fraktratene nå" : "Hva driver markedene nå"}</h2><span className="src">Sammenfatning fra kunnskapsbanken</span></div>
           <NoteList notes={[world]} open empty="" />
         </section>
       )}
 
       <section className="panel" aria-labelledby="h-ind">
-        <div className="ph"><h2 id="h-ind">Indikatorer</h2><span className="src">Energi, råvarer, valuta, børs og frakt · sluttkurser</span></div>
+        <div className="ph"><h2 id="h-ind">Indikatorer</h2><span className="src">Energi, råvarer, valuta og børs{ship ? " og frakt" : ""} · sluttkurser</span></div>
         <IndicatorTable rows={ind} />
       </section>
 

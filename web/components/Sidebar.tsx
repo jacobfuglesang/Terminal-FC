@@ -43,7 +43,7 @@ function StockLink({ href, name, ch, path, owned }: { href: string; name: string
   );
 }
 
-export default function Sidebar({ changes, mine = [], packs = { shipping: true } }: { changes: Change; mine?: MineItem[]; packs?: Record<string, boolean> }) {
+export default function Sidebar({ changes, mine = [], packs = { shipping: false } }: { changes: Change; mine?: MineItem[]; packs?: Record<string, boolean> }) {
   const path = usePathname();
 
   async function lock() {
@@ -72,7 +72,7 @@ export default function Sidebar({ changes, mine = [], packs = { shipping: true }
           ))}
         </div>
         <Group title="Marked" items={MARKET} path={path} />
-        <Group title="Samfunnssituasjon" items={SOCIETY} path={path} />
+        <Group title="Samfunnssituasjon" items={SOCIETY.filter((m) => !m.pack || packs[m.pack])} path={path} />
         {packs.shipping && (
           <div className="navgroup">
             <div className="navtitle">Sektorpakke · Shipping</div>

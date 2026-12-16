@@ -105,7 +105,7 @@ def main() -> int:
     with db.connect() as conn:
         db.ensure_schema(conn)
         packs = follow.packs(conn)
-    if not packs.get("shipping", True):
+    if not packs.get("shipping", False):
         # Shipping-pakken er slått av under Innstillinger: hopp over shippingdata og shipping-KI, så kvoten går til aksjene dine
         skip = SHIPPING_JOBS & set(names)
         names = [n for n in names if n not in SHIPPING_JOBS]

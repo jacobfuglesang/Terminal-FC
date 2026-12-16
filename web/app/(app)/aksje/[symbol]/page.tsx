@@ -4,7 +4,7 @@ import TargetsBox from "@/components/TargetsBox";
 import TimeChart from "@/components/TimeChart";
 import { change } from "@/lib/calc";
 import { getAllDaily, getAnnouncements, getFundamentals, getIntraday, getQuotes, getShorts } from "@/lib/db";
-import { type Dir, VALID_SYMBOL, getCompanyAI, getCompanyNews, getFollowed, nextUpdate, tierText } from "@/lib/follow";
+import { type Dir, VALID_SYMBOL, getCompanyAI, getCompanyNews, getFollowed, getPacks, nextUpdate, tierText } from "@/lib/follow";
 import { compact, fmt, money, osloTime } from "@/lib/format";
 import { positions } from "@/lib/pfmath";
 import { listTrades } from "@/lib/portfolio";
@@ -51,7 +51,7 @@ export default async function Aksje({ params }: { params: Promise<{ symbol: stri
   const price = q?.price ?? pts[pts.length - 1]?.v ?? null;
   const cur = q?.currency ?? f?.currency ?? "";
   const name = f?.name ?? fu?.profile?.longName ?? q?.name ?? symbol;
-  const ship = COMPANIES.find((c) => c.symbol === symbol);
+  const ship = (await getPacks()).shipping ? COMPANIES.find((c) => c.symbol === symbol) : undefined;
   const pos = positions(trades.filter((t) => t.symbol === symbol))[symbol];
   const owned = !!pos && pos.qty > 0;
   const tg = fu?.targets;
