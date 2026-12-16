@@ -1,0 +1,145 @@
+Shipping-pakken er av: hopper over ais, brokers, bunkers, freight, news, ports, portwatch, reports, weather
+== Yahoo Finance (kurser og fraktfutures) ==
+  Frontline                        436.30  +2.44 %
+  Okeanis Eco Tankers              775.00  +2.24 %
+  Hafnia                            91.00  +2.88 %
+  Odfjell                          125.40  +1.79 %
+  Stolt-Nielsen                    331.00  +1.22 %
+  2020 Bulkers                      17.87  +15.66 %
+  Himalaya Shipping                156.00  +1.17 %
+  Jinhui Shipping                    6.90  +2.68 %
+  Klaveness Combination Carrie     102.20  -5.37 %
+  MPC Container Ships               21.86  +0.37 %
+  Wallenius Wilhelmsen             164.70  +0.43 %
+  Höegh Autoliners                 159.70  +1.85 %
+  BW LPG                           217.20  +0.65 %
+  CMB.TECH                         181.00  +0.44 %
+  Wilh. Wilhelmsen                 929.00  +2.09 %
+  Tankfrakt (BWET, VLCC-future     563.00  +2.32 %
+  Tørrbulkfrakt (BDRY, futures      13.66  -0.36 %
+  Brent                             83.93  +0.91 %
+  Gass TTF                          67.88  -5.31 %
+  Gass Henry Hub                     3.98  +3.45 %
+  Jernmalm 62 %                     89.83  +0.13 %
+  Kobber                             5.32  +1.50 %
+  Soyabønner                      1242.75  +0.18 %
+  USD/NOK                           10.11  +0.49 %
+  EUR/NOK                           10.82  +0.14 %
+  Oslo Børs hovedindeks           2065.30  -0.07 %
+  S&P 500                         6893.46  -1.30 %
+  USA 10 år rente (%)                4.87  +0.58 %
+  Gull                            3659.60  -2.10 %
+  Råolje WTI                        77.92  +2.42 %
+  Bensin RBOB (USD/gallon)           2.38  +2.91 %
+  Diesel/fyringsolje (USD/gall       3.16  +0.78 %
+  LNG Asia JKM (USD/MMBtu)          26.19  -0.61 %
+  EUR/USD                            1.07  -0.30 %
+  SEK/NOK                            0.95  -0.16 %
+  DKK/NOK                            1.45  +0.03 %
+  GBP/NOK                           12.91  -0.16 %
+  CHF/NOK                           11.60  -0.09 %
+  Equinor                          363.50  +0.36 %
+  DNB Bank                         308.20  -1.06 %
+  Norsk Hydro                       64.98  +2.72 %
+  Mowi                             217.00  -2.25 %
+  Kongsberg Gruppen                393.20  -1.82 %
+  Telenor                          135.80  -0.22 %
+  Orkla                            111.00  +1.28 %
+  Yara                             390.60  +1.80 %
+  Apple                            327.68  -1.50 %
+  Microsoft                        422.28  -1.38 %
+  Nvidia                           119.22  -3.56 %
+  JPMorgan Chase                   290.41  -1.25 %
+  Novo Nordisk                     276.50  +0.78 %
+  ASML                            1237.60  +3.36 %
+  Fairfax Financial Holdings L    2768.46  -0.05 %
+  Lagercrantz Group AB (publ)      232.00  +0.78 %
+  Investor AB (publ)               405.15  -0.53 %
+  iShares Core MSCI World UCIT     124.27  -0.04 %
+  Sectra AB (publ)                 407.00  -0.39 %
+  Invesco S&P 500 Equal Weight      66.61  -0.03 %
+$2020.OL: possibly delisted; no price data found  (period=5d)
+
+1 Failed download:
+['2020.OL']: possibly delisted; no price data found  (period=5d)
+  Intradag: 3667 punkter
+  OK: 58 rader
+== Oslo Børs Newsweb (børsmeldinger) ==
+  Børsmeldinger: 0 nye
+  OK: 0 rader
+== Finanstilsynet (short) ==
+  Short: 572 hendelser. Uten offentlige posisjoner: 2020.OL, CMBTO.OL, FRO.OL, JIN.OL, KCC.OL, ODF.OL, WWI.OL
+  OK: 572 rader
+== Yahoo Finance (konsensus, utbytte og nøkkeltall) ==
+  FRO.OL: EPS i år 13.5325 (4.0 analytikere), neste rapport {'date': '2027-02-26', 'eps_estimate': 7.22}
+  OET.OL: EPS i år 27.65736 (4.0 analytikere), neste rapport {'date': '2027-02-17', 'eps_estimate': 13.51}
+  HAFNI.OL: EPS i år 18.8044 (5.0 analytikere), neste rapport {'date': '2027-02-25', 'eps_estimate': 0.3}
+  ODF.OL: EPS i år 2.0 (3.0 analytikere), neste rapport {'date': '2027-02-10', 'eps_estimate': 0.42}
+  SNI.OL: EPS i år 3.898 (5.0 analytikere), neste rapport {'date': '2027-02-04', 'eps_estimate': 0.93}
+  2020.OL: EPS i år 0.3 (1.0 analytikere), neste rapport {'date': '2026-12-17', 'eps_estimate': 0.07}
+  HSHP.OL: EPS i år 1.99064 (4.0 analytikere), neste rapport {'date': '2027-02-10', 'eps_estimate': 0.65}
+  JIN.OL: EPS i år None (None analytikere), neste rapport None
+  KCC.OL: EPS i år 1.9015 (4.0 analytikere), neste rapport {'date': '2027-02-19', 'eps_estimate': 0.89}
+  MPCC.OL: EPS i år 0.31037 (3.0 analytikere), neste rapport {'date': '2027-02-23', 'eps_estimate': 0.06}
+  WAWI.OL: EPS i år 1.64587 (5.0 analytikere), neste rapport {'date': '2027-02-09', 'eps_estimate': 0.47}
+  HAUTO.OL: EPS i år 1.76088 (4.0 analytikere), neste rapport {'date': '2027-02-24', 'eps_estimate': 0.43}
+  BWLPG.OL: EPS i år 5.48995 (3.0 analytikere), neste rapport {'date': '2027-03-02', 'eps_estimate': 1.73}
+  CMBTO.OL: EPS i år None (None analytikere), neste rapport {'date': '2027-02-25', 'eps_estimate': 1.55}
+  WWI.OL: EPS i år 12.6 (1.0 analytikere), neste rapport {'date': '2027-02-18', 'eps_estimate': 2.52}
+  FFH.TO: EPS i år 165.915 (2.0 analytikere), neste rapport {'date': '2027-02-18', 'eps_estimate': 34.16}
+  LAGR-B.ST: EPS i år 7.454 (8.0 analytikere), neste rapport {'date': '2027-02-03', 'eps_estimate': 1.45}
+  INVE-B.ST: EPS i år 61.63053 (1.0 analytikere), neste rapport {'date': '2027-01-22', 'eps_estimate': None}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: IWDA.AS"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: IWDA.AS"}}}
+IWDA.AS: No earnings dates found, symbol may be delisted
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: IWDA.AS"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: IWDA.AS"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: IWDA.AS"}}}
+  IWDA.AS: EPS i år None (None analytikere), neste rapport None
+  SECT-B.ST: EPS i år 4.12 (3.0 analytikere), neste rapport {'date': '2027-03-03', 'eps_estimate': 1.03}
+  NOVO-B.CO: EPS i år 22.98302 (22.0 analytikere), neste rapport {'date': '2027-02-03', 'eps_estimate': 4.35}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: SP2Q.DE"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: SP2Q.DE"}}}
+SP2Q.DE: No earnings dates found, symbol may be delisted
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: SP2Q.DE"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: SP2Q.DE"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: SP2Q.DE"}}}
+  SP2Q.DE: EPS i år None (None analytikere), neste rapport None
+  OK: 22 rader
+== KI-selskapssider (watchlist og portefølje) ==
+  0 av 7 aksjer skal oppdateres
+  OK: 0 rader
+== KI-porteføljeoppsummering ==
+  Porteføljeoppsummeringen er oppdatert
+  OK: 0 rader
+== Verdens- og finansnyheter ==
+  ! Google Nyheter: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtNXZHZ0pPVHlnQVAB?hl=no&gl=NO&ceid=NO:no
+  Google News (verden): 60 saker
+  Google News (finans): 59 saker
+  Google Nyheter (verden): 0 saker
+  Google Nyheter (norge): 55 saker
+  Google News (finans): 57 saker
+  Google News (verden): 44 saker
+  Google Nyheter (norge): 39 saker
+  Google Nyheter (norge): 16 saker
+  Google Nyheter (norge): 3 saker
+  BBC (verden): 31 saker
+  BBC (finans): 26 saker
+  CNBC (finans): 27 saker
+  CNBC (finans): 3 saker
+  Federal Reserve (finans): 0 saker
+  ECB (finans): 2 saker
+  422 saker hentet, 23 nye
+  KI-sammendrag: laget nylig, hoppes over
+  OK: 23 rader
+== Varsler ==
+  Varsler: 0 nye
+  OK: 0 rader
+== KI-analytiker (morgenrapport) ==
+  Analytikerrapport skrevet (groq/openai/gpt-oss-120b, 721 ord). Start: '## Kort fortalt  \n- Oslo Børs er svakt ned (‑0,1\u202f% i dag) og har tapt 4\u202f% siste uke.  \n- Globale aksje‑ETF‑er i porteføljen er stabile, mens Novo Nordisk gir de'
+  OK: 1 rader
+== Lagring (databasestørrelse) ==
+  Database 48 MB av 1074 MB (5%). Størst: ais_positions 6.5 MB, price_daily 6.0 MB, ais_ships 5.8 MB, port_activity 4.2 MB, news 3.5 MB, chokepoints 3.2 MB, knowledge 1.7 MB, world_news 1.1 MB
+  OK: 0 rader
+== Lokal KI ==
+Lokal modell klar: qwen3:4b-instruct (2.4G)
