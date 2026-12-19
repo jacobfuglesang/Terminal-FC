@@ -1,0 +1,202 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-19",
+ "notes": [
+  {
+   "id": "forskning-drift-etter-resultat",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: kursen fortsetter ofte i samme retning etter en resultatoverraskelse (PEAD)",
+   "body": "Bernard og Thomas (1989) viste at aksjer med positive resultatoverraskelser fortsetter å gjøre det bedre enn markedet i uker etter rapporten, og at aksjer med negative overraskelser fortsetter å gjøre det dårligere. Fenomenet kalles «post-earnings-announcement drift» (PEAD) og er en av de mest kjente avvikene i finansforskningen.\n- Studien: Journal of Accounting Research, bind 27 (1989), sidene 1–36. De testet om driften kunne forklares med risiko, og fant at forsinket reaksjon i markedet passet bedre.\n- Mye av driften kommer rundt neste kvartalsrapport. Markedet ser ut til å undervurdere at gode tall ofte følges av gode tall.\n- Senere forskning finner at effekten er størst i små og lite fulgte aksjer, og har blitt svakere i store, likvide aksjer etter hvert som flere kjenner den.\n- Overraskelse måles mot konsensus (analytikernes snitt), ikke mot fjoråret. «Slo med 4 prosent» betyr lite hvis veiledningen skuffet.\n- Viktig unntak: når aksjen har steget mye før rapporten (som Micron i desember 2026), kan gode tall allerede være priset inn.\n- Etter handelskostnader og skatt er gevinsten for en privatperson usikker. Effekten er et gjennomsnitt over tusenvis av aksjer, ikke en regel for én aksje.\nBetydning for deg som aksjeinvestor: Ikke anta at kursreaksjonen første dag er hele reaksjonen. Følg med på om analytikerne justerer estimatene i ukene etter rapporten, for det driver ofte den videre kursutviklingen.",
+   "source_title": "Bernard & Thomas (1989), Journal of Accounting Research",
+   "link": "https://econpapers.repec.org/RePEc:bla:joares:v:27:y:1989:i::p:1-36",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-kursmal-treffsikkerhet",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: analytikernes kursmål treffer sjelden – bare 38 prosent nås etter 12 måneder",
+   "body": "Bradshaw, Brown og Huang (2013) studerte 12-måneders kursmål fra amerikanske analytikere 2000–2009. Bare 38 prosent av kursmålene var nådd ved slutten av perioden, selv om 64 prosent ble nådd en gang i løpet av året.\n- Kursmålene antydet i snitt rundt 15 prosentpoeng høyere avkastning enn aksjene faktisk ga.\n- Gjennomsnittlig absolutt bom var rundt 45 prosent.\n- Noen analytikere var litt bedre enn andre over tid, men forskjellen var «statistisk signifikant, men økonomisk svak».\n- Markedet reagerte ikke mer på kursmål fra analytikere som hadde truffet godt før.\n- Kursmål er ofte satt for å støtte en anbefaling. Analytikere i meglerhus har også forretningsforbindelser som kan farge vurderingene.\n- Endringer i resultatestimater er ofte mer informative enn selve kursmålet.\nBetydning for deg som aksjeinvestor: Bruk kursmål som informasjon om hva analytikerne tror, ikke som en prognose. Se heller på hvilke forutsetninger kursmålet bygger på (vekst, marginer, multippel), og om estimatene revideres opp eller ned. Terminalen lager aldri egne kursmål.",
+   "source_title": "Bradshaw, Brown & Huang (2013), Review of Accounting Studies",
+   "link": "https://ideas.repec.org/a/spr/reaccs/v18y2013i4d10.1007_s11142-012-9216-5.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-innsidehandel-rutine",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: bare innsidekjøp som bryter mønsteret sier noe – rutinehandler gir ingen signal",
+   "body": "Cohen, Malloy og Pomorski delte innsidehandler i «rutinehandler» (som skjer på samme tid hvert år) og «opportunistiske» handler. Opportunistiske handler ga en meravkastning på 0,82 prosent per måned, mens rutinehandler ga nesten null.\n- Over halvparten av alle innsidehandler er rutine, for eksempel salg etter opsjonsinnløsning eller kjøp i samme måned hvert år.\n- Opportunistiske handler forutsa også fremtidige nyheter i selskapet. Rutinehandler gjorde ikke det.\n- Kjøp er generelt mer informative enn salg. Innsidere selger av mange grunner (skatt, bolig, spredning), men kjøper bare av én: de tror aksjen er billig.\n- I Norge finner du meldepliktige handler fra primærinnsidere på Newsweb (kategorien «meldepliktig handel»).\n- Se etter: flere innsidere som kjøper samtidig, store beløp sammenlignet med lønnen, og kjøp etter et kursfall.\n- Innsidere kan ikke handle i stille perioder før rapporter. Kjøp rett etter en rapport er derfor vanlig og ikke alltid et signal.\nBetydning for deg som aksjeinvestor: Ett innsidekjøp er ikke en grunn til å kjøpe. Men et uvanlig kjøp fra en leder som sjelden handler, kan være verdt å notere som én brikke i analysen.",
+   "source_title": "Cohen, Malloy & Pomorski, «Decoding Inside Information» (NBER)",
+   "link": "https://www.nber.org/papers/w16454",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-short-informert",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: tungt shortede aksjer gjør det dårligere – særlig når institusjoner shorter",
+   "body": "Boehmer, Jones og Zhang (2008) brukte ordredata fra NYSE 2000–2004. Aksjer med mye shortsalg gjorde det 1,16 prosent dårligere enn aksjer med lite shortsalg de neste 20 handelsdagene, justert for risiko.\n- Shortsalg var over 12,9 prosent av all omsetning på NYSE.\n- Shortsalg fra institusjoner (ikke programhandel) var mest informativt: 1,43 prosent dårligere avkastning måneden etter (rundt 19,6 prosent årlig).\n- Forfatterne konkluderer at shortselgere i snitt gjør prisene mer riktige.\n- I Norge offentliggjør Finanstilsynet store netto shortposisjoner i et eget register (ssr.finanstilsynet.no).\n- Høy short er ikke bare negativt: hvis gode nyheter kommer, må shortselgerne kjøpe tilbake, og kursen kan stige raskt («short squeeze»).\n- Short-tall publiseres med forsinkelse og viser bare store posisjoner, så bildet er aldri komplett.\nBetydning for deg som aksjeinvestor: Sjekk shortregisteret før du kjøper en aksje. Mye short betyr at profesjonelle tror kursen er for høy. Det trenger ikke være riktig, men du bør vite hva de mener og hvorfor.",
+   "source_title": "Boehmer, Jones & Zhang (2008), Journal of Finance",
+   "link": "https://ideas.repec.org/a/bla/jfinan/v63y2008i2p491-527.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-momentum",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: momentum – vinnere fortsetter å vinne i 3–12 måneder, men noe reverserer senere",
+   "body": "Jegadeesh og Titman (1993) viste at en strategi som kjøper aksjer som har steget mest de siste 3–12 månedene og selger dem som har falt mest, ga betydelig positiv avkastning over 3–12 måneder. Deler av gevinsten forsvant de to neste årene.\n- Studien: Journal of Finance, bind 48 (1993), sidene 65–91.\n- Gevinsten kunne ikke forklares med vanlig markedsrisiko.\n- Over svært korte perioder (en uke til en måned) ser man ofte motsatt effekt: kortsiktig reversering. Over 3–5 år ser man også ofte reversering.\n- Momentum kan krasje brått, for eksempel når markedet snur etter et stort fall. Da stiger de svakeste aksjene ofte mest.\n- Momentum er en av få «tekniske» signaler med sterk støtte i forskningen, i motsetning til mange chartmønstre.\nBetydning for deg som aksjeinvestor: For en som holder aksjer fra en dag til en måned: korte bevegelser reverserer ofte, mens trender over flere måneder har en tendens til å vare. Ikke forveks de to tidshorisontene.",
+   "source_title": "Jegadeesh & Titman (1993), Journal of Finance",
+   "link": "https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-for-mye-handel",
+   "kind": "forskning",
+   "topic": "trading og risiko",
+   "title": "Forskning: privatpersoner som handler mest, tjener minst (Barber og Odean)",
+   "body": "Barber og Odean studerte over 60 000 husholdninger hos en nettmegler i 1991–1996. Etter kostnader fikk snittet 15,3 prosent i året mot 17,1 prosent for markedet. De 20 prosentene som handlet mest, fikk bare 10,0 prosent.\n- Før kostnader slo husholdningene markedet så vidt (17,7 mot 17,1 prosent). Det var handelskostnadene som spiste gevinsten.\n- Gjennomsnittlig husholdning byttet ut over 80 prosent av porteføljen hvert år.\n- De mest aktive handlet minst 9,6 prosent av porteføljen hver måned.\n- Forfatterne mener overmot er hovedforklaringen: folk tror de vet mer enn de gjør.\n- Kurtasjen er lavere i dag, men spread (forskjellen mellom kjøps- og salgskurs), skatt og dårlige tidspunkt koster fortsatt.\nBetydning for deg som aksjeinvestor: Hver handel må ha en klar grunn. Skriv ned hvorfor du handler før du gjør det, og sjekk etterpå om grunnen holdt. Terminalens logg kan brukes til dette.",
+   "source_title": "Barber & Odean, «The Common Stock Investment Performance of Individual Investors»",
+   "link": "https://faculty.haas.berkeley.edu/odean/papers/returns/Returns.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-disposisjonseffekten",
+   "kind": "forskning",
+   "topic": "trading og risiko",
+   "title": "Forskning: disposisjonseffekten – vi selger vinnerne for tidlig og holder taperne for lenge",
+   "body": "Odean (1998) analyserte 10 000 kontoer hos en nettmegler og fant at investorer heller selger aksjer som har steget enn aksjer som har falt. Det kan ikke forklares med rebalansering, handelskostnader eller senere avkastning.\n- Fenomenet ble beskrevet av Shefrin og Statman (1985) og kalles disposisjonseffekten.\n- Det henger sammen med at tap føles verre enn like store gevinster (prospektteori).\n- For skattepliktige kontoer gir atferden lavere avkastning etter skatt, fordi tap kan gi fradrag.\n- Skattemotivert salg av tapere topper seg i desember.\n- Momentum-forskningen tilsier at vinnere ofte fortsetter, og taperne ofte fortsetter å falle. Atferden går derfor mot det som historisk har lønt seg.\nBetydning for deg som aksjeinvestor: Spør deg selv: ville jeg kjøpt denne aksjen i dag til dagens kurs? Hvis svaret er nei, er kjøpskursen din ikke en god grunn til å beholde den. Bestem tapsgrensen før du kjøper.",
+   "source_title": "Odean (1998), «Are Investors Reluctant to Realize Their Losses?»",
+   "link": "https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-teknisk-analyse",
+   "kind": "forskning",
+   "topic": "teknisk analyse",
+   "title": "Forskning: teknisk analyse – 56 av 95 studier finner gevinst, men metodene har store svakheter",
+   "body": "Park og Irwin (2007) gikk gjennom 95 moderne studier av teknisk analyse. 56 fant positive resultater, 20 negative og 19 blandede. Men de fleste studiene har metodeproblemer som gjør konklusjonene usikre.\n- Hovedproblemene: datasnoking (man tester mange regler og rapporterer de som virket), regler valgt i ettertid, og for lave anslag på risiko og handelskostnader.\n- Gevinstene var større i eldre data og i valuta- og råvaremarkeder enn i aksjer i nyere tid.\n- Det med best støtte: trend/momentum over måneder (se eget notat) og at volum kan bekrefte bevegelser.\n- Svak eller ingen støtte: de fleste chartmønstre (hode-og-skuldre, flagg), Fibonacci-nivåer og enkeltsignaler fra RSI eller MACD alene.\n- Støtte- og motstandsnivåer kan virke fordi mange handler på dem (ordrer samles ved runde tall), men effekten er liten.\nBetydning for deg som aksjeinvestor: Bruk teknisk analyse til å velge tidspunkt og sette stoppnivåer, ikke som eneste grunn til å kjøpe. Test en regel på gamle data før du stoler på den, og regn med kurtasje og spread.",
+   "source_title": "Park & Irwin (2007), Journal of Economic Surveys",
+   "link": "https://ideas.repec.org/a/bla/jecsur/v21y2007i4p786-826.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-sesongmonstre",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: sesongmønstre – «selg i mai», desember og januar",
+   "body": "Bouman og Jacobsen (2002) fant en sterk sesongeffekt: aksjer har i mange land gitt klart høyere avkastning fra november til april enn fra mai til oktober. Effekten kalles «Halloween-indikatoren».\n- Studien: American Economic Review, bind 92 (2002), sidene 1618–1635.\n- Effekten er funnet i mange land, men er ikke stabil hvert år. Den er et gjennomsnitt over flere tiår.\n- Desember: skattemotivert salg av tapere (se notatet om disposisjonseffekten) kan presse taperaksjer ned før nyttår, og de kan hente seg inn i januar.\n- «Julerally» (siste dager i desember og første i januar) er mye omtalt, men støtten i fagfellevurdert forskning er svakere enn for Halloween-effekten.\n- Sesongmønstre er svake sammenlignet med nyheter. I desember 2026 er renter og krig mye viktigere enn kalenderen.\nBetydning for deg som aksjeinvestor: Bruk aldri kalenderen alene som grunn til å handle. Den kan være én liten faktor, men en rentebeslutning eller en rapport betyr langt mer for kursen.",
+   "source_title": "Bouman & Jacobsen (2002), American Economic Review",
+   "link": "https://pure.eur.nl/en/publications/the-halloween-indicator-sell-in-may-and-go-away-another-puzzle/",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "metode-multipler-damodaran",
+   "kind": "metode",
+   "topic": "verdsettelse",
+   "title": "Multipler riktig brukt: Damodarans fire steg",
+   "body": "Professor Aswath Damodaran (NYU) lærer at multipler som P/E og EV/EBITDA må brukes i fire steg: definer, beskriv, analyser og bruk. De fleste feil skjer fordi man sammenligner tall som ikke er laget på samme måte.\n- Definer: telleren og nevneren må høre til de samme eierne. Aksjeverdi deles på resultat til aksjonærene (P/E, P/B). Selskapsverdi (EV = aksjeverdi + netto gjeld) deles på tall før renter (EV/EBITDA, EV/salg).\n- Beskriv: se på hele fordelingen i bransjen og bruk median, ikke snitt. Noen få ekstreme verdier trekker snittet mye.\n- Analyser: finn hva som driver multippelen. P/E drives av vekst, utbytteandel og risiko. P/B drives i tillegg av egenkapitalavkastning (ROE). EV/salg drives av driftsmargin.\n- Bruk: velg sammenlignbare selskaper med lik risiko, vekst og kontantstrøm, ikke bare samme bransje.\n- Fallgruver: selskaper med negativt resultat faller ut av P/E-snittet og gir skjevhet. Doblet vekst gir ikke doblet P/E. En DCF med sluttverdi satt med en multippel er egentlig en multippelverdsettelse.\n- EV/EBITDA overser investeringer. Et selskap som må investere mye (høy capex) ser billigere ut enn det er.\nBetydning for deg som aksjeinvestor: Når du hører at en aksje er «billig på P/E 8», spør: billig sammenlignet med hva, og hvorfor? Lav multippel betyr ofte lav vekst, høy risiko eller at resultatet er på en syklisk topp.",
+   "source_title": "Damodaran, «Relative Valuation» (NYU Stern)",
+   "link": "https://pages.stern.nyu.edu/~adamodar/pdfiles/eqnotes/relintro.pdf",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "begrep-pe-pb-fundamentalt",
+   "kind": "begrep",
+   "topic": "verdsettelse",
+   "title": "Begrep: hva en «rimelig» P/E og P/B egentlig avhenger av",
+   "body": "En enkel utbyttemodell gir formelen P/E = utbytteandel × (1 + vekst) ÷ (avkastningskrav − vekst). Den viser at P/E stiger med vekst og utbytteandel og faller med risiko. For P/B ganger man i tillegg med egenkapitalavkastningen (ROE).\n- Regneeksempel (bare for å forstå): utbytteandel 50 prosent, vekst 3 prosent, avkastningskrav 9 prosent. P/E = 0,5 × 1,03 ÷ 0,06 ≈ 8,6.\n- Øker avkastningskravet til 10 prosent (for eksempel fordi renten stiger), faller P/E til 0,5 × 1,03 ÷ 0,07 ≈ 7,4. Det er derfor renteøkninger presser aksjekurser selv om resultatet er uendret.\n- P/B for en bank: ROE 14 prosent og samme forutsetninger gir P/B ≈ 0,14 × 0,5 × 1,03 ÷ 0,06 ≈ 1,2. En bank med ROE over avkastningskravet bør prises over bokført verdi.\n- Formelen virker bare når vekst er lavere enn avkastningskravet og når vekst og utbytte er stabile. For sykliske selskaper gir den feil svar på toppen og bunnen av syklusen.\n- Kilde: Damodarans formler for P/E og P/B (NYU Stern).\nBetydning for deg som aksjeinvestor: Bruk formelen til å forstå hvorfor multipler er ulike, ikke til å regne ut en «riktig» kurs. Små endringer i vekst eller avkastningskrav gir store utslag.",
+   "source_title": "Damodaran, «Relative Valuation» (NYU Stern)",
+   "link": "https://pages.stern.nyu.edu/~adamodar/pdfiles/eqnotes/relintro.pdf",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "regnskap-justert-vs-rapportert",
+   "kind": "begrep",
+   "topic": "regnskap",
+   "title": "Regnskap: justert (non-GAAP) mot rapportert resultat – hva SEC krever og hva du bør sjekke",
+   "body": "Mange selskaper legger frem et «justert» resultat ved siden av det offisielle. SEC krever at det offisielle tallet vises minst like tydelig, og at forskjellen forklares linje for linje. Justeringer som fjerner normale, tilbakevendende driftskostnader kan være villedende.\n- Eksempel: Micron rapporterte 41,19 dollar per aksje etter GAAP og 39,93 dollar justert i desember 2026. Her var det justerte tallet lavere enn det offisielle, så justeringen pyntet ikke på tallet.\n- SEC-reglene: GAAP-tallet skal ha minst like stor plass, avstemmingen skal starte med GAAP-tallet, og skatteeffekten skal vises for seg.\n- Kostnader som kommer igjen og igjen, selv uregelmessig, regnes som tilbakevendende og bør ikke fjernes.\n- Det er villedende å justere bort kostnader men ikke tilsvarende gevinster i samme periode.\n- Vanlige justeringer: aksjebasert lønn, omstillingskostnader, nedskrivninger, oppkjøpskostnader. Aksjebasert lønn er en reell kostnad for aksjonærene fordi den utvanner eierandelen.\n- Sjekk: er «engangsposter» med hvert år? Vokser avstanden mellom justert og rapportert resultat over tid?\nBetydning for deg som aksjeinvestor: Konsensus og kursreaksjoner gjelder ofte det justerte tallet. Bruk det til å forstå reaksjonen, men bruk det rapporterte tallet og kontantstrømmen til å vurdere kvaliteten på inntjeningen.",
+   "source_title": "SEC, Non-GAAP Financial Measures (C&DI)",
+   "link": "https://www.sec.gov/corpfin/non-gaap-financial-measures",
+   "credibility": "A",
+   "symbols": [
+    "MU"
+   ]
+  },
+  {
+   "id": "regnskap-periodiseringer-sloan",
+   "kind": "forskning",
+   "topic": "regnskap",
+   "title": "Regnskap: når resultatet er høyere enn kontantstrømmen – periodiseringsavviket (Sloan 1996)",
+   "body": "Richard Sloan (1996) viste at resultat som består mye av periodiseringer (regnskapsposter som ikke er kontanter ennå) er mindre varig enn resultat som består av kontanter. Aksjer med høye periodiseringer gjorde det i snitt dårligere senere.\n- Periodiseringer = resultat − kontantstrøm fra drift. Eksempler: økte kundefordringer, økt varelager, lavere avsetninger.\n- Markedet så ut til å behandle alle resultatkroner likt, selv om kontantdelen holdt seg bedre over tid.\n- Enkel sjekk: sammenlign resultat med kontantstrøm fra drift over flere kvartaler. Er resultatet systematisk høyere, bør du finne ut hvorfor.\n- Eksempel: Micron hadde 48,25 mrd. dollar i kontantstrøm fra drift mot 47,21 mrd. i resultat etter GAAP i kvartalet til 3. desember 2026. Kontantstrømmen var altså høyere enn resultatet.\n- Varsellamper: kundefordringer som vokser mye raskere enn salget, varelager som hoper seg opp, og endrede regnskapsprinsipper.\n- Effekten har blitt svakere i nyere data, men sjekken er fortsatt nyttig for å oppdage svak inntjeningskvalitet.\nBetydning for deg som aksjeinvestor: Kontantstrømoppstillingen er vanskeligere å pynte på enn resultatregnskapet. Les den alltid før du stoler på et sterkt resultat.",
+   "source_title": "Sloan (1996), The Accounting Review",
+   "link": "https://www.cuhk.edu.hk/acy2/workshop/June2009Wasley/1996TAR).pdf",
+   "credibility": "B",
+   "symbols": [
+    "MU"
+   ]
+  },
+  {
+   "id": "begrep-fri-kontantstrom",
+   "kind": "begrep",
+   "topic": "verdsettelse",
+   "title": "Begrep: fri kontantstrøm og kontantstrømsavkastning",
+   "body": "Fri kontantstrøm (FCF) er kontantstrømmen fra drift minus investeringer i anlegg og utstyr. Det er pengene som kan brukes til utbytte, tilbakekjøp eller nedbetaling av gjeld. FCF-avkastning er fri kontantstrøm delt på markedsverdien.\n- Eksempel (Micron, kvartalet til 3. desember 2026): 48,25 mrd. dollar fra drift minus 11,73 mrd. i netto investeringer = 36,52 mrd. i justert fri kontantstrøm.\n- FCF-avkastning: hvis et selskap har 5 mrd. i fri kontantstrøm i året og markedsverdi 100 mrd., er avkastningen 5 prosent. Sammenlign med renten på statsobligasjoner.\n- Én enkelt kvartalskontantstrøm kan være misvisende. Bruk siste fire kvartaler eller et gjennomsnitt over syklusen.\n- Sykliske selskaper har svært høy FCF på toppen. Ganger du toppkvartalet med fire, overvurderer du selskapet.\n- Fri kontantstrøm til egenkapital trekker i tillegg fra renter og avdrag. Det er den som best viser hva aksjonærene kan få.\n- Utbytteavkastning = utbytte per aksje ÷ kurs. Høy utbytteavkastning er bare bra hvis den er dekket av fri kontantstrøm over tid.\nBetydning for deg som aksjeinvestor: Spør alltid om utbyttet og tilbakekjøpene er dekket av fri kontantstrøm, eller av ny gjeld. Det første er bærekraftig, det andre ikke.",
+   "source_title": "Micron 8-K og Damodaran",
+   "link": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+   "credibility": "A",
+   "symbols": [
+    "MU"
+   ]
+  },
+  {
+   "id": "metode-slo-forventning-men-falt",
+   "kind": "metode",
+   "topic": "analysemetode",
+   "title": "Metode: hvorfor en aksje faller selv når rapporten er god",
+   "body": "I desember 2026 slo Micron forventningene på alt og hevet veiledningen, men aksjen falt. Det skjer ofte, og grunnen er at kursen speiler forventningene, ikke tallene alene.\n- Kursen før rapporten: Micron hadde steget rundt 25 prosent i desember. Da var «gode tall» allerede priset inn.\n- Konsensus mot «hviskeforventning»: de som eier aksjen kan ha ventet mer enn det offisielle snittet viser.\n- Veiledningen betyr mest: Microns veiledning var bare litt over konsensus (68,0 mot 67,4 mrd.), mens Jabil slo konsensus med over 12 prosent og steg 21 prosent.\n- Syklusfrykt: rekordmarginer (87 prosent) i en syklisk bransje får mange til å spørre om toppen er nær.\n- Posisjonering: når mange fond eier samme aksje, gir selv små skuffelser mye salg.\n- Sjekkliste etter rapport: 1) resultat mot konsensus, 2) veiledning mot konsensus, 3) marginer og kontantstrøm, 4) kommentarer om etterspørsel, 5) hvor mye aksjen steg før rapporten.\nBetydning for deg som aksjeinvestor: Før en rapport: noter konsensus og hvor mye aksjen har steget de siste ukene. Da er du forberedt på at god rapport kan gi fall, og omvendt.",
+   "source_title": "Yahoo Finance (17.12.2026) og Micron 8-K",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/micron-shares-slip-5-despite-214425369.html",
+   "credibility": "B",
+   "symbols": [
+    "MU",
+    "JBL"
+   ]
+  },
+  {
+   "id": "risiko-volatilitetsstyring",
+   "kind": "metode",
+   "topic": "trading og risiko",
+   "title": "Risikostyring: mindre posisjoner når markedet svinger mye (volatilitetsstyring)",
+   "body": "Forskning oppsummert av CFA Institute viser at å justere posisjonsstørrelsen etter svingningene, slik at risikoen holdes omtrent lik, ga bedre risikojustert avkastning for aksjer og lavere halerisiko. Metoden kalles volatilitetsstyring.\n- Metoden: mål svingningene (for eksempel siste måneders daglige bevegelser). Når svingningene dobles, halveres posisjonen.\n- Studien brukte et mål på 10 prosent årlig svingning og data for amerikanske aksjer fra 1927 til 2017.\n- Funn: bedre Sharpe-forhold for aksjer og kreditt, men ikke for mindre risikable aktiva. Mer stabil risiko og mindre store tap.\n- Forklaring: aksjeavkastningen øker ikke nok til å betale for ekstra risiko når markedet er urolig.\n- Enkel bruk for én aksje: posisjon = beløpet du tåler å tape ÷ (ATR × en faktor). ATR er gjennomsnittlig daglig kursspenn.\n- Desember 2026: VIX falt fra høye nivåer til 17,4, men olje, renter og krig kan raskt gi nye hopp.\nBetydning for deg som aksjeinvestor: Ikke bruk samme beløp i alle aksjer. En aksje som svinger 5 prosent om dagen bør ha mye mindre posisjon enn en som svinger 1 prosent.",
+   "source_title": "CFA Institute, Digest (2019)",
+   "link": "https://rpc.cfainstitute.org/research/cfa-digest/2019/07/dig-v49-7-2",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "skatt-aksjesparekonto",
+   "kind": "begrep",
+   "topic": "regulering og miljø",
+   "title": "Skatt: aksjesparekonto (ASK) – reglene fra Skatteetaten",
+   "body": "På en aksjesparekonto kan du kjøpe og selge aksjer og aksjefond uten å skatte av gevinsten før du tar ut mer enn du har satt inn. Skatten på skattepliktig uttak er effektivt 37,84 prosent i 2025 og 2026.\n- Hva kan stå på kontoen: børsnoterte aksjer og aksjefond (over 80 prosent aksjer) i selskaper hjemmehørende i EØS. Mange selskaper på Oslo Børs er ikke hjemmehørende i EØS og kan ikke kjøpes på ASK.\n- Utbytte skattes ikke når det betales (fra 2019), men når det tas ut.\n- Du kan ta ut innskuddet ditt skattefritt når som helst. Uttak over innskuddet skattes etter skjermingsfradrag.\n- Tap kan bare trekkes fra når kontoen avsluttes.\n- Kontanter på kontoen gir ikke rente og regnes fullt med i formuen. Aksjer får samme rabatt i formuesskatten som utenfor kontoen.\n- Skjermingsgrunnlaget er laveste innskudd i løpet av året pluss ubrukt skjerming fra tidligere år.\n- Sjekk alltid Skatteetaten for siste regler. Satsene kan endres i statsbudsjettet.\nBetydning for deg som aksjeinvestor: For deg som handler ofte, gjør ASK at du ikke må skatte av hver gevinst underveis. Men tap kan ikke brukes før kontoen avsluttes, og aksjer fra selskaper utenfor EØS (mange shippingselskaper) må holdes på vanlig konto.",
+   "source_title": "Skatteetaten",
+   "link": "https://www.skatteetaten.no/person/skatt/hjelp-til-rett-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/",
+   "credibility": "A",
+   "symbols": []
+  }
+ ]
+}

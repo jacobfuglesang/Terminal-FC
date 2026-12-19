@@ -1,0 +1,75 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-19",
+ "notes": [
+  {
+   "id": "micron-q1-fy2027",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Micron Q1 regnskapsåret 2027: alt over forventning, men aksjen falt",
+   "body": "Micron leverte omsetning på 63,61 milliarder dollar og justert resultat per aksje på 39,93 dollar for kvartalet som endte 3. desember 2026, begge over konsensus. Veiledningen for neste kvartal var også over forventning. Likevel falt aksjen rundt 5 prosent etter børs 17. desember.\n- Omsetning 63,61 mrd. dollar mot 62,16 ventet. Ett år tidligere: 13,64 mrd. (Yahoo Finance, selskapets melding).\n- Resultat per aksje: 41,19 dollar etter GAAP og 39,93 justert (non-GAAP). Justert var ventet 38,44.\n- Bruttomargin 86,7 prosent (GAAP) og 87,0 prosent (justert), mot 56,8 prosent et år før.\n- Kontantstrøm fra drift 48,25 mrd. Netto investeringer 11,73 mrd. Justert fri kontantstrøm 36,52 mrd.\n- Styret økte rammen for tilbakekjøp med 36 mrd. dollar. Utbytte 0,15 dollar per aksje.\n- Veiledning Q2: omsetning 68,0 mrd. ± 1,5 (konsensus 67,4), bruttomargin rundt 87 prosent, justert EPS 43,50 ± 1,00 (konsensus 42,25).\n- Aksjen hadde steget rundt 25 prosent i desember før rapporten. Kildene spriker om fallet fredag (fra rundt 6 til over 10 prosent).\n- Selskapet nevner eksportkontroll, regulering av datasentre, finansiering og svak etterspørsel fra forbrukermarkedet som risikoer.\nBetydning for deg som aksjeinvestor: Dette er et skoleeksempel på at «slå forventningene» ikke er nok når kursen allerede har steget mye. Markedet handler endringen i fremtidige forventninger og frykten for at minnesyklusen er nær toppen. Rekordmarginer i en syklisk bransje er et faresignal å følge med på, ikke et kjøpssignal i seg selv.",
+   "source_title": "Micron Technology, 8-K pressemelding (SEC)",
+   "link": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+   "credibility": "A",
+   "symbols": [
+    "MU"
+   ]
+  },
+  {
+   "id": "jabil-q1-fy2027",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Jabil desember 2026: veiledning langt over forventning, aksjen opp 35 prosent på en uke",
+   "body": "Jabil leverte resultat per aksje på 4,96 dollar mot 4,05 ventet og omsetning på 12,5 milliarder mot 10,89 ventet. Den nye helårsveiledningen var langt over konsensus, og aksjen steg 21 prosent på én dag.\n- Helårsveiledning 2027: omsetning 50,4 mrd. dollar (konsensus 44,8) og resultat per aksje 22,25 (konsensus 17,69).\n- Aksjen steg 35,4 prosent på uken, hvorav 21 prosent onsdag 16. desember.\n- Jabil produserer elektronikk og utstyr for andre selskaper, blant annet til KI-datasentre.\n- Sammenlign med Micron: begge slo forventningene, men Jabil hevet veiledningen mye mer enn markedet ventet. Størrelsen på overraskelsen i veiledningen betyr mest.\n- Kilden er en ukeoppsummering fra Investing.com. Sjekk tallene mot selskapets egen melding før du bruker dem.\nBetydning for deg som aksjeinvestor: Store positive overraskelser i veiledningen gir ofte sterke kursreaksjoner, og forskningen viser at kursen kan fortsette i samme retning i uker etterpå (se notatet om «drift» etter resultat). Men en aksje som har steget 35 prosent på en uke svinger også mye mer enn før.",
+   "source_title": "Investing.com via Yahoo Finance (18.12.2026)",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/weekly-earnings-results-jabil-surges-211945263.html",
+   "credibility": "C",
+   "symbols": [
+    "JBL"
+   ]
+  },
+  {
+   "id": "rapporter-uke51-2026-accenture-nike-oracle",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Kvartalsrapporter uke 51 2026: Accenture, Nike, Oracle og RH",
+   "body": "Flere store amerikanske selskaper la frem tall denne uken. Bildet var blandet: Oracle steg mye, mens Accenture og Nike skuffet. Tallene er fra en ukeoppsummering (Investing.com) og bør sjekkes mot selskapenes egne meldinger.\n- Accenture: slo forventningene på resultat og omsetning. Vekst i lokal valuta 5 prosent, nye kontrakter +4 prosent. Sterk dollar fikk selskapet til å kutte resultatveiledningen for året. Aksjen falt 3,1 prosent på dagen og rundt 10 prosent på uken.\n- Nike: resultat per aksje 0,37 dollar mot rundt 0,42 ventet. Veiledningen for regnskapsåret 2027 ble holdt uendret. Aksjen er ned rundt 46 prosent i år.\n- Oracle: omsetning 22,1 mrd. dollar mot rundt 21,3 ventet. Aksjen steg 9,9 prosent 15. desember.\n- RH: omsetningen var 2,6 prosent under forventning og justert EBITDA 10,5 prosent under. Aksjen er ned rundt 67 prosent i år.\n- Lærdom fra Accenture: valuta kan endre veiledningen selv når driften går som ventet. Se alltid etter «konstant valuta» eller «lokal valuta» i rapporten.\nBetydning for deg som aksjeinvestor: Når mange rapporter kommer samme uke, er det lett å bare se på overskriften «slo/bommet». Se heller på veiledningen og årsaken til endringen, for det er dette kursen reagerer mest på.",
+   "source_title": "Investing.com via Yahoo Finance (18.12.2026)",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/weekly-earnings-results-jabil-surges-211945263.html",
+   "credibility": "C",
+   "symbols": [
+    "ACN",
+    "NKE",
+    "ORCL",
+    "RH"
+   ]
+  },
+  {
+   "id": "anthropic-nasdaq100-2026-12",
+   "kind": "hendelser",
+   "topic": "aksjemarked",
+   "title": "Anthropic over 2 billioner dollar i markedsverdi før inntreden i Nasdaq-100 21. desember 2026",
+   "body": "Anthropic-aksjen steg 12 prosent fredag 18. desember til rekordsluttkurs 155,07 dollar, og markedsverdien passerte 2 billioner dollar for første gang. Aksjen går inn i Nasdaq-100-indeksen før åpning mandag 21. desember under regler for raskt opptak av nylig børsnoterte selskaper (CNBC).\n- Merk: KI-en som skriver disse notatene (Claude) er laget av Anthropic. Les dette notatet med det i bakhodet. Notatet beskriver bare hva som skjedde og gir ingen vurdering av aksjen.\n- Indeksinkludering betyr at fond som følger indeksen må kjøpe aksjen. JPMorgan anslår rundt 18,7 mrd. dollar i kjøp fra børshandlede fond (ifølge nyhetene).\n- Generell lærdom: aksjer stiger ofte før en kjent indeksinkludering fordi aktive aktører kjøper i forkant. Etter inkluderingsdagen kan noe av effekten reversere. Effekten er usikker og varierer.\n- Når én aksje blir svært stor i en indeks, får indeksfond mer konsentrasjonsrisiko. Sjekk hvor mye de største selskapene veier i fondet ditt.\nBetydning for deg som aksjeinvestor: Indeksendringer gir forutsigbare kjøp og salg, men ikke forutsigbare kurser, fordi alle vet om dem på forhånd. For en vanlig investor er hovedpoenget å forstå hvorfor en aksje kan stige eller falle av tekniske grunner som ikke handler om selskapets drift.",
+   "source_title": "CNBC (3. og 18. desember 2026)",
+   "link": "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html",
+   "credibility": "B",
+   "symbols": [
+    "ANT",
+    "QQQ"
+   ]
+  },
+  {
+   "id": "dnb-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "DNB Q3 2026: egenkapitalavkastning 14,5 prosent og kapitaldekning godt over kravet",
+   "body": "DNB tjente 9,84 milliarder kroner i tredje kvartal 2026, 7,9 prosent mindre enn året før. Egenkapitalavkastningen var 14,5 prosent, over målet om mer enn 14 prosent. Provisjonsinntektene vokste kraftig, mens rentenettoen falt litt fra året før.\n- Rentenetto 15,50 mrd. kroner: −3,0 prosent fra året før, +2,5 prosent fra Q2.\n- Provisjoner og gebyrer 4,49 mrd.: +14,6 prosent fra året før.\n- Kostnadsgrad (kostnader/inntekter) 39,8 prosent, mot 37,4 året før. Målet er under 40 prosent.\n- Nedskrivninger på utlån 529 millioner, ned fra 862 millioner året før.\n- Ren kjernekapitaldekning (CET1) 17,3 prosent. Kravet er 15,3 prosent, og forventningen inkludert pilar 2-veiledning er 16,3 prosent.\n- Resultat per aksje 6,57 kroner (6,98 året før).\n- Utbyttepolitikk: over 50 prosent av resultatet som kontantutbytte og et mål om å øke utbyttet i kroner hvert år. Nytt tilbakekjøp på 0,75 prosent av aksjene.\nBetydning for deg som aksjeinvestor: For banker er egenkapitalavkastning, kapitaldekning over kravet og kredittap de viktigste tallene. Overskuddskapital over kravet er det som gir rom for utbytte og tilbakekjøp. Se sektornotatene om bank.",
+   "source_title": "DNB, kvartalsrapport Q3 2026",
+   "link": "https://ir.dnb.no/sites/default/files/pr/202610207179-3.pdf",
+   "credibility": "A",
+   "symbols": [
+    "DNB.OL"
+   ]
+  }
+ ]
+}
