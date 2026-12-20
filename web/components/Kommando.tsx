@@ -47,6 +47,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
   const [voiceOn, setVoiceOn] = useState(true);
   const [canListen, setCanListen] = useState(false);
   const [log, setLog] = useState<Answer[]>([]);
+  const [searchOpen, setSearchOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const rec = useRef<Rec | null>(null);
   const voice = useRef<SpeechSynthesisVoice | null>(null);
@@ -106,6 +107,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
     stopSpeech();
     setBusy(true);
     setQ("");
+    setSearchOpen(false);
     setLog((l) => [{ q: text, cards: [] }, ...l].slice(0, 6));
     try {
       const r = await fetch("/api/fc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text }) });
@@ -149,19 +151,32 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
     r.start();
   }, [ask, listening, stopSpeech]);
 
-  // Snarveier: / for å skrive, Esc for å stoppe opplesning
+  const compact = log.length > 0;
+
+  // Når søkefeltet åpnes igjen (trykk på ringen), settes markøren rett i det
+  useEffect(() => {
+    if (searchOpen) input.current?.focus();
+  }, [searchOpen]);
+
+  // Snarveier: / for å skrive, Esc for å stoppe opplesning og lukke søkefeltet
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === "/" && document.activeElement !== input.current) { e.preventDefault(); input.current?.focus(); }
-      if (e.key === "Escape") stopSpeech();
+      if (e.key === "/" && document.activeElement !== input.current) {
+        e.preventDefault();
+        if (compact) setSearchOpen(true);
+        else input.current?.focus();
+      }
+      if (e.key === "Escape") {
+        stopSpeech();
+        if (compact) setSearchOpen(false);
+      }
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [stopSpeech]);
+  }, [stopSpeech, compact]);
 
   const state: RingState = busy ? "think" : speaking ? "speak" : "idle";
   const label = busy ? "Tenker …" : speaking ? "Snakker" : listening ? "Lytter …" : "Klar";
-  const compact = log.length > 0;
   const toggleVoice = () => {
     const v = !voiceOn;
     setVoiceOn(v);
@@ -170,12 +185,13 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
   };
 
   return (
-    <div className={`fc-page${compact ? " fc-compact" : ""}`}>
+    <div className={`fc-page${compact ? " fc-compact" : ""}${compact && searchOpen ? " fc-searching" : ""}`}>
       <Link href="/" className="fc-back" aria-label="Til den vanlige terminalen">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
         Terminal
       </Link>
 
+      {!compact && (
       <header className="fc-head">
         <div className="fc-hello">{now ? greeting(now) : "\u00a0"}</div>
         <div className="fc-sub">
@@ -188,13 +204,24 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
           ) : "\u00a0"}
         </div>
       </header>
+      )}
 
-      <div className="fc-stage">
-        <div className="fc-side fc-left">{tiles.slice(0, 2).map((t) => <TileView key={t.label} t={t} />)}</div>
-        <FcRing state={state} label={label} />
-        <div className="fc-side fc-right">{tiles.slice(2, 4).map((t) => <TileView key={t.label} t={t} />)}</div>
-      </div>
+      {compact ? (
+        // Etter et spørsmål: liten ring oppe til venstre. Trykk på den for å stille et nytt spørsmål.
+        <div className="fc-stage">
+          <button type="button" className="fc-ringbtn" onClick={() => setSearchOpen((o) => !o)} aria-label={searchOpen ? "Skjul søkefeltet" : "Still et nytt spørsmål"} aria-expanded={searchOpen} title="Nytt spørsmål">
+            <FcRing state={state} label={label} />
+          </button>
+        </div>
+      ) : (
+        <div className="fc-stage">
+          <div className="fc-side fc-left">{tiles.slice(0, 2).map((t) => <TileView key={t.label} t={t} />)}</div>
+          <FcRing state={state} label={label} />
+          <div className="fc-side fc-right">{tiles.slice(2, 4).map((t) => <TileView key={t.label} t={t} />)}</div>
+        </div>
+      )}
 
+      {(!compact || searchOpen) && (
       <form className="fc-search" onSubmit={(e) => { e.preventDefault(); ask(q); }} role="search">
         <label htmlFor="fc-q" className="sr">Spør assistenten</label>
         <input id="fc-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={listening ? "Jeg lytter …" : ""} title="Trykk / for å skrive" autoComplete="off" autoFocus maxLength={500} />
@@ -210,6 +237,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </button>
       </form>
+      )}
 
       {speaking && (
         <div className="fc-quick">
