@@ -15,7 +15,8 @@ export type Card =
   | { type: "chart"; title: string; points: { t: string; v: number }[]; change: number | null; note?: string; decimals?: number }
   | { type: "news"; title: string; items: { title: string; source: string; url: string | null; time: string | null }[] }
   | { type: "table"; title: string; columns: string[]; rows: (string | number | null)[][]; pctCols?: number[]; note?: string }
-  | { type: "events"; title: string; items: { date: string; who: string; what: string; mine?: string }[] };
+  | { type: "events"; title: string; items: { date: string; who: string; what: string; mine?: string }[] }
+  | { type: "compare"; title: string; series: { label: string; points: { t: string; v: number }[]; change: number | null }[]; note?: string };
 
 const nb = (d: number) => new Intl.NumberFormat("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d });
 const num = (v: number | null | undefined, d = 2) => (v === null || v === undefined || Number.isNaN(v) ? "–" : nb(d).format(v));
@@ -185,7 +186,30 @@ async function portfolioCards(c: Ctx): Promise<Card[]> {
 }
 
 // ---------- Hva handler spørsmålet om? ----------
-export type Intent = { day: boolean; week: boolean; pf: boolean; cal: boolean; news: boolean; syms: { sym: string; label: string; dec: number; followed: boolean }[] };
+export type Intent = { day: boolean; week: boolean; pf: boolean; cal: boolean; news: boolean; compare: boolean; days: number; syms: { sym: string; label: string; dec: number; followed: boolean }[] };
+
+/** Hvor langt tilbake en graf skal gå, ut fra ord som «siste år» eller «3 måneder». Standard er seks måneder. */
+export function periodDays(q: string): number {
+  const t = q.toLowerCase();
+  const n = t.match(/(\d+)\s*(år|mnd|måned|måneder|uke|uker|dag|dager)/);
+  if (n) {
+    const k = Number(n[1]);
+    const u = n[2];
+    const d = u.startsWith("år") ? k * 365 : u.startsWith("m") ? k * 30 : u.startsWith("uke") ? k * 7 : k;
+    return Math.max(5, Math.min(d, 5 * 365));
+  }
+  if (/(i år|hittil i år|ytd)/.test(t)) {
+    const now = new Date();
+    return Math.max(5, Math.round((now.getTime() - new Date(now.getFullYear(), 0, 1).getTime()) / 86400000));
+  }
+  if (/(siste år|ett år|et år|12 mnd|tolv måneder)/.test(t)) return 365;
+  if (/(siste måned|en måned|1 mnd)/.test(t)) return 30;
+  if (/(siste uke|denne uka|denne uken)/.test(t)) return 7;
+  if (/(fem år|5 år|lang sikt)/.test(t)) return 5 * 365;
+  return 182;
+}
+
+const periodText = (d: number) => (d >= 360 && d % 365 < 10 ? `${Math.round(d / 365)} år` : d >= 28 ? `${Math.round(d / 30)} mnd` : `${d} dager`);
 
 export function intent(q0: string, c: Ctx): Intent {
   const q = ` ${q0.toLowerCase()} `;
@@ -204,7 +228,9 @@ export function intent(q0: string, c: Ctx): Intent {
     const hit = (root.length >= 2 && new RegExp(`[^a-zæøå0-9]${root.replace(/[^a-z0-9]/g, "")}[^a-zæøå0-9]`).test(q)) || (first.length >= 4 && q.includes(first));
     if (hit && !syms.some((s) => s.sym === x.sym)) syms.push({ sym: x.sym, label: x.name, dec: 2, followed: x.followed });
   }
-  return { day, week, pf, cal, news, syms: syms.slice(0, 2) };
+  // Sammenligning: ordet «sammenlign», «mot» eller «vs», eller to eller flere aksjer/markeder i samme spørsmål
+  const compare = syms.length >= 2;
+  return { day, week, pf, cal, news, compare, days: periodDays(q0), syms: syms.slice(0, compare ? 4 : 2) };
 }
 
 const cardText = (k: Card): string => {
@@ -213,6 +239,8 @@ const cardText = (k: Card): string => {
     case "table": return `${k.title}:\n${k.rows.map((r) => r.map((v, i) => (k.pctCols?.includes(i) && typeof v === "number" ? pc(v) : v ?? "–")).join(" | ")).join("\n")}`;
     case "news": return `${k.title}:\n${k.items.map((n) => `- ${n.title} (${n.source}${n.time ? `, ${n.time}` : ""})`).join("\n")}`;
     case "events": return `${k.title}:\n${k.items.map((e) => `- ${e.date} ${e.who}: ${e.what}${e.mine ? ` [${e.mine}]` : ""}`).join("\n") || "- Ingen hendelser funnet"}`;
+    case "compare":
+      return `${k.title}:\n${k.series.map((x) => `- ${x.label}: ${pc(x.change)}${x.points.length ? ` (fra ${num(x.points[0].v)} til ${num(x.points[x.points.length - 1].v)} målt som indeks, start = 100)` : " (ingen data)"}`).join("\n")}`;
     case "chart": {
       const p = k.points;
       if (!p.length) return `${k.title}: ingen data`;
@@ -253,14 +281,36 @@ export async function gather(question: string): Promise<{ cards: Card[]; context
     cards.push(await worldNewsCard(2, 10, "Nyheter siste to døgn"));
     const my = await myNewsCard(c, 3, 8); if (my) cards.push(my);
   }
+  if (it.compare) {
+    topic = `sammenligning: ${it.syms.map((s) => s.label).join(" mot ")}`;
+    const days = it.days;
+    const raw = await Promise.all(it.syms.map(async (s) => ({ s, pts: await series(s.sym, Math.ceil(days * 0.75) + 30) })));
+    const from = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+    const ser = raw.map(({ s, pts }) => {
+      const p = pts.filter((x) => x.t >= from);
+      const b = p[0]?.v;
+      return { label: s.label, points: b ? p.map((x) => ({ t: x.t, v: (x.v / b) * 100 })) : [], change: b && p.length > 1 ? (p[p.length - 1].v / b - 1) * 100 : null };
+    });
+    cards.push({ type: "compare", title: `Sammenligning siste ${periodText(days)} (start = 100)`, series: ser, note: "Alle starter på 100, så du ser hvem som har steget mest uansett kursnivå og valuta." });
+    const per: [string, number][] = [["1 uke", 7], ["1 mnd", 30], ["3 mnd", 91], ["6 mnd", 182], ["1 år", 365]];
+    const long = await Promise.all(it.syms.map((s) => series(s.sym, 270)));
+    cards.push({ type: "table", title: "Endring over ulike perioder", columns: ["", ...per.map(([l]) => l)], pctCols: per.map((_, i) => i + 1),
+      rows: it.syms.map((s, i) => [s.label, ...per.map(([, d]) => change(long[i], d))]) });
+  }
   for (const s of it.syms) {
-    topic = s.label;
-    const pts = await series(s.sym, 140);
-    cards.push({ type: "chart", title: `${s.label}, siste seks måneder`, points: pts, change: change(pts, 182), decimals: s.dec });
-    if (s.followed) {
+    if (!it.compare) {
+      topic = s.label;
+      const pts = await series(s.sym, Math.ceil(it.days * 0.75) + 10);
+      cards.push({ type: "chart", title: `${s.label}, siste ${periodText(it.days)}`, points: pts, change: change(pts, it.days), decimals: s.dec });
+    }
+    if (s.followed && !it.compare) {
       const [ai, news] = await Promise.all([getCompanyAI(s.sym), getCompanyNews(s.sym, 6)]);
       if (news.length) cards.push({ type: "news", title: `Nyheter om ${s.label}`, items: news.map((n) => ({ title: n.title, source: n.source ?? "", url: n.url, time: hhmm(n.published) })) });
       if (ai?.data) extra.push(`Terminalens KI-side om ${s.label} (${ai.created_at.slice(0, 10)}): ${ai.data.kort}\nDrivere: ${(ai.data.drivere ?? []).map((d) => `${d.tittel} (${d.retning}): ${d.tekst}`).join(" ").slice(0, 1200)}\nRisiko: ${(ai.data.risiko ?? []).join("; ")}`);
+    }
+    if (s.followed && it.compare) {
+      const ai = await getCompanyAI(s.sym);
+      if (ai?.data) extra.push(`Terminalens KI-side om ${s.label} (${ai.created_at.slice(0, 10)}): ${ai.data.kort}`);
     }
     const q = c.quotes[s.sym];
     if (q) extra.push(`${s.label} siste kurs ${num(q.price, s.dec)} (${pc(q.change_pct)} i dag).`);

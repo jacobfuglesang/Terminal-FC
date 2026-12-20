@@ -35,7 +35,39 @@ function market(d: Date): string {
 }
 
 type Rec = { start: () => void; stop: () => void; abort: () => void; lang: string; interimResults: boolean; continuous: boolean;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null };
+  onresult: ((e: { resultIndex?: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null };
+
+// Vekkeord: «Hei terminal» (også «hey», «hallo», «ok» og «terminalen»)
+const WAKE = /(?:^|\s)(?:hei|hey|hallo|ok|okei)[,.!\s]+terminal(?:en)?\b/i;
+
+/** Kort pip når vekkeordet er hørt. */
+function beep() {
+  try {
+    const A = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext
+      ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!A) return;
+    const ctx = new A();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(660, ctx.currentTime);
+    o.frequency.linearRampToValueAtTime(990, ctx.currentTime + 0.12);
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.22);
+    o.connect(g).connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + 0.25);
+    setTimeout(() => ctx.close(), 400);
+  } catch { /* ingen lyd */ }
+}
+
+/** Den mest naturlige norske stemmen nettleseren har: «Natural»/«Neural» (Edge) først, så nettbaserte, så resten. */
+function bestVoice(): SpeechSynthesisVoice | null {
+  const vs = window.speechSynthesis.getVoices().filter((v) => /^(nb|no|nn)(-|_|$)/i.test(v.lang));
+  const score = (v: SpeechSynthesisVoice) => (/natural|neural/i.test(v.name) ? 4 : 0) + (/online|google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1) + (/^nb/i.test(v.lang) ? 0.5 : 0);
+  return vs.sort((a, b) => score(b) - score(a))[0] ?? null;
+}
 
 type ScreenLike = { left?: number; top?: number; availLeft: number; availTop: number; availWidth: number; availHeight: number };
 const CHANNEL = "tfc-skjerm";
@@ -56,6 +88,8 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
   const [log, setLog] = useState<Answer[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [linked, setLinked] = useState(false); // PC: storskjermen er åpen
+  const [wakeOn, setWakeOn] = useState(false);
+  const [wakeMode, setWakeMode] = useState<"armed" | "command">("armed");
   const [remote, setRemote] = useState({ busy: false, speaking: false });
   const [hint, setHint] = useState("");
   const [isFull, setIsFull] = useState(true);
@@ -81,11 +115,14 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
 
   // Stemmer og innstilling for opplesning
   useEffect(() => {
-    try { setVoiceOn(localStorage.getItem("fc-voice") !== "0"); } catch { /* ingen lagring */ }
+    try {
+      setVoiceOn(localStorage.getItem("fc-voice") !== "0");
+      setWakeOn(localStorage.getItem("fc-wake") === "1");
+    } catch { /* ingen lagring */ }
     const W = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
     setCanListen(!!(W.SpeechRecognition || W.webkitSpeechRecognition));
     if (!("speechSynthesis" in window)) return;
-    const pick = () => { voice.current = window.speechSynthesis.getVoices().find((v) => /^(nb|no|nn)(-|_|$)/i.test(v.lang)) ?? null; };
+    const pick = () => { voice.current = bestVoice(); };
     pick();
     window.speechSynthesis.addEventListener("voiceschanged", pick);
     return () => { window.speechSynthesis.removeEventListener("voiceschanged", pick); window.speechSynthesis.cancel(); };
@@ -279,6 +316,81 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
   };
 
   const controller = !display && linked;
+
+  // Vekkeord: lytter hele tiden etter «Hei terminal» (bare på PC-en). Pauser mens svaret leses opp eller du bruker mikrofonknappen,
+  // så den ikke hører seg selv. Chrome sender lyden til Google for å gjøre den om til tekst mens den lytter.
+  const pauseWake = display || !wakeOn || listening || speaking || remote.speaking;
+  useEffect(() => {
+    if (pauseWake) return;
+    const W = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
+    const R = W.SpeechRecognition || W.webkitSpeechRecognition;
+    if (!R) return;
+    let stopped = false;
+    let mode: "armed" | "command" = "armed";
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let heard = false;
+    const arm = () => { mode = "armed"; heard = false; setWakeMode("armed"); };
+    const fire = (text: string) => {
+      if (timer) clearTimeout(timer);
+      arm();
+      setQ("");
+      submitRef.current?.(text, true);
+    };
+    const command = () => {
+      mode = "command";
+      setWakeMode("command");
+      if (!heard) beep();
+      heard = true;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { arm(); setQ(""); }, 8000);
+    };
+    const r = new R();
+    r.lang = "nb-NO";
+    r.continuous = true;
+    r.interimResults = true;
+    r.onresult = (e) => {
+      for (let i = e.resultIndex ?? 0; i < e.results.length; i++) {
+        const res = e.results[i];
+        const text = res[0].transcript.trim();
+        if (mode === "armed") {
+          const m = WAKE.exec(text);
+          if (!m) continue;
+          const rest = text.slice((m.index ?? 0) + m[0].length).replace(/^[\s,.!?]+/, "");
+          if (!heard) { beep(); heard = true; }
+          if (res.isFinal) {
+            if (rest.length > 3) fire(rest);
+            else command();
+          } else if (rest) setQ(rest);
+        } else {
+          setQ(text);
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => { arm(); setQ(""); }, 8000);
+          if (res.isFinal && text.replace(WAKE, "").trim().length > 1) fire(text.replace(WAKE, "").trim());
+        }
+      }
+    };
+    r.onerror = (ev) => {
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+        stopped = true;
+        setWakeOn(false);
+        setHint("Chrome fikk ikke bruke mikrofonen. Tillat mikrofon for siden (hengelåsen i adressefeltet) og slå på vekkeordet igjen.");
+      }
+    };
+    r.onend = () => { if (!stopped) setTimeout(() => { if (!stopped) try { r.start(); } catch { /* starter allerede */ } }, 400); };
+    try { r.start(); } catch { /* starter allerede */ }
+    return () => {
+      stopped = true;
+      if (timer) clearTimeout(timer);
+      setWakeMode("armed");
+      try { r.abort(); } catch { /* allerede stoppet */ }
+    };
+  }, [pauseWake]);
+
+  const toggleWake = () => {
+    const v = !wakeOn;
+    setWakeOn(v);
+    try { localStorage.setItem("fc-wake", v ? "1" : "0"); } catch { /* ingen lagring */ }
+  };
   const compact = !controller && log.length > 0;
 
   // Når søkefeltet åpnes igjen (trykk på ringen), settes markøren rett i det
@@ -306,7 +418,7 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
   const isBusy = controller ? remote.busy : busy;
   const isSpeaking = controller ? remote.speaking : speaking;
   const state: RingState = isBusy ? "think" : isSpeaking ? "speak" : "idle";
-  const label = isBusy ? "Tenker …" : isSpeaking ? "Snakker" : listening ? "Lytter …" : "Klar";
+  const label = isBusy ? "Tenker …" : isSpeaking ? "Snakker" : listening || wakeMode === "command" ? "Lytter …" : "Klar";
   const toggleVoice = () => {
     const v = !voiceOn;
     setVoiceOn(v);
@@ -387,6 +499,12 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
           </button>
         )}
+        {canListen && !display && (
+          <button type="button" className={`fc-ib${wakeOn ? " on" : ""}`} onClick={toggleWake} aria-pressed={wakeOn}
+            aria-label={wakeOn ? "Slå av vekkeordet «Hei terminal»" : "Slå på vekkeordet «Hei terminal»"} title={wakeOn ? "Vekkeord på: si «Hei terminal»" : "Vekkeord av"}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0" /><path d="M9.5 8.5a2.5 2.5 0 0 1 5 0" />{!wakeOn && <path d="M3 3l18 18" />}</svg>
+          </button>
+        )}
         <button type="button" className={`fc-ib${voiceOn ? " on" : ""}`} onClick={toggleVoice} aria-label={voiceOn ? "Slå av opplesning" : "Slå på opplesning"} aria-pressed={voiceOn} title={voiceOn ? "Svarene leses høyt" : "Opplesning er av"}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" />{voiceOn ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="M16 9l5 6M21 9l-5 6" />}</svg>
         </button>
@@ -397,6 +515,9 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
       )}
 
       {controller && <p className="fc-status">Svarene vises på storskjermen.</p>}
+      {!display && wakeOn && !compact && (
+        <p className="fc-status fc-wake">{wakeMode === "command" ? "Jeg lytter – hva lurer du på?" : "Si «Hei terminal» og spørsmålet ditt"}</p>
+      )}
 
       {isSpeaking && (
         <div className="fc-quick">
