@@ -1,6 +1,7 @@
 {
  "model": "claude-opus-5-5",
  "date": "2026-12-20",
+ "about": "Aksjekurset «Aksjeanalyse fra grunnen», ett notat per delkapittel (type kurs). Samme tekst som web/content/aksjekurs.md.",
  "notes": [
   {
    "id": "kurs-om-kurset-innledning",
