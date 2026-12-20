@@ -341,8 +341,17 @@ def prune(conn, target: float = 0.88, cap: float = CAP) -> int:
     return deleted
 
 
-def save_note(note: dict) -> None:
-    with db.connect() as c, c.cursor() as cur:
+def save_note(note: dict, conn=None) -> None:
+    """Lagrer ett notat. Med conn brukes en åpen tilkobling (raskt når mange notater lagres på rad)."""
+    if conn is None:
+        with db.connect() as c:
+            _save_note(c, note)
+    else:
+        _save_note(conn, note)
+
+
+def _save_note(c, note: dict) -> None:
+    with c.cursor() as cur:
         cur.execute("DELETE FROM knowledge WHERE url = %s", (note["url"],))
         cred = note.get("credibility") or credibility((note.get("facts") or {}).get("link") or note["url"])
         cur.execute("""INSERT INTO knowledge (url, kind, topic, title, body, facts, symbols, source_title, model, checked, unverified, credibility)

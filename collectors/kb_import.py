@@ -25,17 +25,18 @@ def run(folder: str) -> int:
     for f in files:
         data = json.loads(f.read_text(encoding="utf-8"))
         model = f"claude/{data.get('model') or 'claude'}"
-        for note in data.get("notes") or []:
-            if not note.get("title") or not note.get("body"):
-                continue
-            url = note.get("url") or f"claude:{note['id']}"
-            knowledge.save_note({
-                "url": url, "kind": note.get("kind") or "begrep", "topic": note.get("topic"), "title": note["title"],
-                "body": note["body"], "facts": {"link": note.get("link"), "date": data.get("date")},
-                "symbols": note.get("symbols") or [], "source_title": note.get("source_title") or "Claude",
-                "model": model, "checked": 0, "unverified": 0, "credibility": note.get("credibility") or "B",
-            })
-            n += 1
+        with db.connect() as conn:  # én tilkobling per fil: en ny for hvert notat tok over ett sekund per notat
+            for note in data.get("notes") or []:
+                if not note.get("title") or not note.get("body"):
+                    continue
+                url = note.get("url") or f"claude:{note['id']}"
+                knowledge.save_note({
+                    "url": url, "kind": note.get("kind") or "begrep", "topic": note.get("topic"), "title": note["title"],
+                    "body": note["body"], "facts": {"link": note.get("link"), "date": data.get("date")},
+                    "symbols": note.get("symbols") or [], "source_title": note.get("source_title") or "Claude",
+                    "model": model, "checked": 0, "unverified": 0, "credibility": note.get("credibility") or "B",
+                }, conn)
+                n += 1
         soc = data.get("society")
         if soc and soc.get("text") and soc.get("week"):
             with db.connect() as c, c.cursor() as cur:
