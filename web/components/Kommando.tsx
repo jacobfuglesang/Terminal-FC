@@ -9,7 +9,6 @@ import Markdown from "@/components/Markdown";
 
 type Answer = { q: string; a?: string; error?: string; cards: Card[]; model?: string; used?: string[] };
 
-const QUICK = ["Dagens høydepunkter", "Ukens recap", "Porteføljen i dag", "Hva skjer denne uka?"];
 
 // Tale: gjør markdown om til setninger som kan leses høyt
 function sentences(md: string): string[] {
@@ -20,7 +19,7 @@ function sentences(md: string): string[] {
 
 function greeting(d: Date) {
   const h = Number(new Intl.DateTimeFormat("nb-NO", { timeZone: "Europe/Oslo", hour: "2-digit", hour12: false }).format(d));
-  return h < 5 ? "God natt" : h < 10 ? "God morgen" : h < 12 ? "God formiddag" : h < 18 ? "God ettermiddag" : "God kveld";
+  return h < 5 ? "God natt" : h < 10 ? "God morgen" : h < 14 ? "God dag" : h < 18 ? "God ettermiddag" : "God kveld";
 }
 
 /** Oslo Børs: hverdager 09.00–16.20, sluttauksjon til 16.30 (helligdager er ikke tatt med). */
@@ -178,7 +177,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
       </Link>
 
       <header className="fc-head">
-        <div className="fc-hello">{now ? `${greeting(now)}, Big J` : "\u00a0"}</div>
+        <div className="fc-hello">{now ? greeting(now) : "\u00a0"}</div>
         <div className="fc-sub">
           {now ? (
             <>
@@ -198,7 +197,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
 
       <form className="fc-search" onSubmit={(e) => { e.preventDefault(); ask(q); }} role="search">
         <label htmlFor="fc-q" className="sr">Spør FC</label>
-        <input id="fc-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={listening ? "Jeg lytter …" : "Spør FC om hva som helst"} title="Trykk / for å skrive" autoComplete="off" autoFocus maxLength={500} />
+        <input id="fc-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={listening ? "Jeg lytter …" : ""} title="Trykk / for å skrive" autoComplete="off" autoFocus maxLength={500} />
         {canListen && (
           <button type="button" className={`fc-ib${listening ? " on" : ""}`} onClick={listen} aria-label={listening ? "Stopp lytting" : "Snakk inn spørsmålet"} aria-pressed={listening}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
@@ -212,10 +211,11 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
         </button>
       </form>
 
-      <div className="fc-quick" role="group" aria-label="Hurtigspørsmål">
-        {QUICK.map((x) => <button key={x} type="button" onClick={() => ask(x)} disabled={busy}>{x}</button>)}
-        {speaking && <button type="button" className="fc-stop" onClick={stopSpeech}>Stopp opplesning</button>}
-      </div>
+      {speaking && (
+        <div className="fc-quick">
+          <button type="button" className="fc-stop" onClick={stopSpeech}>Stopp opplesning</button>
+        </div>
+      )}
 
       <div className="fc-out" aria-live="polite">
         {log.map((x, i) => (

@@ -16,7 +16,7 @@ export async function GET() {
 }
 
 const SYSTEM =
-  "Du er FC, stemmeassistenten i en privat aksjeterminal (Terminal FC). Brukeren heter Big J. " +
+  "Du er FC, stemmeassistenten i en privat aksjeterminal (Terminal FC). Ikke tiltal brukeren med navn. " +
   "Svar på norsk bokmål, muntlig, varmt og konkret. Hold det kort: helst under 120 ord, aldri over 220, fordi svaret kan bli lest høyt. " +
   "Kortene på skjermen (grafer, tabeller, nyheter, kalender) viser allerede tallene fra terminalen. Ikke ramse opp alle tallene; trekk fram det viktigste, " +
   "forklar hva det betyr og hva som henger sammen, og henvis gjerne til kortene («se grafen»). " +
