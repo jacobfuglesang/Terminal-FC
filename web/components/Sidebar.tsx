@@ -55,12 +55,12 @@ export default function Sidebar({ changes, mine = [], packs = { shipping: false 
 
   return (
     <aside className="side">
-      <div className="brand">
+      <Link href="/kommando" className="brand" title="Til kommandosenteret" aria-label="Terminal FC – til kommandosenteret" style={{ color: "inherit" }}>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8EEF5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 17l5-6 4 3 8-9M15 5h5v5M3 21h18" />
         </svg>
         Terminal FC
-      </div>
+      </Link>
       <nav aria-label="Hovedmeny" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <Group title="Min terminal" items={MINE} path={path} />
         <div className="navgroup">

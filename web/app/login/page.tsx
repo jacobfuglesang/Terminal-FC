@@ -43,7 +43,9 @@ export default function LoginPage() {
       const d = await r.json().catch(() => ({}));
       if (r.ok) {
         // Tilbake til siden du var på (bare interne adresser)
-        const next = new URLSearchParams(window.location.search).get("neste") ?? "/";
+        // Uten egen adresse: PC går til kommandosenteret, mobil og nettbrett til den vanlige terminalen
+        const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+        const next = new URLSearchParams(window.location.search).get("neste") ?? (desktop ? "/kommando" : "/");
         window.location.href = /^\/(?!\/)[\w\-/æøåÆØÅ%.]*$/.test(next) ? next : "/";
         return;
       }
