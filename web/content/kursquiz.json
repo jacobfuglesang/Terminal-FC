@@ -1,0 +1,1874 @@
+{
+ "1": [
+  {
+   "q": "Hva består den finansielle balansen av på eiendelssiden?",
+   "options": [
+    "Eiendeler i drift og vekstmuligheter",
+    "Kontanter og varelager",
+    "Bokført egenkapital og goodwill",
+    "Omsetning og driftsresultat"
+   ],
+   "why": "Damodarans finansielle balanse deler eiendelene i det selskapet allerede har investert i (eiendeler i drift) og verdien av framtidige investeringer (vekstmuligheter)."
+  },
+  {
+   "q": "Hvilke selskaper låner typisk mest?",
+   "options": [
+    "De med mye verdi i eiendeler i drift og positivt resultat",
+    "Unge selskaper med høy vekst",
+    "Selskaper uten inntekter",
+    "Selskaper som er i oppstartsfasen"
+   ],
+   "why": "Stabil inntjening kan betjene renter. Vekstselskaper trenger pengene til reinvestering og har ustabil kontantstrøm."
+  },
+  {
+   "q": "Varelageret øker med 40 mill. og leverandørgjelden med 15 mill. Hva skjer med kontantstrømmen?",
+   "options": [
+    "Den går ned med 25 mill.",
+    "Den går opp med 25 mill.",
+    "Den går ned med 55 mill.",
+    "Den påvirkes ikke"
+   ],
+   "why": "Varelageret binder 40, leverandørgjelden frigjør 15. Netto binder selskapet 25 mill. mer."
+  },
+  {
+   "q": "Resultat 100, avskrivninger 30, investeringer 20, ingen endring i arbeidskapital. Hva er kontantstrømmen?",
+   "options": [
+    "110",
+    "130",
+    "90",
+    "100"
+   ],
+   "why": "100 + 30 − 20 = 110. Avskrivningene er større enn investeringene."
+  },
+  {
+   "q": "Hva slags krav har en aksjonær på selskapets kontantstrøm?",
+   "options": [
+    "Et residualt krav: det som blir igjen etter at alle andre har fått sitt",
+    "Et kontraktsfestet krav med fast rente",
+    "Et betinget krav som bare gjelder ved konkurs",
+    "Et krav som går foran långiverne"
+   ],
+   "why": "Egenkapitalen får det som er igjen etter at kontraktsfestede krav (gjeld) er betalt."
+  }
+ ],
+ "2": [
+  {
+   "q": "Hva er nåverdien av 1 mill. kroner om 3 år med 3 % rente?",
+   "options": [
+    "Ca. 0,915 mill.",
+    "Ca. 0,970 mill.",
+    "Ca. 1,093 mill.",
+    "Ca. 0,850 mill."
+   ],
+   "why": "1 / 1,03³ = 0,915."
+  },
+  {
+   "q": "Hva skjer med prisen på en obligasjon når markedsrenten stiger?",
+   "options": [
+    "Prisen faller",
+    "Prisen stiger",
+    "Prisen er uendret fordi kupongen er fast",
+    "Pålydende øker"
+   ],
+   "why": "Framtidige faste betalinger blir mindre verdt når de diskonteres med høyere rente."
+  },
+  {
+   "q": "En 10-årig obligasjon med 2,5 % kupong og pålydende 1 000. Markedsrenten er 2 %. Omtrent hva er prisen?",
+   "options": [
+    "1 045",
+    "1 000",
+    "955",
+    "1 025"
+   ],
+   "why": "Kupongen er høyere enn markedsrenten, så prisen er over pålydende: ca. 1 045."
+  },
+  {
+   "q": "Hvorfor kan ikke evig vekst være høyere enn diskonteringsrenten i formelen for voksende evigvarende kontantstrøm?",
+   "options": [
+    "Da blir verdien uendelig, og formelen gir ikke mening",
+    "Fordi skattesatsen da blir negativ",
+    "Fordi inflasjonen da blir null",
+    "Det kan den, så lenge veksten er positiv"
+   ],
+   "why": "Formelen CF / (r − g) krever at r er større enn g. Ellers blir nevneren null eller negativ."
+  },
+  {
+   "q": "Hvorfor bruker man effektiv rente når rentene betales flere ganger i året?",
+   "options": [
+    "For å sammenligne renter med ulik betalingsfrekvens på lik linje",
+    "Fordi effektiv rente alltid er lavere",
+    "For å fjerne inflasjonen",
+    "Fordi bankene krever det i regnskapet"
+   ],
+   "why": "Månedlig rente på rente gir høyere årlig avkastning enn den nominelle satsen. Effektiv rente gjør dem sammenlignbare."
+  }
+ ],
+ "3": [
+  {
+   "q": "En aksje går +30 %, −20 %, +10 %. Hva er det geometriske snittet?",
+   "options": [
+    "Ca. 4,6 %",
+    "Ca. 6,7 %",
+    "Ca. 20 %",
+    "Ca. 3,3 %"
+   ],
+   "why": "(1,3 × 0,8 × 1,1)^(1/3) − 1 ≈ 4,6 %. Det aritmetiske snittet er 6,7 %."
+  },
+  {
+   "q": "Hvilket snitt bør du bruke for å beskrive faktisk oppnådd avkastning over flere år?",
+   "options": [
+    "Geometrisk",
+    "Aritmetisk",
+    "Median",
+    "Modus"
+   ],
+   "why": "Det geometriske snittet tar hensyn til rente på rente og svingninger."
+  },
+  {
+   "q": "Daglig standardavvik er 0,9 %. Omtrent hva er det årlige?",
+   "options": [
+    "Ca. 14 %",
+    "Ca. 227 %",
+    "Ca. 0,9 %",
+    "Ca. 3 %"
+   ],
+   "why": "0,9 % × √252 ≈ 14,3 %."
+  },
+  {
+   "q": "En regresjon gir R² = 0,15. Hvor stor andel av risikoen er selskapsspesifikk?",
+   "options": [
+    "85 %",
+    "15 %",
+    "50 %",
+    "0 %"
+   ],
+   "why": "1 − 0,15 = 85 % kan forklares av selskapsspesifikke forhold og diversifiseres bort."
+  },
+  {
+   "q": "Hvorfor er medianen bedre enn gjennomsnittet når du sammenligner P/E i en bransje?",
+   "options": [
+    "Noen få ekstreme verdier trekker gjennomsnittet opp",
+    "Medianen er alltid høyere",
+    "Gjennomsnittet kan ikke regnes ut for P/E",
+    "Medianen tar hensyn til vekst"
+   ],
+   "why": "Selskaper med svært lavt resultat får ekstremt høy P/E. Medianen påvirkes ikke av ytterpunktene."
+  }
+ ],
+ "4": [
+  {
+   "q": "Risikofri rente 4 %, egenkapitalpremie 5,5 %, beta 0,9. Hva er avkastningskravet etter CAPM?",
+   "options": [
+    "8,95 %",
+    "9,5 %",
+    "8,5 %",
+    "10,1 %"
+   ],
+   "why": "4 % + 0,9 × 5,5 % = 8,95 %."
+  },
+  {
+   "q": "Hvilken risiko kan du fjerne ved å spre pengene på mange aksjer?",
+   "options": [
+    "Selskapsspesifikk risiko",
+    "Markedsrisiko",
+    "Renterisiko for hele økonomien",
+    "Inflasjonsrisiko"
+   ],
+   "why": "Selskapsspesifikke hendelser jevner seg ut i en bred portefølje. Markedsrisikoen blir igjen."
+  },
+  {
+   "q": "To investorer vurderer et spill med forventet verdi 50. A vil betale 40, B vil betale 35. Hvem er mest risikoavers?",
+   "options": [
+    "B",
+    "A",
+    "Begge er like",
+    "Ingen av dem"
+   ],
+   "why": "B har lavest sikkerhetsekvivalent for samme spill."
+  },
+  {
+   "q": "Hva kjennetegner tapsaversjon?",
+   "options": [
+    "Folk tar større risiko for å unngå et sikkert tap",
+    "Folk velger alltid den sikre gevinsten",
+    "Folk bryr seg ikke om tap",
+    "Folk foretrekker høy volatilitet"
+   ],
+   "why": "Ved gevinster er folk risikoaverse, men ved tap blir de risikosøkende."
+  },
+  {
+   "q": "Hvem er marginalinvestoren?",
+   "options": [
+    "Den som setter prisen i neste handel",
+    "Den største aksjonæren",
+    "Gründeren som aldri selger",
+    "Styreleder"
+   ],
+   "why": "Prisen settes av dem som faktisk handler. Den som aldri handler, setter ikke prisen."
+  }
+ ],
+ "5": [
+  {
+   "q": "15 % nominell avkastning og 5 % inflasjon. Hva er den reelle avkastningen?",
+   "options": [
+    "Ca. 9,5 %",
+    "10 %",
+    "20 %",
+    "Ca. 11 %"
+   ],
+   "why": "1,15 / 1,05 − 1 = 9,52 %."
+  },
+  {
+   "q": "Statsrenten er 3 % og realrenten 1 %. Hva er markedets forventede inflasjon?",
+   "options": [
+    "Ca. 2 %",
+    "4 %",
+    "3 %",
+    "1 %"
+   ],
+   "why": "1,03 / 1,01 − 1 ≈ 1,98 %."
+  },
+  {
+   "q": "EUR/NOK er 11,50. Norsk rente 4 %, euro-rente 2,5 %. Hva er forventet kurs om ett år?",
+   "options": [
+    "Ca. 11,67",
+    "Ca. 11,33",
+    "11,50",
+    "Ca. 11,79"
+   ],
+   "why": "11,50 × 1,04 / 1,025 = 11,67. Høyere norsk rente betyr forventet svakere krone."
+  },
+  {
+   "q": "Et selskap låner til 5 % i euro og 7 % i kroner. Hva er den mest sannsynlige forklaringen?",
+   "options": [
+    "Forskjell i forventet inflasjon mellom valutaene",
+    "Prosjektet er mer risikabelt i kroner",
+    "Banken i Norge tar mer betalt",
+    "Euro er alltid billigere"
+   ],
+   "why": "Risikoen i prosjektet er den samme. Renteforskjellen speiler forventet inflasjon."
+  },
+  {
+   "q": "Hva betyr det at et marked er effisient?",
+   "options": [
+    "Prisene tar raskt inn tilgjengelig informasjon, så det er vanskelig å slå markedet over tid",
+    "Prisene er alltid riktige",
+    "Alle aksjer har samme avkastning",
+    "Det er ingen handelskostnader"
+   ],
+   "why": "Effisiens betyr ikke at prisene alltid er riktige, men at feil er vanskelige å utnytte systematisk."
+  }
+ ],
+ "5a": [
+  {
+   "q": "Beste kjøpskurs 99,50 og beste salgskurs 100,50. Omtrent hva taper du ved å kjøpe og selge med en gang?",
+   "options": [
+    "Ca. 1 % før kurtasje",
+    "Ca. 0,1 %",
+    "Ca. 2 %",
+    "Ingenting"
+   ],
+   "why": "Spreaden er 1,00 på en pris rundt 100, altså ca. 1 %."
+  },
+  {
+   "q": "Hvorfor er en markedsordre risikabel i en liten aksje?",
+   "options": [
+    "Ordreboken kan være tynn, så ordren blir utført til dårlig snittkurs",
+    "Markedsordre er forbudt i små aksjer",
+    "Den blir aldri utført",
+    "Den koster mer i kurtasje"
+   ],
+   "why": "Ordren spiser seg gjennom flere prisnivåer når det er lite volum."
+  },
+  {
+   "q": "En netto shortposisjon på 0,3 %. Hva gjelder?",
+   "options": [
+    "Rapporteres til Finanstilsynet, men blir ikke offentlig",
+    "Blir offentlig i shortregisteret",
+    "Trenger ikke rapporteres",
+    "Er forbudt"
+   ],
+   "why": "Rapporteringsgrensen er 0,1 %, offentliggjøring fra 0,5 %."
+  },
+  {
+   "q": "Hvorfor er en prisindeks et dårlig mål på langsiktig aksjeavkastning?",
+   "options": [
+    "Utbyttet er ikke med",
+    "Den tar med for mange aksjer",
+    "Den justerer ikke for inflasjon",
+    "Den er bare oppdatert én gang i året"
+   ],
+   "why": "En totalavkastningsindeks (GR) reinvesterer utbytte, som er en stor del av avkastningen over tid."
+  },
+  {
+   "q": "Hva er forskjellen på førstehånds- og annenhåndsmarkedet?",
+   "options": [
+    "I førstehåndsmarkedet henter selskapet penger, i annenhåndsmarkedet handler investorer med hverandre",
+    "Førstehåndsmarkedet er for profesjonelle, annenhåndsmarkedet for privatpersoner",
+    "Førstehåndsmarkedet er Oslo Børs, annenhåndsmarkedet Euronext Growth",
+    "Det er ingen forskjell"
+   ],
+   "why": "Ved emisjoner og børsnoteringer går pengene til selskapet. På børsen etterpå bytter aksjene eier."
+  }
+ ],
+ "6": [
+  {
+   "q": "Hvorfor sier bokført egenkapital lite om hva et selskap er verdt?",
+   "options": [
+    "Den bygger på historisk kost og akkumulert overskudd, ikke framtidig kontantstrøm",
+    "Den er alltid null",
+    "Den inkluderer ikke kontanter",
+    "Den regnes i utenlandsk valuta"
+   ],
+   "why": "Verdien avhenger av framtidige kontantstrømmer, ikke av hva som er investert historisk."
+  },
+  {
+   "q": "Hva er forskjellen på rentebærende gjeld og driftsgjeld?",
+   "options": [
+    "Rentebærende gjeld er finansiering (lån, obligasjoner), driftsgjeld oppstår i driften (leverandørgjeld)",
+    "Driftsgjeld har alltid høyere rente",
+    "Rentebærende gjeld føres ikke i balansen",
+    "Det er samme ting"
+   ],
+   "why": "Driftsgjeld som leverandørgjeld hører til arbeidskapitalen, ikke til finansieringen."
+  },
+  {
+   "q": "Varelager 800, kundefordringer 900, leverandørgjeld 600, skyldige skatter og avgifter 200. Hva er ikke-kontant arbeidskapital?",
+   "options": [
+    "900",
+    "1 700",
+    "2 500",
+    "500"
+   ],
+   "why": "800 + 900 − 600 − 200 = 900."
+  },
+  {
+   "q": "Hva er investert kapital?",
+   "options": [
+    "Bokført egenkapital pluss rentebærende gjeld minus kontanter",
+    "Markedsverdien av aksjene",
+    "Omsetning minus kostnader",
+    "Totale eiendeler"
+   ],
+   "why": "Investert kapital er det som er satt inn i driften, finansiert med egenkapital og gjeld."
+  },
+  {
+   "q": "Hvorfor bør du være skeptisk til goodwill i balansen?",
+   "options": [
+    "Den viser hva selskapet betalte over bokført verdi ved oppkjøp, ikke en verdi du kan selge",
+    "Den er alltid undervurdert",
+    "Den er en form for kontanter",
+    "Den betyr at selskapet har mye gjeld"
+   ],
+   "why": "Goodwill er et regnskapsmessig restbeløp fra oppkjøp og sier lite om nåværende verdi."
+  }
+ ],
+ "7": [
+  {
+   "q": "En treårig kontrakt på 150 mill. selges i år. Halvparten betales nå. Hvor mye inntekt føres i år?",
+   "options": [
+    "50 mill.",
+    "75 mill.",
+    "150 mill.",
+    "0"
+   ],
+   "why": "Inntekten fordeles over de tre årene tjenesten leveres, uavhengig av når pengene kommer."
+  },
+  {
+   "q": "Hvor hører markedsføring og administrasjon hjemme i resultatregnskapet?",
+   "options": [
+    "Salgs- og administrasjonskostnader (SG&A)",
+    "Varekostnad",
+    "Finanskostnader",
+    "Investeringer"
+   ],
+   "why": "Varekostnad gjelder det som går direkte inn i produktet, som råvarer og produksjonslønn."
+  },
+  {
+   "q": "Et selskap har hatt «omstillingskostnader» seks av sju år. Hvordan bør du behandle dem?",
+   "options": [
+    "Som vanlige driftskostnader",
+    "Ignorere dem, de er engangskostnader",
+    "Legge dem til resultatet",
+    "Føre dem som investeringer"
+   ],
+   "why": "Kostnader som kommer igjen år etter år er ikke engangs."
+  },
+  {
+   "q": "Hva er hovedideen bak periodisering?",
+   "options": [
+    "Inntekter og kostnader føres når de er opptjent eller påløpt, ikke når pengene betales",
+    "Alt føres når pengene kommer inn eller går ut",
+    "Kostnader føres alltid året etter",
+    "Inntekter føres bare ved årsslutt"
+   ],
+   "why": "Derfor er resultat og kontantstrøm forskjellige."
+  },
+  {
+   "q": "Hvorfor bør du lese segmentnoten?",
+   "options": [
+    "Den viser hvilke deler av selskapet som tjener penger og vokser",
+    "Den viser aksjekursen",
+    "Den viser bare skatt",
+    "Den viser styrets lønn"
+   ],
+   "why": "Et konsernresultat kan skjule store forskjeller mellom forretningsområdene."
+  }
+ ],
+ "8": [
+  {
+   "q": "Hvor starter kontantstrømoppstillingen?",
+   "options": [
+    "Årsresultatet",
+    "EBITDA",
+    "EBIT",
+    "Omsetningen"
+   ],
+   "why": "Den er laget fra eiernes ståsted og starter med årsresultatet."
+  },
+  {
+   "q": "Oppkjøp for 1 mrd., 400 mill. i kontanter og resten i aksjer. Hva vises under investering?",
+   "options": [
+    "400 mill.",
+    "1 mrd.",
+    "600 mill.",
+    "Ingenting"
+   ],
+   "why": "Bare kontantdelen vises i kontantstrømoppstillingen."
+  },
+  {
+   "q": "Typiske fortegn for et ungt selskap med høy vekst?",
+   "options": [
+    "Negativ fra drift, negativ fra investering, positiv fra finansiering",
+    "Positiv fra drift, positiv fra investering, negativ fra finansiering",
+    "Positiv fra alle tre",
+    "Negativ fra alle tre"
+   ],
+   "why": "Unge selskaper bruker penger i drift og investeringer og henter penger fra investorer."
+  },
+  {
+   "q": "Årsresultat 800, avskrivninger 200, capex 600, økt arbeidskapital 100, ingen ny gjeld. Hva er FCFE?",
+   "options": [
+    "300",
+    "500",
+    "400",
+    "1 000"
+   ],
+   "why": "800 + 200 − 600 − 100 = 300."
+  },
+  {
+   "q": "Med FCFE på 300 betaler selskapet 400 i utbytte. Hva betyr det?",
+   "options": [
+    "Utbyttet må dekkes av kontanter eller ny gjeld",
+    "Utbyttet er godt dekket",
+    "Selskapet sparer 100",
+    "FCFE er ikke relevant for utbytte"
+   ],
+   "why": "Selskapet deler ut mer enn det har råd til fra driften det året."
+  }
+ ],
+ "9": [
+  {
+   "q": "Hvordan bør du behandle aksjebasert avlønning som selskapet legger til i sitt justerte resultat?",
+   "options": [
+    "Trekke den fra igjen, det er lønn betalt i aksjer",
+    "Legge den til, den er ikke en kostnad",
+    "Ignorere den",
+    "Behandle den som utbytte"
+   ],
+   "why": "Aksjebasert avlønning er en reell kostnad for eierne gjennom utvanning."
+  },
+  {
+   "q": "Hvorfor regner man ROIC med bokførte verdier?",
+   "options": [
+    "Målet er avkastning på det som faktisk er investert",
+    "Markedsverdier finnes ikke",
+    "Bokførte verdier er alltid høyere",
+    "Det gir lavere ROIC"
+   ],
+   "why": "ROIC skal måle hvor godt kapitalen som er satt inn, er brukt."
+  },
+  {
+   "q": "Hva skjer typisk med driftsmarginen når omsetningen dobles i et selskap med 92 % bruttomargin og 5 % driftsmargin?",
+   "options": [
+    "Den stiger mye fordi mange kostnader er faste",
+    "Den faller",
+    "Den er uendret",
+    "Den blir negativ"
+   ],
+   "why": "Stordriftsfordeler: kostnadene under bruttolinjen vokser mindre enn omsetningen."
+  },
+  {
+   "q": "Hvordan bør leieavtaler behandles i analysen?",
+   "options": [
+    "Som gjeld",
+    "Som egenkapital",
+    "Som omsetning",
+    "De kan ignoreres"
+   ],
+   "why": "Leieforpliktelser er faste betalinger på linje med renter og avdrag."
+  },
+  {
+   "q": "Forskning på 200, 180, 160, 140, 120 (nyeste først), fire års levetid. Hva er årets avskrivning av forskning?",
+   "options": [
+    "150",
+    "200",
+    "160",
+    "125"
+   ],
+   "why": "(180 + 160 + 140 + 120) / 4 = 150. Årets forskning avskrives ikke i år."
+  }
+ ],
+ "9a": [
+  {
+   "q": "Resultat 500, KS drift 200, KS investering −250, snitt totalkapital 4 000. Hva er Sloan-forholdet?",
+   "options": [
+    "13,75 %",
+    "7,5 %",
+    "−1,25 %",
+    "20 %"
+   ],
+   "why": "(500 − 200 − (−250)) / 4 000 = 13,75 %, over 10 %, altså et varseltegn."
+  },
+  {
+   "q": "Salget vokser 10 %, kundefordringene 40 %. Hva kan det bety?",
+   "options": [
+    "Inntekter føres for tidlig, eller kundene betaler dårligere",
+    "Selskapet er svært effektivt",
+    "Varelageret er for lite",
+    "Ingenting spesielt"
+   ],
+   "why": "Det er et klassisk varseltegn og øker DSRI i Beneish-modellen."
+  },
+  {
+   "q": "En Beneish M-score over −1,78 regnes som …",
+   "options": [
+    "Et varseltegn om mulig manipulasjon",
+    "Bevis på svindel",
+    "Et tegn på lav konkursrisiko",
+    "Et tegn på høy utbyttekapasitet"
+   ],
+   "why": "M-scoren er et filter, ikke et bevis."
+  },
+  {
+   "q": "Altman Z-score på 1,5 betyr …",
+   "options": [
+    "Høy konkursrisiko (under 1,81)",
+    "Trygg sone",
+    "Gråsone",
+    "At selskapet manipulerer regnskapet"
+   ],
+   "why": "Under 1,81 er faresonen, over 2,99 er trygg sone."
+  },
+  {
+   "q": "Hva var det største varseltegnet i Wirecard-saken?",
+   "options": [
+    "Resultatet var mye høyere enn kontantstrømmen, og pengene i Asia kunne ikke bekreftes",
+    "Selskapet betalte for mye utbytte",
+    "Aksjekursen var for lav",
+    "Selskapet hadde ingen gjeld"
+   ],
+   "why": "1,9 mrd. euro som skulle stå på bankkontoer, fantes trolig ikke."
+  }
+ ],
+ "10": [
+  {
+   "q": "Årsresultat 2025: 1 200. 1. halvår 2026: 700, mot 550 i 1. halvår 2025. Hva er TTM-resultatet?",
+   "options": [
+    "1 350",
+    "1 900",
+    "1 250",
+    "1 200"
+   ],
+   "why": "1 200 + 700 − 550 = 1 350."
+  },
+  {
+   "q": "Hvorfor kan EV/EBITDA være misvisende mellom et IFRS-selskap og et US GAAP-selskap som begge leier lokaler?",
+   "options": [
+    "IFRS flytter leiekostnaden ut av EBITDA, så EBITDA blir høyere",
+    "US GAAP har ikke EBITDA",
+    "IFRS-selskaper har ikke gjeld",
+    "Valutaen er alltid forskjellig"
+   ],
+   "why": "For å sammenligne må leiegjeld og leiekostnad behandles likt."
+  },
+  {
+   "q": "Hva betyr TTM?",
+   "options": [
+    "Siste tolv måneder",
+    "Neste tolv måneder",
+    "Tre tidligere måneder",
+    "Totalt tidligere marked"
+   ],
+   "why": "Trailing twelve months gir det ferskeste helårstallet."
+  },
+  {
+   "q": "Hvor finner du norske børsselskapers meldinger og rapporter?",
+   "options": [
+    "Euronexts side for selskapsmeldinger og selskapenes egne nettsider",
+    "Bare i avisene",
+    "Hos Skatteetaten",
+    "I Brønnøysund bare for børsselskaper"
+   ],
+   "why": "Børsmeldinger publiseres på Euronext, rapportene ligger også hos selskapene."
+  },
+  {
+   "q": "Hvorfor bør du bruke en fast sjekkliste når du leser en årsrapport?",
+   "options": [
+    "For å hente de samme tallene hver gang og ikke gå glipp av noter som leie, opsjoner og skatt",
+    "Fordi årsrapporten er kort",
+    "Fordi revisor krever det",
+    "For å slippe å lese resultatregnskapet"
+   ],
+   "why": "Viktige justeringer ligger ofte i notene."
+  }
+ ],
+ "10a": [
+  {
+   "q": "200 mill. aksjer til 30 kr, 50 mill. nye til 20 kr. Hva er TERP?",
+   "options": [
+    "28 kr",
+    "25 kr",
+    "30 kr",
+    "20 kr"
+   ],
+   "why": "(200 · 30 + 50 · 20) / 250 = 28 kr."
+  },
+  {
+   "q": "Hva er en tegningsrett verdt i eksempelet over (tegningskurs 20 kr)?",
+   "options": [
+    "Ca. 8 kr",
+    "Ca. 2 kr",
+    "Ca. 10 kr",
+    "Ingenting"
+   ],
+   "why": "TERP minus tegningskurs: 28 − 20 = 8 kr."
+  },
+  {
+   "q": "En investor går fra 30 % til 35 % av stemmene i et børsselskap. Hva skjer?",
+   "options": [
+    "Tilbudsplikt fordi grensen på 1/3 er passert",
+    "Tvangsinnløsning av resten",
+    "Ingenting",
+    "Aksjene må selges"
+   ],
+   "why": "Tilbudsplikt inntrer over 1/3, med ny tilbudsplikt ved 40 % og 50 %."
+  },
+  {
+   "q": "Aksjesplitt 1 til 10. Kurs 600, resultat per aksje 30. Hva er ny P/E?",
+   "options": [
+    "20",
+    "2",
+    "200",
+    "10"
+   ],
+   "why": "Kurs 60 og resultat per aksje 3. P/E er fortsatt 20."
+  },
+  {
+   "q": "Resultatet slår konsensus, men kursen faller 8 %. Hva er en sannsynlig forklaring?",
+   "options": [
+    "Svakere utsikter eller dårlig kvalitet på resultatet",
+    "Konsensus var for høy",
+    "Børsen var stengt",
+    "Utbyttet ble økt"
+   ],
+   "why": "Markedet ser framover og på hva som driver resultatet."
+  }
+ ],
+ "11": [
+  {
+   "q": "Når skaper et selskap verdi?",
+   "options": [
+    "Når avkastningen på investert kapital (ROIC) er høyere enn kapitalkostnaden (WACC)",
+    "Når omsetningen vokser",
+    "Når aksjekursen stiger",
+    "Når selskapet betaler utbytte"
+   ],
+   "why": "Verdiskaping er ROIC minus WACC, ganget med investert kapital og hvor lenge fortrinnet varer."
+  },
+  {
+   "q": "Selskap A: NOPAT-margin 25 %, kapitalens omløpshastighet 0,5. Selskap B: 4 % og 3,5. Hvem har høyest ROIC?",
+   "options": [
+    "B, med 14 %",
+    "A, med 12,5 %",
+    "De er like",
+    "A, med 25 %"
+   ],
+   "why": "ROIC = margin × omløpshastighet: A 12,5 %, B 14 %."
+  },
+  {
+   "q": "Hvilken strategi følger et selskap med høy margin og lav omløpshastighet?",
+   "options": [
+    "Differensiering",
+    "Kostnadsledelse",
+    "Ingen strategi",
+    "Gjeldsfinansiering"
+   ],
+   "why": "Høy margin tyder på at kundene betaler mer. Høy omløpshastighet tyder på kostnadsledelse."
+  },
+  {
+   "q": "Markedsandeler 35, 20, 22, 13 og 10 %. Hva er HHI?",
+   "options": [
+    "2 378",
+    "1 000",
+    "3 500",
+    "1 650"
+   ],
+   "why": "35² + 20² + 22² + 13² + 10² = 2 378."
+  },
+  {
+   "q": "Hva viser «verdistokken» (the value stick)?",
+   "options": [
+    "Hvordan verdien fordeles mellom kunder, selskapet og leverandører fra betalingsvilje til salgsvilje",
+    "Aksjekursens utvikling",
+    "Hvor mye gjeld selskapet tåler",
+    "Skattesatsen for selskapet"
+   ],
+   "why": "Selskapet skaper mer verdi ved å løfte betalingsviljen eller senke kostnader og salgsvilje."
+  }
+ ],
+ "11a": [
+  {
+   "q": "Markedet er 20 mrd. kr og vokser 4 % i året. Selskapet går fra 15 % til 20 % markedsandel på fem år. Omtrent hva blir salget?",
+   "options": [
+    "4,9 mrd. kr",
+    "3,0 mrd. kr",
+    "4,0 mrd. kr",
+    "6,1 mrd. kr"
+   ],
+   "why": "20 · 1,04⁵ ≈ 24,3 mrd. kr. 20 % av det er ca. 4,9 mrd. kr."
+  },
+  {
+   "q": "Hvorfor er lav P/E på toppen av en konjunktursyklus ofte en felle?",
+   "options": [
+    "Resultatet er unormalt høyt og vil falle når syklusen snur",
+    "P/E er alltid lav for gode selskaper",
+    "Rentene er alltid lave da",
+    "Det er ingen felle"
+   ],
+   "why": "Normalisert resultat gir en mye høyere reell P/E."
+  },
+  {
+   "q": "Hva står E-en for i PESTLE?",
+   "options": [
+    "Både økonomisk (Economic) og miljø (Environmental)",
+    "Bare energi",
+    "Bare egenkapital",
+    "Effektivitet"
+   ],
+   "why": "PESTLE: politisk, økonomisk, sosial, teknologisk, juridisk og miljø."
+  },
+  {
+   "q": "Hvilken bransje er typisk mest defensiv?",
+   "options": [
+    "Dagligvarer",
+    "Shipping",
+    "Bygg og anlegg",
+    "Råvarer"
+   ],
+   "why": "Etterspørselen etter dagligvarer er stabil gjennom konjunkturene."
+  },
+  {
+   "q": "Et selskap skal vokse 12 % i året i ti år i et marked som vokser 3 %. Hva må være sant?",
+   "options": [
+    "Markedsandelen må bli om lag 2,3 ganger så stor",
+    "Markedet må vokse raskere",
+    "Marginen må falle",
+    "Ingenting spesielt"
+   ],
+   "why": "1,12¹⁰ / 1,03¹⁰ ≈ 2,3. Det krever et klart konkurransefortrinn."
+  }
+ ],
+ "12": [
+  {
+   "q": "Hva er de tre beslutningene i corporate finance?",
+   "options": [
+    "Investering, finansiering og utbytte",
+    "Salg, markedsføring og produksjon",
+    "Skatt, regnskap og revisjon",
+    "Kjøp, salg og hold"
+   ],
+   "why": "Målet som binder dem sammen er å maksimere verdien av virksomheten."
+  },
+  {
+   "q": "Bonus etter vekst i omsetning kan føre til …",
+   "options": [
+    "At ledelsen kjøper vekst som gir lavere avkastning enn kapitalkostnaden",
+    "Høyere utbytte",
+    "Lavere gjeld",
+    "Bedre eierstyring"
+   ],
+   "why": "Vekst som ikke tjener kapitalkostnaden, ødelegger verdi."
+  },
+  {
+   "q": "Hva er forskjellen på eierandel og kontroll med A- og B-aksjer?",
+   "options": [
+    "En eier kan styre med liten kapitalandel hvis den andre aksjeklassen har få eller ingen stemmer",
+    "Det er ingen forskjell",
+    "B-aksjer gir alltid mer kontroll",
+    "Kontroll avhenger bare av utbytte"
+   ],
+   "why": "Stemmerett og andel av kapitalen kan være skilt fra hverandre."
+  },
+  {
+   "q": "Hvilken konflikt finnes mellom aksjonærer og långivere?",
+   "options": [
+    "Aksjonærene kan ønske mer risiko enn långiverne, fordi de får oppsiden",
+    "Långiverne vil ha høyere utbytte",
+    "Aksjonærene vil ha lavere rente",
+    "Det finnes ingen konflikt"
+   ],
+   "why": "Långiverne har fast krav og bærer nedsiden ved økt risiko."
+  },
+  {
+   "q": "Hvorfor er styrets uavhengighet viktig?",
+   "options": [
+    "Et uavhengig styre kan kontrollere ledelsen på vegne av alle eierne",
+    "Det gir lavere skatt",
+    "Det øker omsetningen",
+    "Det er bare formalia"
+   ],
+   "why": "God eierstyring reduserer risikoen for at ledelsen tar beslutninger for egen vinning."
+  }
+ ],
+ "12a": [
+  {
+   "q": "Hvorfor er ESG-ratinger fra ulike leverandører ofte uenige?",
+   "options": [
+    "De måler ulike ting, måler dem ulikt og vekter dem ulikt",
+    "Selskapene gir ulike tall til hver leverandør",
+    "Ratingene er alltid like",
+    "Bare én leverandør bruker ekte data"
+   ],
+   "why": "Forskning har vist at korrelasjonen mellom ESG-ratinger er lav sammenlignet med kredittratinger."
+  },
+  {
+   "q": "Hva betyr «vesentlighet» i ESG?",
+   "options": [
+    "Å fokusere på de forholdene som faktisk betyr noe for det enkelte selskapet",
+    "At alle ESG-forhold er like viktige",
+    "At bare miljø teller",
+    "At selskapet må være stort"
+   ],
+   "why": "For en bank er utlånsrisiko vesentlig, for et oljeselskap utslipp."
+  },
+  {
+   "q": "En CO2-avgift øker kostnadene med 2 % av salget fra år 3. Hvor legges det inn i modellen?",
+   "options": [
+    "Som lavere driftsmargin fra år 3, også i terminalverdien hvis den er varig",
+    "Som høyere diskonteringsrente",
+    "Ikke i det hele tatt",
+    "Bare i skattesatsen"
+   ],
+   "why": "ESG-forhold skal inn i tallene der de faktisk påvirker kontantstrømmen."
+  },
+  {
+   "q": "Hva er Damodarans argument om ESG og avkastning?",
+   "options": [
+    "Lavere risiko gir lavere avkastningskrav, høyere pris og lavere forventet avkastning",
+    "ESG gir alltid høyere avkastning",
+    "ESG påvirker ikke prisen",
+    "ESG-selskaper har ingen risiko"
+   ],
+   "why": "Man kan ikke få både lavere risiko og høyere avkastning samtidig."
+  },
+  {
+   "q": "Hva er overgangsrisiko?",
+   "options": [
+    "Risiko for at nye avgifter, regler og teknologi gjør forretningsmodellen mindre lønnsom",
+    "Risiko for flom og ekstremvær",
+    "Risiko ved å bytte revisor",
+    "Risiko ved oppkjøp"
+   ],
+   "why": "Fysisk risiko er ekstremvær. Overgangsrisiko kommer fra omstillingen til lavere utslipp."
+  }
+ ],
+ "13": [
+  {
+   "q": "Skal 50 mill. som allerede er brukt på en forstudie, tas med i investeringsanalysen?",
+   "options": [
+    "Nei, det er en sunk cost",
+    "Ja, alle kostnader skal med",
+    "Bare halvparten",
+    "Ja, men som skattefradrag"
+   ],
+   "why": "Kostnader som ikke påvirkes av beslutningen skal ikke med."
+  },
+  {
+   "q": "Prosjekt: koster 2 000, gir 300 i året i ti år, kapitalkostnad 9 %. Hva er NPV omtrent?",
+   "options": [
+    "−75",
+    "+1 000",
+    "+925",
+    "0"
+   ],
+   "why": "Nåverdien av inntektene er ca. 1 925, så NPV ≈ −75. Ikke lønnsomt."
+  },
+  {
+   "q": "Hvorfor bør et konglomerat ikke bruke én felles kapitalkostnad?",
+   "options": [
+    "Forretningsområdene har ulik risiko",
+    "Det er ulovlig",
+    "Det gir for lav skatt",
+    "Det gjør regnskapet ugyldig"
+   ],
+   "why": "Felles rente gir overinvestering i risikable områder og underinvestering i trygge."
+  },
+  {
+   "q": "Investert kapital øker fra 10 til 13 mrd., NOPAT fra 1,2 til 1,35 mrd. Hva er avkastningen på den nye kapitalen?",
+   "options": [
+    "5 %",
+    "12 %",
+    "10,4 %",
+    "15 %"
+   ],
+   "why": "0,15 / 3 = 5 %."
+  },
+  {
+   "q": "Hva er EVA (økonomisk merverdi)?",
+   "options": [
+    "(ROIC − WACC) × investert kapital",
+    "Omsetning − kostnader",
+    "Utbytte + tilbakekjøp",
+    "Aksjekurs × antall aksjer"
+   ],
+   "why": "EVA måler verdiskaping i kroner for ett år."
+  }
+ ],
+ "14": [
+  {
+   "q": "Ugiret beta 0,8, skattesats 22 %, gjeld/egenkapital 50 %. Hva er giret beta?",
+   "options": [
+    "Ca. 1,11",
+    "0,8",
+    "1,2",
+    "0,56"
+   ],
+   "why": "0,8 × (1 + 0,78 × 0,5) = 1,112."
+  },
+  {
+   "q": "Hva er hovedfordelen med gjeld?",
+   "options": [
+    "Skattefradrag for renter og disiplin for ledelsen",
+    "Lavere konkursrisiko",
+    "Mer fleksibilitet",
+    "Høyere utbytte uten kostnad"
+   ],
+   "why": "Ulempene er konkurskostnader, konflikter med långivere og tapt fleksibilitet."
+  },
+  {
+   "q": "Hvorfor bør et ungt programvareselskap ha mindre gjeld enn et kraftselskap?",
+   "options": [
+    "Ustabil kontantstrøm og immaterielle eiendeler gir høy konkursrisiko",
+    "Programvareselskaper betaler mer skatt",
+    "Kraftselskaper kan ikke låne",
+    "Det bør ha mer gjeld"
+   ],
+   "why": "Kraftselskapet har stabil kontantstrøm og varige eiendeler."
+  },
+  {
+   "q": "Et tankrederi har inntekter i dollar og all gjeld i kroner. Hva er problemet?",
+   "options": [
+    "Valutarisiko: inntektene i kroner faller hvis dollaren svekkes, mens gjelden er uendret",
+    "Renten er for lav",
+    "Ingen problem",
+    "Skipene mister verdi"
+   ],
+   "why": "Gjelden bør være i samme valuta som inntektene."
+  },
+  {
+   "q": "Hva sier Modigliani–Miller?",
+   "options": [
+    "I en verden uten skatt og konkurskostnader påvirker ikke gjeld verdien",
+    "Gjeld øker alltid verdien",
+    "Egenkapital er alltid billigst",
+    "Utbytte bestemmer verdien"
+   ],
+   "why": "Gjeld betyr noe i praksis fordi skatt og konkurskostnader finnes."
+  }
+ ],
+ "15": [
+  {
+   "q": "Årsresultat 1 000, capex 600, avskrivninger 400, økt arbeidskapital 100, gjeldsandel 30 %. Hva er FCFE?",
+   "options": [
+    "790",
+    "700",
+    "900",
+    "1 000"
+   ],
+   "why": "1 000 − 0,7 × (600 − 400) − 0,7 × 100 = 790."
+  },
+  {
+   "q": "Selskapet over betaler 900 i utbytte. Hva betyr det?",
+   "options": [
+    "Utbyttet er høyere enn FCFE og må finansieres med kontanter, gjeld eller kuttes",
+    "Utbyttet er for lavt",
+    "Det er bærekraftig",
+    "FCFE er irrelevant"
+   ],
+   "why": "Over tid kan ikke et selskap dele ut mer enn det har råd til."
+  },
+  {
+   "q": "Et selskap betaler ut lite, har mye kontanter og ROE under egenkapitalkostnaden. Hva bør eierne kreve?",
+   "options": [
+    "Høyere utbytte eller tilbakekjøp",
+    "At selskapet investerer mer",
+    "At utbyttet kuttes",
+    "Ingenting"
+   ],
+   "why": "Penger på bok i et selskap med dårlige prosjekter er bedre i eiernes hender."
+  },
+  {
+   "q": "Hva er samlet tilbakeføring?",
+   "options": [
+    "Utbytte pluss tilbakekjøp av aksjer",
+    "Bare utbytte",
+    "Utbytte minus emisjoner",
+    "Fri kontantstrøm til selskapet"
+   ],
+   "why": "Tilbakekjøp er også en måte å gi penger tilbake til eierne på."
+  },
+  {
+   "q": "Hva er en fordel med tilbakekjøp framfor utbytte?",
+   "options": [
+    "Fleksibilitet: det skaper ikke forventning om at det fortsetter hvert år",
+    "Det er alltid skattefritt",
+    "Det øker gjelden",
+    "Det gir flere aksjer"
+   ],
+   "why": "Utbytte er vanskelig å kutte uten at markedet reagerer."
+  }
+ ],
+ "16": [
+  {
+   "q": "Hvilke tre tilnærminger finnes til verdsettelse?",
+   "options": [
+    "Egenverdi (kontantstrøm), relativ verdsettelse (multipler) og opsjonsverdsettelse",
+    "Bokført verdi, markedsverdi og pålydende",
+    "Teknisk, fundamental og sentiment",
+    "DCF, IRR og NPV"
+   ],
+   "why": "Hver passer best for ulike eiendeler."
+  },
+  {
+   "q": "Hvorfor er det feil å diskontere FCFE med WACC?",
+   "options": [
+    "Kontantstrømmen til eierne skal ha egenkapitalkostnaden; WACC gir for høy verdi",
+    "WACC er alltid for høy",
+    "FCFE er før renter",
+    "Det er riktig"
+   ],
+   "why": "Diskonteringsrenten må passe til kontantstrømmen (konsistensprinsippet)."
+  },
+  {
+   "q": "Du verdsetter i kroner, men bruker amerikansk statsrente som risikofri rente. Hva er feilen?",
+   "options": [
+    "Valutaen er ikke konsistent",
+    "Ingen feil",
+    "Renten er for lav",
+    "Kroner har ingen risikofri rente"
+   ],
+   "why": "Kroner krever risikofri rente i kroner."
+  },
+  {
+   "q": "Hvilken tilnærming passer for gull?",
+   "options": [
+    "Prising (relativ), fordi gull ikke har kontantstrøm",
+    "DCF",
+    "Utbyttemodellen",
+    "Restinntektsmodellen"
+   ],
+   "why": "Uten kontantstrøm finnes ingen egenverdi å diskontere."
+  },
+  {
+   "q": "Hva er forskjellen på pris og verdi?",
+   "options": [
+    "Prisen settes av markedet, verdien av kontantstrøm, vekst og risiko",
+    "Det er det samme",
+    "Verdi er alltid høyere enn pris",
+    "Pris er bokført verdi"
+   ],
+   "why": "Prisen kan avvike fra verdien, og det er det analysen prøver å finne."
+  }
+ ],
+ "17": [
+  {
+   "q": "Hvilken risikofri rente bruker du for et svensk selskap verdsatt i svenske kroner?",
+   "options": [
+    "Svensk 10-årig statsrente",
+    "Amerikansk 10-årig statsrente",
+    "Norsk styringsrente",
+    "Euribor"
+   ],
+   "why": "Sverige har toppkarakter, så statsrenten kan brukes direkte."
+  },
+  {
+   "q": "Statsrente 11 %, kredittpåslag for landets rating 2,4 %. Hva er risikofri rente i landets valuta?",
+   "options": [
+    "8,6 %",
+    "11 %",
+    "13,4 %",
+    "2,4 %"
+   ],
+   "why": "Trekk fra misligholdspåslaget: 11 − 2,4 = 8,6 %."
+  },
+  {
+   "q": "Snittbeta 1,20, gjeld/egenkapital 40 %, skatt 25 %. Hva er ugiret beta?",
+   "options": [
+    "Ca. 0,92",
+    "1,20",
+    "1,56",
+    "0,72"
+   ],
+   "why": "1,20 / (1 + 0,75 × 0,40) = 0,92."
+  },
+  {
+   "q": "40 % av omsetningen fra et land med 5 % landrisikopremie. Hva er vektet landrisikopremie?",
+   "options": [
+    "2 %",
+    "5 %",
+    "0,4 %",
+    "40 %"
+   ],
+   "why": "40 % × 5 % = 2 %."
+  },
+  {
+   "q": "Hvorfor er bottom-up-beta (bransjesnitt) ofte bedre enn regresjonsbeta?",
+   "options": [
+    "Den har mindre statistisk usikkerhet og kan justeres for selskapets gjeld",
+    "Den er alltid lavere",
+    "Den krever ingen data",
+    "Regresjonsbeta finnes ikke"
+   ],
+   "why": "Regresjonsbeta for ett selskap har stor standardfeil."
+  }
+ ],
+ "18": [
+  {
+   "q": "EBIT 2 000, skatt 22 %, capex 900, avskrivninger 500, økt arbeidskapital 100. Hva er FCFF?",
+   "options": [
+    "1 060",
+    "1 560",
+    "1 500",
+    "900"
+   ],
+   "why": "EBIT(1 − t) = 1 560. Reinvestering = 400 + 100 = 500. FCFF = 1 060."
+  },
+  {
+   "q": "Med reinvesteringsgrad 32,1 % og ROIC 10 %, hva er forventet vekst?",
+   "options": [
+    "Ca. 3,2 %",
+    "10 %",
+    "32,1 %",
+    "1 %"
+   ],
+   "why": "Vekst = reinvesteringsgrad × ROIC."
+  },
+  {
+   "q": "Et selskap reinvesterer 30 % av årsresultatet og har ROE 15 %. Hva er forventet resultatvekst?",
+   "options": [
+    "4,5 %",
+    "15 %",
+    "30 %",
+    "45 %"
+   ],
+   "why": "30 % × 15 % = 4,5 %."
+  },
+  {
+   "q": "Omsetningen skal vokse fra 4 000 til 5 000, sales-to-capital er 1,6. Hva er reinvesteringen?",
+   "options": [
+    "625",
+    "1 000",
+    "1 600",
+    "400"
+   ],
+   "why": "1 000 / 1,6 = 625."
+  },
+  {
+   "q": "Hvilken vekstkilde bør du stole mest på for et modent selskap?",
+   "options": [
+    "Fundamental vekst: reinvestering ganger avkastning",
+    "Historisk vekst siste år",
+    "Ledelsens mål",
+    "Analytikernes høyeste anslag"
+   ],
+   "why": "Vekst må betales med reinvestering. Det henger sammen med avkastningen."
+  }
+ ],
+ "19": [
+  {
+   "q": "En analytiker bruker 6 % evig vekst i kroner. Hva er problemet?",
+   "options": [
+    "Veksten er høyere enn risikofri rente og langsiktig vekst i økonomien",
+    "Veksten er for lav",
+    "Ingen problem",
+    "Evig vekst må være null"
+   ],
+   "why": "Selskapet ville til slutt bli større enn økonomien."
+  },
+  {
+   "q": "EBIT(1−t) i år 11 er 500, WACC 9 %, vekst 2,5 %, ROIC 12 %. Hva er terminalverdien?",
+   "options": [
+    "Ca. 6 090",
+    "Ca. 5 556",
+    "Ca. 7 690",
+    "Ca. 3 960"
+   ],
+   "why": "Reinvesteringsgrad 2,5/12 = 20,8 %. FCFF = 396. 396 / 0,065 ≈ 6 090."
+  },
+  {
+   "q": "Med ROIC lik WACC, hva skjer med terminalverdien når veksten endres?",
+   "options": [
+    "Den endres ikke; vekst skaper ingen verdi",
+    "Den dobles",
+    "Den blir negativ",
+    "Den blir uendelig"
+   ],
+   "why": "Hver krone som investeres er verdt akkurat en krone."
+  },
+  {
+   "q": "Hvilken metode for terminalverdi er mest konsistent med en DCF?",
+   "options": [
+    "Stabil vekst (evig vekst-modellen)",
+    "Multippel fra dagens marked",
+    "Bokført verdi",
+    "Gjennomsnittlig aksjekurs"
+   ],
+   "why": "En multippel tar inn markedets prising i en egenverdi-modell."
+  },
+  {
+   "q": "Terminalverdien tilsvarer 25 ganger EBITDA i år 10 for et modent industriselskap. Hva bør du sjekke?",
+   "options": [
+    "Om veksten er for høy, reinvesteringen mangler eller diskonteringsrenten er for lav",
+    "Ingenting, det er normalt",
+    "Bare skattesatsen",
+    "Om selskapet betaler utbytte"
+   ],
+   "why": "25 ganger EBITDA er uvanlig for et modent industriselskap."
+  }
+ ],
+ "20": [
+  {
+   "q": "Driftsverdi 8 000, kontanter 500, gjeld 2 500, leie 400, tilknyttede 300, minoritet 200, 50 mill. aksjer. Hva er verdien per aksje?",
+   "options": [
+    "114",
+    "160",
+    "100",
+    "126"
+   ],
+   "why": "8 000 + 500 + 300 − 2 500 − 400 − 200 = 5 700. 5 700 / 50 = 114."
+  },
+  {
+   "q": "Hvorfor kan kontanter i et selskap med ROIC 5 % og WACC 10 % være verdt mindre enn pålydende?",
+   "options": [
+    "Markedet frykter at ledelsen bruker dem på dårlige prosjekter",
+    "Kontanter mister alltid verdi",
+    "Inflasjonen er høy",
+    "Skatten på kontanter er høy"
+   ],
+   "why": "Kontanter er bare verdt pålydende hvis de ikke sløses bort."
+  },
+  {
+   "q": "100 mill. aksjer og opsjoner verdt 80 mill. Egenkapital 5 000 mill. Hva er verdien per aksje?",
+   "options": [
+    "49,20",
+    "50,00",
+    "44,73",
+    "45,45"
+   ],
+   "why": "(5 000 − 80) / 100 = 49,20. Å dele på 110 mill. aksjer i tillegg teller opsjonene to ganger."
+  },
+  {
+   "q": "Hvordan skal minoritetsinteresser behandles i broen?",
+   "options": [
+    "Trekkes fra, fordi en del av driftsverdien tilhører andre eiere",
+    "Legges til",
+    "Ignoreres",
+    "Deles på antall aksjer"
+   ],
+   "why": "Konsernregnskapet tar med 100 % av datterselskaper som eies delvis."
+  },
+  {
+   "q": "Hva er forskjellen på selskapsverdi (EV) og egenkapitalverdi?",
+   "options": [
+    "EV er verdien for alle kapitaleiere; egenkapitalverdien er det som er igjen etter gjelden",
+    "De er like",
+    "EV er alltid lavere",
+    "Egenkapitalverdi inkluderer gjeld"
+   ],
+   "why": "Egenkapitalverdi = EV + kontanter mv. − gjeld og andre krav."
+  }
+ ],
+ "20a": [
+  {
+   "q": "Utbytte neste år 2,50 kr, r = 8 %, g = 3 %. Hva er verdien etter Gordons modell?",
+   "options": [
+    "50 kr",
+    "31 kr",
+    "83 kr",
+    "25 kr"
+   ],
+   "why": "2,50 / (0,08 − 0,03) = 50."
+  },
+  {
+   "q": "ROE 15 % og utdelingsgrad 60 %. Hva er bærekraftig vekst?",
+   "options": [
+    "6 %",
+    "9 %",
+    "15 %",
+    "60 %"
+   ],
+   "why": "g = ROE × (1 − utdelingsgrad) = 15 % × 0,4."
+  },
+  {
+   "q": "Bank: ROE 8 %, egenkapitalkostnad 10 %, vekst 3 %. Hva er begrunnet P/B?",
+   "options": [
+    "Ca. 0,71",
+    "1,0",
+    "1,4",
+    "0,8"
+   ],
+   "why": "(0,08 − 0,03) / (0,10 − 0,03) ≈ 0,71."
+  },
+  {
+   "q": "Hva er restinntekt?",
+   "options": [
+    "Resultat utover avkastningskravet på bokført egenkapital",
+    "Resultat etter utbytte",
+    "Kontanter igjen etter investeringer",
+    "Omsetning minus varekostnad"
+   ],
+   "why": "RI = (ROE − r) × inngående egenkapital."
+  },
+  {
+   "q": "Hvorfor passer utbytte- og restinntektsmodellen godt for banker?",
+   "options": [
+    "Gjeld er råvare for banker, så FCFF og EV gir lite mening",
+    "Banker betaler aldri utbytte",
+    "Banker har ingen egenkapital",
+    "Banker har ingen risiko"
+   ],
+   "why": "Egenkapitalmodeller er bedre når gjelden er en del av driften."
+  }
+ ],
+ "21": [
+  {
+   "q": "Status quo-verdi 2 000, optimal verdi 2 600, 30 % sannsynlighet for lederskifte. Hva er forventet verdi av kontroll?",
+   "options": [
+    "180",
+    "600",
+    "780",
+    "0"
+   ],
+   "why": "(2 600 − 2 000) × 0,30 = 180."
+  },
+  {
+   "q": "Going concern 1 500, konkursverdi 400, 25 % konkurssannsynlighet. Hva er verdien?",
+   "options": [
+    "1 225",
+    "1 500",
+    "1 125",
+    "400"
+   ],
+   "why": "1 500 × 0,75 + 400 × 0,25 = 1 225."
+  },
+  {
+   "q": "Hva er de fire måtene å øke verdien av et selskap på?",
+   "options": [
+    "Øke kontantstrømmen fra eksisterende eiendeler, øke vekst, forlenge vekstperioden og senke kapitalkostnaden",
+    "Øke gjeld, utbytte, aksjer og omsetning",
+    "Kutte skatt, lønn, investering og forskning",
+    "Bytte styre, revisor, bank og børs"
+   ],
+   "why": "Alt annet er bare omfordeling av eksisterende verdi."
+  },
+  {
+   "q": "Bank med bokført egenkapital 100, ROE 13 %, egenkapitalkostnad 10 %, ingen vekst. Hva er P/B?",
+   "options": [
+    "1,3",
+    "1,0",
+    "0,77",
+    "1,13"
+   ],
+   "why": "Meravkastning 3 per år: 3 / 0,10 = 30. Verdi 130. P/B 1,3."
+  },
+  {
+   "q": "Hvorfor bruker man en illikviditetsrabatt for unoterte selskaper?",
+   "options": [
+    "Det koster tid og penger å selge eierandelen",
+    "De har alltid lavere resultat",
+    "De betaler mer skatt",
+    "Det er påbudt"
+   ],
+   "why": "Handelskostnader gjentatt over eiertiden kan gi en betydelig rabatt."
+  }
+ ],
+ "21a": [
+  {
+   "q": "Bank: varig ROE 11 %, egenkapitalkostnad 10 %, vekst 3 %, bokført egenkapital 150 per aksje. Omtrent hva er verdien per aksje?",
+   "options": [
+    "171 kr",
+    "150 kr",
+    "165 kr",
+    "214 kr"
+   ],
+   "why": "P/B = 0,08 / 0,07 ≈ 1,14. 1,14 × 150 ≈ 171."
+  },
+  {
+   "q": "Skadeprosent 70 % og kostnadsprosent 16 %. Hva er kombinert ratio?",
+   "options": [
+    "86 %",
+    "54 %",
+    "70 %",
+    "116 %"
+   ],
+   "why": "Under 100 % betyr at selskapet tjener penger på selve forsikringen."
+  },
+  {
+   "q": "Skip verdt 12 mrd., netto gjeld 5 mrd., 100 mill. aksjer, kurs 56. Hva er P/NAV?",
+   "options": [
+    "0,8",
+    "1,25",
+    "0,47",
+    "1,0"
+   ],
+   "why": "NAV = 7 mrd. / 100 mill. = 70 kr. 56 / 70 = 0,8."
+  },
+  {
+   "q": "Hvilken metode er vanligst for å verdsette rederier?",
+   "options": [
+    "Pris mot netto eiendelsverdi (P/NAV)",
+    "Utbyttemodellen",
+    "EV/omsetning",
+    "P/B for banker"
+   ],
+   "why": "DCF kan brukes, men da med normaliserte rater gjennom syklusen."
+  },
+  {
+   "q": "Hva er den effektive grunnrenteskatten på havbruk?",
+   "options": [
+    "25 %",
+    "56 %",
+    "45 %",
+    "78 %"
+   ],
+   "why": "Den formelle satsen er 32,1 % fordi selskapsskatten trekkes fra først."
+  }
+ ],
+ "22": [
+  {
+   "q": "Utdelingsgrad 50 %, vekst 2 %, egenkapitalkostnad 8 %. Hva er fremoverskuende P/E?",
+   "options": [
+    "Ca. 8,3",
+    "12,5",
+    "6,25",
+    "25"
+   ],
+   "why": "0,50 / (0,08 − 0,02) = 8,3."
+  },
+  {
+   "q": "Bank med ROE 10 %, vekst 3 %, egenkapitalkostnad 10 %. Hva bør P/B være?",
+   "options": [
+    "1,0",
+    "0,7",
+    "1,3",
+    "0,5"
+   ],
+   "why": "Når ROE er lik egenkapitalkostnaden, er banken verdt bokført egenkapital."
+  },
+  {
+   "q": "Hvorfor er P/EBITDA en inkonsistent multippel?",
+   "options": [
+    "Pris er egenkapital, mens EBITDA tilhører både gjeld og egenkapital",
+    "EBITDA er alltid negativ",
+    "Pris er i feil valuta",
+    "Den er helt konsistent"
+   ],
+   "why": "Teller og nevner må gjelde samme kapitaleiere."
+  },
+  {
+   "q": "P/E 12 og vekst 4 %, mot P/E 20 og vekst 10 %. Hva er PEG?",
+   "options": [
+    "3,0 og 2,0",
+    "0,33 og 0,5",
+    "48 og 200",
+    "1,0 og 1,0"
+   ],
+   "why": "PEG = P/E / vekst. Forbehold: lik risiko og lineær sammenheng antas."
+  },
+  {
+   "q": "Hva driver P/B mest?",
+   "options": [
+    "Egenkapitalavkastningen (ROE)",
+    "Antall aksjer",
+    "Utbyttedatoen",
+    "Kursens svingninger"
+   ],
+   "why": "En lav P/B er ikke billig hvis ROE er lav."
+  }
+ ],
+ "22a": [
+  {
+   "q": "CAPE er 25. Hva er den sykliske resultatavkastningen?",
+   "options": [
+    "4 %",
+    "25 %",
+    "2,5 %",
+    "40 %"
+   ],
+   "why": "1 / 25 = 4 %."
+  },
+  {
+   "q": "Implisitt risikopremie 4,5 % og risikofri rente 4,0 %. Hva er forventet avkastning på markedet?",
+   "options": [
+    "8,5 %",
+    "4,5 %",
+    "0,5 %",
+    "18 %"
+   ],
+   "why": "Risikofri rente pluss risikopremie."
+  },
+  {
+   "q": "Hva kan en høy CAPE si noe om?",
+   "options": [
+    "Lavere avkastning de neste 10–15 årene",
+    "Hva børsen gjør neste uke",
+    "At markedet faller i år",
+    "Ingenting"
+   ],
+   "why": "På kort sikt drives kursene av nyheter og stemning, som CAPE ikke fanger."
+  },
+  {
+   "q": "Du bruker 6 % risikopremie, mens markedets implisitte premie er 4,5 %. Hva skjer?",
+   "options": [
+    "Nesten alle aksjer ser overpriset ut",
+    "Nesten alle aksjer ser billige ut",
+    "Ingenting endres",
+    "Verdiene blir mer presise"
+   ],
+   "why": "Du krever høyere avkastning enn markedet gjør."
+  },
+  {
+   "q": "Hvordan beregnes implisitt risikopremie?",
+   "options": [
+    "Finn avkastningen som gjør nåverdien av forventet kontantstrøm lik indeksnivået, og trekk fra risikofri rente",
+    "Ta snittet av historisk aksjeavkastning",
+    "Del P/E på 100",
+    "Ta styringsrenten"
+   ],
+   "why": "Det er en omvendt DCF for hele markedet."
+  }
+ ],
+ "23": [
+  {
+   "q": "Hvorfor øker verdien av en kjøpsopsjon når volatiliteten øker?",
+   "options": [
+    "Nedsiden er begrenset, mens oppsiden øker",
+    "Kursen stiger alltid ved høy volatilitet",
+    "Renten faller",
+    "Den gjør ikke det"
+   ],
+   "why": "En opsjon kan aldri bli verdt mindre enn null."
+  },
+  {
+   "q": "Retten til å bygge ut et vindkraftprosjekt de neste fem årene er en …",
+   "options": [
+    "Opsjon til å utsette",
+    "Opsjon til å avvikle",
+    "Salgsopsjon",
+    "Ingen opsjon"
+   ],
+   "why": "Innløsningskursen er kostnaden ved å bygge ut."
+  },
+  {
+   "q": "En konkurrent kan lansere samme produkt når som helst. Har opsjonen til å lansere senere verdi?",
+   "options": [
+    "Nei, eller svært lite, fordi den mangler eksklusivitet",
+    "Ja, mye",
+    "Bare hvis renten er høy",
+    "Bare i USA"
+   ],
+   "why": "Uten eksklusivitet tar konkurrentene gevinsten."
+  },
+  {
+   "q": "Selskapet er verdt 300 mill., gjelden 400 mill. med forfall om fem år. Hvorfor kan aksjene ha verdi?",
+   "options": [
+    "Egenkapitalen er en kjøpsopsjon på selskapet med gjelden som innløsningskurs",
+    "Gjelden blir alltid slettet",
+    "Aksjer har alltid verdi",
+    "De kan ikke ha verdi"
+   ],
+   "why": "Selskapsverdien kan stige over 400 mill. i løpet av fem år."
+  },
+  {
+   "q": "Hvilke to modeller brukes oftest til å prise opsjoner?",
+   "options": [
+    "Binomialmodellen og Black–Scholes",
+    "CAPM og DDM",
+    "Gordon og RI",
+    "Altman og Beneish"
+   ],
+   "why": "Begge bygger på ideen om en replikerende portefølje."
+  }
+ ],
+ "23a": [
+  {
+   "q": "Hva er «plugg» i en tre-oppstillingsmodell?",
+   "options": [
+    "Posten som fyller hullet, ofte kontanter eller en trekkfasilitet",
+    "Den største kostnaden",
+    "Skattesatsen",
+    "Antall aksjer"
+   ],
+   "why": "Kontantene blir det som er igjen når drift, investering og finansiering er regnet."
+  },
+  {
+   "q": "Hvordan unngår man sirkularitet mellom renter og gjeld i modellen?",
+   "options": [
+    "Regn renter av inngående gjeld og kontanter",
+    "Sett renten til null",
+    "Bruk utbytte i stedet",
+    "Det kan ikke unngås"
+   ],
+   "why": "Snittgjeld krever iterasjon og gjør modellen ustabil."
+  },
+  {
+   "q": "Hvilken kontroll slår ut hvis du glemmer utbyttet i kontantstrømmen?",
+   "options": [
+    "Balansekontrollen",
+    "Skattekontrollen",
+    "Vekstkontrollen",
+    "Ingen"
+   ],
+   "why": "Egenkapitalen går ned, men kontantene gjør det ikke."
+  },
+  {
+   "q": "Endrer nedbetaling av gjeld verdien per aksje i DCF-en?",
+   "options": [
+    "Nei, det er finansiering og påvirker ikke FCFF eller broen i år 0",
+    "Ja, verdien stiger",
+    "Ja, verdien faller",
+    "Bare hvis renten er høy"
+   ],
+   "why": "Verdien av driften er den samme."
+  },
+  {
+   "q": "Hva betyr blå tekst i en finansiell modell?",
+   "options": [
+    "Tall du skriver inn selv (forutsetninger)",
+    "Formler",
+    "Lenker til andre ark",
+    "Feil"
+   ],
+   "why": "Svart er formler, grønn er lenker til andre ark."
+  }
+ ],
+ "24": [
+  {
+   "q": "Hva er første steg i en analyse?",
+   "options": [
+    "Fortellingen: hva selskapet gjør og skal bli",
+    "Diskonteringsrenten",
+    "Terminalverdien",
+    "Omvendt DCF"
+   ],
+   "why": "Tallene skal bygge på en fortelling som henger sammen."
+  },
+  {
+   "q": "Hva er en omvendt DCF?",
+   "options": [
+    "Å regne ut hvilke forutsetninger dagens kurs innebærer",
+    "En DCF uten terminalverdi",
+    "En DCF med negativ vekst",
+    "Å diskontere bakover i tid"
+   ],
+   "why": "Spørsmålet er hva som må være sant for at kursen er riktig."
+  },
+  {
+   "q": "Hvorfor faller verdien når avkastningen på ny kapital i stabil vekst settes lik WACC?",
+   "options": [
+    "Vekst som bare tjener kapitalkostnaden skaper ikke verdi",
+    "Fordi skatten øker",
+    "Fordi gjelden øker",
+    "Den faller ikke"
+   ],
+   "why": "Reinvesteringen spiser opp gevinsten av veksten."
+  },
+  {
+   "q": "Hvorfor kontrollerer man en DCF med multipler?",
+   "options": [
+    "For å se om verdien er rimelig sammenlignet med lignende selskaper",
+    "Fordi DCF alltid er feil",
+    "For å finne skattesatsen",
+    "For å finne antall aksjer"
+   ],
+   "why": "Store avvik krever en forklaring."
+  },
+  {
+   "q": "Hva bør en god analyse ende med?",
+   "options": [
+    "En verdi med et spenn og en liste over hva som må være sant",
+    "Et kjøpsråd",
+    "Et eksakt kursmål",
+    "En graf over aksjekursen"
+   ],
+   "why": "Usikkerheten bør vises, ikke skjules."
+  }
+ ],
+ "25": [
+  {
+   "q": "Porteføljen ga 12 % med 18 % standardavvik, indeksen 10 % med 14 %. Risikofri rente 4 %. Hvem har høyest Sharpe?",
+   "options": [
+    "Nesten likt: 0,44 mot 0,43",
+    "Indeksen klart",
+    "Porteføljen klart",
+    "Ingen av dem"
+   ],
+   "why": "(12 − 4) / 18 = 0,44 og (10 − 4) / 14 = 0,43."
+  },
+  {
+   "q": "Du har en aksje som har falt 30 %. Hvilke to feller er du mest utsatt for?",
+   "options": [
+    "Tapsaversjon og ankring til kjøpskursen",
+    "Overmot og flokkatferd",
+    "Hjemmemarkedsskjevhet og valuta",
+    "Ingen"
+   ],
+   "why": "Spør: ville jeg kjøpt aksjen i dag til denne kursen?"
+  },
+  {
+   "q": "Hvorfor er diversifisering ekstra viktig for enkeltaksjer?",
+   "options": [
+    "Et lite antall aksjer står for mesteparten av avkastningen, og mange gir dårligere avkastning enn statspapirer",
+    "Alle aksjer gir samme avkastning",
+    "Det gir lavere skatt",
+    "Det er ikke viktig"
+   ],
+   "why": "Bessembinders forskning viser at få aksjer forklarer gevinsten i markedet."
+  },
+  {
+   "q": "Hva viser forskningen om privatpersoner som handler mye?",
+   "options": [
+    "De som handler mest, får dårligst avkastning",
+    "De som handler mest, slår markedet",
+    "Handel påvirker ikke avkastningen",
+    "De betaler mindre skatt"
+   ],
+   "why": "Barber og Odean fant at de mest aktive fikk 11,4 % mot 17,9 % for markedet."
+  },
+  {
+   "q": "Hva bør du sammenligne resultatene dine med?",
+   "options": [
+    "En relevant totalavkastningsindeks",
+    "Bankrenten",
+    "Din beste aksje",
+    "Hva vennene dine tjente"
+   ],
+   "why": "Uten referanse vet du ikke om innsatsen lønner seg."
+  }
+ ],
+ "26": [
+  {
+   "q": "Hva er forskjellen på en investeringsfilosofi og en strategi?",
+   "options": [
+    "Filosofien er hvilke feil markedet gjør og hvorfor; strategien er hvordan du utnytter dem",
+    "Det er det samme",
+    "Strategien er alltid langsiktig",
+    "Filosofien gjelder bare teknisk analyse"
+   ],
+   "why": "Uten en filosofi blir strategien tilfeldig."
+  },
+  {
+   "q": "En teknisk regel ga 15 % i året på Oslo Børs 2010–2020. Hva bør du spørre om?",
+   "options": [
+    "Datamining, kostnader og skatt, og om den virker i andre perioder og markeder",
+    "Om grafen er pen",
+    "Hvem som fant den",
+    "Ingenting, tallene taler for seg"
+   ],
+   "why": "Mange regler som ser gode ut på historiske data, svikter senere."
+  },
+  {
+   "q": "Hvilken filosofi bygger dette kurset mest på?",
+   "options": [
+    "Fundamental verdiinvestering basert på egenverdi",
+    "Momentumhandel",
+    "Teknisk analyse",
+    "Indeksinvestering"
+   ],
+   "why": "Den forutsetter at markedet av og til priser feil, og at feilen rettes over tid."
+  },
+  {
+   "q": "Hva sier forskningen om momentum?",
+   "options": [
+    "Aksjer som har steget siste 3–12 måneder har en tendens til å fortsette en stund",
+    "Momentum finnes ikke",
+    "Aksjer som har steget faller alltid neste dag",
+    "Momentum gjelder bare obligasjoner"
+   ],
+   "why": "Over lengre perioder (3–5 år) ses heller reversering."
+  },
+  {
+   "q": "Hva bør bestemme valget av filosofi?",
+   "options": [
+    "Tidshorisont, risikovilje og personlighet",
+    "Hva som var best i fjor",
+    "Hva vennene gjør",
+    "Hvilken megler du bruker"
+   ],
+   "why": "En filosofi du ikke klarer å følge i dårlige tider, er verdiløs."
+  }
+ ],
+ "27": [
+  {
+   "q": "Gevinst 50 000 kr og 4 000 kr ubenyttet skjerming. Hva blir skatten (oppjusteringsfaktor 1,72)?",
+   "options": [
+    "17 406 kr",
+    "11 000 kr",
+    "18 920 kr",
+    "13 760 kr"
+   ],
+   "why": "(50 000 − 4 000) × 1,72 × 22 % = 17 406."
+  },
+  {
+   "q": "Innskudd 300 000, verdi 420 000, uttak 320 000, ubenyttet skjerming 15 000. Hvor mye er skattepliktig?",
+   "options": [
+    "5 000 kr",
+    "20 000 kr",
+    "120 000 kr",
+    "0 kr"
+   ],
+   "why": "Uttak over innskudd er 20 000. Etter skjerming: 5 000."
+  },
+  {
+   "q": "Kan du kjøpe Apple-aksjer på aksjesparekonto?",
+   "options": [
+    "Nei, bare aksjer notert i EØS og aksjefond med over 80 % aksjer",
+    "Ja, alle aksjer",
+    "Ja, men bare amerikanske",
+    "Bare hvis du bor i USA"
+   ],
+   "why": "Apple er notert i USA, utenfor EØS."
+  },
+  {
+   "q": "Hvilken risikofri rente bruker du for et norsk selskap verdsatt i kroner?",
+   "options": [
+    "Norsk 10-årig statsrente",
+    "Amerikansk statsrente",
+    "Euribor",
+    "Styringsrenten i ECB"
+   ],
+   "why": "Valutaen avgjør hvilken risikofri rente som skal brukes."
+  },
+  {
+   "q": "Hva er den effektive skattesatsen på utbytte og gevinst for privatpersoner i 2026?",
+   "options": [
+    "37,84 %",
+    "22 %",
+    "25 %",
+    "47,3 %"
+   ],
+   "why": "22 % × 1,72 = 37,84 %."
+  }
+ ]
+}
