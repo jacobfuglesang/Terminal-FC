@@ -362,7 +362,8 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
       </header>
       )}
 
-      {compact ? (
+      {/* Storskjermen viser ingen ring og intet søkefelt, bare bakgrunnen og svarene */}
+      {display ? null : compact ? (
         // Etter et spørsmål: liten ring oppe til venstre. Trykk på den for å stille et nytt spørsmål.
         <div className="fc-stage">
           <button type="button" className="fc-ringbtn" onClick={() => setSearchOpen((o) => !o)} aria-label={searchOpen ? "Skjul søkefeltet" : "Still et nytt spørsmål"} aria-expanded={searchOpen} title="Nytt spørsmål">
@@ -377,7 +378,7 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
         </div>
       )}
 
-      {(!compact || searchOpen) && (
+      {!display && (!compact || searchOpen) && (
       <form className="fc-search" onSubmit={(e) => { e.preventDefault(); submit(q); }} role="search">
         <label htmlFor="fc-q" className="sr">Spør assistenten</label>
         <input id="fc-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={listening ? "Jeg lytter …" : ""} title="Trykk / for å skrive" autoComplete="off" autoFocus maxLength={500} />
@@ -425,7 +426,7 @@ export default function Kommando({ initialTiles, mode = "normal" }: { initialTil
         ))}
       </div>
       )}
-      <p className="fc-foot">Svarene bygger på terminalens egne data og kunnskap. Ingen kjøps- eller salgsråd.</p>
+      {!display && <p className="fc-foot">Svarene bygger på terminalens egne data og kunnskap. Ingen kjøps- eller salgsråd.</p>}
     </div>
   );
 }

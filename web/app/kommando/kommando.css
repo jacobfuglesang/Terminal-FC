@@ -158,7 +158,8 @@
 .fc-controller .fc-stage { margin-top: 8vh; }
 .fc-display:not(.fc-compact) .fc-stage { margin-top: 6vh; }
 .fc-display:not(.fc-compact) .fc-ring { width: min(66vh, 680px, 88vw); }
-.fc-display.fc-compact { padding-left: 200px; }
+.fc-display.fc-compact { padding-left: 28px; }
+.fc-display .fc-out { margin-top: 0; }
 .fc-display .fc-a { font-size: 18px; max-width: 1100px; }
 .fc-display .fc-cards { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
 .fc-full { position: fixed; bottom: 18px; right: 18px; z-index: 7; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--fc); background: rgba(4, 18, 27, .85); color: var(--fc2); font-size: 13px; }
