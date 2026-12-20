@@ -145,3 +145,22 @@
   .fc-ring { transition: none; }
   .fc-compact .fc-ring, .fc-compact .fc-search { animation: none; }
 }
+
+/* Storskjerm: knapp oppe til høyre på PC-en, status når PC-en er styrepult, fullskjermknapp på storskjermen */
+.fc-screen { position: fixed; top: 14px; right: 14px; z-index: 7; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 360px;
+  font-size: 12px; color: var(--fc2); }
+.fc-screen button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--fcline); border-radius: 999px; background: rgba(4, 18, 27, .75); color: var(--fc2); font-size: 12px; font-weight: 600; }
+.fc-screen button:hover { color: #fff; border-color: var(--fc); box-shadow: 0 0 14px rgba(79, 220, 255, .35); }
+.fc-dot { width: 8px; height: 8px; border-radius: 50%; background: #63f0ae; box-shadow: 0 0 10px #63f0ae; }
+.fc-hint { flex-basis: 100%; text-align: right; color: #ffd38a; font-size: 11px; line-height: 1.4; }
+.fc-status { z-index: 1; margin: 14px 0 0; color: var(--fcdim); font-size: 13px; }
+.fc-solo { grid-template-columns: 1fr; justify-items: center; }
+.fc-controller .fc-stage { margin-top: 8vh; }
+.fc-display:not(.fc-compact) .fc-stage { margin-top: 6vh; }
+.fc-display:not(.fc-compact) .fc-ring { width: min(66vh, 680px, 88vw); }
+.fc-display.fc-compact { padding-left: 200px; }
+.fc-display .fc-a { font-size: 18px; max-width: 1100px; }
+.fc-display .fc-cards { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.fc-full { position: fixed; bottom: 18px; right: 18px; z-index: 7; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--fc); background: rgba(4, 18, 27, .85); color: var(--fc2); font-size: 13px; }
+.fc-compact .fc-screen { top: 14px; }
+.fc-compact.fc-searching .fc-screen { display: none; }

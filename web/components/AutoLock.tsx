@@ -36,5 +36,17 @@ export default function AutoLock({ idleMinutes }: { idleMinutes: number }) {
       window.clearInterval(t);
     };
   }, [idleMinutes]);
+  // Låses terminalen (automatisk eller med knappen), låses storskjermen også (se Kommando.tsx)
+  useEffect(() => {
+    const f = () => {
+      try {
+        const ch = new BroadcastChannel("tfc-skjerm");
+        ch.postMessage({ t: "lock" });
+        ch.close();
+      } catch { /* eldre nettleser */ }
+    };
+    window.addEventListener("tfc-before-lock", f);
+    return () => window.removeEventListener("tfc-before-lock", f);
+  }, []);
   return null;
 }

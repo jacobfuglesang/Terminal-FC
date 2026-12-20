@@ -37,7 +37,14 @@ function market(d: Date): string {
 type Rec = { start: () => void; stop: () => void; abort: () => void; lang: string; interimResults: boolean; continuous: boolean;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null };
 
-export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
+type ScreenLike = { left?: number; top?: number; availLeft: number; availTop: number; availWidth: number; availHeight: number };
+const CHANNEL = "tfc-skjerm";
+
+// mode «normal»: kommandosenteret på PC-en. Når storskjermen er åpen, blir PC-en styrepult (bare ring og søkefelt).
+// mode «display»: storskjermen (/kommando/skjerm). Den henter svaret og viser tekst, grafer og kort.
+// De to vinduene snakker sammen med BroadcastChannel inne i nettleseren, uten å gå via serveren.
+export default function Kommando({ initialTiles, mode = "normal" }: { initialTiles: Tile[]; mode?: "normal" | "display" }) {
+  const display = mode === "display";
   const [tiles, setTiles] = useState(initialTiles);
   const [now, setNow] = useState<Date | null>(null);
   const [q, setQ] = useState("");
@@ -48,6 +55,15 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
   const [canListen, setCanListen] = useState(false);
   const [log, setLog] = useState<Answer[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [linked, setLinked] = useState(false); // PC: storskjermen er åpen
+  const [remote, setRemote] = useState({ busy: false, speaking: false });
+  const [hint, setHint] = useState("");
+  const [isFull, setIsFull] = useState(true);
+  const chan = useRef<BroadcastChannel | null>(null);
+  const lastHere = useRef(0);
+  const popup = useRef<Window | null>(null);
+  const askRef = useRef<((q: string, spoken?: boolean) => void) | null>(null);
+  const submitRef = useRef<((q: string, spoken?: boolean) => void) | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const rec = useRef<Rec | null>(null);
   const voice = useRef<SpeechSynthesisVoice | null>(null);
@@ -144,14 +160,126 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
     r.onerror = () => setListening(false);
     r.onend = () => {
       setListening(false);
-      if (finalText.trim()) ask(finalText, true);
+      if (finalText.trim()) submitRef.current?.(finalText, true);
     };
     rec.current = r;
     setListening(true);
     r.start();
-  }, [ask, listening, stopSpeech]);
+  }, [listening, stopSpeech]);
 
-  const compact = log.length > 0;
+  askRef.current = ask;
+  // På PC med storskjerm sendes spørsmålet dit; ellers spør vi selv
+  const submit = useCallback((question: string, spoken = false) => {
+    const t = question.trim();
+    if (!display && linked) {
+      if (t.length < 2) return;
+      chan.current?.postMessage({ t: "ask", q: t, spoken });
+      setQ("");
+      return;
+    }
+    ask(t, spoken);
+  }, [ask, display, linked]);
+  submitRef.current = submit;
+
+  // Kanalen mellom PC-vinduet og storskjermen
+  useEffect(() => {
+    if (!("BroadcastChannel" in window)) return;
+    const ch = new BroadcastChannel(CHANNEL);
+    chan.current = ch;
+    ch.onmessage = (e: MessageEvent) => {
+      const m = (e.data ?? {}) as { t?: string; q?: string; spoken?: boolean; on?: boolean; busy?: boolean; speaking?: boolean };
+      if (display) {
+        if (m.t === "ask" && m.q) askRef.current?.(m.q, !!m.spoken);
+        if (m.t === "stop") stopSpeech();
+        if (m.t === "voice") { setVoiceOn(!!m.on); if (!m.on) stopSpeech(); }
+        if (m.t === "activity") window.dispatchEvent(new Event("mousemove")); // holder storskjermen innlogget mens du bruker PC-en
+        if (m.t === "lock") window.location.href = "/login?neste=/kommando/skjerm";
+        if (m.t === "close") window.close();
+        if (m.t === "hello") ch.postMessage({ t: "here" });
+      } else {
+        if (m.t === "here" || m.t === "state") { lastHere.current = Date.now(); setLinked(true); }
+        if (m.t === "state") setRemote({ busy: !!m.busy, speaking: !!m.speaking });
+        if (m.t === "bye") { lastHere.current = 0; setLinked(false); setRemote({ busy: false, speaking: false }); }
+      }
+    };
+    if (display) {
+      const here = () => ch.postMessage({ t: "here" });
+      const bye = () => ch.postMessage({ t: "bye" });
+      here();
+      const hb = setInterval(here, 4000);
+      window.addEventListener("pagehide", bye);
+      return () => { clearInterval(hb); window.removeEventListener("pagehide", bye); bye(); ch.close(); chan.current = null; };
+    }
+    ch.postMessage({ t: "hello" });
+    const hb = setInterval(() => {
+      if (lastHere.current && Date.now() - lastHere.current > 12_000) { lastHere.current = 0; setLinked(false); setRemote({ busy: false, speaking: false }); }
+    }, 3000);
+    return () => { clearInterval(hb); ch.close(); chan.current = null; };
+  }, [display, stopSpeech]);
+
+  // Storskjermen forteller PC-en om den tenker eller snakker, så ringen på PC-en beveger seg likt
+  useEffect(() => {
+    if (display) chan.current?.postMessage({ t: "state", busy, speaking });
+  }, [display, busy, speaking]);
+
+  // PC-en sender et livstegn når du bruker den, så storskjermen ikke logger seg ut av seg selv
+  useEffect(() => {
+    if (display || !linked) return;
+    let last = 0;
+    const f = () => { if (Date.now() - last > 15_000) { last = Date.now(); chan.current?.postMessage({ t: "activity" }); } };
+    const ev = ["mousemove", "keydown", "mousedown", "touchstart", "wheel"];
+    ev.forEach((e) => window.addEventListener(e, f, { passive: true }));
+    return () => ev.forEach((e) => window.removeEventListener(e, f));
+  }, [display, linked]);
+
+  // Meldinger om skjermene forsvinner etter en stund
+  useEffect(() => {
+    if (!hint) return;
+    const t = setTimeout(() => setHint(""), 15_000);
+    return () => clearTimeout(t);
+  }, [hint]);
+
+  // Storskjermen: vis knapp for fullskjerm når den ikke er i fullskjerm
+  useEffect(() => {
+    if (!display) return;
+    const f = () => setIsFull(!!document.fullscreenElement);
+    f();
+    document.addEventListener("fullscreenchange", f);
+    return () => document.removeEventListener("fullscreenchange", f);
+  }, [display]);
+
+  /** Åpner storskjermen på den andre skjermen (Chrome spør om lov til å se skjermene første gang). */
+  const openDisplay = async () => {
+    setHint("");
+    let feats = "popup=yes,width=1280,height=800";
+    try {
+      const W = window as unknown as { getScreenDetails?: () => Promise<{ screens: ScreenLike[]; currentScreen: ScreenLike }> };
+      if (W.getScreenDetails) {
+        const sd = await W.getScreenDetails();
+        const cur = sd.currentScreen;
+        const other = sd.screens.find((x) => x !== cur && (x.availLeft !== cur.availLeft || x.availTop !== cur.availTop)) ?? null;
+        if (other) feats = `popup=yes,left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`;
+        else setHint("Fant bare én skjerm. Visningen åpnes i et eget vindu som du kan dra til storskjermen.");
+      } else setHint("Denne nettleseren kan ikke plassere vinduet selv. Dra det til storskjermen.");
+    } catch {
+      setHint("Chrome fikk ikke se skjermene. Dra vinduet til storskjermen selv, eller tillat «Vindusbehandling» for siden (hengelåsen i adressefeltet).");
+    }
+    const w = window.open("/kommando/skjerm", "tfc-skjerm", feats);
+    if (!w) setHint("Chrome stoppet vinduet. Trykk på «Storskjerm» én gang til.");
+    else popup.current = w;
+  };
+
+  const closeDisplay = () => {
+    chan.current?.postMessage({ t: "close" });
+    try { popup.current?.close(); } catch { /* allerede lukket */ }
+    popup.current = null;
+    lastHere.current = 0;
+    setLinked(false);
+    setRemote({ busy: false, speaking: false });
+  };
+
+  const controller = !display && linked;
+  const compact = !controller && log.length > 0;
 
   // Når søkefeltet åpnes igjen (trykk på ringen), settes markøren rett i det
   useEffect(() => {
@@ -175,23 +303,51 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
     return () => window.removeEventListener("keydown", k);
   }, [stopSpeech, compact]);
 
-  const state: RingState = busy ? "think" : speaking ? "speak" : "idle";
-  const label = busy ? "Tenker …" : speaking ? "Snakker" : listening ? "Lytter …" : "Klar";
+  const isBusy = controller ? remote.busy : busy;
+  const isSpeaking = controller ? remote.speaking : speaking;
+  const state: RingState = isBusy ? "think" : isSpeaking ? "speak" : "idle";
+  const label = isBusy ? "Tenker …" : isSpeaking ? "Snakker" : listening ? "Lytter …" : "Klar";
   const toggleVoice = () => {
     const v = !voiceOn;
     setVoiceOn(v);
     if (!v) stopSpeech();
+    chan.current?.postMessage({ t: "voice", on: v });
     try { localStorage.setItem("fc-voice", v ? "1" : "0"); } catch { /* ingen lagring */ }
   };
+  const stopAll = () => { stopSpeech(); if (controller) chan.current?.postMessage({ t: "stop" }); };
+  const shown = display ? log.slice(0, 1) : log;
 
   return (
-    <div className={`fc-page${compact ? " fc-compact" : ""}${compact && searchOpen ? " fc-searching" : ""}`}>
-      <Link href="/" className="fc-back" aria-label="Til den vanlige terminalen">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-        Terminal
-      </Link>
+    <div className={`fc-page${compact ? " fc-compact" : ""}${compact && searchOpen ? " fc-searching" : ""}${display ? " fc-display" : ""}${controller ? " fc-controller" : ""}`}>
+      {!display && (
+        <Link href="/" className="fc-back" aria-label="Til den vanlige terminalen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          Terminal
+        </Link>
+      )}
 
-      {!compact && (
+      {!display && (
+        <div className="fc-screen">
+          {linked ? (
+            <>
+              <span className="fc-dot" aria-hidden="true" /> Storskjerm tilkoblet
+              <button type="button" onClick={closeDisplay}>Koble fra</button>
+            </>
+          ) : (
+            <button type="button" onClick={openDisplay} title="Vis svarene på en ekstra skjerm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+              Storskjerm
+            </button>
+          )}
+          {hint && <div className="fc-hint" role="status">{hint}</div>}
+        </div>
+      )}
+
+      {display && !isFull && (
+        <button type="button" className="fc-full" onClick={() => document.documentElement.requestFullscreen?.().catch(() => {})}>Trykk for fullskjerm</button>
+      )}
+
+      {!compact && !display && !controller && (
       <header className="fc-head">
         <div className="fc-hello">{now ? greeting(now) : "\u00a0"}</div>
         <div className="fc-sub">
@@ -214,15 +370,15 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
           </button>
         </div>
       ) : (
-        <div className="fc-stage">
-          <div className="fc-side fc-left">{tiles.slice(0, 2).map((t) => <TileView key={t.label} t={t} />)}</div>
+        <div className={`fc-stage${display || controller ? " fc-solo" : ""}`}>
+          {!display && !controller && <div className="fc-side fc-left">{tiles.slice(0, 2).map((t) => <TileView key={t.label} t={t} />)}</div>}
           <FcRing state={state} label={label} />
-          <div className="fc-side fc-right">{tiles.slice(2, 4).map((t) => <TileView key={t.label} t={t} />)}</div>
+          {!display && !controller && <div className="fc-side fc-right">{tiles.slice(2, 4).map((t) => <TileView key={t.label} t={t} />)}</div>}
         </div>
       )}
 
       {(!compact || searchOpen) && (
-      <form className="fc-search" onSubmit={(e) => { e.preventDefault(); ask(q); }} role="search">
+      <form className="fc-search" onSubmit={(e) => { e.preventDefault(); submit(q); }} role="search">
         <label htmlFor="fc-q" className="sr">Spør assistenten</label>
         <input id="fc-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={listening ? "Jeg lytter …" : ""} title="Trykk / for å skrive" autoComplete="off" autoFocus maxLength={500} />
         {canListen && (
@@ -233,20 +389,23 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
         <button type="button" className={`fc-ib${voiceOn ? " on" : ""}`} onClick={toggleVoice} aria-label={voiceOn ? "Slå av opplesning" : "Slå på opplesning"} aria-pressed={voiceOn} title={voiceOn ? "Svarene leses høyt" : "Opplesning er av"}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" />{voiceOn ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="M16 9l5 6M21 9l-5 6" />}</svg>
         </button>
-        <button type="submit" className="fc-go" disabled={busy || q.trim().length < 2} aria-label="Send spørsmålet">
+        <button type="submit" className="fc-go" disabled={isBusy || q.trim().length < 2} aria-label="Send spørsmålet">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </button>
       </form>
       )}
 
-      {speaking && (
+      {controller && <p className="fc-status">Svarene vises på storskjermen.</p>}
+
+      {isSpeaking && (
         <div className="fc-quick">
-          <button type="button" className="fc-stop" onClick={stopSpeech}>Stopp opplesning</button>
+          <button type="button" className="fc-stop" onClick={stopAll}>Stopp opplesning</button>
         </div>
       )}
 
+      {!controller && (
       <div className="fc-out" aria-live="polite">
-        {log.map((x, i) => (
+        {shown.map((x, i) => (
           <article key={log.length - i} className={`fc-answer${i ? " fc-old" : ""}`}>
             <div className="fc-q">{x.q}</div>
             {!x.a && !x.error && <div className="fc-wait"><span /><span /><span /> Henter data og tenker</div>}
@@ -265,6 +424,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
           </article>
         ))}
       </div>
+      )}
       <p className="fc-foot">Svarene bygger på terminalens egne data og kunnskap. Ingen kjøps- eller salgsråd.</p>
     </div>
   );
