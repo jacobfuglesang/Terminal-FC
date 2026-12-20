@@ -196,7 +196,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
       </div>
 
       <form className="fc-search" onSubmit={(e) => { e.preventDefault(); ask(q); }} role="search">
-        <label htmlFor="fc-q" className="sr">Spør FC</label>
+        <label htmlFor="fc-q" className="sr">Spør assistenten</label>
         <input id="fc-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={listening ? "Jeg lytter …" : ""} title="Trykk / for å skrive" autoComplete="off" autoFocus maxLength={500} />
         {canListen && (
           <button type="button" className={`fc-ib${listening ? " on" : ""}`} onClick={listen} aria-label={listening ? "Stopp lytting" : "Snakk inn spørsmålet"} aria-pressed={listening}>
@@ -237,7 +237,7 @@ export default function Kommando({ initialTiles }: { initialTiles: Tile[] }) {
           </article>
         ))}
       </div>
-      <p className="fc-foot">FC svarer ut fra terminalens egne data og kunnskap. Ingen kjøps- eller salgsråd.</p>
+      <p className="fc-foot">Svarene bygger på terminalens egne data og kunnskap. Ingen kjøps- eller salgsråd.</p>
     </div>
   );
 }

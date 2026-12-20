@@ -85,7 +85,7 @@ export default function FcRing({ state, label }: { state: RingState; label: stri
   }, []);
 
   return (
-    <div className="fc-ring" data-state={state} role="img" aria-label={`FC: ${label}`}>
+    <div className="fc-ring" data-state={state} role="img" aria-label={`Assistent: ${label}`}>
       <canvas ref={canvas} className="fc-parts" aria-hidden="true" />
       <svg viewBox="0 0 400 400" aria-hidden="true">
         <defs>
@@ -153,7 +153,6 @@ export default function FcRing({ state, label }: { state: RingState; label: stri
         <circle cx={C} cy={C} r="78" fill="url(#fcHex)" opacity=".55" />
       </svg>
       <div className="fc-core-text" aria-hidden="true">
-        <div className="fc-logo">FC</div>
         <div className="fc-state">{label}</div>
       </div>
     </div>
