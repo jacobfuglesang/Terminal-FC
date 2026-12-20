@@ -312,7 +312,7 @@ def _vacuum_full() -> None:
 
 def prune(conn, target: float = 0.88, cap: float = CAP) -> int:
     """Er databasen over taket: slett de ELDSTE notatene fra lesingen først (eldste lørdagsresearch går først),
-    til databasen er under target. Rører aldri dine egne notater, handler eller bookingjusteringer."""
+    til databasen er under target. Rører aldri dine egne notater, handler, bookingjusteringer eller aksjekurset (kind «kurs»)."""
     limit = LIMIT_MB * 1024 * 1024
     if db_bytes(conn) < cap * limit:
         return 0
@@ -322,13 +322,13 @@ def prune(conn, target: float = 0.88, cap: float = CAP) -> int:
         if size < target * limit:
             break
         with conn.cursor() as cur:
-            cur.execute("SELECT count(*), coalesce(pg_total_relation_size('knowledge'), 0) FROM knowledge")
+            cur.execute("SELECT count(*) FILTER (WHERE kind <> 'kurs'), coalesce(pg_total_relation_size('knowledge'), 0) FROM knowledge")
             count, kb = cur.fetchone()
             if not count:
                 break
             avg = max(1, kb / count)
             n = min(count, int((size - target * limit) / avg) + 20)
-            cur.execute("""DELETE FROM knowledge WHERE id IN (SELECT id FROM knowledge ORDER BY created_at, id LIMIT %s)
+            cur.execute("""DELETE FROM knowledge WHERE id IN (SELECT id FROM knowledge WHERE kind <> 'kurs' ORDER BY created_at, id LIMIT %s)
                            RETURNING url""", (n,))
             urls = [r[0] for r in cur.fetchall()]
             # Kildene kan leses på nytt senere hvis det blir plass

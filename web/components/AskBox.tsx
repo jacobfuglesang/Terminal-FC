@@ -53,7 +53,7 @@ export default function AskBox() {
             <div className="src" style={{ marginBottom: 4 }}>Du spurte: {x.q}</div>
             <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, color: "#D5D9DF" }}>{x.a}</div>
             {x.model && <div className="src" style={{ marginTop: 4 }}>Svar fra {x.model}. Kan inneholde feil; sjekk tallene i terminalen.</div>}
-            {x.notes && x.notes.length > 0 && <div className="src" style={{ marginTop: 2 }}>Brukte fra kunnskapsbanken: {x.notes.join(" · ")}</div>}
+            {x.notes && x.notes.length > 0 && <div className="src" style={{ marginTop: 2 }}>Brukte fra kunnskapsbanken og kurset: {x.notes.join(" · ")}</div>}
           </div>
         ))}
       </div>

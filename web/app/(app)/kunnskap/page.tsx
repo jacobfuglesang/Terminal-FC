@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const KINDS: Record<string, string> = {
   syntese: "Sammenfatninger", selskap: "Selskaper", mønster: "Kursmønstre", hendelser: "Siste 30 dager", rapport: "Rapporter (IMF, IEA, SEC …)",
-  begrep: "Begreper, verden og metode", forskning: "Forskning",
+  begrep: "Begreper, verden og metode", forskning: "Forskning", kurs: "Aksjekurset",
 };
 const mb = (b: number) => `${(b / 1024 / 1024).toLocaleString("nb-NO", { maximumFractionDigits: 1 })} MB`;
 
