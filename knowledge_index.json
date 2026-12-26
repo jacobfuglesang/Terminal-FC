@@ -1,0 +1,5402 @@
+[
+ {
+  "url": "claude:kurs-k23a-oppgaver-bruk-excel-filen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – Oppgaver (bruk Excel-filen)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:usa-toll-section301-2026-11",
+  "kind": "hendelser",
+  "topic": "verdensøkonomi",
+  "title": "USA varsler ny toll på opptil 20 prosent mot 14 land (25. november 2026)",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:fed-referat-oktober-2026",
+  "kind": "rapport",
+  "topic": "makro",
+  "title": "Federal Reserve: referatet fra oktober peker mot renteheving i desember 2026",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:norges-bank-2026-11",
+  "kind": "rapport",
+  "topic": "makro",
+  "title": "Norges Bank holder renten på 4,5 prosent (november 2026)",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:unctad-rmt-2026",
+  "kind": "rapport",
+  "topic": "verdensøkonomi",
+  "title": "UNCTAD Review of Maritime Transport 2026: sjøhandelen står stille, men reisene blir lengre",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:container-uke49-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Container i desember 2026: ratene opp igjen, men full retur til Suez er ventet tidlig i 2027",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:tankrater-uke49-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Tankratene i starten av desember 2026: rolig VLCC-marked, sterke Suezmax og LR2",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:td3c-referanserute-problem",
+  "kind": "metode",
+  "topic": "fraktmarked",
+  "title": "TD3C og BWET: hvorfor den mest kjente VLCC-raten er upålitelig under krigen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:bimco-tank-2026-11-26",
+  "kind": "rapport",
+  "topic": "fraktmarked",
+  "title": "BIMCO (26. november 2026): tankratene ventes å falle i 2027 og 2028, med eller uten fred",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:vlcc-topp-historikk",
+  "kind": "forskning",
+  "topic": "historie",
+  "title": "Historikk: hvor lenge varer VLCC-rater over 100 000 dollar per dag?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:bilskip-pctc-2026-12",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Bilskip (PCTC) i desember 2026: rekordhøye timecharter-rater og nye store bestillinger",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hormuz-uke49-2026",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Hormuz uke 49 2026: 151 bekreftede angrep siden februar, nye påstander om miner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hormuz-ais-telling",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Trafikktall fra Hormuz: hvorfor AIS-tellinger kan villede",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:opec-pluss-29-november-2026",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "OPEC+ 29. november 2026: ingen nye kvoter, beslutning om 2027 utsatt til juni",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:imo-mepc85-2026",
+  "kind": "hendelser",
+  "topic": "regulering og miljø",
+  "title": "IMO MEPC 85 (30. november–4. desember 2026): ingen avstemning om klimaavgift, trolig utsatt til 2027",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:brent-uke49-2026",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Oljeprisen uke 49 2026: Brent 91,63 dollar, ned på uken tross angrep",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:usa-jobber-november-2026",
+  "kind": "rapport",
+  "topic": "makro",
+  "title": "USA: 6 000 færre jobber i november 2026, arbeidsledigheten 4,0 prosent",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-eiendelsbasert-verdsettelse",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Eiendelsbasert verdsettelse",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-tilpasninger-etter-type-selskap",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Tilpasninger etter type selskap",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:skyggeflaten-paris-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Skyggeflåten: Europa vil borde flere russiske tankskip (Paris-møte 4. desember 2026)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:verdensbanken-iea-kalender-2026-12",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Viktige rapporter i desember 2026: IEA, EIA og BIMCO",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:frontline-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Frontline Q3 2026: justert resultat 530,9 millioner dollar, VLCC booket til 562 600 dollar per dag",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hafnia-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Hafnia Q3 2026: resultat 170,8 millioner dollar, 74 prosent av Q4 booket til 55 148 dollar per dag",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:jinhui-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Jinhui Shipping Q3 2026: resultat 24,5 millioner dollar og 13 nye Ultramax-skip i bestilling",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:wallenius-wilhelmsen-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Wallenius Wilhelmsen Q3 2026: resultat 212 millioner dollar, 40 prosent av 2027 allerede kontrahert",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hoegh-autoliners-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Höegh Autoliners Q3 2026: EBITDA 116 millioner dollar, utbytte 0,5219 dollar per aksje",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:odfjell-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Odfjell Q3 2026: resultat 40 millioner dollar, venter noe svakere fjerde kvartal",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:klaveness-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Klaveness Combination Carriers Q3 2026: rekordveiledning for Q4 på 49 100–56 200 dollar per dag",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:himalaya-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Himalaya Shipping Q3 2026: TCE rundt 58 400 dollar per dag og månedlig utbytte",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-bank",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Bank",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:bwlpg-eksutbytte-2026-12",
+  "kind": "hendelser",
+  "topic": "selskap",
+  "title": "BW LPG gikk eks-utbytte 3. desember 2026: 12,7189 kroner per aksje",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:datakvalitet-terminal-2026-12",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Kildekritikk uke 49: fem feil og fallgruver i terminalens egne data",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hendelseskalender-desember-2026",
+  "kind": "hendelser",
+  "topic": "trading og risiko",
+  "title": "Hendelser for shippingaksjene 7.–18. desember 2026",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-forsikring",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Forsikring",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-shipping-og-offshore",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Shipping og offshore",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-resultat-mot-kontantstrøm",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn – Resultat mot kontantstrøm",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-hva-driver-hver-multippel",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Hva driver hver multippel?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-resultatavkastning-mot-renter",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet – Resultatavkastning mot renter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-hvordan-bruke-dette-i-praksis",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet – Hvordan bruke dette i praksis",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-eksempel-2-oljefelt-naturressurser",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Eksempel 2: Oljefelt (naturressurser)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-grunnleggende-om-opsjoner",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Grunnleggende om opsjoner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-hvordan-opsjoner-prises",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Hvordan opsjoner prises",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-realopsjoner-når-fleksibilitet-har-verdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Realopsjoner: når fleksibilitet har verdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-tre-spørsmål-før-du-regner-opsjonsverdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Tre spørsmål før du regner opsjonsverdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-eksempel-1-patent-opsjon-til-å-utsette",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Eksempel 1: Patent (opsjon til å utsette)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-eksempel-4-egenkapital-i-et-selskap-med-mye-gjeld",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Eksempel 4: Egenkapital i et selskap med mye gjeld",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-advarsler",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Advarsler",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-slik-henger-de-tre-oppstillingene-sammen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – Slik henger de tre oppstillingene sammen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-kontanter-som-plugg-og-trekkfasilitet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – Kontanter som plugg og trekkfasilitet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-sirkularitet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – Sirkularitet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-fra-modell-til-verdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – Fra modell til verdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-arkene-i-excel-filen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – Arkene i Excel-filen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-god-praksis",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – God praksis",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-de-vanligste-triksene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn – De vanligste triksene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-fire-målinger-du-bør-kjenne",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn – Fire målinger du bør kjenne",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-revisor-styre-og-andre-signaler",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn – Revisor, styre og andre signaler",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-case-wirecard",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn – Case: Wirecard",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9A: Regnskapskvalitet og varseltegn – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:brent-uke50-2026",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Oljeprisen uke 50 2026: Brent 84,77 dollar, laveste siden august",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-1-fortellingen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 1: Fortellingen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:iea-omr-desember-2026",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "IEA (11. desember 2026): overskuddet i 2027 mindre enn ventet, 2,5 millioner fat per dag",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:eia-steo-desember-2026",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "EIA STEO desember 2026: Brent 85 dollar i snitt i 2027 og store lageroppbygginger",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:fed-desember-2026",
+  "kind": "hendelser",
+  "topic": "makro",
+  "title": "Federal Reserve 9. desember 2026: renten opp 0,25 til 4–4,25 prosent",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10: Hente og lese data",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:israel-eisenkot-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Israel: Gadi Eisenkot ny statsminister (desember 2026), lavere risiko for nye israelske angrep på Iran",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:usa-kongress-iran-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "USA: Representantenes hus stemte igjen for å stanse Iran-krigen (10. desember 2026), men det er ikke lov ennå",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hormuz-uke50-2026",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Hormuz uke 50 2026: angrepene sprer seg til Fujairah og Omanbukta",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hormuz-trafikk-tre-maleverk",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Hormuz-trafikken: tre kilder gir tre ulike svar (desember 2026)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:rodehavet-uke50-2026",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Rødehavet desember 2026: flest passeringer siden krisen startet, men fortsatt langt under normalt",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:svartehavet-russland-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Svartehavet og skyggeflåten desember 2026: Putin truer med global sjøkrig",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10-hvor-finner-du-dataene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10: Hente og lese data – Hvor finner du dataene?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:handel-usa-kina-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Handel USA–Kina uke 50: Trump vil forlenge våpenhvilen, møter Xi på G20 i Miami",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-2-regnskapet-og-justeringene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 2: Regnskapet og justeringene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:panama-torke-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Panamakanalen: maks dypgang 49 fot fra 27. desember 2026 etter rekordtørr november",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-3-strategi-og-kapitalallokering",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 3: Strategi og kapitalallokering",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-4-diskonteringsrenten",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 4: Diskonteringsrenten",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-5-prognosen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 5: Prognosen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-6-terminalverdien",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 6: Terminalverdien",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:jernmalm-firearslav-2026-12",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Jernmalm på laveste nivå siden 2022: under 10 prosent av kinesiske stålverk tjener penger",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:torrbulk-uke50-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Tørrbulk uke 50 2026: BDI rundt 3 250, rolig uke og stor flåtevekst i vente",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23-eksempel-3-utvidelse",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23: Opsjoner i verdsettelse – Eksempel 3: Utvidelse",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:tankrater-uke50-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Tankratene i uke 50 2026: VLCC svakere, særlig i Atlanterhavet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-7-broen-til-verdi-per-aksje",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 7: Broen til verdi per aksje",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-8-følsomhet-og-scenarioer",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 8: Følsomhet og scenarioer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-9-kontroll-med-multipler",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 9: Kontroll med multipler",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-10-hva-forutsetter-markedsprisen-omvendt-dcf",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 10: Hva forutsetter markedsprisen? (omvendt DCF)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:vlcc-skipsverdier-2026-12",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "VLCC-verdier desember 2026: et fem år gammelt skip koster 63 prosent mer enn et nytt",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-steg-11-skriv-ned-konklusjonen-og-varsellampene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Steg 11: Skriv ned konklusjonen og varsellampene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k24-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 24: Et komplett case steg for steg – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:tank-ordrebok-2026-12",
+  "kind": "forskning",
+  "topic": "fraktmarked",
+  "title": "Ordreboken for tankskip desember 2026: rekordmange VLCC-er kommer i 2028–2029",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-kontrollere-for-forskjeller",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Kontrollere for forskjeller",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-hvorfor-diversifisering-er-viktigere-enn-du-tror",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Hvorfor diversifisering er viktigere enn du tror",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-hvor-mange-aksjer-og-hvor-mye-i-hver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Hvor mange aksjer, og hvor mye i hver?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-hjemmemarkedsskjevhet-og-valuta",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Hjemmemarkedsskjevhet og valuta",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-rebalansering-og-disiplin",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Rebalansering og disiplin",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-atferdsfellene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Atferdsfellene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-konkrete-verktøy",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Konkrete verktøy",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:container-uke50-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Container uke 50 2026: rekordvolumer, ratene litt opp og nye store bestillinger",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:lpg-vlgc-2026-12",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "LPG desember 2026: Dorian har over 99 prosent av Q4 booket til over 116 000 dollar per dag",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:datakvalitet-terminal-uke50",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Kildekritikk uke 50: feil og fallgruver i terminalens egne data",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hendelseskalender-uke51-2026",
+  "kind": "hendelser",
+  "topic": "hendelser",
+  "title": "Hendelser for shippingaksjene 14. desember 2026–10. januar 2027",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:metode-fredsrisiko-tankaksjer",
+  "kind": "metode",
+  "topic": "shippingtrading",
+  "title": "Fredsrisiko: hvorfor tankaksjene faller før ratene når krigen kan ta slutt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-mål-resultatene-dine-riktig",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Mål resultatene dine riktig",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k25-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 25: Portefølje, risikostyring og atferd – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:begrep-utbytte-i-aksjer",
+  "kind": "begrep",
+  "topic": "aksjemarked",
+  "title": "Begrep: utbytte i aksjer (in-kind) – slik fungerer Hafnias TORM-utbytte",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k26-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 26: Investeringsfilosofier og teknisk analyse",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k26-hva-er-en-investeringsfilosofi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 26: Investeringsfilosofier og teknisk analyse – Hva er en investeringsfilosofi?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k26-hovedfamiliene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 26: Investeringsfilosofier og teknisk analyse – Hovedfamiliene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k26-teknisk-analyse-hva-forskningen-sier",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 26: Investeringsfilosofier og teknisk analyse – Teknisk analyse: hva forskningen sier",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k26-teknisk-og-fundamental-analyse-sammen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 26: Investeringsfilosofier og teknisk analyse – Teknisk og fundamental analyse sammen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k26-velg-din-filosofi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 26: Investeringsfilosofier og teknisk analyse – Velg din filosofi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k26-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 26: Investeringsfilosofier og teknisk analyse – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-skatt-på-aksjer-for-privatpersoner",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Skatt på aksjer for privatpersoner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-aksjesparekonto-ask",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Aksjesparekonto (ASK)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-utenlandske-aksjer",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Utenlandske aksjer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-investering-gjennom-aksjeselskap",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Investering gjennom aksjeselskap",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-markedsplassene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Markedsplassene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-norske-datakilder",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Norske datakilder",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-inndata-for-en-verdsettelse-i-kroner",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Inndata for en verdsettelse i kroner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-bransjespesifikke-multipler",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Bransjespesifikke multipler",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k27-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 27: Norske forhold – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hafnia-utbytte-torm-2026-12",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Hafnia betaler utbytte for Q3 og Q4 2026 i TORM-aksjer, rundt 1,40 dollar per aksje",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-formelsamling-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Formelsamling",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-ordliste-norsk-og-engelsk-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Ordliste: norsk og engelsk",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-kilder-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kilder",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-emisjoner-langsiktig",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: selskaper som henter ny egenkapital, gjør det ofte svakt i årene etter (Loughran og Ritter 1995)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-tilbakekjop",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: markedet underreagerer på tilbakekjøp – mest for billige aksjer (Ikenberry, Lakonishok og Vermaelen 1995)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-piotroski-f-score",
+  "kind": "forskning",
+  "topic": "regnskap",
+  "title": "Forskning: Piotroskis F-score – ni enkle regnskapstegn skiller vinnere fra tapere blant billige aksjer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-lonnsomhetsfaktor",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: lønnsomme selskaper gir høyere avkastning, selv om de ser dyre ut (Novy-Marx 2013)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:2020-bulkers-ahts-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "2020 Bulkers er nå AHTS Group: ny ticker AHTS fra 10. desember 2026",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10-hvordan-du-leser-en-årsrapport",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10: Hente og lese data – Hvordan du leser en årsrapport",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-lav-volatilitet",
+  "kind": "forskning",
+  "topic": "trading og risiko",
+  "title": "Forskning: aksjer med lav beta har gitt bedre risikojustert avkastning enn teorien tilsier (Frazzini og Pedersen 2014)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-verdipremien-krympet",
+  "kind": "forskning",
+  "topic": "verdsettelse",
+  "title": "Forskning: verdipremien har vært mye mindre siden 1991 (Fama og French 2021)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-stop-loss",
+  "kind": "forskning",
+  "topic": "trading og risiko",
+  "title": "Forskning: når virker stoppordre? (Kaminski og Lo)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-helligdagseffekt",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: aksjer har ofte steget dagen før helligdager (Ariel 1990)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k23a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 23A: Bygge en fullstendig finansiell modell – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-estimat-walk-down",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: analytikerne «går ned» med estimatene slik at selskapene kan slå dem (Richardson, Teoh og Wysocki 2004)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:regnskap-beneish-m-score",
+  "kind": "metode",
+  "topic": "regnskap",
+  "title": "Regnskap: Beneish M-score – et filter for mulig regnskapsmanipulasjon",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-lotteriaksjer-max",
+  "kind": "forskning",
+  "topic": "trading og risiko",
+  "title": "Forskning: «lotteriaksjer» med ekstreme enkeltdager har gitt lav avkastning (Bali, Cakici og Whitelaw 2011)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:metode-omvendt-dcf",
+  "kind": "metode",
+  "topic": "verdsettelse",
+  "title": "Metode: omvendt DCF – finn ut hva kursen allerede forventer (Mauboussin og Rappaport)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:begrep-roic-og-vekst",
+  "kind": "begrep",
+  "topic": "verdsettelse",
+  "title": "Begrep: ROIC og vekst – vekst skaper bare verdi når avkastningen er over kapitalkostnaden",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:regnskap-ifrs16-ebitda",
+  "kind": "metode",
+  "topic": "regnskap",
+  "title": "Regnskap: IFRS 16 gjør EBITDA høyere og gjelden større – pass på når du sammenligner",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-antall-aksjer-diversifisering",
+  "kind": "forskning",
+  "topic": "trading og risiko",
+  "title": "Forskning: hvor mange aksjer trengs for god spredning? Flere enn mange tror",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:skatt-utbytte-gevinst-person",
+  "kind": "begrep",
+  "topic": "regulering og miljø",
+  "title": "Skatt: slik skattlegges utbytte og gevinst for personer i Norge (aksjonærmodellen)",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:metode-tap-og-gjenoppretting",
+  "kind": "metode",
+  "topic": "trading og risiko",
+  "title": "Metode: tapsmatematikken – et fall på 50 prosent krever 100 prosent oppgang",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10-regnskap-for-siste-tolv-måneder-ttm",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10: Hente og lese data – Regnskap for siste tolv måneder (TTM)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:oslo-bors-uke52-2026",
+  "kind": "rapport",
+  "topic": "aksjemarked",
+  "title": "Oslo Børs uke 52 2026: hovedindeksen rundt 2 155 før juleferien",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:usa-aksjer-uke52-2026",
+  "kind": "rapport",
+  "topic": "aksjemarked",
+  "title": "Wall Street uke 52 2026: S&P 500 til 7 431 på julaften, brikkeaksjer svingte på ny Kina-lov",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:europa-aksjer-uke52-2026",
+  "kind": "rapport",
+  "topic": "aksjemarked",
+  "title": "Europa uke 52 2026: oppgang i romjulen, forsvar og bil trakk opp",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:usa-pce-november-2026",
+  "kind": "rapport",
+  "topic": "makro",
+  "title": "USA: PCE-inflasjonen 3,8 prosent i november 2026, kjernen 3,4 prosent – høyeste siden 2023",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:brent-uke52-2026",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "Oljeprisen uke 52 2026: Brent over 93 dollar, så ned igjen da Trump sa nei til nye angrep nå",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:gass-gull-krone-uke52-2026",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "Gass, gull og krone uke 52 2026: gassprisen ned 8,5 prosent, kronen litt sterkere",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:handel-usa-kina-forlenget-2026-12",
+  "kind": "hendelser",
+  "topic": "verdensøkonomi",
+  "title": "Handel USA–Kina: våpenhvilen forlenget seks måneder til 10. juli 2027 (23. desember 2026)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:brikkelov-kina-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "USA: Kongressen vedtok forbud mot salg av de mest avanserte KI-brikkene til Kina (desember 2026)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:iran-hormuz-uke52-2026",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Iran-krigen uke 52 2026: nye tankskip truffet, Trump uten «umiddelbar plan» om nye angrep",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:ukraina-finland-2026-12",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Ukraina og Norden desember 2026: korte julevåpenhviler, og Finland skjøt ned objekt fra Russland",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:carnival-q4-fy2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Carnival Q4 2026: drivstoff spiste resultatet, men rekordbookinger for 2027",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-energi-slik-tjener-de",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor energi: slik tjener olje- og gasselskapene penger",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-energi-petroleumsskatt",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor energi: petroleumsskatten på 78 prosent – derfor er nettoresultatet så mye lavere enn driftsresultatet",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-energi-nokkeltall",
+  "kind": "metode",
+  "topic": "sektorer",
+  "title": "Sektor energi: nøkkeltallene analytikerne ser på",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-energi-sykler-risiko",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor energi: sykler og risiko – krig, fred, OPEC og gass",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:equinor-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Equinor Q3 2026: justert driftsresultat 12,35 milliarder dollar, produksjonsmålet hevet",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:aker-bp-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Aker BP Q3 2026: produksjon 374 000 fat per dag, utbytte 0,6615 dollar",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-sjomat-slik-tjener-de",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor sjømat: slik tjener lakseoppdretterne penger",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-sjomat-skatt-og-trafikklys",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor sjømat: grunnrenteskatt og trafikklys – reguleringene som styrer lønnsomheten",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-sjomat-nokkeltall",
+  "kind": "metode",
+  "topic": "sektorer",
+  "title": "Sektor sjømat: nøkkeltallene analytikerne ser på",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-sjomat-tilbud-2027",
+  "kind": "rapport",
+  "topic": "sektorer",
+  "title": "Sektor sjømat: nesten ingen vekst i laksetilbudet i 2027 (Kontali, desember 2026)",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10-ifrs-og-us-gaap-forskjellene-som-betyr-noe",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10: Hente og lese data – IFRS og US GAAP: forskjellene som betyr noe",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:mowi-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Mowi Q3 2026: rekordhøsting og operasjonelt EBIT på 275 millioner euro",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:slik-jobber-proffe-aksjeanalytikere-metode-for-terminalen",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Slik jobber proffe aksjeanalytikere: metode for terminalen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:verdensøkonomien-og-markedene-hva-driver-aksjekursene-nå",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Verdensøkonomien og markedene: hva driver aksjekursene nå",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:sjekkliste-analyse-av-et-selskap",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Sjekkliste: analyse av et selskap",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:verdsettelse-multipler-kontantstrøm-og-utbytte",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Verdsettelse: multipler, kontantstrøm og utbytte",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:hvordan-kursene-reagerer-på-rapporter-nyheter-og-renter",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Hvordan kursene reagerer på rapporter, nyheter og renter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:risikostyring-når-du-holder-aksjer-fra-1-dag-til-1-måned",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Risikostyring når du holder aksjer fra 1 dag til 1 måned",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hendelseskalender-uke52-2026",
+  "kind": "hendelser",
+  "topic": "hendelser",
+  "title": "Hendelser for aksjemarkedet 28. desember 2026–12. februar 2027",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:slik-leser-du-en-kvartalsrapport",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Slik leser du en kvartalsrapport",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:FRO.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Frontline",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:OET.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Okeanis Eco Tankers",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:HAFNI.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Hafnia",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:ODF.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Odfjell",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:SNI.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Stolt-Nielsen",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hoegh-november-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Höegh Autoliners november 2026: 1,2 millioner kubikkmeter og netto fraktrate 81,1 dollar",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:2020.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: 2020 Bulkers",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:HSHP.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Himalaya Shipping",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:JIN.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Jinhui Shipping",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:KCC.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Klaveness Combination Carriers",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:mpcc-q3-2026-utbytte",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "MPC Container Ships Q3 2026: justert resultat 36,1 millioner dollar, utbytte 0,04 dollar",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:slik-jobber-proffe-analytikere-metode-for-terminalen",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Slik jobber proffe analytikere: metode for terminalen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:verdensøkonomien-og-geopolitikken-hva-driver-fraktratene-nå",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Verdensøkonomien og geopolitikken: hva driver fraktratene nå",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:MPCC.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: MPC Container Ships",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:WAWI.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Wallenius Wilhelmsen",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:HAUTO.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Höegh Autoliners",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:sjekkliste-analyse-av-et-tankrederi",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Sjekkliste: analyse av et tankrederi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:BWLPG.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: BW LPG",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:CMBTO.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: CMB.TECH",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:WWI.OL",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: Wilh. Wilhelmsen",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-relativ-og-egenverdi-hvorfor-de-er-forskjellige",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Relativ og egenverdi: hvorfor de er forskjellige",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:marked",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Kursmønstre: hvem følger fraktratene",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:mønster:reaksjoner",
+  "kind": "mønster",
+  "topic": "mønster",
+  "title": "Hvordan aksjene reagerer på store bevegelser",
+  "credibility": "E",
+  "model": "utregnet",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:oslo-auksjoner",
+  "kind": "begrep",
+  "topic": "aksjemarked",
+  "title": "Åpnings- og sluttauksjon på Oslo Børs",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:sjekkliste-analyse-av-et-tørrbulkrederi",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Sjekkliste: analyse av et tørrbulkrederi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:shippingtrading-hvordan-kursene-reagerer-på-rater-rapporter-og-nyheter",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Shippingtrading: hvordan kursene reagerer på rater, rapporter og nyheter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10-kvalitetssjekk-av-dataene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10: Hente og lese data – Kvalitetssjekk av dataene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10: Hente og lese data – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:momentum-reversering",
+  "kind": "forskning",
+  "topic": "analysemetode",
+  "title": "Momentum og kortsiktig reversering i aksjer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-konsensus-og-overraskelser",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Konsensus og overraskelser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-slik-leser-du-en-kvartalsrapport",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Slik leser du en kvartalsrapport",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-emisjoner",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Emisjoner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-aksjesplitt-og-spleis",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Aksjesplitt og spleis",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-utbytte-datoene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Utbytte: datoene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-oppkjøp-flaggeplikt-tilbudsplikt-og-tvangsinnløsning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Oppkjøp: flaggeplikt, tilbudsplikt og tvangsinnløsning",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:superforecasting",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Superforecasting: hva som kjennetegner gode prognosemakere",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k10a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 10A: Kvartalsrapporter, forventninger og selskapshendelser – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:syntese:sykluser-i-shipping-tegn-på-topp-og-bunn",
+  "kind": "syntese",
+  "topic": "syntese",
+  "title": "Sykluser i shipping: tegn på topp og bunn",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-hvorfor-strategi-betyr-mest-for-langsiktige-investorer",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Hvorfor strategi betyr mest for langsiktige investorer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-mikroøkonomien-bak-verdiskaping",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Mikroøkonomien bak verdiskaping",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-steg-1-oversikt-over-bransjen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Steg 1: Oversikt over bransjen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-steg-2-porters-fem-krefter",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Steg 2: Porters fem krefter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-steg-3-disrupsjon-og-endret-bransjestruktur",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Steg 3: Disrupsjon og endret bransjestruktur",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-steg-4-selskapet-selv",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Steg 4: Selskapet selv",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-steg-5-finn-fortrinnet-i-regnskapet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Steg 5: Finn fortrinnet i regnskapet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-andre-forhold-myndigheter-spillteori-og-konkurrentenes-svar",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Andre forhold: myndigheter, spillteori og konkurrentenes svar",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-sjekklisten-for-bærekraftig-verdiskaping-forkortet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Sjekklisten for bærekraftig verdiskaping (forkortet)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11: Forretningsmodell og konkurransefortrinn – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-pestle-de-ytre-kreftene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned – PESTLE: de ytre kreftene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-drift-etter-resultat",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: kursen fortsetter ofte i samme retning etter en resultatoverraskelse (PEAD)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-kursmal-treffsikkerhet",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: analytikernes kursmål treffer sjelden – bare 38 prosent nås etter 12 måneder",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-konjunkturer-og-bransjer",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned – Konjunkturer og bransjer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-innsidehandel-rutine",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: bare innsidekjøp som bryter mønsteret sier noe – rutinehandler gir ingen signal",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-short-informert",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: tungt shortede aksjer gjør det dårligere – særlig når institusjoner shorter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-salgsprognose-ovenfra-og-ned",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned – Salgsprognose ovenfra og ned",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-makrodrivere-for-norske-aksjer",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned – Makrodrivere for norske aksjer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-momentum",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: momentum – vinnere fortsetter å vinne i 3–12 måneder, men noe reverserer senere",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-for-mye-handel",
+  "kind": "forskning",
+  "topic": "trading og risiko",
+  "title": "Forskning: privatpersoner som handler mest, tjener minst (Barber og Odean)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-makroprognoser-vær-ydmyk",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned – Makroprognoser: vær ydmyk",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k11a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 11A: Makro, konjunkturer og prognoser ovenfra og ned – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-tre-beslutninger-og-ett-mål",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Tre beslutninger og ett mål",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-når-det-klassiske-målet-bryter-sammen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Når det klassiske målet bryter sammen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-alternative-løsninger",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Alternative løsninger",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-implisitt-risikopremie",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet – Implisitt risikopremie",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-disposisjonseffekten",
+  "kind": "forskning",
+  "topic": "trading og risiko",
+  "title": "Forskning: disposisjonseffekten – vi selger vinnerne for tidlig og holder taperne for lenge",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-slik-vurderer-du-eierstyringen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Slik vurderer du eierstyringen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-eierstrukturen-og-interessekonflikter",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Eierstrukturen og interessekonflikter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-hvem-er-marginalinvestoren",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Hvem er marginalinvestoren?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-teknisk-analyse",
+  "kind": "forskning",
+  "topic": "teknisk analyse",
+  "title": "Forskning: teknisk analyse – 56 av 95 studier finner gevinst, men metodene har store svakheter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:forskning-sesongmonstre",
+  "kind": "forskning",
+  "topic": "aksjeanalyse",
+  "title": "Forskning: sesongmønstre – «selg i mai», desember og januar",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:metode-multipler-damodaran",
+  "kind": "metode",
+  "topic": "verdsettelse",
+  "title": "Multipler riktig brukt: Damodarans fire steg",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:begrep-pe-pb-fundamentalt",
+  "kind": "begrep",
+  "topic": "verdsettelse",
+  "title": "Begrep: hva en «rimelig» P/E og P/B egentlig avhenger av",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:regnskap-justert-vs-rapportert",
+  "kind": "begrep",
+  "topic": "regnskap",
+  "title": "Regnskap: justert (non-GAAP) mot rapportert resultat – hva SEC krever og hva du bør sjekke",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:regnskap-periodiseringer-sloan",
+  "kind": "forskning",
+  "topic": "regnskap",
+  "title": "Regnskap: når resultatet er høyere enn kontantstrømmen – periodiseringsavviket (Sloan 1996)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:begrep-fri-kontantstrom",
+  "kind": "begrep",
+  "topic": "verdsettelse",
+  "title": "Begrep: fri kontantstrøm og kontantstrømsavkastning",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:metode-slo-forventning-men-falt",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Metode: hvorfor en aksje faller selv når rapporten er god",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:risiko-volatilitetsstyring",
+  "kind": "metode",
+  "topic": "trading og risiko",
+  "title": "Risikostyring: mindre posisjoner når markedet svinger mye (volatilitetsstyring)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:skatt-aksjesparekonto",
+  "kind": "begrep",
+  "topic": "regulering og miljø",
+  "title": "Skatt: aksjesparekonto (ASK) – reglene fra Skatteetaten",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:oslo-bors-uke51-2026",
+  "kind": "rapport",
+  "topic": "aksjemarked",
+  "title": "Oslo Børs uke 51 2026: hovedindeksen opp 1,6 prosent etter årets verste dag uken før",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:usa-aksjer-uke51-2026",
+  "kind": "rapport",
+  "topic": "aksjemarked",
+  "title": "Wall Street uke 51 2026: S&P 500 opp 3,3 prosent etter tre dager med oppgang",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:europa-aksjer-uke51-2026",
+  "kind": "rapport",
+  "topic": "aksjemarked",
+  "title": "Europa uke 51 2026: STOXX 600 svakere enn USA, ECB hevet renten",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:norges-bank-desember-2026",
+  "kind": "hendelser",
+  "topic": "makro",
+  "title": "Norges Bank 17. desember 2026: renten holdt på 4,5 prosent, ny heving kan bli nødvendig",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:ecb-desember-2026",
+  "kind": "hendelser",
+  "topic": "makro",
+  "title": "ECB 17. desember 2026: innskuddsrenten opp til 2,75 prosent, inflasjonen ventes over målet til 2029",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:boe-boj-desember-2026",
+  "kind": "hendelser",
+  "topic": "makro",
+  "title": "Bank of England og Bank of Japan desember 2026: London holdt, Tokyo hevet til 1,5 prosent",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:fed-warsh-prikkplott-2026-12",
+  "kind": "hendelser",
+  "topic": "makro",
+  "title": "Fed desember 2026: to hevinger til ventet i 2027, og Warsh vil kanskje fjerne prikkplottet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12: Målet med selskapet, eierstyring og eiere – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-hva-esg-er",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – Hva ESG er",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-to-typer-klimarisiko",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – To typer klimarisiko",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-esg-ratinger-er-uenige",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – ESG-ratinger er uenige",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-regelverket-i-eu-og-norge",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – Regelverket i EU og Norge",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-damodarans-kritiske-syn",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – Damodarans kritiske syn",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-slik-legger-du-esg-inn-i-verdsettelsen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – Slik legger du ESG inn i verdsettelsen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:usa-kpi-november-2026",
+  "kind": "hendelser",
+  "topic": "makro",
+  "title": "USA: inflasjonen 3,7 prosent i november 2026, kjerneinflasjonen 2,9 prosent",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k12a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 12A: ESG og bærekraft – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-tre-prinsipper-for-å-måle-avkastning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Tre prinsipper for å måle avkastning",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-casen-disneys-fornøyelsespark-i-rio",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Casen: Disneys fornøyelsespark i Rio",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-nåverdi-og-internrente",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Nåverdi og internrente",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-cape-shiller-p-e",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet – CAPE (Shiller P/E)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-hvilket-avkastningskrav",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Hvilket avkastningskrav?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-usikkerhet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Usikkerhet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-sidevirkninger",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Sidevirkninger",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-fra-prosjekt-til-hele-selskapet-er-eksisterende-investeringer-gode",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Fra prosjekt til hele selskapet: er eksisterende investeringer gode?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22a-buffett-indikatoren",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22A: Verdsettelse av hele aksjemarkedet – Buffett-indikatoren",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-det-typiske-prosjektet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Det typiske prosjektet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-hva-du-ser-etter-som-investor",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Hva du ser etter som investor",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k13-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 13: Investeringer og avkastning på kapital – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:brent-uke51-2026",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "Oljeprisen uke 51 2026: Brent opp over 5 prosent etter at Iran traff åtte tankskip på én dag",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:gull-dollar-uke51-2026",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "Gull og dollar desember 2026: sterk dollar har presset gullet 16 prosent ned siden september",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:iran-krigen-uke51-2026",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Iran-krigen uke 51 2026: rekordmange angrep på tankskip, ingen våpenhvile i sikte",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:g20-miami-handel-2026-12",
+  "kind": "hendelser",
+  "topic": "verdensøkonomi",
+  "title": "G20 i Miami (14.–15. desember 2026): ingen forlengelse av handelsvåpenhvilen med Kina",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-bank-slik-tjener-bankene",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor bank og finans: slik tjener bankene penger",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-bank-kapital-og-utbytte",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor bank og finans: kapitalkrav, buffere og hvorfor de styrer utbyttet",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-bank-norge-2026",
+  "kind": "rapport",
+  "topic": "sektorer",
+  "title": "Sektor bank og finans: norske banker i 2026 – høy lønnsomhet, litt lavere rentenetto",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-bank-renter-og-kurs",
+  "kind": "metode",
+  "topic": "sektorer",
+  "title": "Sektor bank og finans: hvordan renter og konjunktur påvirker bankaksjer",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-tek-minnesyklus",
+  "kind": "rapport",
+  "topic": "sektorer",
+  "title": "Sektor teknologi: minnebrikker er den mest sykliske delen av halvledere – og nå på rekordnivå",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-tek-nokkeltall",
+  "kind": "begrep",
+  "topic": "sektorer",
+  "title": "Sektor teknologi: nøkkeltallene analytikerne ser på i halvledere og programvare",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sektor-tek-risiko-ki-finansiering",
+  "kind": "rapport",
+  "topic": "sektorer",
+  "title": "Sektor teknologi: risikoene i KI-boomen – finansiering, eksportkontroll og konsentrasjon",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:micron-q1-fy2027",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Micron Q1 regnskapsåret 2027: alt over forventning, men aksjen falt",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:jabil-q1-fy2027",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Jabil desember 2026: veiledning langt over forventning, aksjen opp 35 prosent på en uke",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:rapporter-uke51-2026-accenture-nike-oracle",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Kvartalsrapporter uke 51 2026: Accenture, Nike, Oracle og RH",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:anthropic-nasdaq100-2026-12",
+  "kind": "hendelser",
+  "topic": "aksjemarked",
+  "title": "Anthropic over 2 billioner dollar i markedsverdi før inntreden i Nasdaq-100 21. desember 2026",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:dnb-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "DNB Q3 2026: egenkapitalavkastning 14,5 prosent og kapitaldekning godt over kravet",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-om-kurset-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Om kurset",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-om-kurset-slik-er-kurset-bygd-opp",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Om kurset – Slik er kurset bygd opp",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-om-kurset-slik-studerer-du",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Om kurset – Slik studerer du",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-om-kurset-kart-over-filene-i-mappen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Om kurset – Kart over filene i mappen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-de-seks-byggeklossene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – De seks byggeklossene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-den-finansielle-balansen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – Den finansielle balansen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-livssyklusen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – Livssyklusen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-kontantstrøm-er-ikke-det-samme-som-resultat",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – Kontantstrøm er ikke det samme som resultat",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-tre-typer-krav-på-kontantstrøm",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – Tre typer krav på kontantstrøm",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-friksjoner-hvorfor-gratis-penger-sjelden-finnes",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – Friksjoner: hvorfor gratis penger sjelden finnes",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k1-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 1: Finansens byggeklosser – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-diskontering-og-rentes-rente",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Diskontering og rentes rente",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-rentefrekvens-og-effektiv-rente",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Rentefrekvens og effektiv rente",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-fem-typer-kontantstrømmer",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Fem typer kontantstrømmer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-hvor-høy-kan-evig-vekst-være",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Hvor høy kan evig vekst være?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-obligasjoner-kontraktsfestede-krav",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Obligasjoner: kontraktsfestede krav",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-misligholdsrisiko-og-kredittpåslag",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Misligholdsrisiko og kredittpåslag",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k2-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 2: Tidsverdien av penger – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-sentraltendens-hva-er-typisk",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Sentraltendens: hva er «typisk»?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-gjeld-eller-egenkapital",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Gjeld eller egenkapital?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-fordeler-og-ulemper-ved-gjeld",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Fordeler og ulemper ved gjeld",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-modigliani-miller-når-gjeld-ikke-betyr-noe",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Modigliani–Miller: når gjeld ikke betyr noe",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-aritmetisk-og-geometrisk-avkastning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Aritmetisk og geometrisk avkastning",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-spredning-standardavvik-og-varians",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Spredning: standardavvik og varians",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-fordelinger-og-haler",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Fordelinger og haler",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-kovarians-og-korrelasjon",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Kovarians og korrelasjon",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-kapitalkostnadsmetoden-finne-optimal-gjeldsandel",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Kapitalkostnadsmetoden: finne optimal gjeldsandel",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-regresjon",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Regresjon",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-statistiske-feller",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Statistiske feller",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-simulering",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Simulering",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k3-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 3: Statistikk for investorer – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-hva-er-risiko",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Hva er risiko?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-risikoaversjon",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Risikoaversjon",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-diversifisering",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Diversifisering",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-marginalinvestoren-og-markedsporteføljen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Marginalinvestoren og markedsporteføljen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-beta-og-capm",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Beta og CAPM",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-alternativene-til-capm",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Alternativene til CAPM",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-hvis-marginalinvestoren-ikke-er-diversifisert",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Hvis marginalinvestoren ikke er diversifisert",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k4-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 4: Risiko og avkastning – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-inflasjon",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder – Inflasjon",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-renter",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder – Renter",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-valuta",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder – Valuta",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-markedseffisiens",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder – Markedseffisiens",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-handelskostnader-og-friksjoner",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder – Handelskostnader og friksjoner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5: Inflasjon, renter, valuta og markeder – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-førstehånds-og-annenhåndsmarkedet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Førstehånds- og annenhåndsmarkedet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-aktørene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Aktørene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-disney-casen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Disney-casen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-hva-bestemmer-optimal-gjeldsandel",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Hva bestemmer optimal gjeldsandel?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-hvordan-komme-dit-fart-og-virkemidler",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Hvordan komme dit: fart og virkemidler",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-ordreboken-og-ordretyper",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Ordreboken og ordretyper",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-handelstider-og-auksjoner",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Handelstider og auksjoner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-oppgjør",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Oppgjør",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-indekser",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Indekser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-shortsalg",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Shortsalg",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-handelsstopp-og-meldeplikt",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Handelsstopp og meldeplikt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-derivater-kort-fortalt",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Derivater, kort fortalt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k5a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 5A: Hvordan aksjemarkedet fungerer i praksis – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-de-tre-regnskapsoppstillingene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – De tre regnskapsoppstillingene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-regnskapsstandardene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – Regnskapsstandardene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-tre-syn-på-hva-balansen-skal-vise",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – Tre syn på hva balansen skal vise",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-balansen-post-for-post",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – Balansen post for post",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-balansen-gjennom-livssyklusen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – Balansen gjennom livssyklusen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-begreper-du-trenger-videre",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – Begreper du trenger videre",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k6-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 6: Regnskapets oppbygging og balansen – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-periodisering-og-inntektsføring",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Periodisering og inntektsføring",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-tre-typer-kostnader",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Tre typer kostnader",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-resultatregnskapet-linje-for-linje",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Resultatregnskapet linje for linje",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-avskrivninger-tre-forskjellige-tall",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Avskrivninger: tre forskjellige tall",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-finansposter-og-resultat-fra-andre-selskaper",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Finansposter og resultat fra andre selskaper",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-segment-og-geografi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Segment og geografi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-engangsposter-og-justerte-resultater",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Engangsposter og «justerte» resultater",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-resultatregnskapet-gjennom-livssyklusen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Resultatregnskapet gjennom livssyklusen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k7-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 7: Resultatregnskapet – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:wb-cmo-2026-10",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "Verdensbanken: råvarepriser opp 23 prosent i 2026",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-de-tre-delene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen – De tre delene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-et-eksempel",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen – Et eksempel",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-fri-kontantstrøm-til-egenkapitalen-potensielt-utbytte",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen – Fri kontantstrøm til egenkapitalen: potensielt utbytte",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-fortegnsmønstre-gjennom-livssyklusen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen – Fortegnsmønstre gjennom livssyklusen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-kvalitetssjekk-av-resultatet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen – Kvalitetssjekk av resultatet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-riktig-type-gjeld",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Riktig type gjeld",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-gjeld-og-lånekostnad-i-praksis",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Gjeld og lånekostnad i praksis",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-hva-du-ser-etter-som-investor",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Hva du ser etter som investor",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k14-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 14: Finansiering og gjeld – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-hva-vi-vet-om-utbytte",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Hva vi vet om utbytte",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-nøkkeltall",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Nøkkeltall",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-er-utbytte-bra-dårlig-eller-likegyldig",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Er utbytte bra, dårlig eller likegyldig?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-hvor-mye-kunne-selskapet-ha-betalt-fcfe",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Hvor mye kunne selskapet ha betalt? FCFE",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-utbyttematrisen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Utbyttematrisen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-utbytte-eller-tilbakekjøp",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Utbytte eller tilbakekjøp?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-hva-du-ser-etter-som-investor",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Hva du ser etter som investor",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k15-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 15: Utbytte og tilbakekjøp – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-tre-myter-om-verdsettelse",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Tre myter om verdsettelse",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-pris-og-verdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Pris og verdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-tre-tilnærminger",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Tre tilnærminger",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-egenverdi-to-måter-å-justere-for-risiko",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Egenverdi: to måter å justere for risiko",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-egenkapital-eller-hele-selskapet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Egenkapital eller hele selskapet?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-den-generelle-kontantstrømmodellen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Den generelle kontantstrømmodellen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-fortelling-og-tall",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Fortelling og tall",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k16-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 16: Verdsettelse – oversikt – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-oversikten",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – Oversikten",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-1-risikofri-rente",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – 1. Risikofri rente",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-sjømat-og-laks",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Sjømat og laks",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-energi-olje-gass-og-kraft",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Energi: olje, gass og kraft",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-2-egenkapitalpremien-erp",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – 2. Egenkapitalpremien (ERP)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-oppsummering-metoder-per-bransje",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Oppsummering: metoder per bransje",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21A: Bransjeanalyse – bank, forsikring, shipping, sjømat og energi – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-hvorfor-du-bør-bry-deg-selv-om-du-tror-på-egenverdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Hvorfor du bør bry deg, selv om du tror på egenverdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-3-landrisiko",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – 3. Landrisiko",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-4-beta",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – 4. Beta",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-5-lånerenten",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – 5. Lånerenten",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-6-vekter-og-kapitalkostnad",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – 6. Vekter og kapitalkostnad",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-regneeksempel-et-norsk-industriselskap",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – Regneeksempel: et norsk industriselskap",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-hvor-mye-betyr-diskonteringsrenten",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – Hvor mye betyr diskonteringsrenten?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k17-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 17: Diskonteringsrenten – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-definisjonene",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Definisjonene",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-multipler-er-standardiserte-priser",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Multipler er standardiserte priser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-steg-1-få-resultatet-riktig",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Steg 1: Få resultatet riktig",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-steg-2-skatt",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Steg 2: Skatt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-steg-3-reinvestering-definert-bredt",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Steg 3: Reinvestering, definert bredt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-steg-4-fra-fcff-til-fcfe",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Steg 4: Fra FCFF til FCFE",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-vekst-tre-kilder",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Vekst: tre kilder",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-vekst-for-unge-selskaper-og-selskaper-med-skiftende-marginer",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Vekst for unge selskaper og selskaper med skiftende marginer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-hvor-lenge-varer-høy-vekst",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Hvor lenge varer høy vekst?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k18-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 18: Kontantstrøm, reinvestering og vekst – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-tre-måter-å-beregne-terminalverdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Tre måter å beregne terminalverdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-formelen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Formelen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-regel-1-hvor-høy-kan-stabil-vekst-være",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Regel 1: Hvor høy kan stabil vekst være?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-regel-2-når-når-selskapet-stabil-vekst",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Regel 2: Når når selskapet stabil vekst?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-regel-3-hva-annet-må-endres",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Regel 3: Hva annet må endres?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-regel-4-reinvestering-og-meravkastning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Regel 4: Reinvestering og meravkastning",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-kritikk-du-ikke-trenger-å-bekymre-deg-for",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Kritikk du ikke trenger å bekymre deg for",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-kontrollere-en-terminalverdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Kontrollere en terminalverdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k19-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 19: Terminalverdi – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k22-fire-tester",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 22: Relativ verdsettelse (multipler) – Fire tester",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-broen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Broen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-kontanter-pålydende-rabatt-eller-premie",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Kontanter: pålydende, rabatt eller premie?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-eierandeler-i-andre-selskaper",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Eierandeler i andre selskaper",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-andre-eiendeler-og-forpliktelser",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Andre eiendeler og forpliktelser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-ansattopsjoner",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Ansattopsjoner",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-selskapsverdi-firmaverdi-og-egenkapitalverdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Selskapsverdi, firmaverdi og egenkapitalverdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-eksempel",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Eksempel",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20: Fra driftsverdi til verdi per aksje – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20a-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20A: Utbyttemodellen og restinntektsmodellen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20a-utbyttemodellen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20A: Utbyttemodellen og restinntektsmodellen – Utbyttemodellen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20a-restinntektsmodellen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20A: Utbyttemodellen og restinntektsmodellen – Restinntektsmodellen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20a-sammenhengen-med-p-b",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20A: Utbyttemodellen og restinntektsmodellen – Sammenhengen med P/B",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20a-hvilken-modell-skal-jeg-bruke",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20A: Utbyttemodellen og restinntektsmodellen – Hvilken modell skal jeg bruke?",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20a-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20A: Utbyttemodellen og restinntektsmodellen – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k20a-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 20A: Utbyttemodellen og restinntektsmodellen – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-fire-veier-til-høyere-verdi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Fire veier til høyere verdi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-synergi",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Synergi",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-verdien-av-kontroll-og-stemmerett",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Verdien av kontroll og stemmerett",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:wto-gtos-2026-10",
+  "kind": "rapport",
+  "topic": "verdensøkonomi",
+  "title": "WTO: varehandelen vokser 3,9 prosent i 2026 tross krigen",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:tce-worldscale",
+  "kind": "begrep",
+  "topic": "shippingbegrep",
+  "title": "TCE og Worldscale: slik leses tankratene",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:ffa-terminkurve",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "FFA og terminkurven: markedets forventning til ratene",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:tonnmil",
+  "kind": "begrep",
+  "topic": "shippingbegrep",
+  "title": "Tonnmil: hvorfor distanse betyr like mye som volum",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:dodpunkt-booking",
+  "kind": "begrep",
+  "topic": "shippingtrading",
+  "title": "Dødpunkt og bookinger: de viktigste tallene i en kvartalsrapport",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:nav-pnav",
+  "kind": "begrep",
+  "topic": "shippingtrading",
+  "title": "NAV og P/NAV: verdien av flåten minus gjeld",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:utbytte-eksdato",
+  "kind": "begrep",
+  "topic": "shippingtrading",
+  "title": "Utbytte og eks-dato i shippingaksjer",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:ask-regler",
+  "kind": "begrep",
+  "topic": "trading og risiko",
+  "title": "Aksjesparekonto (ASK): regler som påvirker kortsiktig handel",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:ordretyper",
+  "kind": "begrep",
+  "topic": "trading og risiko",
+  "title": "Ordretyper: markedsordre, limitordre og stoppordre",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k8-oppgaver",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 8: Kontantstrømoppstillingen – Oppgaver",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:pead",
+  "kind": "forskning",
+  "topic": "analysemetode",
+  "title": "Etter-rapport-drift (PEAD)",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:raavarer-aksjer-bulk",
+  "kind": "forskning",
+  "topic": "shippingtrading",
+  "title": "Råvarepriser og avkastning i tørrbulkaksjer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:shippingfinans-oversikt",
+  "kind": "forskning",
+  "topic": "shippingtrading",
+  "title": "Hva forskningen sier om shippingfinans",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:heuer-ach",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Heuer: analyse av konkurrerende hypoteser (ACH)",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:brier",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Brier-skår: slik måles treffsikkerheten i prognoser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:posisjonsstorrelse",
+  "kind": "metode",
+  "topic": "trading og risiko",
+  "title": "Posisjonsstørrelse: bestem tapet før du kjøper",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sesong-shipping",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "Sesongmønstre i tank og tørrbulk",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sykluser-tegn",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "Shippingsyklusen: fra høye rater til mange nye skip",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:skyggeflate",
+  "kind": "begrep",
+  "topic": "geopolitikk",
+  "title": "Skyggeflåten og sanksjoner",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:lagre-tank",
+  "kind": "begrep",
+  "topic": "råvarer",
+  "title": "Oljelagre og tankmarkedet",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:valuta-rente",
+  "kind": "begrep",
+  "topic": "makro",
+  "title": "Dollar, krone og renter for Oslo-noterte rederier",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hendelsesreaksjon",
+  "kind": "begrep",
+  "topic": "shippingtrading",
+  "title": "Slik reagerer shippingaksjer på typiske hendelser",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:sund-oversikt",
+  "kind": "begrep",
+  "topic": "geopolitikk",
+  "title": "De viktigste sundene for shipping",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-innledning",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-justering-1-skatt",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Justering 1: Skatt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-justering-2-aksjebasert-avlønning-er-en-kostnad",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Justering 2: Aksjebasert avlønning er en kostnad",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:iea-omr-2026-11",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "IEA Oil Market Report november 2026: overskudd tilbake fra fjerde kvartal",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:eia-steo-2026-11",
+  "kind": "rapport",
+  "topic": "råvarer",
+  "title": "EIA Short-Term Energy Outlook november 2026: Brent rundt 100 dollar ut året",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-justering-3-leieavtaler-er-gjeld",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Justering 3: Leieavtaler er gjeld",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:fed-2026-10",
+  "kind": "rapport",
+  "topic": "makro",
+  "title": "Federal Reserve holder renten på 3,75–4 prosent (oktober 2026)",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hormuz-ukmto-2026-11",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Hormuz i november 2026: trafikk under normalen og nye angrep",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hormuz-lli-2026-11",
+  "kind": "rapport",
+  "topic": "geopolitikk",
+  "title": "Lloyd's List Intelligence: Hormuz-passeringer i oktober 2026",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:torrbulk-uke48-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Tørrbulk uke 48 2026: BDI 3 137, Capesize rundt 42 000 dollar per dag",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:crs-iran-2026",
+  "kind": "rapport",
+  "topic": "geopolitikk",
+  "title": "Kongressens forskningstjeneste: tidslinje for krigen med Iran 2026",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:bimco-tank-2026",
+  "kind": "rapport",
+  "topic": "fraktmarked",
+  "title": "BIMCO om tankmarkedet 2026: to scenarier for Hormuz",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:bimco-bulk-2026-11",
+  "kind": "rapport",
+  "topic": "fraktmarked",
+  "title": "BIMCO om tørrbulk november 2026: svakere balanse i 2027 og 2028",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:vlcc-ordrebok-2026",
+  "kind": "rapport",
+  "topic": "fraktmarked",
+  "title": "VLCC-ordreboken i 2026: rekordbestillinger og leveransetopp i 2028",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:spg-cera-tank-2026",
+  "kind": "rapport",
+  "topic": "fraktmarked",
+  "title": "S&P Global CERA: skipsverdiene i tank ventes å falle",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:torrbulk-uke49-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Tørrbulk uke 49 2026: BDI over 3 200, Capesize rundt 40 000–45 000 dollar per dag",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:rederiforbundet-kr2026",
+  "kind": "rapport",
+  "topic": "shippingtrading",
+  "title": "Norges Rederiforbund: Konjunkturrapport 2026",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-justering-4-forskning-og-utvikling-er-en-investering",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Justering 4: Forskning og utvikling er en investering",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:tankrater-uke47-48-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Tankratene i slutten av november 2026: VLCC langt under toppen, Aframax opp",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:tank-skipsverdier-ordrebok-2026-11",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Skipsverdier og ordrebok for tankskip (Compass, 23. november 2026)",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-nøkkeltall",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Nøkkeltall",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:container-marked-2026-11",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Containermarkedet i november 2026: rater ned, tilbake til Suez, stor ordrebok",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:lpg-vlgc-2026-11",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "LPG-frakt (VLGC) i november 2026: svært høye rater, men under press",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:bilskip-pctc-2026",
+  "kind": "hendelser",
+  "topic": "fraktmarked",
+  "title": "Bilskip (PCTC) i 2026: høye rater drevet av kinesisk eksport",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:cmbtech-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "CMB.TECH Q3 2026: resultat 373,9 millioner dollar, VLCC booket til 635 199 dollar per dag",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:bwlpg-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "BW LPG Q3 2026: resultat 359 millioner dollar, utbytte 1,30 dollar",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:mpcc-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "MPC Container Ships Q3 2026: stabil drift og lang kontraktsdekning",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:okeanis-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Okeanis Eco Tankers Q3 2026: utbytte 7 dollar, VLCC booket til 688 800 dollar per dag",
+  "credibility": "A",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:stolt-nielsen-q3-2026",
+  "kind": "rapport",
+  "topic": "selskap",
+  "title": "Stolt-Nielsen Q3 2026: høyere resultat, men svak kjemikalietank",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:booket-mot-gjenstaende-dager",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Booket andel og gjenstående dager: slik regnes kvartalsraten grovt",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:rate-enheter-ws-fat-tce",
+  "kind": "begrep",
+  "topic": "shippingbegrep",
+  "title": "Worldscale, dollar per fat og TCE: tre enheter som ikke kan sammenlignes direkte",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kildekvalitet-ki-artikler",
+  "kind": "metode",
+  "topic": "analysemetode",
+  "title": "Kildekvalitet: pass på KI-skrevne nyhetsartikler og feil kvartal",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:eksdag-utbytte-oslo",
+  "kind": "forskning",
+  "topic": "trading og risiko",
+  "title": "Kursen på eks-dagen: faller aksjen like mye som utbyttet?",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:atr-posisjonsstorrelse",
+  "kind": "metode",
+  "topic": "trading og risiko",
+  "title": "Posisjonsstørrelse etter svingninger (ATR)",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-nøkkeltall-gjennom-livssyklusen",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Nøkkeltall gjennom livssyklusen",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-kompleksitet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Kompleksitet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-konkursrisiko",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Konkursrisiko",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-illikviditet",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Illikviditet",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k21-unoterte-selskaper",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 21: Verdiøkning, kontroll og spesielle selskaper – Unoterte selskaper",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:hormuz-uke48-2026",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Hormuz uke 48 2026: miner, angrep og USAs blokade",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:houthi-saudi-havner-2026-11",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Houthiene angriper Saudi-Arabias havner ved Rødehavet (november 2026)",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:guinea-simandou-2026",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Simandou i Guinea: ny jernmalm på lange ruter til Kina",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:svartehavet-krig-til-sjos-2026-11",
+  "kind": "hendelser",
+  "topic": "geopolitikk",
+  "title": "Krigen mellom Russland og Ukraina flytter seg til sjøs (november 2026)",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:kurs-k9-vanlige-feil",
+  "kind": "kurs",
+  "topic": "aksjeanalyse",
+  "title": "Kapittel 9: Nøkkeltall og regnskapsjusteringer – Vanlige feil",
+  "credibility": "B",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:brent-uke48-2026",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Oljeprisen uke 48 2026: første ukeoppgang i november",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:lng-europa-lager-2026-11",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Gass og LNG i november 2026: lave lagre i Europa, lite LNG fra Qatar",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "claude:jernmalm-2026-11",
+  "kind": "hendelser",
+  "topic": "råvarer",
+  "title": "Jernmalm i november 2026: rundt 90 dollar, høye havnelagre i Kina",
+  "credibility": "C",
+  "model": "claude/claude-opus-5-5",
+  "date": "2026-12-26"
+ },
+ {
+  "url": "intern:selskap:OET.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Okeanis Eco Tankers",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Baltic Dry Index",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "Baltic Dry Index – hva det er og hvorfor det betyr noe",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:HSHP.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Himalaya Shipping",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Russian oil price cap",
+  "kind": "begrep",
+  "topic": "råvarer",
+  "title": "Russisk oljeprisstopp og shipping",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:HAFNI.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Hafnia",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:ODF.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Odfjell",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Brent Crude",
+  "kind": "begrep",
+  "topic": "råvarer",
+  "title": "Brent Crude – hva det er og hvorfor det betyr noe",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:OPEC",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "OPEC og oljemarkedet",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:SNI.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Stolt-Nielsen",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:2020.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: 2020 Bulkers",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:OPEC+",
+  "kind": "begrep",
+  "topic": "råvarer",
+  "title": "OPEC+ og fraktmarked",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Price of oil",
+  "kind": "begrep",
+  "topic": "råvarer",
+  "title": "Oljepris og shippingaksjer",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Crack spread",
+  "kind": "begrep",
+  "topic": "råvarer",
+  "title": "Crack spread",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:JIN.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Jinhui Shipping",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:MPCC.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: MPC Container Ships",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Contango",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "Hva er contango?",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Backwardation",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "Backwardation",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Iron ore",
+  "kind": "begrep",
+  "topic": "råvarer",
+  "title": "Jernør og shippingaksjer",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:KCC.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Klaveness Combination Carriers",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "intern:selskap:WAWI.OL",
+  "kind": "selskap",
+  "topic": "selskap",
+  "title": "Selskapsprofil: Wallenius Wilhelmsen",
+  "credibility": "E",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ },
+ {
+  "url": "wiki:en:Freight rate",
+  "kind": "begrep",
+  "topic": "fraktmarked",
+  "title": "Hva er freight rate?",
+  "credibility": "",
+  "model": "lokal/qwen3:4b-instruct",
+  "date": "2026-11-23"
+ }
+]
