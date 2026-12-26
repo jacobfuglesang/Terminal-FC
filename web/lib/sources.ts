@@ -29,6 +29,8 @@ export const FREQ_TEXT: Record<Freq, string> = {
 export const SOURCES: SourceInfo[] = [
   { label: "Yahoo Finance (kurser og fraktfutures)", name: "Yahoo Finance", group: "Kurser og nøkkeltall", what: "Kurser, indekser, råvarer og valuta", quality: "B", freq: "kvarter", used: "Oversikt · Selskap · Portefølje", weak: "Uoffisiell · forsinket" },
   { label: "Yahoo Finance (konsensus, utbytte og nøkkeltall)", name: "Yahoo Finance", group: "Kurser og nøkkeltall", what: "Konsensus, kursmål, anbefalinger, innsidehandel og rapportdatoer", quality: "B", freq: "daglig", used: "Selskap · Kalender", weak: "Uoffisiell" },
+  { label: "Aksjespillet (kurser, historikk og børsmeldinger)", name: "Aksjespillet – kurser", group: "Kurser og nøkkeltall", what: "Oslo-aksjer, utbytte, splitt og styringsrente fra Yahoo, Newsweb og Norges Bank", quality: "B", freq: "kvarter", used: "Aksjespillet", weak: "Uoffisiell · forsinket" },
+  { label: "Aksjespillet (regnskap og nøkkeltall)", name: "Aksjespillet – regnskap", group: "Kurser og nøkkeltall", what: "Års- og kvartalsregnskap for Oslo-aksjene", quality: "B", freq: "daglig", used: "Aksjespillet", weak: "Uoffisiell · kan ha hull" },
   { label: "Oslo Børs Newsweb (børsmeldinger)", name: "Oslo Børs Newsweb", group: "Selskap", what: "Børsmeldinger og innsidehandel", quality: "A", freq: "kvarter", used: "Selskap · Varsler · Kalender" },
   { label: "Finanstilsynet (short)", name: "Finanstilsynet", group: "Selskap", what: "Shortposisjoner", quality: "A", freq: "daglig", used: "Selskap · Oversikt" },
   { label: "Verdens- og finansnyheter", name: "Verden og finans", group: "Nyheter", what: "Google News, BBC, CNBC, Federal Reserve og ECB", quality: "B", freq: "time", used: "Nyheter", weak: "Google News gir bare lenker" },

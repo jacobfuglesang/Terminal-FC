@@ -236,10 +236,13 @@ function Ekstra({ v, g, kurs, bank }: { v: Verdsettelse; g: Grunntall; kurs: num
     if (v.metode === "pe" || v.metode === "evebitda") { const a = [0.8, 1, 1.2], b = [-2, 0, 2]; tab = { rad: v.metode === "pe" ? "Resultat" : "EBITDA", kol: "Multippel", r: a.map((x) => (x === 1 ? "som normalt" : `${x > 1 ? "+" : "−"}20 %`)), k: b.map((x) => nf(n.multippel! + x, 1)), c: a.map((x) => b.map((y) => verdi(v, { ...n, tall: n.tall! * x, multippel: n.multippel! + y }))) }; }
     else { const a = [-1, 0, 1], b = [-2, 0, 2], kk = v.metode === "bank" ? "roe" : "vekst"; tab = { rad: "Avkastningskrav", kol: v.metode === "bank" ? "ROE" : "Vekst", r: a.map((x) => prosent(v.krav + x)), k: b.map((x) => prosent((n[kk] ?? 0) + x)), c: a.map((x) => b.map((y) => verdi({ ...v, krav: v.krav + x }, { ...n, [kk]: (n[kk] ?? 0) + y }))) }; }
   }
+  // Avkastningen på nye investeringer: EBIT-margin etter skatt ganger omsetning per krone kapital
+  const ny = v.metode === "utvidet" && n.margin !== undefined && v.skatt !== undefined && v.salgKapital ? n.margin * (1 - v.skatt / 100) * v.salgKapital : null;
   if (o === null && !tab) return null;
   return (
     <div className="g-ekstra">
       {o !== null && <p><b>Regn baklengs:</b> Med {prosent(v.krav || 9)} avkastningskrav må den frie kontantstrømmen vokse {prosent(o)} i året i fem år for at dagens kurs skal være riktig. Er det rimelig?</p>}
+      {ny !== null && <p><b>Nye investeringer gir {prosent(ny)} avkastning.</b> {ny < v.krav ? `Det er lavere enn kravet på ${prosent(v.krav)}, så mer vekst gjør aksjen mindre verdt.` : `Det er høyere enn kravet på ${prosent(v.krav)}, så vekst skaper verdi.`} <Kap id="13" kort /></p>}
       {ta !== null && <p><b>{prosent(ta, 0)}</b> av verdien i normalscenarioet ligger etter år 10. <Kap id="19" kort /></p>}
       {tab && <details><summary>Hvor følsomt er normalscenarioet?</summary><div className="g-rull"><table className="g-tab"><thead><tr><th>{tab.rad} \ {tab.kol}</th>{tab.k.map((x, i) => <th key={i} className="t-h">{x}</th>)}</tr></thead><tbody>{tab.c.map((rr, i) => <tr key={i}><td>{tab!.r[i]}</td>{rr.map((x, j) => <td key={j} className={`t-h m${i === 1 && j === 1 ? " midt" : ""}`}>{x === null ? "–" : `${fk(x)} kr`}</td>)}</tr>)}</tbody></table></div></details>}
     </div>

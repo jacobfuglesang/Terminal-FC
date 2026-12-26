@@ -6,13 +6,13 @@ import { json, type Row, sdb, type TmRad } from "./base";
 type Regn = { sporsmal: string; dele?: number; gange?: number; konstant?: number; omvendt?: number; fx?: boolean; desimaler?: number; enhet?: string; forklaring: string };
 export type Situasjon = {
   id: string; versjon: number; dato: string; regnskapsvaluta: string; alias: string; bransje: string; navn: string; kap: string[]; situasjon: string; perioder: string[]; tall: [string, ...(number | null)[]][]; fakta: string[];
-  regn: Regn; grunn: { sporsmal: string; valg: string[]; hvorfor: string }; signaler: string[]; fasit: string; laerdom: string; kilder: [string, string][];
+  indeksert?: boolean; regn: Regn; grunn: { sporsmal: string; valg: string[]; hvorfor: string }; signaler: string[]; fasit: string; laerdom: string; kilder: [string, string][];
 };
-type Data = { symbol: string; valuta: string; kurs: number; fx: number; for: [string, number][]; etter: [string, number][]; indeks: [string, number][]; resultat: Record<string, number | null> };
+type Data = { symbol: string; valuta: string; kurs: number; fx: number; for: [string, number][]; etter: [string, number][]; indeks: [string, number][]; indeksnavn?: string; resultat: Record<string, number | null> };
 export type TmSvar = { regn: number | null; grunn: string; p: number; valg: "kjøpe" | "stå over"; tekst: string };
-export type TmApen = Pick<Situasjon, "id" | "alias" | "bransje" | "situasjon" | "perioder" | "tall" | "fakta" | "kap"> & { valuta: string; kurs: number; fx: number | null; for: number[]; regn: { sporsmal: string }; grunn: { sporsmal: string; valg: string[] } };
+export type TmApen = Pick<Situasjon, "id" | "alias" | "bransje" | "situasjon" | "perioder" | "tall" | "fakta" | "kap"> & { valuta: string; kurs: number; indeksert: boolean; fx: number | null; for: number[]; regn: { sporsmal: string }; grunn: { sporsmal: string; valg: string[] } };
 export type TmFasit = Pick<Situasjon, "navn" | "dato" | "signaler" | "fasit" | "laerdom" | "kilder"> & {
-  regn: { riktig: number; desimaler: number; ok: boolean; poeng: number; forklaring: string }; grunn: { riktig: string; ok: boolean; hvorfor: string }; pPoeng: number; poeng: number; slo: boolean; svar: TmSvar; etter: [string, number][]; indeks: [string, number][]; resultat: Data["resultat"]; valuta: string; kurs: number;
+  regn: { riktig: number; desimaler: number; ok: boolean; poeng: number; forklaring: string }; grunn: { riktig: string; ok: boolean; hvorfor: string }; pPoeng: number; poeng: number; slo: boolean; svar: TmSvar; etter: [string, number][]; indeks: [string, number][]; resultat: Data["resultat"]; indeksnavn: string; valuta: string; kurs: number;
 };
 
 let mem: Situasjon[] | null = null;
@@ -44,7 +44,7 @@ function stokk(id: string, v: string[]): string[] {
 export async function apen(id: string): Promise<TmApen | null> {
   const s = situasjoner().find((x) => x.id === id), d = (await data())[id];
   if (!s || !d) return null;
-  return { id, alias: s.alias, bransje: s.bransje, situasjon: s.situasjon, perioder: s.perioder, tall: s.tall, fakta: s.fakta, kap: s.kap, valuta: d.valuta, kurs: d.kurs, fx: s.regn.fx && d.valuta === "NOK" && s.regnskapsvaluta !== "NOK" ? d.fx : null,
+  return { id, alias: s.alias, bransje: s.bransje, situasjon: s.situasjon, perioder: s.perioder, tall: s.tall, fakta: s.fakta, kap: s.kap, valuta: d.valuta, kurs: d.kurs, indeksert: !!s.indeksert, fx: s.regn.fx && d.valuta === "NOK" && s.regnskapsvaluta !== "NOK" ? d.fx : null,
     for: d.for.map((x) => x[1]), regn: { sporsmal: s.regn.sporsmal }, grunn: { sporsmal: s.grunn.sporsmal, valg: stokk(id, s.grunn.valg) } };
 }
 
@@ -64,7 +64,7 @@ function rett(s: Situasjon, d: Data, svar: TmSvar): TmFasit {
   const slo = (d.resultat.aksje12 ?? 0) > (d.resultat.indeks12 ?? 0);
   const b = (svar.p / 100 - (slo ? 1 : 0)) ** 2, pp = Math.round(Math.max(0, 4 * (1 - b / 0.5)) * 10) / 10;
   return { navn: s.navn, dato: s.dato, signaler: s.signaler, fasit: s.fasit, laerdom: s.laerdom, kilder: s.kilder, regn: { riktig, desimaler: des, ok, poeng: rp, forklaring: s.regn.forklaring }, grunn: { riktig: s.grunn.valg[0], ok: gOk, hvorfor: s.grunn.hvorfor },
-    pPoeng: pp, poeng: Math.round((rp + (gOk ? 3 : 0) + pp) * 10) / 10, slo, svar, etter: d.etter, indeks: d.indeks, resultat: d.resultat, valuta: d.valuta, kurs: d.kurs };
+    pPoeng: pp, poeng: Math.round((rp + (gOk ? 3 : 0) + pp) * 10) / 10, slo, svar, etter: d.etter, indeks: d.indeks, resultat: d.resultat, indeksnavn: d.indeksnavn ?? "OSEBX", valuta: d.valuta, kurs: d.kurs };
 }
 
 /** Fasiten, men bare hvis du har svart. */

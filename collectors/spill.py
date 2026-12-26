@@ -24,7 +24,10 @@ import yfinance as yf
 
 OSLO = ZoneInfo("Europe/Oslo")
 INDEX = "OSEBX.OL"
-TIER1 = 25              # samme prinsipp som OBX: de 25 mest omsatte aksjene på Oslo Børs
+INDEXES = [(INDEX, "OSEBX"), ("^OSEAX", "OSEAX (hele Oslo Børs)"), ("OBX.OL", "OBX (de 25 mest omsatte)")]  # reserve for eldre situasjoner i tidsmaskinen
+TIER1 = 25              # samme prinsipp som OBX: de 25 mest omsatte aksjene på Oslo Børs, men bare store selskaper med minst ett års historikk
+TIER1_MCAP = 10e9
+TIER_RULE = 2           # økes når regelen over endres, så nivåene settes på nytt én gang
 MIN_TURNOVER = 2e6      # kroner per dag i snitt siste tre måneder
 MIN_MCAP = 1e9
 SCENARIOS = Path(__file__).resolve().parent.parent / "web" / "content" / "tidsmaskin.json"
@@ -104,15 +107,25 @@ def universe(conn) -> list[str]:
         if len(rows) >= 40:
             rows.sort(key=lambda r: -r[2])
             with conn.cursor() as cur:
+                cur.execute("SELECT value->>'regel' FROM settings WHERE key = 'spill_nivaa'")
+                r = cur.fetchone()
+                if not r or r[0] != str(TIER_RULE):
+                    cur.execute("UPDATE spill_stocks SET tier = 2")
+                    cur.execute("INSERT INTO settings (key, value) VALUES ('spill_nivaa', %s) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()",
+                                (json.dumps({"regel": str(TIER_RULE)}),))
+                cur.execute("SELECT symbol, min(day) FROM spill_daily GROUP BY symbol")
+                first = dict(cur.fetchall())
+                old = date.today() - timedelta(days=365)
+                top = [r[0] for r in rows if r[3] >= TIER1_MCAP and first.get(r[0], old) <= old][:TIER1]
                 cur.execute("UPDATE spill_stocks SET active = false")
-                for i, (s, name, turn, mcap) in enumerate(rows):
+                for s, name, turn, mcap in rows:
                     cur.execute(
                         """INSERT INTO spill_stocks (symbol, name, tier, turnover, mcap, active, updated_at) VALUES (%s,%s,%s,%s,%s,true,now())
                            ON CONFLICT (symbol) DO UPDATE SET tier = least(spill_stocks.tier, EXCLUDED.tier), turnover = EXCLUDED.turnover,
                              mcap = EXCLUDED.mcap, active = true, updated_at = now()""",
-                        (s, name, 1 if i < TIER1 else 2, turn, mcap))
+                        (s, name, 1 if s in top else 2, turn, mcap))
             conn.commit()
-            print(f"  Aksjeliste: {len(rows)} aksjer fra Yahoo. Nivå 1: " + ", ".join(r[0][:-3] for r in rows[:TIER1]))
+            print(f"  Aksjeliste: {len(rows)} aksjer fra Yahoo. Nivå 1: " + ", ".join(s[:-3] for s in top))
         elif not n:
             with conn.cursor() as cur:
                 cur.executemany("INSERT INTO spill_stocks (symbol, name, tier) VALUES (%s,%s,%s) ON CONFLICT (symbol) DO NOTHING", SEED)
@@ -344,7 +357,7 @@ def messages(conn, symbols: list[str], backfill_max: int, budget_s: int) -> int:
             if kind in ("Annet", "Kalender"):
                 continue
             body, files = None, []
-            if kind in ("Rapport", "Trading update", "Innsideinformasjon"):
+            if kind == "Rapport":  # bare rapportene trenger tekst og vedlegg, de andre lenkes til Newsweb
                 try:
                     det = ((_get(f"{BASE}/message", {"messageId": mid}).get("data") or {}).get("message")) or {}
                     body = re.sub(r"[ \t]+", " ", re.sub(r"<[^>]+>", " ", det.get("body") or "")).strip()[:30000]
@@ -401,7 +414,12 @@ def timemachine(conn) -> int:
         return cache[sym]
 
     n = 0
-    for sc in spec["situasjoner"]:
+    todo = [sc for sc in spec["situasjoner"] if have.get(sc["id"]) != sc["versjon"]]
+    if todo:
+        for sym, name in INDEXES:
+            h = _try(lambda sym=sym: hist(sym))
+            print(f"  Indeks {name}: " + ("ingen data" if h is None or h.empty else f"fra {h.index[0].date()} til {h.index[-1].date()}"))
+    for sc in todo:
         if have.get(sc["id"]) == sc["versjon"]:
             continue
         try:
@@ -417,8 +435,21 @@ def timemachine(conn) -> int:
         n += 1
         r = data["resultat"]
         print(f"  Tidsmaskin {sc['id']}: {data['symbol']} kurs {data['kurs']} {data['valuta']}, valutakurs {data['fx']}, "
-              f"12 mnd {r['aksje12']} % mot indeks {r['indeks12']} %, 36 mnd {r['aksje36']} % mot {r['indeks36']} %")
+              f"12 mnd {r['aksje12']} % mot {data['indeksnavn']} {r['indeks12']} %, 36 mnd {r['aksje36']} % mot {r['indeks36']} %, 3 mnd {r['aksje3']} % mot {r['indeks3']} %")
     return n
+
+
+def usd_nok(day: date, hist) -> float:
+    """Dollarkursen fra Norges Bank. Yahoos gamle valutakurser har enkeltfeil (20.3.2020 står med 7,74 i stedet for rundt 11)."""
+    try:
+        r = requests.get("https://data.norges-bank.no/api/data/EXR/B.USD.NOK.SP", timeout=30,
+                         params={"format": "sdmx-json", "startPeriod": (day - timedelta(days=7)).isoformat(), "endPeriod": day.isoformat(), "locale": "no"})
+        r.raise_for_status()
+        return round(parse_rates(r.json())[-1][1], 4)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! valutakurs fra Norges Bank feilet ({type(e).__name__}), bruker medianen fra Yahoo")
+        h = hist("NOK=X")["Close"]
+        return round(float(h[h.index <= pd.Timestamp(day)].iloc[-9:].median()), 4)
 
 
 def scenario(sc: dict, hist) -> dict:
@@ -436,7 +467,7 @@ def scenario(sc: dict, hist) -> dict:
             if v:
                 f *= float(v)
         close = float(before["Close"].iloc[-1]) * f
-        lo, hi = cand["kurs"]
+        lo, hi = cand.get("kurs") or (0, 1e9)
         if not lo <= close <= hi:
             last_err = f"{cand['s']}: kursen {close:.2f} er utenfor det rimelige ({lo}–{hi})"
             continue
@@ -449,14 +480,20 @@ def scenario(sc: dict, hist) -> dict:
                 return None
             return round((float(b.iloc[-1]) / float(a.iloc[-1]) - 1) * 100, 1)
 
-        try:
-            ix = hist(INDEX)["Close"]
-        except Exception:  # noqa: BLE001
-            ix = pd.Series(dtype=float, index=pd.DatetimeIndex([]))
+        ix, ixname = pd.Series(dtype=float, index=pd.DatetimeIndex([])), "OSEBX"
+        for sym, name in INDEXES:  # OSEBX hvis serien går langt nok tilbake, ellers en annen bred Oslo-indeks
+            x = _try(lambda sym=sym: hist(sym))
+            if x is not None and not x.empty and tot(x["Close"], 12) is not None:
+                ix, ixname = x["Close"], name
+                break
         fx = 1.0
         if sc.get("regnskapsvaluta", "NOK") != "NOK" or cand["cur"] != "NOK":
-            fxh = hist("NOK=X")["Close"]
-            fx = round(float(fxh[fxh.index <= d0].iloc[-1]), 4)
+            fx = usd_nok(d0.date(), hist)
+        # Yahoo justerer også for emisjoner. Er den ekte kursen kjent fra selskapets rapport, brukes den, og er den ukjent, vises en indeks der 100 er denne dagen
+        if cand.get("faktisk"):
+            close = float(cand["faktisk"])
+        elif sc.get("indeksert"):
+            close = 100.0
         k = close / float(before["Close"].iloc[-1])
         w = lambda s: s.resample("W-FRI").last().dropna()  # noqa: E731
         pre = w(h[(h.index > d0 - pd.DateOffset(years=3)) & (h.index <= d0)]["Close"] * k)
@@ -467,13 +504,18 @@ def scenario(sc: dict, hist) -> dict:
         for key in ("indeks12", "indeks36"):  # indeksen er kjent fra en kilde når Yahoos serie er for kort
             if res[key] is None and sc.get(key) is not None:
                 res[key] = sc[key]
+        lo, hi = sc.get("sjekk12") or (-100, 1e6)
+        if res["aksje12"] is not None and not lo <= res["aksje12"] <= hi:
+            last_err = f"avkastningen på 12 måneder ({res['aksje12']} %) er utenfor det kjente området"
+            continue
         if res["aksje12"] is None or res["indeks12"] is None:
             last_err = "mangler avkastning for aksjen eller indeksen etter 12 måneder"
             continue
         ib = ix[ix.index <= d0]
         ixp = w(ix[(ix.index >= d0) & (ix.index <= d0 + pd.DateOffset(years=3))] / float(ib.iloc[-1]) * close) if len(ib) else pd.Series(dtype=float)
         pts = lambda s: [[i.date().isoformat(), round(float(v), 4)] for i, v in s.items()]  # noqa: E731
-        return {"symbol": cand["s"], "valuta": cand["cur"], "kurs": round(close, 2), "fx": fx, "for": pts(pre), "etter": pts(post), "indeks": pts(ixp), "resultat": res}
+        return {"symbol": cand["s"], "valuta": cand["cur"], "kurs": round(close, 2), "fx": fx, "for": pts(pre), "etter": pts(post), "indeks": pts(ixp),
+                "indeksnavn": ixname, "resultat": res}
     raise ValueError(last_err)
 
 
@@ -579,7 +621,36 @@ def fund(conn, backfill: bool = False) -> int:
                     (json.dumps(failed),))
     conn.commit()
     print(f"  Regnskap: {n} oppdatert, {max(0, len(todo) - n)} igjen i køen")
+    if n:
+        try:
+            check(conn, 2 if backfill else 1)
+        except Exception as e:  # noqa: BLE001
+            conn.rollback()
+            print(f"  ! datakontroll: {type(e).__name__}: {str(e)[:120]}")
     return n
+
+
+def check(conn, tier: int = 1) -> None:
+    """Datakontroll i loggen: siste årsregnskap mot kursen, så feil valuta eller feil antall aksjer oppdages. Bare offentlige markedstall."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT symbol, price FROM quotes WHERE symbol IN ('NOK=X', 'EURNOK=X')")
+        fx = {"NOK": 1.0, **{{"NOK=X": "USD", "EURNOK=X": "EUR"}[k]: float(v) for k, v in cur.fetchall() if v}}
+        cur.execute(
+            """SELECT s.symbol, q.price, f.data->'info'->>'financialCurrency', (f.data->'info'->>'sharesOutstanding')::float, h.period_end, h.data,
+                 (SELECT sum(value) FROM spill_actions a WHERE a.symbol = s.symbol AND a.kind = 'utbytte' AND a.day > current_date - 365),
+                 (SELECT count(*) FROM spill_hist x WHERE x.symbol = s.symbol AND x.freq = 'Q')
+               FROM spill_stocks s JOIN spill_quotes q USING (symbol) JOIN spill_fund f USING (symbol)
+               JOIN LATERAL (SELECT period_end, data FROM spill_hist x WHERE x.symbol = s.symbol AND x.freq = 'A' ORDER BY period_end DESC LIMIT 1) h ON true
+               WHERE s.active AND s.tier <= %s ORDER BY s.turnover DESC NULLS LAST""", (tier,))
+        rows = cur.fetchall()
+    f1 = lambda v, d=1: "–" if v is None else f"{v:.{d}f}"  # noqa: E731
+    print("  Datakontroll (siste årsregnskap): kurs, verdi mrd. kr, P/E, P/B, EBIT-margin %, utbytte % siste år, kvartaler")
+    for s, price, cur_, sh, end, d, div, nq in rows:
+        r, eq, ni, rev = fx.get(cur_ or "NOK"), d.get("StockholdersEquity"), d.get("NetIncomeCommonStockholders") or d.get("NetIncome"), d.get("TotalRevenue")
+        mc = price * sh / r if sh and r else None
+        e = d.get("OperatingIncome") if d.get("OperatingIncome") is not None else d.get("EBIT")
+        print(f"    {s[:-3]:<6} {price:>8.2f} {f1(price * sh / 1e9 if sh else None):>7} {f1(mc / ni if mc and ni and ni > 0 else None):>6} {f1(mc / eq if mc and eq else None, 2):>6} "
+              f"{f1(e / rev * 100 if e is not None and rev else None):>6} {f1((div or 0) / price * 100):>5} {nq:>3}  {cur_} {end}")
 
 
 # ---------------------------------------------------------------- jobben som kjøres hvert 15. minutt

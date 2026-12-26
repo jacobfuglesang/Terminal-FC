@@ -1,7 +1,7 @@
 // Tallformat for spillet (brukes både på serveren og i nettleseren)
 export const nf = (v: number | null | undefined, d = 0) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : new Intl.NumberFormat("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v).replace("-", "−"));
 export const kr = (v: number | null | undefined, d = 0) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${nf(v, d)} kr`);
-export const kurs = (v: number | null | undefined) => (v === null || v === undefined ? "–" : nf(v, v >= 1000 ? 0 : v < 10 ? 3 : 2));
+export const kurs = (v: number | null | undefined) => (v === null || v === undefined ? "–" : nf(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) < 1 ? 3 : 2));
 export const prosent = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${nf(v, d)} %`);
 export const endring = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${v > 0 ? "+" : ""}${nf(v, d)} %`);
 export const pp = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${v > 0 ? "+" : ""}${nf(v, d)}`);

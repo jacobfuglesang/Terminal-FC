@@ -3,7 +3,7 @@
  "situasjoner": [
   {
    "id": "bank-i-krise",
-   "versjon": 1,
+   "versjon": 2,
    "dato": "2008-12-30",
    "symboler": [
     {
@@ -12,7 +12,8 @@
      "kurs": [
       20,
       35
-     ]
+     ],
+     "faktisk": 27.0
     }
    ],
    "regnskapsvaluta": "NOK",
@@ -231,16 +232,17 @@
   },
   {
    "id": "vekst-pa-lant-tid",
-   "versjon": 1,
+   "versjon": 2,
+   "indeksert": true,
+   "sjekk12": [
+    -80,
+    -20
+   ],
    "dato": "2018-02-16",
    "symboler": [
     {
      "s": "NAS.OL",
-     "cur": "NOK",
-     "kurs": [
-      160,
-      310
-     ]
+     "cur": "NOK"
     }
    ],
    "regnskapsvaluta": "NOK",
@@ -450,7 +452,7 @@
   },
   {
    "id": "oljekrakket",
-   "versjon": 1,
+   "versjon": 2,
    "dato": "2020-03-20",
    "symboler": [
     {
@@ -561,7 +563,7 @@
   },
   {
    "id": "rekordrater",
-   "versjon": 1,
+   "versjon": 2,
    "dato": "2008-08-22",
    "symboler": [
     {
