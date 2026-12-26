@@ -47,14 +47,16 @@ export function siste12(ar: Periode[], kv: Periode[]): { p: Periode | null; kild
   const y = [...ar].sort((a, b) => (a.end < b.end ? 1 : -1));
   if (q.length >= 2) {
     let span = 0;
-    const used: Periode[] = [];
+    const used: Periode[] = [], hopp: number[] = [];
     for (let i = 0; i < q.length && span < 340; i++) {
       const len = i + 1 < q.length ? days(q[i + 1].end, q[i].end) : used.length ? span / used.length : 91;
       if (len > 200) break;
       used.push(q[i]);
+      hopp.push(len);
       span += len;
     }
-    if (span > 340 && span < 400) {
+    // Mangler et kvartal i rekken, er noen hopp dobbelt så lange. Da ville summen blitt for lav, så årsregnskapet brukes i stedet
+    if (span > 340 && span < 400 && Math.max(...hopp) - Math.min(...hopp) < 40) {
       const v: Record<string, number> = { ...q[0].v };
       for (const k of FLYT) {
         const xs = used.map((u) => u.v[k]);
