@@ -1,0 +1,168 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-26",
+ "notes": [
+  {
+   "id": "sektor-energi-slik-tjener-de",
+   "kind": "begrep",
+   "topic": "sektorer",
+   "title": "Sektor energi: slik tjener olje- og gasselskapene penger",
+   "body": "Et olje- og gasselskap tjener penger på forskjellen mellom prisen det får for olje og gass og kostnaden ved å finne, bygge ut og drive feltene. Resultatet følger derfor råvareprisene tett, men investeringene skjer mange år før inntektene kommer. Energi er den største sektoren på Oslo Børs.\n- Fire hovedledd: leting (finne ressurser), utbygging (store investeringer over flere år), drift (produksjon og driftskostnad per fat) og salg (oljepris, gasspris og eventuell sikring).\n- Realisert pris er det som teller. Equinor fikk 92,3 dollar per fat væske og 20,0 dollar per mmbtu for europeisk gass i tredje kvartal 2026.\n- Gass er en stor del av inntektene for Equinor. Europeisk gass (TTF) har falt rundt en tredjedel siden oktober, mens oljen holder seg rundt 90 dollar.\n- Produksjonen faller naturlig fra hvert felt. Selskapene må hele tiden bygge nye felt for å holde produksjonen oppe. Rystad anslår at norsk sokkel kan mangle 1,9 millioner fat oljeekvivalenter per dag i 2040 uten store nye funn.\n- Tid fra funn til produksjon på norsk sokkel er i snitt 6,7 år (Rystad).\n- Andre deler av sektoren: oljeservice og leverandører (riggselskaper, utstyr, skip) tjener på selskapenes investeringer, ikke direkte på oljeprisen. De henger ofte etter oljeprisen med 6–18 måneder.\nBetydning for deg som aksjeinvestor: Spør først hvor mye av inntekten som kommer fra olje og hvor mye fra gass, og hvor følsomt resultatet er for prisene. Det forklarer mer av kursen enn de fleste andre tall.",
+   "source_title": "Equinor Q3 2026 og Rystad Energy",
+   "link": "https://www.equinor.com/news/equinor-third-quarter-2026-results",
+   "credibility": "A",
+   "symbols": [
+    "EQNR.OL",
+    "AKRBP.OL",
+    "VAR.OL"
+   ]
+  },
+  {
+   "id": "sektor-energi-petroleumsskatt",
+   "kind": "begrep",
+   "topic": "sektorer",
+   "title": "Sektor energi: petroleumsskatten på 78 prosent – derfor er nettoresultatet så mye lavere enn driftsresultatet",
+   "body": "Overskudd fra norsk sokkel skattes med 78 prosent: 22 prosent vanlig selskapsskatt og 71,8 prosent særskatt (Norsk Petroleum). Derfor blir bare en liten del av driftsresultatet til nettoresultat. Equinor hadde 12,35 milliarder dollar i justert driftsresultat i tredje kvartal 2026, men 2,86 milliarder i justert nettoresultat.\n- Siden 2022 er særskatten en kontantstrømskatt: investeringer trekkes fra med en gang i særskattegrunnlaget. Satsen ble samtidig økt fra 56 til 71,8 prosent for å holde 78 prosent samlet.\n- Finanskostnader er ikke fradragsberettiget i særskatten.\n- Underskudd: skatteverdien av underskudd i særskatten betales ut av staten. Leting på norsk sokkel blir derfor i stor grad finansiert av staten.\n- Følge for analyse: staten tar 78 prosent av både oppsiden og nedsiden. En oljeprisendring slår mindre ut i nettoresultatet enn i driftsresultatet.\n- Satsene er uendret for 2027 (regjeringens satsoversikt: særskatt 71,8 prosent).\n- Skatten betales med forsinkelse. Kontantstrømmen i et kvartal kan derfor avvike mye fra resultatet, avhengig av når skatten forfaller.\nBetydning for deg som aksjeinvestor: Sammenlign aldri driftsmarginen til et norsk oljeselskap direkte med et selskap som ikke betaler særskatt. Se på resultat etter skatt og fri kontantstrøm etter skatt.",
+   "source_title": "Norsk Petroleum: The petroleum tax system",
+   "link": "https://www.norskpetroleum.no/en/economy/petroleum-tax/",
+   "credibility": "A",
+   "symbols": [
+    "EQNR.OL",
+    "AKRBP.OL",
+    "VAR.OL"
+   ]
+  },
+  {
+   "id": "sektor-energi-nokkeltall",
+   "kind": "metode",
+   "topic": "sektorer",
+   "title": "Sektor energi: nøkkeltallene analytikerne ser på",
+   "body": "Analytikere som følger olje og gass, ser mest på produksjon, kostnader, kontantstrøm og hvor lenge reservene varer. Multipler som P/E og EV/EBITDA brukes, men må leses med oljeprisen og skatten i bakhodet.\n- Produksjon (fat oljeekvivalenter per dag) og veiledning. Equinor hevet vekstmålet for 2026 til rundt 4 prosent; Aker BP holder 380–400 tusen fat per dag.\n- Produksjonskostnad per fat og «break-even»: hvilken oljepris trengs for å dekke drift, investeringer og utbytte.\n- Kontantstrøm fra drift etter skatt og fri kontantstrøm. Equinor: 8,14 milliarder dollar etter skatt i tredje kvartal.\n- Netto gjeld mot sysselsatt kapital. Equinor: 3,8 prosent justert, ned fra 10,4 prosent kvartalet før.\n- Reserver og reserveerstatning (RRR): hvor mye nye reserver legges til i forhold til det som produseres. Under 100 prosent over tid betyr krympende selskap.\n- Utbytte og tilbakekjøp i forhold til markedsverdi («kontantavkastning til aksjonærene»).\n- Følsomhetstabeller: selskapene oppgir ofte hvor mye resultatet endres per 10 dollar i oljepris. Bruk dem.\n- EV/DACF (selskapsverdi delt på kontantstrøm før finansiering) brukes ofte i stedet for EV/EBITDA i sektoren.\nBetydning for deg som aksjeinvestor: Et lavt P/E i energi kan bety at markedet venter lavere priser fremover. Regn kontantstrømmen ved flere oljepriser, ikke bare dagens.",
+   "source_title": "Equinor Q3 2026 og Aker BP Q3 2026",
+   "link": "https://www.energy-pedia.com/news/norway/aker-bp-announces-q3-2026-results-205871",
+   "credibility": "B",
+   "symbols": [
+    "EQNR.OL",
+    "AKRBP.OL"
+   ]
+  },
+  {
+   "id": "sektor-energi-sykler-risiko",
+   "kind": "begrep",
+   "topic": "sektorer",
+   "title": "Sektor energi: sykler og risiko – krig, fred, OPEC og gass",
+   "body": "Energiaksjer er sykliske og styres av priser som kan endre seg raskt på politikk. I 2026 har krigen med Iran holdt oljeprisen høy: rundt 72 dollar før februar, toppen 118 dollar i april, og rundt 90 dollar i jula.\n- Fredsrisiko: en våpenhvile i Gulfen kan gi kraftig fall i oljeprisen og i energiaksjene. Trump sa 22. desember at USA ikke har noen umiddelbar plan om nye angrep, og Brent falt rundt 3,5 prosent dagen etter.\n- Tilbud: IEA og EIA har ventet overskudd av olje i 2027 (forrige ukers notater). OPEC+ utsatte beslutningen om 2027-kvoter til juni.\n- Gass: europeisk gass har falt en tredjedel siden oktober på grunn av mer LNG fra USA og mildt vær, men lagrene er lave. Kulde kan gi rask oppgang.\n- Kostnader: høye priser gir dyrere riggleie og leverandører noen år etter. Marginene krymper ofte i slutten av en oppgangsperiode.\n- Politisk risiko: skatt, konsesjoner og klimapolitikk. I Norge er petroleumsskatten stabil, men skiftende regjeringer kan endre letepolitikken.\n- Valuta: oljen prises i dollar. Svakere dollar mot kronen gir lavere kroneverdi av inntektene.\nBetydning for deg som aksjeinvestor: Energiaksjer gir høy kontantstrøm når prisene er høye, men de faller ofte før prisen gjør det når markedet begynner å prise inn fred eller overskudd. Vurder hvor mye av porteføljen som hviler på krigspremien i oljeprisen.",
+   "source_title": "Reuters via BOE Report (23. desember 2026)",
+   "link": "https://boereport.com/2026/12/23/oil-prices-fall-after-trump-says-no-immediate-plan-on-iran/amp/",
+   "credibility": "B",
+   "symbols": [
+    "EQNR.OL",
+    "AKRBP.OL",
+    "BZ=F"
+   ]
+  },
+  {
+   "id": "equinor-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Equinor Q3 2026: justert driftsresultat 12,35 milliarder dollar, produksjonsmålet hevet",
+   "body": "Equinor la frem tall for tredje kvartal 2026 den 28. oktober. Justert driftsresultat var 12,35 milliarder dollar, og justert nettoresultat 2,86 milliarder (1,20 dollar per aksje). Produksjonen var 2 166 tusen fat oljeekvivalenter per dag, opp 2 prosent fra året før.\n- Driftsresultat etter regnskapsreglene: 11,95 milliarder dollar (5,27 året før). Nettoresultat: 2,54 milliarder.\n- Kontantstrøm fra drift etter betalt skatt: 8,14 milliarder dollar.\n- Netto gjeldsgrad (justert): 3,8 prosent, ned fra 10,4 prosent.\n- Realiserte priser: væske 92,3 dollar per fat, europeisk gass 20,0 dollar per mmbtu.\n- Utbytte: 0,39 dollar per aksje for kvartalet. Fjerde og siste tilbakekjøpsavdrag i 2026 på opptil 1 125 millioner dollar, totalt opptil 3 milliarder i 2026.\n- Produksjonsvekst for 2026 hevet fra 3 til rundt 4 prosent.\n- Investeringer: 3,28 milliarder dollar organisk i kvartalet.\n- Neste rapport (fjerde kvartal) ventes i februar 2027. Sjekk Equinors finanskalender.\nBetydning for deg som aksjeinvestor: Forskjellen mellom driftsresultat og nettoresultat viser petroleumsskatten i praksis. Kontantstrøm, gjeld og tilbakekjøp sier mer om hva aksjonærene får enn overskriftstallet.",
+   "source_title": "Equinor: Third quarter 2026 results",
+   "link": "https://www.equinor.com/news/equinor-third-quarter-2026-results",
+   "credibility": "A",
+   "symbols": [
+    "EQNR.OL",
+    "EQNR"
+   ]
+  },
+  {
+   "id": "aker-bp-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Aker BP Q3 2026: produksjon 374 000 fat per dag, utbytte 0,6615 dollar",
+   "body": "Aker BP la frem tall for tredje kvartal 2026 den 29. oktober. Produksjonen var 374 tusen fat oljeekvivalenter per dag (netto), påvirket av planlagt vedlikehold, mens solgt volum var 396 tusen. Nettoresultatet var 986 millioner dollar (1,56 dollar per aksje).\n- Kontantstrøm fra drift 2,4 milliarder dollar. EBITDA 3,4 milliarder.\n- Nettoresultatet inkluderer 262 millioner dollar etter skatt fra reversering av nedskrivning (engangspost).\n- Veiledning for 2026: 380–400 tusen fat per dag, uendret.\n- Utbytte: 0,6615 dollar per aksje for kvartalet.\n- Prosjekter: Yggdrasil og Valhall PWP–Fenris er i rute for oppstart neste sommer. Skarv-satellittene startet nesten et år før plan.\n- Kilde: Energy-pedia gjengir selskapets melding (B). Les selskapets kvartalsrapport for detaljer.\nBetydning for deg som aksjeinvestor: For Aker BP er Yggdrasil den store katalysatoren i 2027. Forsinkelser eller kostnadsøkninger der vil bety mye for kontantstrømmen og utbyttet. Husk å trekke fra engangsposter når du ser på resultatet.",
+   "source_title": "Energy-pedia: Aker BP announces Q3 2026 results",
+   "link": "https://www.energy-pedia.com/news/norway/aker-bp-announces-q3-2026-results-205871",
+   "credibility": "B",
+   "symbols": [
+    "AKRBP.OL"
+   ]
+  },
+  {
+   "id": "sektor-sjomat-slik-tjener-de",
+   "kind": "begrep",
+   "topic": "sektorer",
+   "title": "Sektor sjømat: slik tjener lakseoppdretterne penger",
+   "body": "Lakseoppdrett er en enkel forretning å beskrive: resultat = (laksepris − kostnad per kilo) × høstet volum. Men alle tre leddene svinger mye. Prisen settes i et spotmarked uke for uke, kostnaden avhenger av biologi og fôr, og volumet er begrenset av konsesjoner.\n- Pris: Spotprisen og SSBs eksportpris følges hver uke. SSB: 80,81 kroner per kilo for fersk laks i uke 51 2026, ned 4,2 prosent på uken og 8,9 prosent fra samme uke i fjor.\n- Kostnad: fôr er den største posten. Lus, sykdom og dødelighet øker kostnaden. Mowi hadde 5,11 euro per kilo i tredje kvartal 2026, ned fra 5,42.\n- Volum: begrenset av lisenser (MTB, maksimalt tillatt biomasse) og trafikklyssystemet. Mowi høstet rekordhøye 186 000 tonn i tredje kvartal.\n- Kontrakter: mange selger en del av volumet på fastpris-kontrakter. Det demper både opp- og nedside mot spotprisen.\n- Verdikjede: noen selskaper har også fôr, foredling og salg (Mowi, Lerøy). Andre er rene oppdrettere.\n- Sesong: prisen er normalt høyest om våren (lite fisk) og lavest om høsten (mye fisk). Høstkvartalene har ofte lavere pris, men høyere volum.\nBetydning for deg som aksjeinvestor: Lakseaksjer følger lakseprisen tett på kort sikt. På lang sikt avgjør kostnad per kilo og volumvekst hvem som tjener mest.",
+   "source_title": "SSB eksportpris via Salmon Business og Mowi Q3 2026",
+   "link": "https://www.salmonbusiness.com/statistics-norway-export-prices-fall-4-2-ahead-of-christmas/",
+   "credibility": "B",
+   "symbols": [
+    "MOWI.OL",
+    "SALM.OL",
+    "LSG.OL",
+    "BAKKA.OL"
+   ]
+  },
+  {
+   "id": "sektor-sjomat-skatt-og-trafikklys",
+   "kind": "begrep",
+   "topic": "sektorer",
+   "title": "Sektor sjømat: grunnrenteskatt og trafikklys – reguleringene som styrer lønnsomheten",
+   "body": "Norsk lakseoppdrett har to reguleringer som påvirker aksjene mye: grunnrenteskatten og trafikklyssystemet. Grunnrenteskatten tar en ekstra del av overskuddet fra oppdrett i sjø, og trafikklyset bestemmer om selskapene får vokse.\n- Grunnrenteskatt havbruk: formell sats 32,1 prosent i både 2026 og 2027 (regjeringens satsoversikt). Fordi den trekkes fra i alminnelig inntekt, blir den effektive satsen rundt 25 prosent. Det gis et bunnfradrag på 70 millioner kroner per konsern.\n- Endring for 2027 (EY): fradrag for produksjonsavgift skal bare gjelde tillatelser som er grunnrenteskattepliktige.\n- Trafikklyset (juni 2026): 3 grønne områder (PO1, PO12, PO13) kan få vokse inntil 6 prosent; 9 gule står stille; 1 rødt (PO3, Karmøy til Sotra) må kutte 6 prosent.\n- Veksten i grønne områder er anslått til rundt 8 300 tonn MTB. Én prosent selges til fastpris, resten på auksjon. Kuttet i PO3 er anslått til rundt 5 300 tonn.\n- Selskaper med mye produksjon i røde eller gule områder har mindre vekstmuligheter i Norge.\nBetydning for deg som aksjeinvestor: Sjekk hvor selskapets lisenser ligger (produksjonsområde) og hvor stor del av resultatet som kommer fra Norge. Grunnrenteskatten gjør at norske oppdrettere bør vurderes på resultat etter all skatt.",
+   "source_title": "Regjeringen: Ny fargelegging i trafikklyssystemet for havbruk",
+   "link": "https://www.regjeringen.no/no/aktuelt/ny-fargelegging-i-trafikklyssystemet-for-havbruk/id3167021/",
+   "credibility": "A",
+   "symbols": [
+    "MOWI.OL",
+    "SALM.OL",
+    "LSG.OL",
+    "GSF.OL"
+   ]
+  },
+  {
+   "id": "sektor-sjomat-nokkeltall",
+   "kind": "metode",
+   "topic": "sektorer",
+   "title": "Sektor sjømat: nøkkeltallene analytikerne ser på",
+   "body": "Sjømatanalytikere regner nesten alt per kilo. Det gjør det mulig å sammenligne selskaper av ulik størrelse og å se hvor mye av resultatet som kommer fra pris og hvor mye fra kostnad.\n- Operasjonelt EBIT per kilo (EBIT/kg): driftsresultat før verdijustering av fisk i sjøen, delt på høstet volum. Hovedmålet for lønnsomhet.\n- Kostnad per kilo («cost in box»): hva det koster å produsere en kilo laks levert pakket.\n- Høstevolum og veiledning for neste år. Mowi hevet målet for 2026 til 620 000 tonn.\n- Kontraktsandel og pris oppnådd mot spotprisen.\n- Biologi: dødelighet, lusebehandlinger, sykdom og tidlig høsting. Tidlig høsting gir mindre fisk og lavere pris per kilo.\n- Verdijustering av biomasse (IFRS): fisken i sjøen føres til virkelig verdi. Det gir store svingninger i rapportert resultat som ikke er kontanter. Bruk derfor operasjonelt EBIT.\n- Verdsettelse: EV per kilo høstet volum (EV/kg) og EV/EBIT. Sammenlign med historisk snitt for selskapet, fordi lisenser og biologi er forskjellig.\nBetydning for deg som aksjeinvestor: Se på operasjonelt EBIT per kilo og kostnad per kilo over flere kvartaler. En enkelt kvartal kan være forstyrret av biologi eller sesong.",
+   "source_title": "Mowi Q3 2026 via Salmon Business",
+   "link": "https://www.salmonbusiness.com/mowi-profit-more-than-doubles-as-harvest-forecast-rises-to-620000-tonnes/",
+   "credibility": "B",
+   "symbols": [
+    "MOWI.OL",
+    "SALM.OL",
+    "LSG.OL"
+   ]
+  },
+  {
+   "id": "sektor-sjomat-tilbud-2027",
+   "kind": "rapport",
+   "topic": "sektorer",
+   "title": "Sektor sjømat: nesten ingen vekst i laksetilbudet i 2027 (Kontali, desember 2026)",
+   "body": "Analyseselskapet Kontali venter at veksten i globalt laksetilbud nesten stopper opp i 2027, etter 12 prosent i 2025 og 4,1 prosent i 2026 (Salmon Business 21. desember 2026). I november anslo Kontali rundt 1 prosent vekst i 2027; desemberoppdateringen gir ikke noe nytt tall.\n- Tilbudet falt 1,9 prosent i fjerde kvartal 2026 fra året før, etter 7,7 prosent vekst i første halvår.\n- SEB venter at globalt tilbud faller 1 prosent i 2027.\n- Kontali mener prisene i terminmarkedet for de neste seks månedene ser for høye ut.\n- Lavt tilbud pleier å gi høyere priser, men etterspørselen betyr også mye. SSBs eksportpris i uke 51 var 8,9 prosent lavere enn i fjor, mens volumet var 14,6 prosent høyere.\n- Ulike kilder: Kontali og SEB er bransjeanalytikere (C/B). Tallene er prognoser, ikke fakta.\nBetydning for deg som aksjeinvestor: Hvis tilbudet stagnerer i 2027, kan prisen stige og marginene øke. Men markedet vet dette allerede, og terminprisene kan ha priset inn mye. Følg ukentlige priser og selskapenes volumveiledning i februar.",
+   "source_title": "Salmon Business om Kontali",
+   "link": "https://www.salmonbusiness.com/kontali-expects-global-salmon-harvest-growth-to-stall-in-2027/",
+   "credibility": "C",
+   "symbols": [
+    "MOWI.OL",
+    "SALM.OL",
+    "LSG.OL",
+    "BAKKA.OL"
+   ]
+  },
+  {
+   "id": "mowi-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Mowi Q3 2026: rekordhøsting og operasjonelt EBIT på 275 millioner euro",
+   "body": "Mowi la frem tall for tredje kvartal 2026 den 4. november. Operasjonelt EBIT var 275 millioner euro, opp fra 112 millioner året før. Høstingen var rekordhøye 186 000 tonn, og kostnaden per kilo falt.\n- Baird Maritime oppgir 308 millioner dollar i driftsresultat; trolig samme tall omregnet til dollar.\n- Høstevolum: +12 prosent fra året før, høyeste kvartal i selskapets historie.\n- Oppdrettskostnad: 5,11 euro per kilo, ned fra 5,42 (rundt 6 prosent).\n- Veiledning 2026: høsting hevet med 20 000 tonn til 620 000 tonn (rundt 11 prosent vekst).\n- Utbytte: 2,30 kroner per aksje for kvartalet.\n- Pris oppnådd og veiledning for 2027 er ikke med i kilden vi har lest. Les selskapets rapport for det.\nBetydning for deg som aksjeinvestor: Mowis kvartal viser hvordan lavere kostnad per kilo og høyere volum kan løfte resultatet selv uten rekordpris. Neste rapport (fjerde kvartal) kommer i februar, med veiledning for 2027.",
+   "source_title": "Salmon Business",
+   "link": "https://www.salmonbusiness.com/mowi-profit-more-than-doubles-as-harvest-forecast-rises-to-620000-tonnes/",
+   "credibility": "B",
+   "symbols": [
+    "MOWI.OL"
+   ]
+  }
+ ]
+}

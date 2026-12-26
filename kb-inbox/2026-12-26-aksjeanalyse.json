@@ -1,0 +1,201 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-26",
+ "notes": [
+  {
+   "id": "forskning-emisjoner-langsiktig",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: selskaper som henter ny egenkapital, gjør det ofte svakt i årene etter (Loughran og Ritter 1995)",
+   "body": "Loughran og Ritter studerte amerikanske selskaper som hentet egenkapital i 1970–1990. Selskaper som gikk på børs, ga i snitt bare 5 prosent avkastning per år de neste fem årene, og selskaper som gjorde en ny emisjon ga rundt 7 prosent per år. Det var klart svakere enn like store selskaper som ikke hentet penger.\n- For å ende med samme formue etter fem år måtte du ha investert rundt 44 prosent mer i selskapene som hentet penger enn i dem som ikke gjorde det.\n- Lav verdsettelse (bok/markedsverdi) forklarer bare en liten del av forskjellen.\n- Tolkning i forskningen: ledelsen henter gjerne penger når aksjen er høyt priset, og investorene er for optimistiske om veksten.\n- Dette er snitt. Noen emisjoner finansierer svært lønnsomme prosjekter. Andre er nødemisjoner (ofte til stor rabatt) for å overleve.\n- Norsk eksempel: Kaldvik falt 31 prosent på én dag etter en emisjon til rabatt i desember 2026 (forrige ukes notat).\n- Sjekk ved emisjon: kurs mot siste kurs (rabatt), hvor mye aksjene utvannes, hva pengene skal brukes til, og om innsidere tegner seg.\n- Oslo Børs venter 22 nye noteringer i 2026 (Euronext). Mange nye selskaper betyr mer nytt aksjetilbud.\nBetydning for deg som aksjeinvestor: En emisjon er ikke automatisk dårlig, men forskningen gir grunn til å være ekstra kritisk til selskaper som henter penger etter en sterk kursoppgang, og til nye selskaper på børs.",
+   "source_title": "Loughran og Ritter (1995), Journal of Finance",
+   "link": "https://ideas.repec.org/a/bla/jfinan/v50y1995i1p23-51.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-tilbakekjop",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: markedet underreagerer på tilbakekjøp – mest for billige aksjer (Ikenberry, Lakonishok og Vermaelen 1995)",
+   "body": "Når et selskap kunngjør tilbakekjøp av egne aksjer, stiger kursen ofte litt med en gang. Ikenberry, Lakonishok og Vermaelen fant at aksjene i snitt ga 12,1 prosent meravkastning over de neste fire årene (USA, 1980–1990). For «verdiaksjer» (lav pris mot bokverdi) var meravkastningen 45,3 prosent.\n- For «glamouraksjer» (høyt priset) fant de ingen meravkastning etter kunngjøringen.\n- Tolkning: ledelsen vet mer om selskapet enn markedet. Kjøper de tilbake når aksjen er billig, er det et signal markedet tar for lite hensyn til.\n- Kunngjort er ikke det samme som gjennomført. Se på antall aksjer over tid i rapportene.\n- Tilbakekjøp kan også brukes til å motvirke utvanning fra aksjeprogrammer til ansatte. Da krymper ikke antall aksjer.\n- Eksempler fra 2026: Equinor har et program på opptil 3 milliarder dollar i 2026, Micron økte rammen med 36 milliarder dollar i desember, DNB kjøper tilbake 0,75 prosent.\n- Forskningen er gammel, og effekter som er kjent blir ofte svakere. Bruk det som ett signal av flere.\nBetydning for deg som aksjeinvestor: Et tilbakekjøp fra et lavt priset selskap med god kontantstrøm sier mer enn et tilbakekjøp fra et høyt priset selskap. Sjekk at kontantstrømmen dekker både utbytte og tilbakekjøp uten mer gjeld.",
+   "source_title": "Ikenberry, Lakonishok og Vermaelen (1995), NBER/Journal of Financial Economics",
+   "link": "https://www.nber.org/papers/w4965",
+   "credibility": "B",
+   "symbols": [
+    "EQNR.OL",
+    "MU",
+    "DNB.OL"
+   ]
+  },
+  {
+   "id": "forskning-piotroski-f-score",
+   "kind": "forskning",
+   "topic": "regnskap",
+   "title": "Forskning: Piotroskis F-score – ni enkle regnskapstegn skiller vinnere fra tapere blant billige aksjer",
+   "body": "Piotroski (2000) viste at enkle regnskapstall kan skille sterke og svake selskaper blant aksjer med høy bok/markedsverdi. Selskapene får 1 poeng for hvert av ni gode tegn. I perioden 1976–1996 ga de med 8–9 poeng 13,4 prosent markedsjustert avkastning neste år, mens de med 0–1 poeng ga −9,6 prosent.\n- Lønnsomhet: positivt resultat, positiv kontantstrøm fra drift, bedre avkastning på eiendeler enn året før, og kontantstrøm høyere enn resultatet.\n- Gjeld og likviditet: lavere langsiktig gjeld i forhold til eiendelene, bedre likviditetsgrad, og ingen nye aksjer utstedt.\n- Effektivitet: høyere bruttomargin og høyere omløpshastighet (salg ÷ eiendeler) enn året før.\n- Forbedringen var minst 7,5 prosentpoeng per år mot alle de billige aksjene samlet.\n- Begrensninger: gevinsten kom mest fra små, lite omsatte aksjer uten analytikerdekning. Effekten er svakere i store aksjer og etter at den ble kjent.\n- Poenget for analyse er mer enn tallet: billige aksjer er ofte billige av en grunn, og regnskapet kan vise om ting går bedre eller verre.\nBetydning for deg som aksjeinvestor: Bruk de ni punktene som en rask sjekk av retningen i regnskapet. Et selskap med lav verdsettelse og flere forverringer samtidig (fallende marginer, mer gjeld, nye aksjer) er en annen sak enn et selskap som er billig og bedres.",
+   "source_title": "Chicago Booth Review om Piotroski (2000)",
+   "link": "https://www.chicagobooth.edu/review/separating-winners-losers",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-lonnsomhetsfaktor",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: lønnsomme selskaper gir høyere avkastning, selv om de ser dyre ut (Novy-Marx 2013)",
+   "body": "Novy-Marx fant at bruttofortjeneste delt på totale eiendeler forutsier aksjeavkastning omtrent like godt som bok/markedsverdi. Lønnsomme selskaper ga høyere avkastning enn ulønnsomme, selv om de handles til høyere multipler.\n- Bruttofortjeneste = salg minus varekostnad. Den er mindre påvirket av regnskapsvalg lenger ned i resultatregnskapet.\n- Å kombinere lønnsomhet og lav verdsettelse forbedret verdistrategier klart, særlig blant de største og mest likvide aksjene.\n- Lønnsomme selskaper har lavere risiko for konkurs og lavere driftsgiring, så forskjellen er vanskelig å forklare som ren risiko.\n- Kontroll for lønnsomhet forklarer mange andre «anomalier» knyttet til resultater.\n- Kobling til praksis: en lav P/E er mer interessant når lønnsomheten er høy og stabil, og en høy P/E kan være rimelig når avkastningen på kapitalen er høy (se notatet om ROIC og vekst).\nBetydning for deg som aksjeinvestor: Se på kvalitet og pris sammen. En aksje som ser billig ut, men har svak lønnsomhet, har ofte en god grunn til å være billig.",
+   "source_title": "Novy-Marx (2013), Journal of Financial Economics",
+   "link": "https://ideas.repec.org/a/eee/jfinec/v108y2013i1p1-28.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-lav-volatilitet",
+   "kind": "forskning",
+   "topic": "trading og risiko",
+   "title": "Forskning: aksjer med lav beta har gitt bedre risikojustert avkastning enn teorien tilsier (Frazzini og Pedersen 2014)",
+   "body": "Ifølge enkel teori (CAPM) skal aksjer som svinger mer med markedet (høy beta) gi høyere avkastning. Frazzini og Pedersen fant det motsatte for risikojustert avkastning: høy-beta-aktiva ga lavere alfa, i amerikanske aksjer, 20 andre aksjemarkeder, obligasjoner og futures.\n- Forklaring: mange investorer kan ikke eller vil ikke låne. For å få høy avkastning kjøper de heller aksjer som svinger mye. Det driver prisen på slike aksjer opp og fremtidig avkastning ned.\n- En strategi som kjøper lav-beta og selger høy-beta (med giring på lav-beta-siden) har gitt positiv risikojustert avkastning historisk.\n- Strategien gjør det dårlig når finansieringen strammes til (kredittuuro).\n- Begrensninger: lav-beta-aksjer har ofte mye rentefølsomhet (kraft, dagligvare, eiendom). I perioder med kraftig renteoppgang kan de gjøre det svakt.\n- Koblingen til lotteriaksjer: aksjer med svært høye enkeltdagers oppganger har også gitt lav avkastning (se notatet om MAX-effekten).\nBetydning for deg som aksjeinvestor: Mer svingning gir ikke automatisk mer avkastning. Det taler for å ikke øke risikoen bare ved å velge aksjer som svinger mye, og for å se på posisjonsstørrelse ut fra svingningene.",
+   "source_title": "Frazzini og Pedersen (2014), Journal of Financial Economics",
+   "link": "https://econpapers.repec.org/RePEc:eee:jfinec:v:111:y:2014:i:1:p:1-25",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-verdipremien-krympet",
+   "kind": "forskning",
+   "topic": "verdsettelse",
+   "title": "Forskning: verdipremien har vært mye mindre siden 1991 (Fama og French 2021)",
+   "body": "Billige aksjer (høy bok/markedsverdi) har historisk gitt høyere avkastning enn dyre. Fama og French sammenlignet to perioder på 28 år. For store selskaper falt verdipremien fra 4,3 prosent per år (1963–1991) til 0,6 prosent per år (1991–2019). For små selskaper falt den fra 7 til 4 prosent per år.\n- Forskjellen mellom periodene er likevel ikke statistisk sikker: tallene svinger så mye at premien både kan være like stor som før, eller null.\n- Verdiaksjer har også svingt mer de siste årene.\n- S&P Value-indeksen har gjort det svakere enn S&P 500 over 10, 15 og 20 år (Chicago Booth Review).\n- Mulige grunner: mer immaterielle eiendeler (programvare, merkevarer) som ikke står i balansen, slik at bokverdi måler verdi dårligere; mer kapital som jakter på samme effekt.\n- Praktisk lærdom: lav P/B eller lav P/E alene er et svakere signal enn før. Kombiner med lønnsomhet, kontantstrøm og retningen i regnskapet.\nBetydning for deg som aksjeinvestor: Ikke anta at en aksje vil gå bra fordi den er billig på ett nøkkeltall. Finn ut hvorfor den er billig.",
+   "source_title": "Chicago Booth Review om Fama og French (2021)",
+   "link": "https://www.chicagobooth.edu/review/value-stock-premium-shrinking",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-stop-loss",
+   "kind": "forskning",
+   "topic": "trading og risiko",
+   "title": "Forskning: når virker stoppordre? (Kaminski og Lo)",
+   "body": "Kaminski og Lo viste at enkle stopp-regler (selg når tapet når en grense, kjøp tilbake senere) alltid reduserer forventet avkastning hvis kursene følger en tilfeldig gang. Stopp-regler kan bare tilføre verdi når det finnes momentum, altså at fall har en tendens til å fortsette.\n- Test: amerikanske aksjer med statsobligasjoner som «trygg havn» når stoppen utløses, månedlige data 1950–2004.\n- Resultat: noen stopp-regler tilførte 50–100 basispunkter per måned i periodene der porteføljen var stoppet ut.\n- Forklaring: periodevise «flukter til trygghet» der aksjer faller over flere måneder og obligasjoner stiger.\n- Det handler om hele markedet og månedlige data, ikke om enkeltaksjer og dag-til-dag-stopp.\n- Kostnader: stopp-regler gir flere handler, kurtasje og skatt, og risiko for å selge på bunnen før en rekyl.\n- Kobling: forskningen på momentum (3–12 måneder) og kortsiktig reversering (dager til én måned) forklarer hvorfor stopp-nivåer bør ligge utenfor vanlig daglig støy.\nBetydning for deg som aksjeinvestor: Et stoppnivå er først og fremst et verktøy for å begrense tapet til det du har bestemt deg for, ikke en måte å øke avkastningen på. Det virker best når fall har en tendens til å fortsette.",
+   "source_title": "Kaminski og Lo, Journal of Financial Markets",
+   "link": "https://ideas.repec.org/p/hhs/sifrwp/0063.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-helligdagseffekt",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: aksjer har ofte steget dagen før helligdager (Ariel 1990)",
+   "body": "Ariel (1990) fant at amerikanske aksjer i snitt steg 9 til 14 ganger mer dagen før en helligdag enn på andre dager. I 1963–1982 sto de åtte handelsdagene før helligdager hvert år for over en tredjedel av markedets samlede avkastning. Lakonishok og Smidt (1988) fant det samme i en lengre periode.\n- Romjulen 2026 passet mønsteret: S&P 500 steg 0,8 prosent 23. desember og 0,71 prosent på den korte handelsdagen julaften.\n- Mulige forklaringer: godt humør, lite shortsalg og at profesjonelle trekker seg ut før helg og helligdager.\n- Nyere forskning finner at mange kalendereffekter har blitt svakere etter at de ble kjent.\n- Effekten gjelder hele markedet i snitt, med store avvik fra år til år. Den er liten sammenlignet med kurtasje og spread i enkeltaksjer.\n- Kalendermønstre alene har svak støtte som handelsregel (se notatet om sesongmønstre).\nBetydning for deg som aksjeinvestor: Helligdagseffekten er nyttig for å forstå hvorfor markedet ofte er sterkt i romjulen, men den er for liten og ustabil til å bygge beslutninger på.",
+   "source_title": "Ariel (1990), Journal of Finance",
+   "link": "https://ideas.repec.org/a/bla/jfinan/v45y1990i5p1611-26.html",
+   "credibility": "B",
+   "symbols": [
+    "^GSPC"
+   ]
+  },
+  {
+   "id": "forskning-estimat-walk-down",
+   "kind": "forskning",
+   "topic": "aksjeanalyse",
+   "title": "Forskning: analytikerne «går ned» med estimatene slik at selskapene kan slå dem (Richardson, Teoh og Wysocki 2004)",
+   "body": "Analytikere starter ofte året med optimistiske resultatestimater og justerer dem ned gjennom året, til et nivå selskapet kan slå når rapporten kommer. Forskerne kaller det et «veiledningsspill». Nedjusteringen var sterkest når selskapet eller innsiderne skulle selge aksjer etter rapporten.\n- Derfor «slår» et stort flertall av selskapene konsensus hvert kvartal. Å slå med litt er normalt, ikke en nyhet.\n- Det som betyr noe: hvor mye de slo med sammenlignet med vanlig, hva som skjer med veiledningen, og hvordan estimatene for neste kvartal endres.\n- Se på estimatet tre måneder før rapporten og rett før. Har det falt mye, kan et «slag» være svakere enn det ser ut.\n- «Whisper»-tall er det uformelle tallet markedet egentlig venter. Carnival slo konsensus (0,24 mot 0,23) men bommet på whisper (0,27) i desember 2026.\n- Selskaper som skal hente penger eller der innsidere skal selge, har sterkest grunn til å styre forventningene ned.\nBetydning for deg som aksjeinvestor: Når du leser «slo forventningene», spør hvor forventningene var for tre måneder siden og om selskapet har gitt bedre eller dårligere veiledning. Det er der nyheten ligger.",
+   "source_title": "Richardson, Teoh og Wysocki (2004), Contemporary Accounting Research",
+   "link": "https://ideas.repec.org/a/wly/coacre/v21y2004i4p885-924.html",
+   "credibility": "B",
+   "symbols": [
+    "CCL"
+   ]
+  },
+  {
+   "id": "regnskap-beneish-m-score",
+   "kind": "metode",
+   "topic": "regnskap",
+   "title": "Regnskap: Beneish M-score – et filter for mulig regnskapsmanipulasjon",
+   "body": "Beneish (1999) laget en modell med regnskapstall som fanger tegn på at resultatet kan være pyntet. Modellen fant rundt halvparten av selskapene som manipulerte resultatet før det ble kjent. Fordi slike aksjer faller kraftig når det blir oppdaget, kan modellen brukes som et filter.\n- Typiske varsellamper i modellen: kundefordringer som vokser raskere enn salget, fallende bruttomargin, flere eiendeler som ikke er kontanter eller driftsmidler, høy salgsvekst, lavere avskrivningstakt, økende salgs- og administrasjonskostnader i forhold til salg, mer gjeld og høye periodiseringer (resultat mye høyere enn kontantstrøm).\n- Variablene måler enten forvrengninger i regnskapet eller press som kan friste ledelsen.\n- Et høyt tall er ikke bevis. Mange treff har andre forklaringer, for eksempel oppkjøp eller endret forretningsmodell.\n- Kobling: periodiseringsavviket (Sloan) og Wirecard-caset i kurset viser samme mønster: resultat uten kontanter.\nBetydning for deg som aksjeinvestor: Du trenger ikke regne ut M-score selv. Spør i stedet: vokser kundefordringene raskere enn salget, faller marginen, og er resultatet høyere enn kontantstrømmen år etter år? Tre ja er en grunn til å grave dypere.",
+   "source_title": "Beneish (1999), Financial Analysts Journal (CFA Institute)",
+   "link": "https://rpc.cfainstitute.org/research/financial-analysts-journal/1999/the-detection-of-earnings-manipulation",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "forskning-lotteriaksjer-max",
+   "kind": "forskning",
+   "topic": "trading og risiko",
+   "title": "Forskning: «lotteriaksjer» med ekstreme enkeltdager har gitt lav avkastning (Bali, Cakici og Whitelaw 2011)",
+   "body": "Aksjer som har hatt en svært stor oppgang på én dag den siste måneden (høy «MAX»), har senere gitt lavere avkastning enn aksjer uten slike dager. Forskjellen mellom høyeste og laveste tidel var over 1 prosent per måned, både før og etter justering for risiko.\n- Forklaring: mange investorer liker små sjanser for store gevinster, som i lotteri, og betaler for mye for slike aksjer.\n- Typiske lotteriaksjer: små selskaper, lav kurs, mye omtale, høy svingning, ofte uten overskudd.\n- Effekten henger sammen med lav-volatilitetsanomalien og med at privatpersoner som handler mye, tjener minst (Barber og Odean).\n- På Oslo Børs ser vi ofte slike dager i små biotek-, teknologi- og leteselskaper etter børsmeldinger eller omtale.\nBetydning for deg som aksjeinvestor: En aksje som nettopp har steget 30–50 prosent på én dag, er ofte priset for det beste utfallet. Vær ekstra nøye med posisjonsstørrelsen i slike aksjer.",
+   "source_title": "Bali, Cakici og Whitelaw (2011), NBER/Journal of Financial Economics",
+   "link": "https://nber.org/papers/w14804",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "metode-omvendt-dcf",
+   "kind": "metode",
+   "topic": "verdsettelse",
+   "title": "Metode: omvendt DCF – finn ut hva kursen allerede forventer (Mauboussin og Rappaport)",
+   "body": "I stedet for å anslå en «riktig» verdi, kan du starte med dagens kurs og regne ut hvilken vekst og margin markedet forventer. Mauboussin og Rappaport kaller det forventningsinvestering. Spørsmålet blir da: er det mer sannsynlig at forventningene justeres opp eller ned?\n- Steg 1: finn forventningene i kursen. Bruk en enkel DCF der du justerer vekst, margin og hvor lenge selskapet kan tjene over kapitalkostnaden, til verdien er lik kursen.\n- Steg 2: finn hvor du tror resultatene vil avvike. Bruk historikk, konkurransesituasjon og hva som driver verdien (salg, margin, investeringsbehov).\n- Steg 3: avkastningen avhenger av hvor stort avviket er og hvor raskt markedet oppdager det.\n- Eksempel på tenkemåte: hvis en aksje bare kan forsvares med 25 prosent årlig vekst i ti år, er spørsmålet om det er realistisk. McKinsey fant at bare 13 prosent av selskaper med over 20 prosent vekst klarte det samme ti år senere.\n- Fordel: du slipper å stole på ett usikkert anslag. Du ser bare om markedets forventninger er rimelige.\n- For opsjonsliknende selskaper (oppstart, ny teknologi) kan DCF undervurdere verdien av fleksibilitet.\nBetydning for deg som aksjeinvestor: Omvendt DCF gjør det lettere å se om en aksje er priset for perfeksjon. Terminalen viser nøkkeltall, men lager ikke kursmål.",
+   "source_title": "CFA Institute: bokanmeldelse av Expectations Investing",
+   "link": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2022/book-review-expectations-investing",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "begrep-roic-og-vekst",
+   "kind": "begrep",
+   "topic": "verdsettelse",
+   "title": "Begrep: ROIC og vekst – vekst skaper bare verdi når avkastningen er over kapitalkostnaden",
+   "body": "ROIC (avkastning på investert kapital) måler hvor mye driftsresultat etter skatt selskapet tjener på kapitalen i driften. Vekst skaper verdi bare når ROIC er høyere enn kapitalkostnaden. McKinsey viser at selskaper med høy ROIC tjener mest på å vokse, mens selskaper med lav ROIC tjener mest på å bedre lønnsomheten.\n- ROIC = driftsresultat etter skatt ÷ (driftsmidler + arbeidskapital). Kapitalkostnaden er avkastningskravet til eiere og långivere samlet.\n- ROIC er ganske stabil: median ROIC for de 500 største amerikanske selskapene i 1965 lå rundt 9 prosent i 40 år (McKinsey).\n- Vekst faller raskt: median realvekst falt fra 7 prosent til 2 prosent i løpet av ti år.\n- Av selskaper med over 20 prosent vekst i 1994 vokste 56 prosent under 5 prosent ti år senere. Bare 13 prosent holdt over 20 prosent.\n- Av selskaper med ROIC over 20 prosent holdt halvparten seg der etter ti år.\n- Mange selskaper med høy P/E har svært høy ROIC men moderat vekst. Investorer betaler for varig høy avkastning.\nBetydning for deg som aksjeinvestor: Spør alltid om veksten er lønnsom. Høy vekst med lav ROIC kan ødelegge verdi, og høy ROIC er ofte mer varig enn høy vekst.",
+   "source_title": "McKinsey: Balancing ROIC and growth to build value",
+   "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/balancing-roic-and-growth-to-build-value",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "regnskap-ifrs16-ebitda",
+   "kind": "metode",
+   "topic": "regnskap",
+   "title": "Regnskap: IFRS 16 gjør EBITDA høyere og gjelden større – pass på når du sammenligner",
+   "body": "Fra 2019 må selskaper som følger IFRS føre de fleste leieavtaler i balansen. Leiekostnaden forsvinner fra driftskostnadene og erstattes av avskrivninger og renter. Derfor blir EBITDA høyere, og netto gjeld blir større, uten at selskapet har endret noe i virkeligheten.\n- IFRS-stiftelsen anslo at børsnoterte selskaper hadde leieforpliktelser utenfor balansen på rundt 2 860 milliarder dollar (nåverdi rundt 2 180 milliarder).\n- Størst effekt: flyselskaper (leie tilsvarte 22,7 prosent av eiendelene), handel (21,4 prosent) og reise og fritid (20,7 prosent).\n- Gjeldsgraden steg i utvalget fra 59 til 74 prosent (langsiktig gjeld ÷ egenkapital).\n- Kontantstrøm: avdrag på leie flyttes til finansiering. Derfor ser kontantstrøm fra drift bedre ut enn før.\n- US GAAP behandler driftsleie annerledes i resultatet. Et amerikansk og et europeisk selskap kan derfor ha ulik EBITDA for samme virksomhet.\n- Gjelder også norske selskaper: shipping og offshore (innleide skip og rigger), detaljhandel og sjømat (lokaler, båter).\nBetydning for deg som aksjeinvestor: Når du sammenligner EV/EBITDA, sørg for at leie er behandlet likt: enten med leiegjeld i EV og EBITDA etter IFRS 16, eller begge uten. Ellers kan et selskap se billigere ut enn det er.",
+   "source_title": "IFRS Foundation: IFRS 16 Effects Analysis",
+   "link": "https://www.ifrs.org/-/media/project/leases/ifrs/published-documents/ifrs16-effects-analysis.pdf",
+   "credibility": "A",
+   "symbols": []
+  },
+  {
+   "id": "forskning-antall-aksjer-diversifisering",
+   "kind": "forskning",
+   "topic": "trading og risiko",
+   "title": "Forskning: hvor mange aksjer trengs for god spredning? Flere enn mange tror",
+   "body": "Den klassiske studien til Statman (1987) fant at en godt spredt portefølje av tilfeldig valgte aksjer trenger minst 30 aksjer (for en som låner) og 40 aksjer (for en som sparer), mot den vanlige troen på at 10 aksjer var nok. Domian, Louton og Racine (2007) målte i stedet risikoen for å ende under en trygg plassering etter 20 år, og fant at selv 100 aksjer ikke var nok til å fjerne den risikoen.\n- Studien brukte et univers på 1 000 amerikanske aksjer og 20 års horisont.\n- Risikoen for et dårlig sluttresultat fortsatte å falle når porteføljen økte over 100 aksjer.\n- Å spre på bransjer hjalp litt i små porteføljer, men flere aksjer hjalp mer.\n- Grunnen: noen få aksjer står for mye av den langsiktige gevinsten. Med få aksjer er risikoen stor for å gå glipp av dem.\n- For kortsiktig handel (dager til uker) er poenget et annet: korrelasjonen mellom aksjer øker i uro, så 10 aksjer i samme tema er nesten én posisjon.\nBetydning for deg som aksjeinvestor: En portefølje med få aksjer er et bevisst veddemål. Det er greit, men da er posisjonsstørrelse og tapsgrenser ekstra viktige. Brede fond gir spredning som er vanskelig å oppnå med enkeltaksjer.",
+   "source_title": "Domian, Louton og Racine (2007), Financial Review",
+   "link": "https://ideas.repec.org/a/bla/finrev/v42y2007i4p557-570.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "skatt-utbytte-gevinst-person",
+   "kind": "begrep",
+   "topic": "regulering og miljø",
+   "title": "Skatt: slik skattlegges utbytte og gevinst for personer i Norge (aksjonærmodellen)",
+   "body": "Personer som eier aksjer, skattes etter aksjonærmodellen. Utbytte og gevinst utover et skjermingsfradrag er skattepliktig, og tap gir fradrag (Skatteetaten). Beløpet ganges med en oppjusteringsfaktor før det skattes med 22 prosent.\n- Oppjusteringsfaktor: 1,72 i 2025 (Skatteetaten). Det gir effektiv skatt på 37,84 prosent (1,72 × 22 prosent).\n- Regjeringens satsoversikt viser 1,72 også for 2026 og 2027.\n- Skjermingsfradrag: en risikofri avkastning på det du har betalt for aksjen er skattefri. Skatteetaten har en egen side for å finne ditt skjermingsfradrag.\n- Tap er fradragsberettiget med samme effektive sats når aksjene selges.\n- Utenlandske aksjer i utenlandske banker er ikke forhåndsutfylt i skattemeldingen. Du må føre dem selv.\n- Aksjesparekonto (ASK): gevinst og utbytte skattes først når du tar ut mer enn du har satt inn (se eget notat). Tap kan bare trekkes fra når kontoen avsluttes.\n- Merk: dette er en forenklet oversikt. Kildeskatt på utenlandsk utbytte og regler for næringsdrivende er ikke dekket.\nBetydning for deg som aksjeinvestor: Skatt påvirker avkastningen etter skatt mer enn mange tror, særlig ved hyppig handel utenfor ASK. Sjekk alltid Skatteetatens sider for ditt tilfelle.",
+   "source_title": "Skatteetaten: faktor for oppjustering av gevinst/tap eller utbytte på aksjer",
+   "link": "https://www.skatteetaten.no/satser/faktor-for-oppjustering-av-gevinsttap-eller-utbytte-pa-aksjer/?year=2025",
+   "credibility": "A",
+   "symbols": []
+  },
+  {
+   "id": "metode-tap-og-gjenoppretting",
+   "kind": "metode",
+   "topic": "trading og risiko",
+   "title": "Metode: tapsmatematikken – et fall på 50 prosent krever 100 prosent oppgang",
+   "body": "Tap og gevinst er ikke symmetriske. Faller en aksje 20 prosent, må den stige 25 prosent for å komme tilbake. Faller den 50 prosent, må den stige 100 prosent. Derfor er det viktigere å unngå store tap enn å fange de siste prosentene av en oppgang.\n- Tabell: −10 % krever +11,1 %. −20 % krever +25 %. −30 % krever +42,9 %. −50 % krever +100 %. −75 % krever +300 %.\n- Formel: nødvendig oppgang = 1 ÷ (1 − tap) − 1.\n- Svingninger koster: en aksje som går +10 % og så −10 %, ender på 99, ikke 100. Jo mer en aksje svinger, desto større blir forskjellen mellom snittavkastning og faktisk avkastning (geometrisk mot aritmetisk snitt, se kurset kapittel 3).\n- Kobling til posisjonsstørrelse: hvis én posisjon er 10 prosent av porteføljen og faller 50 prosent, taper porteføljen 5 prosent.\n- Kobling til lotteriaksjer og belåning: store tap er vanligst i aksjer som svinger mye og i belånte porteføljer.\nBetydning for deg som aksjeinvestor: Bestem på forhånd hvor stort tap du tåler per posisjon og for hele porteføljen. Det er lettere å holde seg til planen når du vet hvor mye som må til for å hente inn et tap.",
+   "source_title": "Egne utregninger (Terminal FC); se også Kaminski og Lo om stopp-regler",
+   "link": "https://dspace.mit.edu/handle/1721.1/114876",
+   "credibility": "B",
+   "symbols": []
+  }
+ ]
+}

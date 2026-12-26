@@ -1,0 +1,167 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2026-12-26",
+ "notes": [
+  {
+   "id": "oslo-bors-uke52-2026",
+   "kind": "rapport",
+   "topic": "aksjemarked",
+   "title": "Oslo Børs uke 52 2026: hovedindeksen rundt 2 155 før juleferien",
+   "body": "Oslo Børs hadde bare tre handelsdager i uke 52 (21.–23. desember) og var stengt 24. og 25. desember. Hovedindeksen endte onsdag 23. desember rundt 2 155 poeng, opp fra 2 103 fredagen før, altså rundt 2,5 prosent på uken. Børsen åpner igjen mandag 28. desember.\n- Nivå: OSEBX 2 155 ved siste handelsdag (terminalens egne data fra Euronext). Fredag 18. desember var nivået 2 103 (forrige ukes rapport). Terminalen viser +6,1 prosent siste måned.\n- Merk: terminalens «1 uke»-tall (+3,8 prosent) regnes fra en annen startdag enn forrige fredag. Sammenlign alltid samme dager når du regner ukeendring.\n- Drivere: oljeprisen steg til over 93 dollar 22. desember før den falt igjen, kronen styrket seg litt (USD/NOK 9,94 mot 9,98), og USA og Europa steg i romjulsuken.\n- DN skrev at Oslo Børs steg lille julaften og at en rederiaksje kollapset (overskrift). Vi fikk ikke lest artikkelen, så navn og tall er ikke bekreftet her.\n- Børsmeldinger: Newsweb hadde mest finanskalendere, flaggemeldinger og shipping-meldinger denne uka. Ingen store emisjoner eller oppkjøp i de største selskapene er funnet.\n- Euronext Oslo Børs-sjef Øivind Amundsen sier (Nyhetsbyrån Direkt 21. desember) at børsen venter 22 nye noteringer i 2026 mot 9 i 2025, og at snittomsetningen per dag ventes å bli litt over 8 milliarder kroner, ny rekord.\n- Tynn handel i romjulen kan gi store utslag i små aksjer. Euronext publiserer åpningstidene.\nBetydning for deg som aksjeinvestor: Julen er en periode med lite volum. Kursbevegelser på få handelsdager sier mindre enn vanlig om trenden. Se på olje, kronen og amerikanske renter når handelen starter igjen 28. desember.",
+   "source_title": "Terminalens data (Euronext) og Nyhetsbyrån Direkt via Placera",
+   "link": "https://www.placera.se/telegram/bors-stort-noteringsintresse-i-oslo-for-sjofrakt-olja-infor-2027-20261221",
+   "credibility": "B",
+   "symbols": [
+    "EQNR.OL",
+    "DNB.OL"
+   ]
+  },
+  {
+   "id": "usa-aksjer-uke52-2026",
+   "kind": "rapport",
+   "topic": "aksjemarked",
+   "title": "Wall Street uke 52 2026: S&P 500 til 7 431 på julaften, brikkeaksjer svingte på ny Kina-lov",
+   "body": "S&P 500 steg i romjulsuken og endte julaften (24. desember, kort handelsdag) på 7 430,93. Det er rundt 1,8 prosent over fredagen før (7 301). Brikkeaksjene falt kraftig tirsdag etter at Kongressen vedtok en lov mot salg av avanserte KI-brikker til Kina, men hentet seg inn igjen onsdag.\n- Onsdag 23. desember (AP): S&P 500 7 378,44 (+0,8 %), Dow 50 106,46 (+0,7 %), Nasdaq 25 028,96 (+1,1 %), Russell 2000 2 688,78 (+0,5 %).\n- Hittil i år per 23. desember (AP): S&P 500 +7,8 %, Dow +4,3 %, Nasdaq +7,7 %, Russell 2000 +8,3 %.\n- Julaften: S&P 500 +0,71 % til 7 430,93 (flere nyhetssammendrag, C, og terminalens data 7 431). Markedet var stengt 25. desember.\n- Tirsdag 22. desember: Nvidia −4,6 %, AMD −5,8 %, Broadcom −2,7 % og en bred brikkeindeks −4,6 % etter at Representantenes hus vedtok brikkeloven 331–0 (IBTimes, C, med tall fra WSJ).\n- Onsdag: Nvidia +4,4 %, Broadcom +2,8 %, AMD +2,5 % (AP). Flyselskaper steg da oljen falt (Southwest +3,8 %).\n- Oppkjøp: XPLR Infrastructure steg 95,6 % etter bud fra et Ares-fond på 11 dollar per enhet; Commerce.com +28 % etter bud fra Haveli (Stocktitan, C).\n- Tiårsrenten var 5,02 prosent onsdag, opp fra 4,84 litt over en uke før (AP).\nBetydning for deg som aksjeinvestor: Rekordnære indekser og en tiårsrente rundt 5 prosent samtidig betyr at verdsettelsen tåler lite skuffelse. Brikkeaksjene viste at politiske nyheter kan flytte store selskaper 4–6 prosent på én dag.",
+   "source_title": "AP via ABC News og CommBank Newsroom",
+   "link": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854",
+   "credibility": "B",
+   "symbols": [
+    "^GSPC",
+    "NVDA",
+    "AMD",
+    "AVGO"
+   ]
+  },
+  {
+   "id": "europa-aksjer-uke52-2026",
+   "kind": "rapport",
+   "topic": "aksjemarked",
+   "title": "Europa uke 52 2026: oppgang i romjulen, forsvar og bil trakk opp",
+   "body": "Europeiske aksjer steg i den korte juleuka. Mandag 21. desember steg STOXX 600 0,52 prosent og DAX 1,26 prosent. Onsdag 23. desember steg børsene i London, Paris og Frankfurt minst 1 prosent (AP).\n- Mandag (finanzen.at, C): Lion Finance +8,7 % etter avtale om å kjøpe opptil 90 % av latviske Citadele for rundt 580 millioner euro. MTU Aero Engines +6,6 % etter at selskapet vurderer bud på Melrose. BAE Systems +5,3 %, Stellantis nær +5,5 %.\n- Imperial Brands falt 4,7 % etter et fjerde og bedre bud fra Altria og Japan Tobacco på 38,50 pund per aksje (finanzen.at, C). Fallet tyder på at markedet hadde ventet mer, eller tviler på at budet blir gjennomført.\n- Anglo American −3,4 % etter at Los Bronces i Chile stanset i 10 dager.\n- Forklaring i nyhetene: mindre frykt rundt KI-handelen og venting på amerikanske inflasjonstall.\n- Europa har mer bank, energi, industri og forsvar enn USA, og mindre teknologi. Derfor betyr brikkelover mindre for indeksen, mens olje, renter og oppkjøp betyr mer.\nBetydning for deg som aksjeinvestor: Oppkjøp var en viktig drivkraft i Europa denne uka. Når et bud kommer, stiger målselskapet, mens kjøperen ofte faller. Se alltid på om budet er i kontanter eller aksjer, og hvilke vilkår som gjelder.",
+   "source_title": "finanzen.at (dpa-AFX) og AP via CommBank",
+   "link": "https://finanzen.at/nachrichten/aktien/european-stocks-rally-for-3rd-session-on-easing-ai-concerns-1036849680",
+   "credibility": "C",
+   "symbols": [
+    "IMB.L",
+    "BA.L",
+    "MTX.DE"
+   ]
+  },
+  {
+   "id": "usa-pce-november-2026",
+   "kind": "rapport",
+   "topic": "makro",
+   "title": "USA: PCE-inflasjonen 3,8 prosent i november 2026, kjernen 3,4 prosent – høyeste siden 2023",
+   "body": "Feds foretrukne inflasjonsmål, PCE-prisindeksen, var 3,8 prosent i november 2026 (Bloomberg, med tall fra BEA, publisert 23. desember). Kjerneinflasjonen uten mat og energi var 3,4 prosent, den høyeste siden slutten av 2023. Det var litt verre enn ventet, ifølge AP.\n- Kjerne-PCE steg 0,2 prosent fra oktober.\n- Realforbruket steg 0,3 prosent, som ventet. Disponibel realinntekt +0,3 prosent. Sparingen falt til 4,2 prosent av inntekten.\n- BNP for tredje kvartal: 4,3 prosent årlig vekst, uendret.\n- Ordrer på kapitalvarer (uten fly og forsvar) falt 1,5 prosent i november. Salget av nye boliger svekket seg uventet (AP).\n- Nye ledighetstrygder lå på svært lave nivåer (Bloomberg). Arbeidsmarkedet er altså ikke svakt nok til å presse inflasjonen ned raskt.\n- Markedet venter minst to renteøkninger fra Fed i 2027 (AP). Neste Fed-møte er 27. januar.\n- Merk: forrige uke var KPI-kjernen 2,9 prosent. PCE og KPI måles ulikt (vekter og dekning), så de kan avvike mye.\nBetydning for deg som aksjeinvestor: Høy kjerneinflasjon gjør at Fed sannsynligvis holder renten høy lenge. Det presser verdsettelsen av vekstaksjer og eiendom mest. Følg neste PCE-tall (slutten av januar) og jobbtallene 8. januar.",
+   "source_title": "Bloomberg via Advisor Perspectives (BEA-tall)",
+   "link": "https://www.advisorperspectives.com/articles/2026/12/23/us-consumer-spending-picks-up-inflation-gauge-slows",
+   "credibility": "B",
+   "symbols": [
+    "^GSPC",
+    "^TNX"
+   ]
+  },
+  {
+   "id": "brent-uke52-2026",
+   "kind": "rapport",
+   "topic": "råvarer",
+   "title": "Oljeprisen uke 52 2026: Brent over 93 dollar, så ned igjen da Trump sa nei til nye angrep nå",
+   "body": "Brent steg over 3,6 prosent 22. desember til over 93 dollar, høyeste sluttkurs på nesten tre uker, etter nye angrep på tankskip og påstander fra Houthiene om angrep på saudiske energianlegg. Dagen etter falt prisen da Trump sa at USA ikke har noen «umiddelbar plan» om nye angrep på Iran. Brent var 90,80 dollar julaften.\n- 22. desember: Brent og WTI steg over 3 prosent (Reuters). Oilprice.com skrev at Brent var tilbake på 94 dollar, rundt 10 dollar opp på en uke (C).\n- 23. desember: Brent ned 96 cent til 92,94 dollar tidlig på dagen (Reuters); AP oppgir 90,65 dollar (−3,5 %) senere samme dag. Tallene er fra ulike tidspunkter. Reuters og AP er begge B.\n- 24. desember: 90,80 dollar (terminalens data). Fredagen før: 88,23. Uken: opp rundt 3 prosent.\n- Revolusjonsgarden sa at eksplosiver traff fire tankskip i Hormuzstredet; minst fire andre ble truffet utenfor UAE og Irak (Reuters 23. desember).\n- Houthiene sa de angrep Jazan havn, Uthmaniyah-gassanlegget og Aramco-anlegg i Riyadh (påstand, ikke bekreftet).\n- Amerikanske råoljelagre steg 2,48 millioner fat ifølge API, mot ventet nedgang på 800 000 (Reuters).\n- Brent startet året rundt 72 dollar før krigen i februar (AP).\nBetydning for deg som aksjeinvestor: Oljeprisen svinger 3–4 prosent på enkeltutsagn fra Det hvite hus. Equinor, Aker BP og oljeservice følger, mens flyselskaper og transport går motsatt vei. Tenk på hvor mye av porteføljen som avhenger av samme oljenyhet.",
+   "source_title": "Reuters via BOE Report",
+   "link": "https://boereport.com/2026/12/23/oil-prices-fall-after-trump-says-no-immediate-plan-on-iran/amp/",
+   "credibility": "B",
+   "symbols": [
+    "BZ=F",
+    "EQNR.OL",
+    "AKRBP.OL"
+   ]
+  },
+  {
+   "id": "gass-gull-krone-uke52-2026",
+   "kind": "rapport",
+   "topic": "råvarer",
+   "title": "Gass, gull og krone uke 52 2026: gassprisen ned 8,5 prosent, kronen litt sterkere",
+   "body": "Europeisk gass (TTF) falt videre og endte uka på 63,84 euro per MWh, ned 8,5 prosent på uken og 30 prosent på en måned (terminalens data). Gull var 3 647 dollar, og kronen styrket seg litt mot både dollar og euro.\n- TTF: rundt 68,90 euro 16. desember, en tredjedel lavere enn i slutten av oktober. Årsaken er mer LNG fra USA og mildere vær (oEnergetice.cz med tall fra ICE, C). Lagrene i Europa er fortsatt lave, så kulde kan snu prisen raskt.\n- Gull: 3 647 dollar, ned 2,4 prosent på uken. Sterk dollar (nær 21 måneders toppnivå, Reuters) og høye renter holder gullet nede.\n- USD/NOK 9,943 og EUR/NOK 10,640 (terminalens data). Kronen er litt sterkere enn forrige uke (9,98).\n- Amerikansk tiårsrente 5,03 prosent (terminalens data). AP oppgir 5,02 onsdag. Det er nær årets høyeste nivåer.\nBetydning for deg som aksjeinvestor: Lavere gasspris betyr lavere inntekt for Equinor fra gass, men lavere kostnader for europeisk industri. En litt sterkere krone gir litt lavere kroneverdi av dollarinntekter for norske eksportselskaper.",
+   "source_title": "Terminalens data og oEnergetice.cz",
+   "link": "https://oenergetice.cz/en/commodity-markets/gas-prices-in-europe-have-fallen-by-a-third-but-storage-levels-remain-low",
+   "credibility": "C",
+   "symbols": [
+    "TTF=F",
+    "GC=F",
+    "NOK=X"
+   ]
+  },
+  {
+   "id": "handel-usa-kina-forlenget-2026-12",
+   "kind": "hendelser",
+   "topic": "verdensøkonomi",
+   "title": "Handel USA–Kina: våpenhvilen forlenget seks måneder til 10. juli 2027 (23. desember 2026)",
+   "body": "USAs finansminister Scott Bessent og handelsrepresentant Jamieson Greer kunngjorde 23. desember at handelsvåpenhvilen med Kina forlenges i seks måneder, til 10. juli 2027 (AP). Den skulle gå ut 10. januar. Det fjerner én av de største risikoene vi pekte på forrige uke.\n- Innhold (AP): begge land holder tollsatsene lave og letter eksportrestriksjoner, også på kinesiske sjeldne jordarter.\n- Kina bekreftet ikke straks (AFP). Ifølge nyhetene (Stocktitan, C) sa Kinas handelsdepartement senere at våpenhvilen gjelder 10. januar–10. juli 2027.\n- Bakgrunn: den opprinnelige ettårige våpenhvilen ble avtalt i Busan i slutten av 2025. Tollen på kinesiske varer var oppe i 145 prosent våren 2025.\n- Samtidig: Kongressen har vedtatt en streng brikkelov mot Kina, og Kina truer med mottiltak. Handelsfreden er derfor skjør.\n- Havneavgiftene for kinesiske skip (pause til 9. januar) er ikke nevnt i kunngjøringen vi har sett.\nBetydning for deg som aksjeinvestor: Forlengelsen reduserer risikoen for en tollsmell i januar for industri, halvledere og forbruksvarer. Men brikkeloven kan utløse kinesiske mottiltak, så risikoen er flyttet, ikke borte.",
+   "source_title": "AP via Arab News",
+   "link": "https://arabnews.com/world/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-3017591",
+   "credibility": "B",
+   "symbols": [
+    "NVDA",
+    "AAPL",
+    "^GSPC"
+   ]
+  },
+  {
+   "id": "brikkelov-kina-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "USA: Kongressen vedtok forbud mot salg av de mest avanserte KI-brikkene til Kina (desember 2026)",
+   "body": "Kongressen vedtok i desember 2026 Export Controls Modernization Act. Loven forbyr salg av de mest avanserte KI-brikkene til Kina og andre «land av bekymring», og krever at Kongressen varsles 15 dager før lisens til mindre avanserte brikker (OPB/NPR 22. desember). Trump har ifølge nyhetene sagt til NBC at han vil signere.\n- Stemmer: Senatet enstemmig, Representantenes hus 331–0 (21. desember).\n- Innhold (OPB): salg av de mest avanserte brikkene til Kina, Russland, Iran og Nord-Korea begrenses i minst 18 måneder; sporing av brikker; strengere regler for utstyr til brikkeproduksjon; forbud mot å «destillere» amerikanske KI-modeller uten tillatelse; bøter opptil 1,2 millioner dollar.\n- Bakgrunn: ifølge OPB fikk loven ny fart etter at Nvidia-sjef Jensen Huang innrømmet affærer, blant annet med en kvinne mistenkt for bånd til kinesisk etterretning, og fortalte Kongressen at avanserte brikker ble smuglet til Kina.\n- Trump skrev 23. desember til WSJ at loven «trolig vil gi en storstilt handelskrig, og verre» (IBTimes, C). Senere sa han ifølge nyhetene at han ikke vil legge ned veto.\n- Kina advarer om «resolutte mottiltak» (Kinas ambassade) og om «globalt økonomisk kaos» (nyhetene, 25. desember).\nBetydning for deg som aksjeinvestor: For brikkeselskaper betyr loven tapt salg i Kina og mer politisk risiko. Følg om Trump signerer, og hvilke mottiltak Kina velger (for eksempel sjeldne jordarter), fordi det kan ramme mange industriselskaper.",
+   "source_title": "OPB (NPR)",
+   "link": "https://www.opb.org/article/2026/12/22/heres-whats-in-the-new-bill-limiting-nvidia-chip-sales-to-china/",
+   "credibility": "B",
+   "symbols": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "ASML"
+   ]
+  },
+  {
+   "id": "iran-hormuz-uke52-2026",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Iran-krigen uke 52 2026: nye tankskip truffet, Trump uten «umiddelbar plan» om nye angrep",
+   "body": "Angrepene på skip i Gulfen fortsatte i juleuka. Iranske Revolusjonsgarden sa at eksplosiver traff fire tankskip i Hormuzstredet, og minst fire andre ble truffet utenfor UAE og Irak (Reuters 23. desember). Trump sa 22. desember etter møte med Israels statsminister Gadi Eisenkot at USA ikke har noen umiddelbar plan om nye angrep.\n- Houthiene i Jemen påsto angrep på Jazan havn, Uthmaniyah-gassanlegget og Aramco-anlegg i Riyadh (ikke bekreftet).\n- Iraks statsminister Ali al-Zaidi prøver å stramme inn Iran-støttede militser (Reuters). En Iran-støttet irakisk milits påsto 25. desember et angrep på en amerikansk base i Kuwait (ifølge nyhetene).\n- Trump sa han vil støtte israelsk militærmakt mot Hamas i Gaza hvis Hamas ikke avvæpner seg.\n- Krigen startet med amerikanske og israelske angrep på Iran i februar 2026 (AP).\nBetydning for deg som aksjeinvestor: Ingen tegn til fred, men heller ingen ny amerikansk opptrapping. Det holder oljeprisen høy og ustabil. Energiaksjer og forsikring/shipping reagerer på hver ny melding.",
+   "source_title": "Reuters via BOE Report",
+   "link": "https://boereport.com/2026/12/23/oil-prices-fall-after-trump-says-no-immediate-plan-on-iran/amp/",
+   "credibility": "B",
+   "symbols": [
+    "BZ=F"
+   ]
+  },
+  {
+   "id": "ukraina-finland-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Ukraina og Norden desember 2026: korte julevåpenhviler, og Finland skjøt ned objekt fra Russland",
+   "body": "Russland kunngjorde tre våpenhviler på 48 timer i Ukraina over høytidene: 24.–26. desember, 31. desember–2. januar og 6.–8. januar (Russlands forsvarsdepartement, via AP 14. desember). Ukraina sa de støtter dem. Ifølge nyhetene holder julehvilen, men begge sider anklager hverandre for brudd.\n- Finland: 23. desember skjøt finske jagerfly ned en mistenkt drone eller missil som kom inn fra Russland, rundt 20 km nordøst for Pihtipudas (AP). Ifølge Finlands luftforsvarssjef er det første gang siden andre verdenskrig at Finland skyter mot et fiendtlig mål innenfor egne grenser. Finland har senere sagt at det trolig var et russisk kryssermissil (ifølge nyhetene).\n- Polen har bedt allierte vurdere å skyte ned missiler og droner etter at tre russiske missiler traff polsk jord i november (AP).\nBetydning for deg som aksjeinvestor: Mer spenning i Norden og Øst-Europa støtter forsvarsaksjer (Kongsberg Gruppen, europeiske forsvarsselskaper) og kan øke risikopremien i europeiske aksjer. Korte våpenhviler endrer lite for energimarkedet.",
+   "source_title": "AP via 1News",
+   "link": "https://www.1news.co.nz/2026/12/24/finnish-jets-shoot-down-suspected-drone-or-missile-in-countrys-airspace/",
+   "credibility": "B",
+   "symbols": [
+    "KOG.OL",
+    "BA.L",
+    "RHM.DE"
+   ]
+  },
+  {
+   "id": "carnival-q4-fy2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Carnival Q4 2026: drivstoff spiste resultatet, men rekordbookinger for 2027",
+   "body": "Carnival la frem tall for fjerde kvartal i regnskapsåret 2026 rundt 18. desember. Justert resultat per aksje var 0,24 dollar mot 0,23 i konsensus, men under «whisper»-tallet 0,27. Omsetningen var 6,463 milliarder dollar, som ventet. Høy drivstoffpris er hovedgrunnen til at resultatet falt fra i fjor.\n- Drivstoffpris per tonn: 934 dollar mot 573 året før. Drivstoffkostnad: 668 millioner dollar mot 425 millioner.\n- Justert EBITDA 1,33 milliarder (1,48 året før). Resultat per aksje etter regnskapsreglene (GAAP) 0,19 mot 0,31.\n- Netto «yield» (inntekt per passasjerdøgn) +2,4 prosent i konstant valuta.\n- Helår: rekordhøyt justert resultat på 3,1 milliarder dollar.\n- Veiledning 2027: justert EPS rundt 2,50 dollar (rundt +10 prosent). Første kvartal ventes svakere (EPS 0,07, yield −0,9 prosent).\n- Nær to tredjedeler av 2027 er booket til rekordpriser, og kundeforskudd var rekordhøye 7,7 milliarder dollar.\n- Kilde: Earnings Whispers via Finviz (C). Selskapets egen melding er ikke lest.\nBetydning for deg som aksjeinvestor: Carnival er et godt eksempel på hvordan oljeprisen treffer selskaper som ikke har noe med olje å gjøre. Når du leser en rapport, se på kostnadslinjene som følger råvarer, og sammenlign justert og GAAP-resultat.",
+   "source_title": "Earnings Whispers via Finviz",
+   "link": "https://finviz.com/news/435418/carnival-misses-the-whisper-as-fuel-squeezes-q4-while-record-bookings-back-a-back-half-loaded-2027",
+   "credibility": "C",
+   "symbols": [
+    "CCL"
+   ]
+  }
+ ]
+}
