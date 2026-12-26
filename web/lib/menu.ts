@@ -13,6 +13,7 @@ export const MINE: MenuItem[] = [
   { href: "/kalender", label: "Kalender", sub: "Rapporter og utbytte for aksjene dine, og faste datautgivelser", icon: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" },
   { href: "/nyheter", label: "Nyheter", sub: "Det viktigste fra verden og finans", icon: "M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5" },
   { href: "/kurs", label: "Aksjekurs", sub: "Nettkurset «Aksjeanalyse fra grunnen» med quiz og fremdrift", icon: "M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2zM8 8h6M8 12h6" },
+  { href: "/spill", label: "Aksjespillet", sub: "Papirkonto med ekte Oslo-aksjer, kjøpskort, fasit og tidsmaskin", icon: "M4 19h16M5 15l4-5 4 3 6-7M15 6h4v4" },
   { href: "/varsler", label: "Varsler", sub: "Det som har skjedd som er verdt å se på", icon: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4" },
 ];
 

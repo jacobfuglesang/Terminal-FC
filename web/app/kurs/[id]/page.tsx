@@ -24,7 +24,9 @@ export default async function Kapittel({ params, searchParams }: { params: Promi
   const next = i >= 0 && i < c.order.length - 1 ? c.chapters.find((x) => x.id === c.order[i + 1]) ?? null : null;
   const p = prog[id];
 
-  if (!unlocked(id, prog)) {
+  // Fra aksjespillet kan du slå opp i et låst kapittel. Det teller ikke som fremdrift, og quizen er fortsatt låst.
+  const laast = !unlocked(id, prog), oppslag = laast && fra === "spill";
+  if (laast && !oppslag) {
     return (
       <div className="k-lockpage">
         <div className="k-lockicon" aria-hidden="true">🔒</div>
@@ -38,7 +40,7 @@ export default async function Kapittel({ params, searchParams }: { params: Promi
 
   const html = render(ch.md);
   // Ny stokking for hvert forsøk, så du ikke bare husker plasseringen
-  const questions = ch.quiz ? shuffled(id, (p?.attempts ?? 0) + 1) : [];
+  const questions = ch.quiz && !laast ? shuffled(id, (p?.attempts ?? 0) + 1) : [];
 
   return (
     <div className="k-read">
@@ -47,16 +49,16 @@ export default async function Kapittel({ params, searchParams }: { params: Promi
         <div className="k-toctitle">{ch.label}</div>
         <ol>
           {ch.heads.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.title}</a></li>)}
-          {ch.quiz && <li><a href="#quiz"><b>Quiz</b></a></li>}
+          {ch.quiz && !laast && <li><a href="#quiz"><b>Quiz</b></a></li>}
         </ol>
         {p?.passed && <div className="k-okbox">Bestått · beste {p.best}/5</div>}
       </aside>
       <article className="k-article">
         <div className="k-crumb">{ch.part && ch.part !== "Vedlegg" ? ch.part : ch.part || "Introduksjon"}</div>
         <h1>{ch.quiz ? `${ch.label}: ` : ""}{ch.title}</h1>
-        <KursReader id={id} resume={fra === "fortsett" ? p?.scroll ?? 0 : 0} />
+        {oppslag ? <p className="k-okbox">Du slår opp fra aksjespillet. Quizen låses opp når du har bestått {prev?.label}.</p> : <KursReader id={id} resume={fra === "fortsett" ? p?.scroll ?? 0 : 0} />}
         <div className="k-body" dangerouslySetInnerHTML={{ __html: html }} />
-        {ch.quiz && (
+        {ch.quiz && !laast && (
           <KursQuiz id={id} questions={questions} passedBefore={!!p?.passed} best={p?.best ?? 0} attempts={p?.attempts ?? 0} need={PASS}
             next={next ? { id: next.id, label: `${next.label}: ${next.title}` } : null} />
         )}

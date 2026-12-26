@@ -1,0 +1,15 @@
+{
+  "name": "Aksjespillet",
+  "short_name": "Aksjespill",
+  "description": "Papirkonto med ekte aksjer, kjøpskort og fasit",
+  "start_url": "/spill",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "lang": "nb",
+  "icons": [
+    { "src": "/spill-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/spill-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

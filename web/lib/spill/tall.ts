@@ -1,0 +1,232 @@
+// Nøkkeltall for selskapssiden og kjøpskortet. Alt regnes ut her fra regnskapet og kursen, så formelen alltid kan vises.
+// Tallene får aldri grønn eller rød farge: farger leses som kjøps- og salgssignal.
+
+export type Periode = { end: string; v: Record<string, number> };
+export type Est = { avg?: number | null; low?: number | null; high?: number | null; numberOfAnalysts?: number | null; growth?: number | null; currency?: string };
+export type Fund = {
+  hentet?: string; info?: Record<string, string | number | null>; eps?: Record<string, Est>; omsetning?: Record<string, Est>;
+  rapportdatoer?: { dato: string; ventet: number | null; faktisk: number | null; avvik: number | null }[];
+  innsidere?: { dato: string; navn: string; rolle: string; tekst: string; aksjer: number | null; verdi: number | null }[];
+};
+export type Grunnlag = { symbol: string; navn: string; sektor: string | null; bransje: string | null; kurs: number | null; fund: Fund | null; ar: Periode[]; kv: Periode[]; fx: number | null; utbytte12: number | null; splitt: boolean; turnover: number | null };
+
+export type Gruppe = "verdsettelse" | "vekst" | "lonnsomhet" | "kontant" | "balanse" | "aksjonar";
+export const GRUPPER: { id: Gruppe; navn: string }[] = [
+  { id: "verdsettelse", navn: "Verdsettelse" }, { id: "vekst", navn: "Vekst" }, { id: "lonnsomhet", navn: "Lønnsomhet" },
+  { id: "kontant", navn: "Kontantstrøm" }, { id: "balanse", navn: "Balanse og gjeld" }, { id: "aksjonar", navn: "Aksjonærer" },
+];
+export type Enhet = "x" | "%" | "kr" | "mrd" | "mrdkr" | "ant" | "valaksje";
+export type Tall = { id: string; navn: string; gruppe: Gruppe; enhet: Enhet; v: number | null; formel: string; les: string; kap: string; hist: { p: string; v: number }[]; bank?: "bare" | "ikke" };
+
+const n = (p: Periode | undefined, k: string): number | null => (p && Number.isFinite(p.v[k]) ? p.v[k] : null);
+const div = (a: number | null, b: number | null, m = 1): number | null => (a === null || b === null || b === 0 ? null : (a / b) * m);
+const first = (...x: (number | null)[]) => x.find((y) => y !== null) ?? null;
+const days = (a: string, b: string) => Math.abs(Date.parse(b) - Date.parse(a)) / 864e5;
+
+export const ebit = (p?: Periode) => first(n(p, "OperatingIncome"), n(p, "EBIT"));
+export const ebitda = (p?: Periode) => {
+  const e = ebit(p), d = n(p, "ReconciledDepreciation");
+  return first(e !== null && d !== null ? e + Math.abs(d) : null, n(p, "EBITDA"));
+};
+export const netto = (p?: Periode) => first(n(p, "NetIncomeCommonStockholders"), n(p, "NetIncome"));
+export const cfo = (p?: Periode) => n(p, "OperatingCashFlow");
+export const fcf = (p?: Periode) => {
+  const a = cfo(p), c = n(p, "CapitalExpenditure");
+  return first(a !== null && c !== null ? a - Math.abs(c) : null, n(p, "FreeCashFlow"));
+};
+export const kontanter = (p?: Periode) => first(n(p, "CashCashEquivalentsAndShortTermInvestments"), n(p, "CashAndCashEquivalents"));
+export const nettogjeld = (p?: Periode) => { const g = n(p, "TotalDebt"), c = kontanter(p); return g !== null && c !== null ? g - c : n(p, "NetDebt"); };
+export const ek = (p?: Periode) => n(p, "StockholdersEquity");
+const skattesats = (p?: Periode) => { const t = n(p, "TaxProvision"), b = n(p, "PretaxIncome"); const s = t !== null && b !== null && b > 0 ? t / b : n(p, "TaxRateForCalcs"); return s === null ? null : Math.min(0.8, Math.max(0, s)); };
+const FLYT = ["TotalRevenue", "GrossProfit", "OperatingIncome", "EBIT", "EBITDA", "ReconciledDepreciation", "InterestExpense", "NetInterestIncome", "PretaxIncome", "TaxProvision", "NetIncome",
+  "NetIncomeCommonStockholders", "TotalUnusualItems", "DilutedEPS", "BasicEPS", "OperatingCashFlow", "CapitalExpenditure", "FreeCashFlow", "CashDividendsPaid", "RepurchaseOfCapitalStock", "DepreciationAndAmortization"];
+
+/** Siste tolv måneder: summerer kvartaler (eller halvår) som til sammen dekker ett år. Ellers siste årsregnskap. */
+export function siste12(ar: Periode[], kv: Periode[]): { p: Periode | null; kilde: "12m" | "år" | null } {
+  const q = [...kv].filter((x) => n(x, "TotalRevenue") !== null || netto(x) !== null).sort((a, b) => (a.end < b.end ? 1 : -1));
+  const y = [...ar].sort((a, b) => (a.end < b.end ? 1 : -1));
+  if (q.length >= 2) {
+    let span = 0;
+    const used: Periode[] = [];
+    for (let i = 0; i < q.length && span < 340; i++) {
+      const len = i + 1 < q.length ? days(q[i + 1].end, q[i].end) : used.length ? span / used.length : 91;
+      if (len > 200) break;
+      used.push(q[i]);
+      span += len;
+    }
+    if (span > 340 && span < 400) {
+      const v: Record<string, number> = { ...q[0].v };
+      for (const k of FLYT) {
+        const xs = used.map((u) => u.v[k]);
+        if (xs.every((x) => Number.isFinite(x))) v[k] = xs.reduce((a, b) => a + b, 0); else delete v[k];
+      }
+      // Er årsregnskapet nyere eller like nytt, er det tryggere enn summen av kvartaler
+      if (!y[0] || y[0].end < q[0].end) return { p: { end: q[0].end, v: fyll(v, y[0]) }, kilde: "12m" };
+    }
+  }
+  return y[0] ? { p: y[0], kilde: "år" } : { p: null, kilde: null };
+}
+/** Balanseposter som mangler i kvartalet, hentes fra siste årsregnskap (aldri resultat- og kontantstrømposter). */
+function fyll(v: Record<string, number>, y?: Periode): Record<string, number> {
+  if (!y) return v;
+  const out = { ...v };
+  for (const [k, x] of Object.entries(y.v)) if (!(k in out) && !FLYT.includes(k)) out[k] = x;
+  return out;
+}
+
+export const erBank = (g: Pick<Grunnlag, "sektor" | "bransje">) => g.sektor === "Financial Services" && /bank|insur|capital markets|asset|credit|financial/i.test(g.bransje ?? "bank");
+
+export type Basis = {
+  aksjer: number | null; mcapNok: number | null; mcap: number | null; ev: number | null; p: Periode | null; kilde: "12m" | "år" | null; bank: boolean;
+  eps: number | null; epsNeste: number | null; epsValuta: string; netto: number | null; ebitda: number | null; fcf: number | null; bvps: number | null; omsetning: number | null; ebitMargin: number | null; roe: number | null; skatt: number | null; ngEbitda: number | null; valuta: string;
+};
+
+export function basis(g: Grunnlag): Basis {
+  const i = g.fund?.info ?? {};
+  const { p, kilde } = siste12(g.ar, g.kv);
+  const valuta = String(i.financialCurrency ?? i.currency ?? "NOK");
+  const fx = g.fx;
+  const aksjer = first(typeof i.sharesOutstanding === "number" ? i.sharesOutstanding : null, n(p ?? undefined, "OrdinarySharesNumber"), n(p ?? undefined, "DilutedAverageShares"));
+  const mcapNok = g.kurs !== null && aksjer ? g.kurs * aksjer : null;
+  const mcap = mcapNok !== null && fx ? mcapNok / fx : null;
+  const ng = nettogjeld(p ?? undefined), mi = n(p ?? undefined, "MinorityInterest") ?? 0;
+  const est = g.fund?.eps?.["+1y"], est0 = g.fund?.eps?.["0y"];
+  const e = p && aksjer ? div(netto(p), aksjer) : null;
+  const nok = (cur?: string) => (cur && cur !== "nan" && cur !== "None" ? cur : valuta);
+  return {
+    aksjer, mcapNok, mcap, ev: mcap !== null && ng !== null ? mcap + ng + mi : null, p, kilde, bank: erBank(g), eps: e,
+    epsNeste: first(est?.avg ?? null, est0?.avg ?? null), epsValuta: nok((est?.avg != null ? est : est0)?.currency),
+    netto: ng, ebitda: ebitda(p ?? undefined), fcf: fcf(p ?? undefined), bvps: div(ek(p ?? undefined), aksjer), omsetning: n(p ?? undefined, "TotalRevenue"),
+    ebitMargin: div(ebit(p ?? undefined), n(p ?? undefined, "TotalRevenue"), 100), roe: roe(p ?? undefined, forrige(g.ar, p)), skatt: skattesats(p ?? undefined) === null ? null : skattesats(p ?? undefined)! * 100,
+    ngEbitda: div(ng, ebitda(p ?? undefined)), valuta,
+  };
+}
+const forrige = (ar: Periode[], p: Periode | null) => (p ? [...ar].sort((a, b) => (a.end < b.end ? 1 : -1)).find((x) => days(x.end, p.end) > 300) : undefined);
+const snitt = (a: number | null, b: number | null) => (a !== null && b !== null ? (a + b) / 2 : a);
+const roe = (p?: Periode, f?: Periode) => { const e = snitt(ek(p), ek(f)); return e !== null && e > 0 ? div(netto(p), e, 100) : null; };
+const roic = (p?: Periode, f?: Periode) => {
+  const kap = (x?: Periode) => { const e = first(n(x, "TotalEquityGrossMinorityInterest"), ek(x)), g = nettogjeld(x); return e !== null && g !== null ? e + g : null; };
+  const k = snitt(kap(p), kap(f)), e = ebit(p), s = skattesats(p);
+  return k !== null && k > 0 && e !== null ? (e * (1 - (s ?? 0.22)) / k) * 100 : null;
+};
+
+export function nokkeltall(g: Grunnlag, closeAt?: (d: string) => number | null): Tall[] {
+  const b = basis(g), p = b.p ?? undefined, fx = g.fx;
+  const ar = [...g.ar].sort((x, y) => (x.end < y.end ? -1 : 1));
+  const f = forrige(ar, b.p);
+  const H = (fn: (x: Periode, prev?: Periode) => number | null) => ar.map((x, i) => ({ p: x.end.slice(0, 4), v: fn(x, ar[i - 1]) })).filter((x): x is { p: string; v: number } => x.v !== null && Number.isFinite(x.v));
+  // Historiske multipler bare når regnskapet er i kroner og aksjen ikke er splittet, ellers blir de feil
+  const multiHist = (fn: (x: Periode, mcap: number) => number | null) => (b.valuta === "NOK" && !g.splitt && closeAt ? H((x) => { const c = closeAt(x.end), s = first(n(x, "OrdinarySharesNumber"), n(x, "DilutedAverageShares")); return c && s ? fn(x, c * s) : null; }) : []);
+  const vekst = (k: (x?: Periode) => number | null, a?: Periode, c?: Periode) => { const x = k(a), y = k(c); return x !== null && y !== null && y > 0 ? (x / y - 1) * 100 : null; };
+  const kvSame = () => { const q = [...g.kv].sort((x, y) => (x.end < y.end ? 1 : -1)); const l = q[0]; return { l, i: l ? q.find((x) => Math.abs(days(x.end, l.end) - 365) < 25) : undefined }; };
+  const kq = kvSame();
+  const cagr = (k: (x?: Periode) => number | null) => { const a = ar.at(-1), c = ar[ar.length - 4] ?? ar[0]; if (!a || !c || a === c) return null; const x = k(a), y = k(c), yr = days(c.end, a.end) / 365.25; return x !== null && y !== null && x > 0 && y > 0 && yr > 1.5 ? ((x / y) ** (1 / yr) - 1) * 100 : null; };
+  const oms = (x?: Periode) => n(x, "TotalRevenue");
+  const pos = (v: number | null) => (v !== null && v > 0 ? v : null);
+  const utb = g.utbytte12;
+  const kjop = (x?: Periode) => { const v = n(x, "RepurchaseOfCapitalStock"); return v === null ? null : Math.abs(v); };
+  const betalt = (x?: Periode) => { const v = first(n(x, "CashDividendsPaid"), n(x, "CommonStockDividendPaid")); return v === null ? null : Math.abs(v); };
+  const t: Tall[] = [
+    { id: "mcap", navn: "Markedsverdi", gruppe: "verdsettelse", enhet: "mrdkr", v: b.mcapNok, formel: "Kurs × antall aksjer", les: "Det hele selskapet koster på børsen. Selskaper over 50 milliarder regnes som store på Oslo Børs.", kap: "5a", hist: [] },
+    { id: "ev", navn: "Selskapsverdi (EV)", gruppe: "verdsettelse", enhet: "mrdkr", v: b.ev !== null && fx ? b.ev * fx : null, formel: "Markedsverdi + netto gjeld + minoritetsinteresser", les: "Det det koster å kjøpe hele driften og overta gjelden. Brukes når du sammenligner selskaper med ulik gjeld.", kap: "20", hist: [], bank: "ikke" },
+    { id: "pe", navn: "P/E", gruppe: "verdsettelse", enhet: "x", v: div(b.mcap, pos(netto(p))), formel: "Markedsverdi ÷ resultat siste 12 måneder", les: "Hvor mange års overskudd du betaler for. 10–20 er vanlig. Lav P/E i sykliske bransjer kan bety at inntjeningen er på topp.", kap: "22", hist: multiHist((x, m) => div(m, pos(netto(x)))) },
+    { id: "pef", navn: "P/E, ventet", gruppe: "verdsettelse", enhet: "x", v: null, formel: "Kurs ÷ analytikernes anslag på resultat per aksje neste år", les: "Bygger på analytikernes anslag, som ofte er for høye når året begynner.", kap: "10a", hist: [] },
+    { id: "evebitda", navn: "EV/EBITDA", gruppe: "verdsettelse", enhet: "x", v: div(b.ev, pos(ebitda(p))), formel: "Selskapsverdi ÷ driftsresultat før avskrivninger", les: "6–12 er vanlig. Lavt i kapitaltunge bransjer, der avskrivningene er en ekte kostnad.", kap: "22", hist: [], bank: "ikke" },
+    { id: "pb", navn: "P/B", gruppe: "verdsettelse", enhet: "x", v: div(b.mcap, pos(ek(p))), formel: "Markedsverdi ÷ bokført egenkapital", les: "Under 1 betyr at markedet venter svak lønnsomhet eller tap. Viktigst for banker, shipping og eiendom.", kap: "22", hist: multiHist((x, m) => div(m, pos(ek(x)))) },
+    { id: "ps", navn: "P/S", gruppe: "verdsettelse", enhet: "x", v: div(b.mcap, pos(oms(p))), formel: "Markedsverdi ÷ omsetning", les: "Brukes når selskapet ikke tjener penger ennå. Over 5 krever høy vekst og god margin senere.", kap: "22", hist: multiHist((x, m) => div(m, pos(oms(x)))), bank: "ikke" },
+    { id: "fcfy", navn: "Fri kontantstrøm-avkastning", gruppe: "verdsettelse", enhet: "%", v: div(fcf(p), b.mcap, 100), formel: "Fri kontantstrøm ÷ markedsverdi", les: "Hva du får i kontanter av prisen du betaler. Sammenlign med renten i banken.", kap: "18", hist: multiHist((x, m) => div(fcf(x), m, 100)), bank: "ikke" },
+    { id: "omsv", navn: "Omsetningsvekst, siste 12 mnd", gruppe: "vekst", enhet: "%", v: vekst(oms, p, f), formel: "(Omsetning siste 12 mnd ÷ året før − 1) × 100", les: "Sammenlign med inflasjonen og konkurrentene. Vekst fra oppkjøp er mindre verdt enn vekst fra kundene.", kap: "9", hist: H((x, y) => vekst(oms, x, y)) },
+    { id: "omsk", navn: "Omsetningsvekst, siste kvartal", gruppe: "vekst", enhet: "%", v: vekst(oms, kq.l, kq.i), formel: "Siste kvartal mot samme kvartal i fjor", les: "Viser om veksten øker eller avtar. Mot samme kvartal i fjor, så sesongen ikke lurer deg.", kap: "10a", hist: [] },
+    { id: "omsc", navn: "Omsetningsvekst per år, 3 år", gruppe: "vekst", enhet: "%", v: cagr(oms), formel: "Gjennomsnittlig årlig vekst siste tre år", les: "Jevner ut gode og dårlige år.", kap: "9", hist: [] },
+    { id: "ebitv", navn: "Vekst i driftsresultat (EBIT)", gruppe: "vekst", enhet: "%", v: vekst(ebit, p, f), formel: "(EBIT siste 12 mnd ÷ året før − 1) × 100", les: "Vokser driftsresultatet raskere enn omsetningen, bedrer marginen seg.", kap: "7", hist: H((x, y) => vekst(ebit, x, y)), bank: "ikke" },
+    { id: "epsv", navn: "Vekst i resultat per aksje", gruppe: "vekst", enhet: "%", v: vekst((x) => { const s = first(n(x, "DilutedAverageShares"), n(x, "OrdinarySharesNumber")); return div(netto(x), s); }, p, f), formel: "Resultat per aksje mot året før", les: "Det som betyr mest for deg som eier. Kan bli lavere enn resultatveksten hvis selskapet har laget nye aksjer.", kap: "7", hist: H((x, y) => vekst((z) => div(netto(z), n(z, "DilutedAverageShares")), x, y)) },
+    { id: "brutto", navn: "Bruttomargin", gruppe: "lonnsomhet", enhet: "%", v: div(n(p, "GrossProfit"), oms(p), 100), formel: "(Omsetning − varekostnad) ÷ omsetning", les: "Høy og stabil bruttomargin tyder på at selskapet kan bestemme prisen.", kap: "11", hist: H((x) => div(n(x, "GrossProfit"), oms(x), 100)), bank: "ikke" },
+    { id: "ebitm", navn: "EBIT-margin", gruppe: "lonnsomhet", enhet: "%", v: b.ebitMargin, formel: "Driftsresultat ÷ omsetning", les: "Hvor mye som er igjen av hver krone etter driftskostnadene. Sammenlign bare innen samme bransje.", kap: "9", hist: H((x) => div(ebit(x), oms(x), 100)), bank: "ikke" },
+    { id: "nettom", navn: "Nettomargin", gruppe: "lonnsomhet", enhet: "%", v: div(netto(p), oms(p), 100), formel: "Resultat ÷ omsetning", les: "Etter renter og skatt. Kan svinge mye på grunn av engangsposter.", kap: "9", hist: H((x) => div(netto(x), oms(x), 100)) },
+    { id: "roe", navn: "Egenkapitalavkastning (ROE)", gruppe: "lonnsomhet", enhet: "%", v: b.roe, formel: "Resultat ÷ gjennomsnittlig egenkapital", les: "Over 12–15 % over tid er bra. Høy gjeld kan blåse den opp, så se på ROIC også.", kap: "13", hist: H((x, y) => roe(x, y)) },
+    { id: "roic", navn: "Avkastning på investert kapital (ROIC)", gruppe: "lonnsomhet", enhet: "%", v: roic(p, f), formel: "EBIT etter skatt ÷ (egenkapital + netto gjeld)", les: "Må være høyere enn kapitalkostnaden (ofte 8–10 %) for at vekst skal skape verdi.", kap: "13", hist: H((x, y) => roic(x, y)), bank: "ikke" },
+    { id: "cfoa", navn: "Kontantstrøm fra drift", gruppe: "kontant", enhet: "mrd", v: cfo(p), formel: "Penger inn minus penger ut i den daglige driften", les: "Vanskeligere å pynte på enn resultatet. Bør følge resultatet over tid.", kap: "8", hist: H((x) => cfo(x)), bank: "ikke" },
+    { id: "capex", navn: "Investeringer (capex)", gruppe: "kontant", enhet: "mrd", v: n(p, "CapitalExpenditure") === null ? null : Math.abs(n(p, "CapitalExpenditure")!), formel: "Kjøp av maskiner, bygg og utstyr", les: "Høye tall kan bety vekst, eller at det er dyrt bare å holde driften i gang.", kap: "13", hist: H((x) => (n(x, "CapitalExpenditure") === null ? null : Math.abs(n(x, "CapitalExpenditure")!))), bank: "ikke" },
+    { id: "fcf", navn: "Fri kontantstrøm", gruppe: "kontant", enhet: "mrd", v: fcf(p), formel: "Kontantstrøm fra drift − investeringer", les: "Det som er igjen til gjeld, utbytte og tilbakekjøp. Dette er grunnlaget for en DCF.", kap: "18", hist: H((x) => fcf(x)), bank: "ikke" },
+    { id: "konv", navn: "Fri kontantstrøm delt på resultat", gruppe: "kontant", enhet: "%", v: (netto(p) ?? 0) > 0 ? div(fcf(p), netto(p), 100) : null, formel: "Fri kontantstrøm ÷ resultat", les: "Rundt 100 % over flere år er sunt. Mye lavere kan bety store investeringer eller svak regnskapskvalitet.", kap: "9a", hist: H((x) => ((netto(x) ?? 0) > 0 ? div(fcf(x), netto(x), 100) : null)), bank: "ikke" },
+    { id: "ng", navn: "Netto gjeld", gruppe: "balanse", enhet: "mrd", v: b.netto, formel: "Rentebærende gjeld og leie − kontanter og plasseringer", les: "Negativt tall betyr at selskapet har mer kontanter enn gjeld.", kap: "14", hist: H((x) => nettogjeld(x)), bank: "ikke" },
+    { id: "ngebitda", navn: "Netto gjeld / EBITDA", gruppe: "balanse", enhet: "x", v: (ebitda(p) ?? 0) > 0 ? b.ngEbitda : null, formel: "Netto gjeld ÷ EBITDA", les: "Omtrent hvor mange år det tar å betale ned gjelden. Under 2 er trygt for de fleste, over 4 er høyt.", kap: "14", hist: H((x) => ((ebitda(x) ?? 0) > 0 ? div(nettogjeld(x), ebitda(x)) : null)), bank: "ikke" },
+    { id: "ekandel", navn: "Egenkapitalandel", gruppe: "balanse", enhet: "%", v: div(first(n(p, "TotalEquityGrossMinorityInterest"), ek(p)), n(p, "TotalAssets"), 100), formel: "Egenkapital ÷ totalkapital", les: "Over 35–40 % er solid i vanlige bransjer. Banker ligger normalt på 6–12 %.", kap: "6", hist: H((x) => div(first(n(x, "TotalEquityGrossMinorityInterest"), ek(x)), n(x, "TotalAssets"), 100)) },
+    { id: "rente", navn: "Rentedekning", gruppe: "balanse", enhet: "x", v: div(ebit(p), pos(n(p, "InterestExpense") === null ? null : Math.abs(n(p, "InterestExpense")!))), formel: "EBIT ÷ rentekostnader", les: "Hvor mange ganger driftsresultatet dekker rentene. Under 3 er utsatt.", kap: "14", hist: H((x) => div(ebit(x), pos(n(x, "InterestExpense") === null ? null : Math.abs(n(x, "InterestExpense")!)))), bank: "ikke" },
+    { id: "dy", navn: "Utbytteavkastning", gruppe: "aksjonar", enhet: "%", v: utb !== null && g.kurs ? (utb / g.kurs) * 100 : null, formel: "Utbytte siste 12 måneder ÷ kurs", les: "Uvanlig høy avkastning betyr ofte at markedet venter kutt. Ekstraordinære utbytter kommer ikke igjen hvert år.", kap: "15", hist: [] },
+    { id: "dps", navn: "Utbytte per aksje, siste 12 mnd", gruppe: "aksjonar", enhet: "kr", v: utb, formel: "Summen av utbyttene med eks-dato siste 12 måneder", les: "I kroner, slik det er registrert på Oslo-aksjen.", kap: "15", hist: [] },
+    { id: "payout", navn: "Utbyttegrad", gruppe: "aksjonar", enhet: "%", v: (netto(p) ?? 0) > 0 ? div(betalt(p), netto(p), 100) : null, formel: "Utbetalt utbytte ÷ resultat", les: "Over 100 % kan ikke vare. 40–70 % er vanlig for modne selskaper.", kap: "15", hist: H((x) => ((netto(x) ?? 0) > 0 ? div(betalt(x), netto(x), 100) : null)) },
+    { id: "kjop", navn: "Tilbakekjøp av aksjer", gruppe: "aksjonar", enhet: "mrd", v: kjop(p), formel: "Brukt på å kjøpe egne aksjer siste 12 måneder", les: "Bra når aksjen er billig, dårlig bruk av penger når den er dyr.", kap: "15", hist: H((x) => kjop(x)) },
+    { id: "utvann", navn: "Endring i antall aksjer, 1 år", gruppe: "aksjonar", enhet: "%", v: g.splitt ? null : aksjevekst(p, f), formel: "(Antall aksjer nå ÷ for ett år siden − 1) × 100", les: "Positivt tall betyr at din andel er blitt mindre (utvanning).", kap: "12", hist: g.splitt ? [] : H((x, y) => aksjevekst(x, y)) },
+  ];
+  const pef = t.find((x) => x.id === "pef")!;
+  const fxE = b.epsValuta === "NOK" ? 1 : b.epsValuta === b.valuta ? fx : null;
+  pef.v = g.kurs !== null && b.epsNeste !== null && b.epsNeste > 0 && fxE ? g.kurs / (b.epsNeste * fxE) : null;
+  return t.filter((x) => !(b.bank && x.bank === "ikke"));
+}
+const aksjevekst = (x?: Periode, y?: Periode) => { const a = first(n(x, "OrdinarySharesNumber"), n(x, "DilutedAverageShares")), c = first(n(y, "OrdinarySharesNumber"), n(y, "DilutedAverageShares")); return a !== null && c !== null && c > 0 ? (a / c - 1) * 100 : null; };
+
+// ---------- Varseltegn (kapittel 9A) ----------
+export type Varsel = { id: string; navn: string; status: "ok" | "se" | "mangler"; tekst: string; kap: string };
+const pc = (v: number) => `${v.toFixed(0).replace("-", "−")} %`;
+
+export function varseltegn(g: Grunnlag): Varsel[] {
+  const b = basis(g), ar = [...g.ar].sort((x, y) => (x.end < y.end ? -1 : 1)), l = ar.at(-1), f = ar.at(-2);
+  const p = b.p ?? undefined;
+  const out: Varsel[] = [];
+  const add = (id: string, navn: string, kap: string, v: number | null, bad: (v: number) => boolean, ok: (v: number) => string, se: (v: number) => string) =>
+    out.push(v === null || !Number.isFinite(v) ? { id, navn, kap, status: "mangler", tekst: "Mangler tall til å sjekke dette." } : bad(v) ? { id, navn, kap, status: "se", tekst: se(v) } : { id, navn, kap, status: "ok", tekst: ok(v) });
+  const g2 = (k: (x?: Periode) => number | null) => { const a = k(l), c = k(f); return a !== null && c !== null && c > 0 ? (a / c - 1) * 100 : null; };
+  const vo = g2((x) => n(x, "TotalRevenue"));
+  if (!b.bank) {
+    const siste = ar.slice(-3).filter((x) => cfo(x) !== null && netto(x) !== null);
+    const sc = siste.reduce((s, x) => s + cfo(x)!, 0), sn = siste.reduce((s, x) => s + netto(x)!, 0);
+    add("kontant", "Resultat uten kontantstrøm", "9a", siste.length >= 2 && sn > 0 ? (sc / sn) * 100 : null, (v) => v < 80,
+      (v) => `Kontantstrømmen fra driften er ${pc(v)} av resultatet over ${siste.length} år.`, (v) => `Kontantstrømmen fra driften er bare ${pc(v)} av resultatet over ${siste.length} år. Hvorfor kommer ikke pengene inn?`);
+    const vr = g2((x) => first(n(x, "AccountsReceivable"), n(x, "Receivables")));
+    add("kunde", "Kundefordringer vokser raskere enn salget", "9a", vr !== null && vo !== null ? vr - vo : null, (v) => v > 10,
+      () => `Fordringer ${pc(vr!)}, omsetning ${pc(vo!)} siste år.`, () => `Fordringene endret seg ${pc(vr!)}, omsetningen ${pc(vo!)}. Får selskapet betalt for det det selger?`);
+    const vl = g2((x) => n(x, "Inventory"));
+    add("lager", "Varelager vokser raskere enn salget", "9a", vl !== null && vo !== null ? vl - vo : null, (v) => v > 10,
+      () => `Varelager ${pc(vl!)}, omsetning ${pc(vo!)} siste år.`, () => `Varelageret endret seg ${pc(vl!)}, omsetningen ${pc(vo!)}. Usolgte varer kan bli nedskrivninger.`);
+    const e = ebit(l), u = n(l, "TotalUnusualItems");
+    add("engang", "Engangsposter", "9", e !== null && u !== null && e !== 0 ? (Math.abs(u) / Math.abs(e)) * 100 : null, (v) => v > 15,
+      (v) => `Uvanlige poster tilsvarer ${pc(v)} av driftsresultatet.`, (v) => `Uvanlige poster tilsvarer ${pc(v)} av driftsresultatet. Regn ut et justert resultat.`);
+    add("gjeld", "Høy gjeld", "14", (ebitda(p) ?? 0) > 0 ? b.ngEbitda : null, (v) => v > 3.5,
+      (v) => `Netto gjeld er ${v.toFixed(1).replace(".", ",").replace("-", "−")} ganger EBITDA.`, (v) => `Netto gjeld er ${v.toFixed(1).replace(".", ",")} ganger EBITDA. Sjekk når gjelden forfaller.`);
+    const rd = n(p, "InterestExpense");
+    add("rente", "Lav rentedekning", "14", ebit(p) !== null && rd ? ebit(p)! / Math.abs(rd) : null, (v) => v < 3,
+      (v) => `Driftsresultatet dekker rentene ${v.toFixed(1).replace(".", ",")} ganger.`, (v) => `Driftsresultatet dekker rentene bare ${v.toFixed(1).replace(".", ",").replace("-", "−")} ganger.`);
+    const neg = ar.slice(-3).map((x) => fcf(x)).filter((x): x is number => x !== null);
+    add("fcf", "Negativ fri kontantstrøm", "18", neg.length >= 2 ? neg.filter((x) => x < 0).length : null, (v) => v >= 2,
+      (v) => `Negativ i ${v} av de siste ${neg.length} årene.`, (v) => `Negativ i ${v} av de siste ${neg.length} årene. Hvem betaler for veksten?`);
+  } else {
+    const r = roe(l, f);
+    add("roe", "Lav egenkapitalavkastning", "21a", r, (v) => v < 8, (v) => `ROE er ${pc(v)}.`, (v) => `ROE er ${pc(v)}. Det er lavere enn det egenkapitalen koster.`);
+    const ea = div(first(n(p, "TotalEquityGrossMinorityInterest"), ek(p)), n(p, "TotalAssets"), 100);
+    add("buffer", "Tynn egenkapital", "21a", ea, (v) => v < 5, (v) => `Egenkapitalen er ${v.toFixed(1).replace(".", ",")} % av totalkapitalen.`, (v) => `Egenkapitalen er bare ${v.toFixed(1).replace(".", ",")} % av totalkapitalen. Sjekk kapitaldekningen i kvartalsrapporten.`);
+  }
+  add("utvanning", "Utvanning", "12", g.splitt ? null : aksjevekst(l, f), (v) => v > 3,
+    (v) => `Antall aksjer endret seg ${v.toFixed(1).replace(".", ",").replace("-", "−")} % siste år.`, (v) => `Antall aksjer økte ${v.toFixed(1).replace(".", ",")} % siste år. Din andel blir mindre.`);
+  const gw = first(n(p, "GoodwillAndOtherIntangibleAssets"), n(p, "Goodwill"));
+  if (!b.bank) add("goodwill", "Mye goodwill", "6", gw !== null && (ek(p) ?? 0) > 0 ? (gw / ek(p)!) * 100 : null, (v) => v > 60,
+    (v) => `Immaterielle verdier er ${pc(v)} av egenkapitalen.`, (v) => `Immaterielle verdier er ${pc(v)} av egenkapitalen. De kan bli skrevet ned.`);
+  const bet = first(n(p, "CashDividendsPaid"), n(p, "CommonStockDividendPaid")), kf = b.bank ? netto(p) : fcf(p);
+  if (bet) add("utbytte", "Utbytte større enn det selskapet tjener", "15", kf !== null ? (kf > 0 ? (Math.abs(bet) / kf) * 100 : 999) : null, (v) => v > 100,
+    (v) => `Utbyttet er ${pc(v)} av ${b.bank ? "resultatet" : "den frie kontantstrømmen"}.`, (v) => (v === 999 ? "Selskapet betaler utbytte selv om den frie kontantstrømmen er negativ." : `Utbyttet er ${pc(v)} av ${b.bank ? "resultatet" : "den frie kontantstrømmen"}.`));
+  return out;
+}
+
+export const nb = (v: number, d: number) => new Intl.NumberFormat("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+/** Viser et nøkkeltall med riktig enhet. */
+export function vis(v: number | null | undefined, e: Enhet, valuta = "NOK"): string {
+  if (v === null || v === undefined || !Number.isFinite(v)) return "–";
+  const big = (x: number, c: string) => (Math.abs(x) >= 1e9 ? `${nb(x / 1e9, Math.abs(x) >= 1e11 ? 0 : 1)} mrd. ${c}` : `${nb(x / 1e6, Math.abs(x) >= 1e8 ? 0 : 1)} mill. ${c}`);
+  if (e === "x") return nb(v, Math.abs(v) >= 100 ? 0 : 1);
+  if (e === "%") return `${nb(v, 1)} %`;
+  if (e === "kr") return `${nb(v, 2)} kr`;
+  if (e === "mrdkr") return big(v, "kr");
+  if (e === "mrd") return big(v, valuta === "NOK" ? "kr" : valuta);
+  return nb(v, 0);
+}
+export const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };

@@ -1,0 +1,27 @@
+import AksjeListe, { type Rad } from "@/components/spill/AksjeListe";
+import { bransjeNavn, sektorNavn } from "@/components/spill/vis";
+import { grunnlag } from "@/lib/spill/selskap";
+import { nokkeltall, varseltegn } from "@/lib/spill/tall";
+import { tilstand } from "@/lib/spill/tilstand";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Aksjer" };
+
+export default async function Aksjer() {
+  const t = await tilstand();
+  const akt = Object.values(t.aksjer).filter((a) => a.active);
+  const { g } = await grunnlag(akt.map((a) => a.symbol));
+  const rader: Rad[] = akt.filter((a) => g[a.symbol]).map((a) => {
+    const x = g[a.symbol], n = Object.fromEntries(nokkeltall(x).map((y) => [y.id, y.v]));
+    const k = t.kort.find((y) => y.symbol === a.symbol);
+    return { symbol: a.symbol, navn: a.name, bransje: bransjeNavn(a.industry), sektor: sektorNavn(a.sector), tier: a.tier, laast: a.tier > 1 && t.niva < 2, eier: t.konto.positions.some((p) => p.symbol === a.symbol),
+      kort: k ? (k.status === "utkast" ? "utkast til kort" : `kort med ${k.siste} av 10`) : null, mcap: n.mcap ?? a.mcap, pe: n.pe ?? null, pb: n.pb ?? null, roic: n.roic ?? n.roe ?? null, fcfy: n.fcfy ?? null, dy: n.dy ?? null, omsv: n.omsv ?? null, ngebitda: n.ngebitda ?? null, varsler: varseltegn(x).filter((v) => v.status === "se").length };
+  });
+  const apne = rader.filter((r) => !r.laast).length;
+  return (
+    <>
+      <div className="g-tittel"><h1>Aksjer</h1><p>{t.niva < 2 ? `Du kan handle de ${apne} mest omsatte aksjene på Oslo Børs. ${rader.length - apne} til låses opp på nivå 2, men du kan lese om dem nå.` : `Alle ${rader.length} aksjene er åpne for deg.`}</p></div>
+      {rader.length ? <AksjeListe rader={rader} /> : <p className="g-tom">Aksjelisten er ikke hentet ennå. Den kommer etter neste datakjøring.</p>}
+    </>
+  );
+}

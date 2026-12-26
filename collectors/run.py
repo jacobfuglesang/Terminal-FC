@@ -32,6 +32,7 @@ import export
 import company_ai
 import portfolio_ai
 import follow
+import spill
 
 JOBS = {
     "prices": ("Yahoo Finance (kurser og fraktfutures)", lambda c, bf: prices.run(c, backfill=bf)),
@@ -54,18 +55,21 @@ JOBS = {
     # Aksjeterminalen: KI-sider for watchlist og portefølje (eide aksjer får mest kvote)
     "companies": ("KI-selskapssider (watchlist og portefølje)", lambda c, bf: company_ai.run(c, quick=QUICK)),
     "portfolio": ("KI-porteføljeoppsummering", lambda c, bf: portfolio_ai.run(c, quick=QUICK)),
+    # Aksjespillet (/spill): kurser hvert 15. minutt, regnskap for noen selskaper per døgnkjøring
+    "spill": ("Aksjespillet (kurser, historikk og børsmeldinger)", lambda c, bf: spill.run(c, bf)),
+    "spillfund": ("Aksjespillet (regnskap og nøkkeltall)", lambda c, bf: spill.fund(c, bf)),
     # Egen arbeidsflyt (kunnskap.yml): lokal KI leser i KNOWLEDGE_MINUTES minutter
     "storage": ("Lagring (databasestørrelse)", lambda c, bf: storage.run(c)),
     "export": ("Eksport av datagrunnlag til Claude", lambda c, bf: export.run(c, os.environ.get("KB_DATA_DIR", "../kb-data"))),
     "knowledge": ("Kunnskapsbank (lokal KI)", lambda c, bf: knowledge.run(c, minutes=float(os.environ.get("KNOWLEDGE_MINUTES", "30")))),
 }
 GROUPS = {
-    "market": ["prices", "announcements", "companies", "portfolio", "news", "world", "ais", "weather", "alerts", "reports", "brokers"],
-    "daily": ["prices", "shorts", "fundamentals", "companies", "portfolio", "freight", "portwatch", "ports", "bunkers", "weather", "ais", "alerts", "storage"],
+    "market": ["prices", "spill", "announcements", "companies", "portfolio", "news", "world", "ais", "weather", "alerts", "reports", "brokers"],
+    "daily": ["prices", "spill", "shorts", "fundamentals", "companies", "portfolio", "freight", "portwatch", "ports", "bunkers", "weather", "ais", "alerts", "spillfund", "storage"],
     # Morgenrapporten skrives før rapportleseren, så den alltid får den beste KI-modellen
-    "morning": ["prices", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
-                "alerts", "brief", "reports", "brokers", "storage"],
-    "all": ["prices", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+    "morning": ["prices", "spill", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+                "alerts", "brief", "reports", "brokers", "spillfund", "storage"],
+    "all": ["prices", "spill", "spillfund", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
             "alerts", "brief", "reports", "brokers", "storage"],
 }
 # Jobber som bare trengs når sektorpakken Shipping er slått på

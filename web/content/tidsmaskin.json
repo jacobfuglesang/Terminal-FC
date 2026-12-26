@@ -1,0 +1,671 @@
+{
+ "om": "Historiske situasjoner til aksjespillet. Regnskapstallene er hentet for hånd fra selskapenes egne rapporter slik de ble publisert den gangen. Kursene hentes av collectors/spill.py og ligger bare i databasen. valg[0] er alltid riktig svar og stokkes før visning.",
+ "situasjoner": [
+  {
+   "id": "bank-i-krise",
+   "versjon": 1,
+   "dato": "2008-12-30",
+   "symboler": [
+    {
+     "s": "DNB.OL",
+     "cur": "NOK",
+     "kurs": [
+      20,
+      35
+     ]
+    }
+   ],
+   "regnskapsvaluta": "NOK",
+   "indeks12": 64.8,
+   "alias": "En stor nordisk bank",
+   "bransje": "Bank",
+   "navn": "DnB NOR (i dag DNB)",
+   "kap": [
+    "21a",
+    "16",
+    "25"
+   ],
+   "situasjon": "Det er siste handelsdag i 2008. Finanskrisen herjer, og Oslo Børs har falt 54 % på ett år. Aksjen har falt fra 83 kroner til 27 kroner på tolv måneder. Banken tjener fortsatt penger, men tapene på utlån øker, særlig i Baltikum og innen shipping. Mange tror banken må hente ny egenkapital.",
+   "perioder": [
+    "2006",
+    "2007",
+    "Jan–sep 2008"
+   ],
+   "tall": [
+    [
+     "Resultat (mrd. kr)",
+     11.8,
+     15.0,
+     7.3
+    ],
+    [
+     "Resultat per aksje (kr)",
+     8.74,
+     11.08,
+     5.39
+    ],
+    [
+     "Egenkapitalavkastning (%)",
+     19.5,
+     22.0,
+     13.0
+    ],
+    [
+     "Kjernekapitaldekning (%)",
+     6.7,
+     7.2,
+     6.7
+    ],
+    [
+     "Utbytte per aksje (kr)",
+     4.0,
+     4.5,
+     null
+    ],
+    [
+     "Bokført egenkapital per aksje (kr)",
+     null,
+     55.01,
+     null
+    ]
+   ],
+   "fakta": [
+    "Kjernekapitaldekning er bankens buffer mot tap. Myndighetene og markedet begynner å kreve mer enn banken har.",
+    "Resultatet for januar–september 2008 var 7,3 milliarder, mot 9,9 milliarder året før.",
+    "Staten arbeider med tiltakspakker for bankene."
+   ],
+   "regn": {
+    "sporsmal": "Hva er pris/bok (P/B)? Del aksjekursen på bokført egenkapital per aksje ved utgangen av 2007.",
+    "dele": 55.01,
+    "desimaler": 2,
+    "forklaring": "P/B under 1 betyr at markedet priser banken lavere enn egenkapitalen i regnskapet. Markedet tror altså at tapene blir store, eller at gamle eiere blir vannet ut."
+   },
+   "grunn": {
+    "sporsmal": "Hva avgjør mest om dette blir en god investering?",
+    "valg": [
+     "Om banken tåler tapene uten at eierne vannes kraftig ut",
+     "Om utbyttet for 2008 blir like høyt som året før",
+     "Om aksjen er under kursen den hadde i fjor",
+     "Om rentene går ned neste måned"
+    ],
+    "hvorfor": "For en bank i krise er det overlevelse og utvanning som teller. Var tapene til å leve med, var 0,5 ganger egenkapitalen svært billig. At aksjen har falt mye, sier ingenting alene."
+   },
+   "signaler": [
+    "P/B på rundt 0,5 for en bank som fortsatt gikk med overskudd i krisen",
+    "Høy egenkapitalavkastning i de normale årene før",
+    "Lav kjernekapital: faren for emisjon var reell"
+   ],
+   "fasit": "I februar 2009 la banken fram et overskudd på 9,2 milliarder for 2008 og droppet utbyttet for å styrke kapitalen. Tapene i 2009 ble 7,7 milliarder, lavere enn ventet. I november 2009 hentet banken 14 milliarder i ny egenkapital, så bekymringen for utvanning var riktig. Likevel var prisen så lav at de som kjøpte på bunnen, tjente svært godt.",
+   "laerdom": "Når frykten er størst, er spørsmålet ikke om det finnes problemer, men om prisen allerede tar høyde for dem. Riktig analyse her var å regne på hvor store tap egenkapitalen tålte.",
+   "kilder": [
+    [
+     "DnB NOR, rapport 3. kvartal 2008",
+     "https://ir.dnb.no/sites/default/files/pr/200902022289-2.pdf"
+    ],
+    [
+     "DnB NOR, rapport 4. kvartal 2007",
+     "https://www.ir.dnb.no/sites/default/files/pr/200902022445-2.pdf"
+    ],
+    [
+     "DnB NOR, rapport 4. kvartal 2008",
+     "https://www.ir.dnb.no/sites/default/files/pr/engelsk_kvartalsrapport_4q08_konsern_eng.pdf"
+    ],
+    [
+     "DN: hovedindeksen opp 64,8 % i 2009",
+     "https://www.dn.no/opp-65-prosent-i-2009/1-1-1416799"
+    ]
+   ]
+  },
+  {
+   "id": "fremtidens-energi",
+   "versjon": 1,
+   "dato": "2021-02-19",
+   "symboler": [
+    {
+     "s": "NEL.OL",
+     "cur": "NOK",
+     "kurs": [
+      18,
+      40
+     ]
+    }
+   ],
+   "regnskapsvaluta": "NOK",
+   "alias": "Et selskap i ny energiteknologi",
+   "bransje": "Grønn industri",
+   "navn": "Nel",
+   "kap": [
+    "9a",
+    "16",
+    "25"
+   ],
+   "situasjon": "Det er februar 2021, og grønne aksjer er det alle snakker om. Selskapet lager utstyr til hydrogen og har nettopp lagt fram tall for 2020. Aksjen har steget kraftig i to år. Selskapet sikter mot hydrogen til 1,5 dollar per kilo innen 2025, og ordrereserven er nesten doblet.",
+   "perioder": [
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "tall": [
+    [
+     "Omsetning (mill. kr)",
+     489.0,
+     569.7,
+     651.9
+    ],
+    [
+     "EBITDA (mill. kr)",
+     -131.6,
+     -178.1,
+     -251.5
+    ],
+    [
+     "Driftsresultat, EBIT (mill. kr)",
+     -196.1,
+     -253.6,
+     -414.5
+    ],
+    [
+     "Resultat etter skatt (mill. kr)",
+     null,
+     -269.7,
+     1261.9
+    ],
+    [
+     "Kontantstrøm fra drift (mill. kr)",
+     null,
+     -199.7,
+     -215.9
+    ],
+    [
+     "Kontanter (mill. kr)",
+     null,
+     526.0,
+     2332.9
+    ],
+    [
+     "Ordrereserve (mill. kr)",
+     null,
+     512.6,
+     981.1
+    ]
+   ],
+   "fakta": [
+    "Selskapet har rundt 1 408 millioner aksjer.",
+    "Resultatet i 2020 var positivt, men EBIT var −414,5 millioner.",
+    "Ledelsen venter «klart negativ» EBITDA også i 2021."
+   ],
+   "regn": {
+    "sporsmal": "Hva er pris/salg (P/S)? Regn ut markedsverdien (kurs × 1 407,8 millioner aksjer) og del på omsetningen i 2020 (651,9 millioner).",
+    "gange": 1407.8,
+    "dele": 651.9,
+    "desimaler": 0,
+    "forklaring": "De fleste industriselskaper handles til 0,5–3 ganger omsetningen. Her betaler du for vekst som må komme mange år fram i tid."
+   },
+   "grunn": {
+    "sporsmal": "Hvorfor var resultatet i 2020 positivt når driften gikk med stort underskudd?",
+    "valg": [
+     "Verdien av aksjer selskapet eide i andre selskaper ble skrevet opp",
+     "Selskapet solgte mye mer hydrogenutstyr enn før",
+     "Selskapet fikk tilbake skatt fra tidligere år",
+     "Kostnadene ble kuttet kraftig i fjerde kvartal"
+    ],
+    "hvorfor": "Overskuddet kom fra en verdiøkning på 1 532 millioner på aksjene i Everfuel. Det er en engangspost, ikke inntjening. Derfor leser vi EBIT og kontantstrøm, ikke bare bunnlinjen."
+   },
+   "signaler": [
+    "Underskuddet i driften økte raskere enn omsetningen",
+    "Overskuddet kom fra en oppskriving, ikke fra kunder",
+    "Prisen krevde mange år med svært rask vekst"
+   ],
+   "fasit": "Driften fortsatte med underskudd i årene etter, ordrene kom saktere enn håpet, og interessen for grønne aksjer avtok da rentene steg. Aksjen falt mye, selv om selskapet fortsatte å vokse.",
+   "laerdom": "En god historie er ikke det samme som en god investering. Regn alltid baklengs: hvor mye må selskapet tjene om ti år for at dagens kurs skal være rimelig?",
+   "kilder": [
+    [
+     "Nel, rapport 4. kvartal 2020",
+     "https://nelhydrogen.com/wp-content/uploads/2021/02/Nel_2020_Q4_Report.pdf"
+    ],
+    [
+     "Nel, presentasjon 4. kvartal 2020",
+     "https://financialreports.eu/filings/2649044/content"
+    ]
+   ]
+  },
+  {
+   "id": "vekst-pa-lant-tid",
+   "versjon": 1,
+   "dato": "2018-02-16",
+   "symboler": [
+    {
+     "s": "NAS.OL",
+     "cur": "NOK",
+     "kurs": [
+      160,
+      310
+     ]
+    }
+   ],
+   "regnskapsvaluta": "NOK",
+   "alias": "Et selskap i kraftig vekst innen transport",
+   "bransje": "Luftfart",
+   "navn": "Norwegian Air Shuttle",
+   "kap": [
+    "9",
+    "14",
+    "9a"
+   ],
+   "situasjon": "Det er februar 2018. Selskapet vokser raskere enn nesten alle konkurrentene og fyller flyene sine. Det venter 40 % høyere kapasitet i 2018 og sier at 2017 blir det siste året med tap. Rapporten som kom i går, var svakere enn analytikerne ventet.",
+   "perioder": [
+    "2016",
+    "2017"
+   ],
+   "tall": [
+    [
+     "Omsetning (mill. kr)",
+     25951,
+     30948
+    ],
+    [
+     "EBITDA (mill. kr)",
+     null,
+     60
+    ],
+    [
+     "Resultat etter skatt (mill. kr)",
+     1135,
+     -299
+    ],
+    [
+     "Netto rentebærende gjeld (mill. kr)",
+     21151,
+     22265
+    ],
+    [
+     "Bokført egenkapital per aksje (kr)",
+     113.2,
+     114.4
+    ],
+    [
+     "Egenkapitalandel (%)",
+     11,
+     9
+    ]
+   ],
+   "fakta": [
+    "Selskapet har 35,8 millioner aksjer.",
+    "Kontantene falt fra 5,57 til 4,04 milliarder kroner på tre måneder.",
+    "Fjerde kvartal ga et tap på 919 millioner. Analytikerne ventet 598 millioner i tap."
+   ],
+   "regn": {
+    "sporsmal": "Hvor mange ganger egenkapitalen er netto gjeld ved utgangen av 2017? Egenkapitalen er 114,4 kroner × 35,8 millioner aksjer.",
+    "konstant": 5.436,
+    "desimaler": 1,
+    "forklaring": "22 265 delt på 4 096 millioner er rundt 5,4. Med så lite egenkapital skal det bare noen dårlige kvartaler til før eierne må skyte inn mer penger."
+   },
+   "grunn": {
+    "sporsmal": "Hva er den største faren for deg som aksjonær?",
+    "valg": [
+     "At selskapet må hente ny egenkapital og vanne ut eierne",
+     "At flyene ikke blir fulle",
+     "At utbyttet blir lavere enn i fjor",
+     "At omsetningen slutter å vokse"
+    ],
+    "hvorfor": "Omsetningen vokste 19 % og flyene var fulle, men EBITDA var nesten null og gjelden enorm. Da er det långiverne som bestemmer, og aksjonærene som må betale."
+   },
+   "signaler": [
+    "Omsetningen steg 19 %, men EBITDA var nesten null",
+    "Netto gjeld på over fem ganger egenkapitalen",
+    "Kontantene falt med 1,5 milliarder på ett kvartal"
+   ],
+   "fasit": "I april 2018 kjøpte IAG (British Airways) en eierpost, og aksjen hoppet på håp om et bud. Norwegian takket nei, og IAG trakk seg i januar 2019. Rett etter måtte selskapet hente 3 milliarder i emisjon. I 2020 og 2021 ble gjeld gjort om til aksjer, og de gamle aksjonærene satt igjen med nesten ingenting.",
+   "laerdom": "Vekst skaper bare verdi når avkastningen på kapitalen er høyere enn det kapitalen koster. Høy gjeld gjør aksjen til en opsjon: litt medvind gir store hopp, litt motvind tar alt.",
+   "kilder": [
+    [
+     "Norwegian, rapport 4. kvartal 2017",
+     "https://www.norwegian.no/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/norwegian-q4-2017-report.pdf"
+    ],
+    [
+     "Norwegian, prospekt 2019 (omsetning)",
+     "https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/prospectuses/norwegian-air-shuttle-asa---prospectus---rights-issue-2019.pdf"
+    ],
+    [
+     "RTÉ/Reuters, 15. februar 2018",
+     "https://www.rte.ie/news/business/2018/0215/940888-norwegian-air-results"
+    ]
+   ]
+  },
+  {
+   "id": "full-ordrebok",
+   "versjon": 1,
+   "dato": "2022-02-11",
+   "symboler": [
+    {
+     "s": "KOG.OL",
+     "cur": "NOK",
+     "kurs": [
+      230,
+      350
+     ]
+    }
+   ],
+   "regnskapsvaluta": "NOK",
+   "alias": "Et norsk industrikonsern",
+   "bransje": "Industri og forsvar",
+   "navn": "Kongsberg Gruppen",
+   "kap": [
+    "11",
+    "13",
+    "16"
+   ],
+   "situasjon": "Det er februar 2022. Konsernet leverer til skip og forsvar og har akkurat lagt fram tall for 2021. Ordrereserven er rekordhøy, marginen stiger, og selskapet har mer kontanter enn gjeld. Aksjen har allerede steget mye og er ikke billig på fjorårets inntjening.",
+   "perioder": [
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "tall": [
+    [
+     "Driftsinntekter (mill. kr)",
+     23245,
+     25612,
+     27449
+    ],
+    [
+     "EBIT (mill. kr)",
+     1029,
+     1905,
+     2863
+    ],
+    [
+     "Resultat per aksje, videreført (kr)",
+     null,
+     8.01,
+     12.06
+    ],
+    [
+     "Avkastning på sysselsatt kapital (%)",
+     10.0,
+     20.8,
+     32.7
+    ],
+    [
+     "Netto rentebærende gjeld (mill. kr)",
+     -1565,
+     -3949,
+     -5668
+    ],
+    [
+     "Kontantstrøm fra drift (mill. kr)",
+     null,
+     2751,
+     4970
+    ],
+    [
+     "Ordrereserve (mill. kr)",
+     32347,
+     35947,
+     49535
+    ]
+   ],
+   "fakta": [
+    "Negativ netto gjeld betyr at selskapet har mer kontanter enn gjeld.",
+    "Styret foreslår 15,30 kroner i utbytte per aksje.",
+    "Selskapet har rundt 178 millioner aksjer."
+   ],
+   "regn": {
+    "sporsmal": "Hva er P/E? Del aksjekursen på resultatet per aksje for 2021.",
+    "dele": 12.06,
+    "desimaler": 1,
+    "forklaring": "En P/E godt over 20 krever vekst. Her fantes det støtte for vekst: ordrereserven tilsvarte 1,8 års omsetning, og kapitalavkastningen var tredoblet på to år."
+   },
+   "grunn": {
+    "sporsmal": "Hva støtter best at inntjeningen kan fortsette å vokse?",
+    "valg": [
+     "Ordrereserven er 1,8 ganger årsomsetningen og økte 38 % på ett år",
+     "Utbyttet er høyere enn resultatet per aksje",
+     "Aksjen har steget mye det siste året",
+     "Selskapet har mer kontanter enn gjeld"
+    ],
+    "hvorfor": "Ordrereserven er signerte kontrakter som blir omsetning senere. Kontanter gir trygghet, men ikke vekst. Et utbytte som er høyere enn resultatet, kan ikke gjentas hvert år."
+   },
+   "signaler": [
+    "Ordrereserven vokste mye raskere enn omsetningen",
+    "EBIT-marginen steg fra 4 % til 10 % på to år",
+    "Kapitalavkastning på 33 % og netto kontanter"
+   ],
+   "fasit": "Tretten dager senere gikk Russland til fullt angrep på Ukraina, og forsvarsbudsjettene i Europa ble økt kraftig. Omsetningen steg til 31,8 milliarder i 2022, og ordrereserven til 63,5 milliarder. Aksjen steg mye.",
+   "laerdom": "Analysen var god før krigen: ordrebok, margin og kapitalavkastning pekte samme vei. Men størrelsen på oppgangen skyldtes noe ingen visste. Skill mellom hva du forsto, og hva du hadde flaks med.",
+   "kilder": [
+    [
+     "Kongsberg, rapport 4. kvartal 2021",
+     "https://cms12.kongsberg.com/globalassets/corporate/5.-investors/1.3.-reports-and-presentations/1.3.2.-quarterly-reports/2021/q4/2022-02-10_kvartalsrapport-q4_web.pdf"
+    ],
+    [
+     "Kongsberg, nøkkeltall 2012–2021",
+     "https://www.annual-report.kongsberg.com/year-2021/key-figures/"
+    ],
+    [
+     "Kongsberg, rapport 4. kvartal 2022",
+     "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2023/02/10/581946_2023-02-10-Q4-ENGLISH.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "oljekrakket",
+   "versjon": 1,
+   "dato": "2020-03-20",
+   "symboler": [
+    {
+     "s": "EQNR.OL",
+     "cur": "NOK",
+     "kurs": [
+      95,
+      150
+     ]
+    }
+   ],
+   "regnskapsvaluta": "USD",
+   "alias": "Et stort energiselskap",
+   "bransje": "Olje og gass",
+   "navn": "Equinor",
+   "kap": [
+    "11a",
+    "15",
+    "21a"
+   ],
+   "situasjon": "Det er 20. mars 2020. Verden stenger ned på grunn av korona, og Saudi-Arabia og Russland er i priskrig. Oljeprisen er mer enn halvert siden nyttår og er under 30 dollar fatet. Dollaren er rekorddyr i kroner. Selskapet økte utbyttet så sent som i februar.",
+   "perioder": [
+    "2018",
+    "2019"
+   ],
+   "tall": [
+    [
+     "Inntekter (mill. dollar)",
+     79593,
+     64357
+    ],
+    [
+     "Driftsresultat (mill. dollar)",
+     20137,
+     9299
+    ],
+    [
+     "Resultat etter skatt (mill. dollar)",
+     7538,
+     1851
+    ],
+    [
+     "Resultat per aksje (dollar)",
+     2.27,
+     0.55
+    ],
+    [
+     "Kontantstrøm fra drift (mill. dollar)",
+     19694,
+     13749
+    ],
+    [
+     "Fri kontantstrøm etter utbytte (mill. dollar)",
+     3125,
+     -175
+    ],
+    [
+     "Egenkapital (mill. dollar)",
+     42990,
+     41159
+    ],
+    [
+     "Oppnådd væskepris (dollar per fat)",
+     63.1,
+     56.0
+    ]
+   ],
+   "fakta": [
+    "Kvartalsutbyttet er 0,27 dollar per aksje, altså 1,08 dollar i året.",
+    "Selskapet har rundt 3 326 millioner aksjer.",
+    "Netto gjeld er 23,8 % av sysselsatt kapital.",
+    "Kontanter og kortsiktige plasseringer er til sammen 12,6 milliarder dollar."
+   ],
+   "regn": {
+    "sporsmal": "Hvor høy er utbytteavkastningen i prosent hvis utbyttet på 1,08 dollar i året holdes? Regn om til kroner med dollarkursen som står over.",
+    "omvendt": 108,
+    "fx": true,
+    "desimaler": 1,
+    "forklaring": "Når utbytteavkastningen blir uvanlig høy, tror markedet oftest at utbyttet blir kuttet. Tallet er et varsel, ikke et løfte."
+   },
+   "grunn": {
+    "sporsmal": "Hva bør du stole minst på i denne situasjonen?",
+    "valg": [
+     "At utbyttet blir holdt på samme nivå",
+     "At selskapet har penger til å klare et dårlig år",
+     "At oljeprisen svinger mye",
+     "At egenkapitalen er over 40 milliarder dollar"
+    ],
+    "hvorfor": "Med oljepris på 56 dollar i 2019 var kontantstrømmen etter utbytte allerede negativ. Med under 30 dollar var utbyttet det første som måtte kuttes."
+   },
+   "signaler": [
+    "Lav gjeld og 12,6 milliarder dollar i kontanter: selskapet kunne vente ut krisen",
+    "Kontantstrømmen dekket ikke utbyttet selv med 56 dollar oljen",
+    "Verdien avhenger av oljeprisen over mange år, ikke av noen måneder"
+   ],
+   "fasit": "I april 2020 kuttet selskapet kvartalsutbyttet fra 0,27 til 0,09 dollar. Oljeprisen falt videre i april, men kom tilbake i løpet av året. I 2021 og 2022 steg gassprisene i Europa kraftig, og selskapet fikk sine beste resultater noensinne.",
+   "laerdom": "I råvareselskaper er balansen viktigere enn siste års resultat når prisene faller. De som overlever med lite gjeld, får med seg oppgangen. Men merk hvor avhengig svaret er av når du måler: tolv måneder og tre år ga svært ulikt bilde.",
+   "kilder": [
+    [
+     "Equinor, rapport 4. kvartal 2019 (SEC)",
+     "https://sec.gov/Archives/edgar/data/1140625/000114062520000002/eqnr4q19_6k.htm"
+    ],
+    [
+     "Equinor, melding om resultatet for 2019",
+     "https://www.equinor.com/news/archive/fourth-quarter-2019-results-and-capital-markets-update-2020"
+    ]
+   ]
+  },
+  {
+   "id": "rekordrater",
+   "versjon": 1,
+   "dato": "2008-08-22",
+   "symboler": [
+    {
+     "s": "FRO.OL",
+     "cur": "NOK",
+     "kurs": [
+      240,
+      430
+     ]
+    },
+    {
+     "s": "FRO",
+     "cur": "USD",
+     "kurs": [
+      45,
+      85
+     ]
+    }
+   ],
+   "regnskapsvaluta": "USD",
+   "alias": "Et tankrederi med rekordresultat",
+   "bransje": "Shipping",
+   "navn": "Frontline",
+   "kap": [
+    "21a",
+    "15",
+    "22"
+   ],
+   "situasjon": "Det er august 2008. Rederiet har akkurat meldt om tidenes beste halvår. De største tankskipene tjener over 86 000 dollar dagen, mens de trenger rundt 31 000 for å dekke kostnadene. Utbyttet for kvartalet er 3 dollar per aksje. P/E er svært lav.",
+   "perioder": [
+    "2007",
+    "1. halvår 2008"
+   ],
+   "tall": [
+    [
+     "Resultat etter skatt (mill. dollar)",
+     570.4,
+     539.4
+    ],
+    [
+     "Resultat per aksje (dollar)",
+     7.62,
+     7.21
+    ],
+    [
+     "Inntekt per dag, VLCC (dollar)",
+     null,
+     84300
+    ],
+    [
+     "Rentebærende gjeld og leieforpliktelser (mill. dollar)",
+     null,
+     3093
+    ],
+    [
+     "Egenkapital (mill. dollar)",
+     null,
+     608
+    ],
+    [
+     "Kontanter, uten bundne midler (mill. dollar)",
+     null,
+     126
+    ]
+   ],
+   "fakta": [
+    "VLCC-skipene må tjene rundt 31 400 dollar dagen for å dekke alle kostnader.",
+    "Nye tankskip i bestilling tilsvarer 43 % av hele verdensflåten.",
+    "155 millioner av resultatet i andre kvartal kom fra salg av skip og aksjer."
+   ],
+   "regn": {
+    "sporsmal": "Hva er P/E hvis resultatet i første halvår gjentas i andre halvår (7,21 × 2 dollar per aksje)? Regn om med dollarkursen som står over hvis kursen er i kroner.",
+    "dele": 14.42,
+    "fx": true,
+    "desimaler": 1,
+    "forklaring": "En veldig lav P/E i en syklisk bransje betyr ofte at inntjeningen er på toppen. Markedet venter at den faller."
+   },
+   "grunn": {
+    "sporsmal": "Hvilket tall er det viktigste varselet?",
+    "valg": [
+     "Skip i bestilling tilsvarer 43 % av flåten",
+     "P/E er lav",
+     "Utbyttet er 3 dollar for kvartalet",
+     "Resultatet er det beste noensinne"
+    ],
+    "hvorfor": "Ratene er høye fordi det er få ledige skip. Når 43 % flere skip kommer ut av verftene, forsvinner grunnen til de høye ratene, særlig hvis etterspørselen svikter samtidig."
+   },
+   "signaler": [
+    "Ordreboken var enorm mens inntjeningen var på topp",
+    "Gjelden var fem ganger egenkapitalen",
+    "En del av rekorden kom fra skipssalg"
+   ],
+   "fasit": "Noen uker senere gikk Lehman Brothers konkurs, og verdenshandelen stupte. Ratene falt kraftig mens nye skip strømmet ut av verftene i flere år. Utbyttet ble kuttet, og i 2011 måtte rederiet deles i to for å unngå konkurs.",
+   "laerdom": "I sykliske bransjer er lav P/E ofte et faresignal og høy P/E noen ganger en mulighet. Bruk gjennomsnittlig inntjening over en hel syklus, og se alltid på hvor mye ny kapasitet som er på vei.",
+   "kilder": [
+    [
+     "Frontline, rapport 2. kvartal 2008 (SEC)",
+     "https://www.sec.gov/Archives/edgar/data/0000913290/000091957408004937/d915017_6-k.htm"
+    ],
+    [
+     "Frontline, pressemelding 20. august 2008",
+     "https://www.frontline.bm/fro-second-quarter-and-six-months-2008-results/"
+    ]
+   ]
+  }
+ ]
+}

@@ -33,6 +33,10 @@ def match(issuer: str, extra: dict[str, str] | None = None) -> str | None:
 def run(conn) -> int:
     data = requests.get(URL, headers={"User-Agent": "TerminalFC/1.0"}, timeout=60).json()
     extra = {_norm(f["name"]): f["symbol"] for f in follow.followed(conn) if f["symbol"].upper().endswith(".OL") and f["name"] != f["symbol"]}
+    with conn.cursor() as cur:  # aksjene i aksjespillet (/spill)
+        cur.execute("SELECT name, symbol FROM spill_stocks WHERE active")
+        for name, sym in cur.fetchall():
+            extra.setdefault(_norm(name), sym)
     batch = []
     found = set()
     with conn.cursor() as cur:

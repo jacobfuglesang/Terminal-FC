@@ -262,3 +262,23 @@ CREATE TABLE IF NOT EXISTS company_news (id TEXT PRIMARY KEY, symbol TEXT NOT NU
 CREATE INDEX IF NOT EXISTS company_news_sym_idx ON company_news (symbol, published DESC);
 -- KI-porteføljeoppsummering. Bare andeler i prosent, aldri beløp. Ryddes etter 14 dager.
 CREATE TABLE IF NOT EXISTS portfolio_ai (id SERIAL PRIMARY KEY, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), model TEXT, data JSONB NOT NULL);
+
+-- ===== Aksjespillet (/spill) =====
+-- Bare markedsdata her. Konto, handler, kjøpskort og vurderinger lages av nettsiden (web/lib/spill/base.ts) og ligger bare i databasen.
+CREATE TABLE IF NOT EXISTS spill_stocks (symbol TEXT PRIMARY KEY, name TEXT NOT NULL, sector TEXT, industry TEXT, tier INT NOT NULL DEFAULT 2,
+  turnover REAL, mcap DOUBLE PRECISION, active BOOLEAN NOT NULL DEFAULT true, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS spill_quotes (symbol TEXT PRIMARY KEY, price REAL, prev_close REAL, open REAL, high REAL, low REAL, volume BIGINT,
+  market_time TIMESTAMPTZ, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS spill_ticks (symbol TEXT NOT NULL, ts TIMESTAMPTZ NOT NULL, price REAL NOT NULL, PRIMARY KEY (symbol, ts));
+CREATE TABLE IF NOT EXISTS spill_daily (symbol TEXT NOT NULL, day DATE NOT NULL, open REAL, high REAL, low REAL, close REAL NOT NULL, volume BIGINT,
+  PRIMARY KEY (symbol, day));
+CREATE TABLE IF NOT EXISTS spill_actions (symbol TEXT NOT NULL, day DATE NOT NULL, kind TEXT NOT NULL, value DOUBLE PRECISION NOT NULL, PRIMARY KEY (symbol, day, kind));
+CREATE TABLE IF NOT EXISTS spill_fund (symbol TEXT PRIMARY KEY, data JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+-- Regnskapstall per periode. Yahoo gir bare noen få år, så historikken bygges opp ved at gamle perioder aldri slettes.
+CREATE TABLE IF NOT EXISTS spill_hist (symbol TEXT NOT NULL, freq TEXT NOT NULL, period_end DATE NOT NULL, data JSONB NOT NULL,
+  first_seen TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (symbol, freq, period_end));
+CREATE TABLE IF NOT EXISTS spill_rates (day DATE PRIMARY KEY, rate REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS spill_meldinger (id BIGINT PRIMARY KEY, symbol TEXT NOT NULL, title TEXT NOT NULL, kind TEXT, published TIMESTAMPTZ,
+  body TEXT, files JSONB NOT NULL DEFAULT '[]', created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS spill_meldinger_sym_idx ON spill_meldinger (symbol, published DESC);
+CREATE TABLE IF NOT EXISTS spill_tmdata (id TEXT PRIMARY KEY, version INT NOT NULL, data JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
