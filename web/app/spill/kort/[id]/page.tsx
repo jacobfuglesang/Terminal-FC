@@ -9,7 +9,7 @@ import { RUTER, type Rute } from "@/lib/spill/poeng";
 import { selskap, type SelskapData } from "@/lib/spill/selskap";
 import { basis, ek, nettogjeld, vis } from "@/lib/spill/tall";
 import { type Tilstand, tilstand, utfallForKort } from "@/lib/spill/tilstand";
-import { resultat } from "@/lib/spill/verdi";
+import { resultat, vekstAvkastning } from "@/lib/spill/verdi";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Kjøpskort" };
@@ -30,9 +30,9 @@ export default async function KortSide({ params }: { params: Promise<{ id: strin
         {!last && <p>Kursen er {kurs(d.kurs!.price)} kr. Åpne <Link href={`/spill/aksje/${k.symbol}`} target="_blank">selskapssiden</Link> ved siden av, der ligger regnskapet og rapportene.</p>}</div>
       {last ? <Laast k={k} t={t} d={d} /> : (
         <KortSkjema key={`${k.id}-${k.status}`} id={k.id} symbol={k.symbol} navn={d.aksje.name} status={k.status} start={k.data} kurs={d.kurs!.price} bank={b.bank} tall={d.tall} varsler={d.varsler} tallIds={kortTall(b.bank)} valuta={b.valuta}
-          g={{ eps: b.eps, epsNeste: b.epsValuta === b.valuta ? b.epsNeste : null, bvps: b.bvps, ebitda: b.ebitda, fcf: b.fcf, omsetning: b.omsetning, netto: b.netto, aksjer: b.aksjer, margin: b.ebitMargin, skatt: b.skatt, kapital: kapital(b.p), roe: b.roe, vekst: d.tall.find((x) => x.id === "omsc")?.v ?? null, valuta: b.valuta, fx: d.g.fx, justert: justertFcf(b.p ?? undefined), analytiker: analytiker(d.g.fund) }}
+          g={{ eps: b.eps, epsNeste: b.epsValuta === b.valuta ? b.epsNeste : null, bvps: b.bvps, ebitda: b.ebitda, fcf: b.fcf, omsetning: b.omsetning, netto: b.netto, aksjer: b.aksjer, margin: b.ebitMargin, skatt: b.skatt, kapital: kapital(b.p), roe: b.roe, vekst: d.tall.find((x) => x.id === "omsc")?.v ?? null, valuta: b.valuta, fx: d.g.fx, justert: justertFcf(b.p ?? undefined), analytiker: analytiker(d.g.fund), dps: d.g.utbytte12 !== null && d.g.fx ? d.g.utbytte12 / d.g.fx : null, pe: d.tall.find((x) => x.id === "pe")?.v ?? null, epsc: d.tall.find((x) => x.id === "epsc")?.v ?? null }}
           naere={d.peers.map((p) => ({ symbol: p.symbol, navn: p.navn, tall: p.tall }))} alle={d.alle.map((a) => ({ symbol: a.symbol, navn: a.navn }))} niva={t.niva} sensor={k.sensor} forsok={k.forsok} forste={k.forste} svarMot={k.svarMot} nav={t.konto.nav} apen={t.apen}
-          regler={{ minMargin: t.sesong?.regler.minMargin ?? 15, maksVekt: t.sesong?.regler.maksVekt ?? 15 }} />
+          regler={{ minMargin: t.sesong?.regler.minMargin ?? 10, maksVekt: t.sesong?.regler.maksVekt ?? 6 }} />
       )}
     </div>
   );
@@ -45,6 +45,7 @@ const kapital = (p: ReturnType<typeof basis>["p"]) => { const e = ek(p ?? undefi
 function Laast({ k, t, d }: { k: Kort; t: Tilstand; d: SelskapData }) {
   const s = k.snap!, x = k.data, v = x.verdi!, r = resultat(v, s.kurs), u = utfallForKort(t, k, t.today);
   const fa = x.fv?.g !== undefined && x.fv.pe !== undefined && x.fv.ar !== undefined && s.tall.pe ? forventet({ g: x.fv.g, peNa: s.tall.pe, peSlutt: x.fv.pe, ar: x.fv.ar, utbytte: s.tall.dy ?? 0 }) : null;
+  const va = v.metode === "vekst" ? vekstAvkastning(v, v.scenarier.normal, s.kurs) : null;
   const navn = (id: string) => d.tall.find((y) => y.id === id);
   const fasit = t.vurderinger.filter((y) => y.kort_id === k.id), an = t.anslag.filter((a) => a.kort_id === k.id), h = t.handler.filter((y) => y.kort_id === k.id), ord = t.ordre.filter((o) => o.kort_id === k.id);
   return (
@@ -60,9 +61,9 @@ function Laast({ k, t, d }: { k: Kort; t: Tilstand; d: SelskapData }) {
         <dl className="g-lest">
           {x.type && <><dt>Type selskap</dt><dd>{typeNavn(x.type)}{s.kvalitet ? `. Oppfylte ${s.kvalitet.ok} av ${s.kvalitet.av} krav til kvalitet` : ""}{s.magisk ? `, nummer ${s.magisk} i den magiske formelen` : ""}.</dd></>}
           <dt>Forretningsmodell</dt><dd>{x.modell}</dd>
-          <dt>Regnskapet</dt><dd><ul>{kortTall(s.bank).map((id) => <li key={id}><b>{navn(id)?.navn ?? id}: <span className="m">{vis(s.tall[id] ?? null, navn(id)?.enhet ?? "x", s.valuta)}</span></b> {x.tall?.[id]}</li>)}</ul></dd>
+          <dt>Regnskapet</dt><dd><ul>{(Object.keys(x.tall ?? {}).filter((id) => x.tall![id]).length ? Object.keys(x.tall!).filter((id) => x.tall![id]) : kortTall(s.bank)).map((id) => <li key={id}><b>{navn(id)?.navn ?? id}: <span className="m">{vis(s.tall[id] ?? null, navn(id)?.enhet ?? "x", s.valuta)}</span></b> {x.tall?.[id]}</li>)}</ul></dd>
           {s.varsler.length > 0 && <><dt>Varseltegn</dt><dd>{s.varsler.map((y) => y.navn).join(", ")}. {x.varsel}</dd></>}
-          <dt>Verdien</dt><dd>{metodenavn(v.metode)}: svak {kurs(r.per.svak)}, normal {kurs(r.per.normal)}, sterk {kurs(r.per.sterk)} kr. Vektet {kurs(s.verdi)} kr, sikkerhetsmargin {prosent(s.margin)}. {x.verdiTekst}</dd>
+          <dt>Verdien</dt><dd>{metodenavn(v.metode)}: svak {kurs(r.per.svak)}, normal {kurs(r.per.normal)}, sterk {kurs(r.per.sterk)} kr. Vektet {kurs(s.verdi)} kr, sikkerhetsmargin {prosent(s.margin)}.{va !== null ? ` Normalscenarioet ga ${prosent(va)} i året til kursen du så.` : ""} {x.verdiTekst}</dd>
           {fa && <><dt>Forventet avkastning</dt><dd>{prosent(fa.noyaktig)} i året med {prosent(x.fv!.g)} vekst og P/E {nf(x.fv!.pe, 1)} om {nf(x.fv!.ar)} år.</dd></>}
           <dt>Mot {s.konkurrent?.navn ?? "konkurrenten"}</dt><dd>{x.konkurrentTekst}</dd>
           <dt>Hva kan gå galt</dt><dd><ol><li>{x.grunn1}</li><li>{x.grunn2}</li></ol></dd>

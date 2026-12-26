@@ -7,7 +7,7 @@ import type { Snap } from "./kort";
 import type { KortData } from "./kort";
 import { addDays, closeAt, type Hendelse, type Serie } from "./motor";
 import { kvalitet, magisk, type Magisk, telling } from "./kvalitet";
-import { type Fund, type Grunnlag, median, nokkeltall, type Periode, type Tall, varseltegn } from "./tall";
+import { erSyklisk, type Fund, type Grunnlag, median, nokkeltall, type Periode, type Tall, varseltegn } from "./tall";
 import { resultat } from "./verdi";
 
 export type Rapport = { id: number; tittel: string; dato: string; kind: string; url: string; filer: { navn: string; url: string }[]; harTekst: boolean; sum: Sammendrag | null; ventet: number | null; faktisk: number | null; avvik: number | null; reaksjon: { aksje: number; indeks: number } | null };
@@ -145,7 +145,7 @@ export function lagSnap(d: SelskapData, k: KortData, konk: { symbol: string; nav
   const r = k.verdi ? resultat(k.verdi, d.kurs?.price ?? null) : null;
   const m = Object.fromEntries(d.tall.map((t) => [t.id, t.v]));
   return { dato, navn: d.aksje.name, sektor: d.g.sektor, bransje: d.g.bransje, bank: d.tall.every((t) => t.id !== "ebitm"), valuta: String(d.g.fund?.info?.financialCurrency ?? "NOK"), fx: d.g.fx, kurs: d.kurs?.price ?? null, tall: m,
-    varsler: d.varsler.filter((v) => v.status === "se").map((v) => ({ id: v.id, navn: v.navn, tekst: v.tekst, kap: v.kap })), konkurrent: konk, verdi: r?.snitt ?? null, margin: r?.margin ?? null, historisk: m.omsc ?? null, kvalitet: telling(kvalitet(d.g)), magisk: rang };
+    varsler: d.varsler.filter((v) => v.status === "se").map((v) => ({ id: v.id, navn: v.navn, tekst: v.tekst, kap: v.kap })), konkurrent: konk, verdi: r?.snitt ?? null, margin: r?.margin ?? null, historisk: m.omsc ?? null, kvalitet: telling(kvalitet(d.g)), magisk: rang, syklisk: erSyklisk(d.g) };
 }
 
 // ---------- Sammendrag av en kvartalsrapport ----------

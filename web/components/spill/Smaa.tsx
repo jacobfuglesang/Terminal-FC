@@ -26,7 +26,7 @@ export function SlettKort({ id }: { id: number }) {
 
 export function SesongStart({ nr, strategi }: { nr: number; strategi?: string }) {
   const router = useRouter();
-  const [kjop, setKjop] = useState(3), [margin, setMargin] = useState(15), [vekt, setVekt] = useState(15), [s, setS] = useState(strategi ?? ""), [feil, setFeil] = useState(""), [o, setO] = useState(false);
+  const [kjop, setKjop] = useState(4), [margin, setMargin] = useState(10), [vekt, setVekt] = useState(6), [s, setS] = useState(strategi ?? ""), [feil, setFeil] = useState(""), [o, setO] = useState(false);
   const n = s.trim().length;
   return (
     <form className="g-boks g-start" onSubmit={async (e) => { e.preventDefault(); setO(true); setFeil(""); try { await send({ type: "sesong", maksKjopPerMnd: kjop, minMargin: margin, maksVekt: vekt, strategi: s }); router.refresh(); } catch (x) { setFeil(feiltekst(x)); setO(false); } }}>
@@ -34,7 +34,7 @@ export function SesongStart({ nr, strategi }: { nr: number; strategi?: string })
       <p>Skriv dem før du ser på en eneste aksje. Spillet minner deg på dem når du er fristet, og det koster disiplinpoeng å bryte dem.</p>
       <label className="g-skyv" htmlFor="r1">Høyst så mange kjøp per måned<input id="r1" type="range" min={1} max={10} value={kjop} onChange={(e) => setKjop(Number(e.target.value))} /><b className="m">{kjop}</b></label>
       <label className="g-skyv" htmlFor="r2">Minste sikkerhetsmargin<input id="r2" type="range" min={0} max={50} step={5} value={margin} onChange={(e) => setMargin(Number(e.target.value))} /><b className="m">{margin} %</b></label>
-      <label className="g-skyv" htmlFor="r3">Høyst i én aksje når du kjøper<input id="r3" type="range" min={5} max={20} value={vekt} onChange={(e) => setVekt(Number(e.target.value))} /><b className="m">{vekt} %</b></label>
+      <label className="g-skyv" htmlFor="r3">Høyst i én aksje når du kjøper (3–6 % er vanlig)<input id="r3" type="range" min={3} max={10} value={vekt} onChange={(e) => setVekt(Number(e.target.value))} /><b className="m">{vekt} %</b></label>
       <label className="g-blokk" htmlFor="r4">Strategien din<small>Hva slags selskaper leter du etter, hva holder du deg unna, og når skal du la være å gjøre noe?</small><textarea id="r4" rows={4} value={s} onChange={(e) => setS(e.target.value)} /><span className={`g-teller${n >= 60 ? " ok" : ""}`}>{n >= 60 ? "✓" : `${n} av minst 60 tegn`}</span></label>
       {feil && <p className="g-feil" role="alert">{feil}</p>}
       <button className="g-knapp stor" disabled={o || n < 60}>{o ? "Starter …" : `Start sesong ${nr}`}</button>

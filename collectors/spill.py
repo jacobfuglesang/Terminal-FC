@@ -25,28 +25,32 @@ import yfinance as yf
 OSLO = ZoneInfo("Europe/Oslo")
 INDEX = "OSEBX.OL"
 INDEXES = [(INDEX, "OSEBX"), ("^OSEAX", "OSEAX (hele Oslo Børs)"), ("OBX.OL", "OBX (de 25 mest omsatte)")]  # reserve for eldre situasjoner i tidsmaskinen
-TIER1 = 25              # samme prinsipp som OBX: de 25 mest omsatte aksjene på Oslo Børs, men bare store selskaper med minst ett års historikk
-TIER1_MCAP = 10e9
-TIER_RULE = 3           # økes når regelen over endres, så nivåene settes på nytt én gang
+TIER1 = 25              # de 25 mest omsatte aksjene på Oslo Børs utenom sykliske bransjer, med minst ett års historikk
+TIER1_MCAP = 10e9       # er det for få så store, fylles listen opp med de nest største ned til TIER1_MIN
+TIER1_MIN = 4e9
+TIER_RULE = 4           # økes når regelen over endres, så nivåene settes på nytt én gang
 MIN_TURNOVER = 2e6      # kroner per dag i snitt siste tre måneder
 MIN_MCAP = 1e9
+# Bransjer der resultatet følger en råvarepris eller økonomien. Samme regel ligger i web/lib/spill/tall.ts.
+CYCLICAL = re.compile(r"energy|marine|materials|shipping|oil|metal|chemical|farm|alumin|steel|paper|airline", re.I)
+CYCLICAL_EXTRA = {"MOWI", "SALM", "LSG", "AUSS", "BAKKA", "GSF", "MAS", "SALME", "ANDF", "IFISH", "PROXI", "NTS", "AKER", "SNI", "ODF", "WWI", "WWIB", "BELCO", "HAUTO", "WAWI", "CADLR", "NAS"}
 SCENARIOS = Path(__file__).resolve().parent.parent / "web" / "content" / "tidsmaskin.json"
 
 # Startliste i tilfelle Yahoos liste over hele børsen ikke svarer. (symbol, navn, nivå)
 SEED = [
-    ("EQNR.OL", "Equinor", 1), ("DNB.OL", "DNB Bank", 1), ("KOG.OL", "Kongsberg Gruppen", 1), ("NHY.OL", "Norsk Hydro", 1),
-    ("AKRBP.OL", "Aker BP", 1), ("TEL.OL", "Telenor", 1), ("MOWI.OL", "Mowi", 1), ("YAR.OL", "Yara International", 1),
-    ("ORK.OL", "Orkla", 1), ("STB.OL", "Storebrand", 1), ("SALM.OL", "SalMar", 1), ("SUBC.OL", "Subsea 7", 1),
-    ("VAR.OL", "Vår Energi", 1), ("GJF.OL", "Gjensidige Forsikring", 1), ("TOM.OL", "Tomra Systems", 1), ("FRO.OL", "Frontline", 1),
-    ("BWLPG.OL", "BW LPG", 1), ("NAS.OL", "Norwegian Air Shuttle", 1), ("NOD.OL", "Nordic Semiconductor", 1), ("SCATC.OL", "Scatec", 1),
-    ("DOFG.OL", "DOF Group", 1), ("HAUTO.OL", "Höegh Autoliners", 1), ("VEND.OL", "Vend Marketplaces", 1), ("AUTO.OL", "AutoStore", 1),
-    ("TGS.OL", "TGS", 1),
-    ("AKER.OL", "Aker", 2), ("AKSO.OL", "Aker Solutions", 2), ("LSG.OL", "Lerøy Seafood", 2), ("BAKKA.OL", "Bakkafrost", 2),
-    ("ENTRA.OL", "Entra", 2), ("PROT.OL", "Protector Forsikring", 2), ("MPCC.OL", "MPC Container Ships", 2), ("WAWI.OL", "Wallenius Wilhelmsen", 2),
-    ("HAFNI.OL", "Hafnia", 2), ("OET.OL", "Okeanis Eco Tankers", 2), ("KIT.OL", "Kitron", 2), ("BORR.OL", "Borr Drilling", 2),
-    ("ATEA.OL", "Atea", 2), ("EPR.OL", "Europris", 2), ("KID.OL", "Kid", 2), ("BONHR.OL", "Bonheur", 2), ("NEL.OL", "Nel", 2),
-    ("SB1NO.OL", "SpareBank 1 Sør-Norge", 2), ("MING.OL", "SpareBank 1 SMN", 2), ("AFG.OL", "AF Gruppen", 2), ("VEI.OL", "Veidekke", 2),
-    ("OLT.OL", "Olav Thon Eiendomsselskap", 2), ("BRG.OL", "Borregaard", 2), ("ELK.OL", "Elkem", 2), ("HEX.OL", "Hexagon Composites", 2),
+    ("DNB.OL", "DNB Bank", 1), ("KOG.OL", "Kongsberg Gruppen", 1), ("TEL.OL", "Telenor", 1), ("ORK.OL", "Orkla", 1),
+    ("STB.OL", "Storebrand", 1), ("GJF.OL", "Gjensidige Forsikring", 1), ("TOM.OL", "Tomra Systems", 1), ("NOD.OL", "Nordic Semiconductor", 1),
+    ("SCATC.OL", "Scatec", 1), ("VEND.OL", "Vend Marketplaces", 1), ("AUTO.OL", "AutoStore", 1), ("ENTRA.OL", "Entra", 1),
+    ("PROT.OL", "Protector Forsikring", 1), ("KIT.OL", "Kitron", 1), ("ATEA.OL", "Atea", 1), ("EPR.OL", "Europris", 1),
+    ("KID.OL", "Kid", 1), ("BONHR.OL", "Bonheur", 1), ("NEL.OL", "Nel", 1), ("SB1NO.OL", "SpareBank 1 Sør-Norge", 1),
+    ("MING.OL", "SpareBank 1 SMN", 1), ("AFG.OL", "AF Gruppen", 1), ("VEI.OL", "Veidekke", 1), ("OLT.OL", "Olav Thon Eiendomsselskap", 1),
+    ("HEX.OL", "Hexagon Composites", 1), ("EQNR.OL", "Equinor", 2), ("NHY.OL", "Norsk Hydro", 2), ("AKRBP.OL", "Aker BP", 2),
+    ("MOWI.OL", "Mowi", 2), ("YAR.OL", "Yara International", 2), ("SALM.OL", "SalMar", 2), ("SUBC.OL", "Subsea 7", 2),
+    ("VAR.OL", "Vår Energi", 2), ("FRO.OL", "Frontline", 2), ("BWLPG.OL", "BW LPG", 2), ("NAS.OL", "Norwegian Air Shuttle", 2),
+    ("DOFG.OL", "DOF Group", 2), ("HAUTO.OL", "Höegh Autoliners", 2), ("TGS.OL", "TGS", 2), ("AKER.OL", "Aker", 2),
+    ("AKSO.OL", "Aker Solutions", 2), ("LSG.OL", "Lerøy Seafood", 2), ("BAKKA.OL", "Bakkafrost", 2), ("MPCC.OL", "MPC Container Ships", 2),
+    ("WAWI.OL", "Wallenius Wilhelmsen", 2), ("HAFNI.OL", "Hafnia", 2), ("OET.OL", "Okeanis Eco Tankers", 2), ("BORR.OL", "Borr Drilling", 2),
+    ("BRG.OL", "Borregaard", 2), ("ELK.OL", "Elkem", 2),
 ]
 
 INC = ["TotalRevenue", "CostOfRevenue", "GrossProfit", "OperatingIncome", "EBIT", "EBITDA", "NormalizedEBITDA", "ReconciledDepreciation", "InterestExpense",
@@ -89,8 +93,12 @@ def _screen() -> list[dict]:
     return out
 
 
+def cyclical(symbol: str, sector: str | None, industry: str | None) -> bool:
+    return bool(CYCLICAL.search(f"{sector} {industry}")) or symbol.replace(".OL", "") in CYCLICAL_EXTRA
+
+
 def universe(conn) -> list[str]:
-    """Oppdaterer listen over aksjer. Nivå 1 er de 25 mest omsatte. En aksje som først er på nivå 1, blir der."""
+    """Oppdaterer listen over aksjer. Nivå 1 er de 25 mest omsatte utenom sykliske bransjer. En aksje som først er på nivå 1, blir der."""
     with conn.cursor() as cur:
         cur.execute("SELECT count(*), max(updated_at) FROM spill_stocks")
         n, last = cur.fetchone()
@@ -126,7 +134,12 @@ def universe(conn) -> list[str]:
                 cur.execute("SELECT symbol, min(day) FROM spill_daily GROUP BY symbol")
                 first = dict(cur.fetchall())
                 old = date.today() - timedelta(days=365)
-                top = [r[0] for r in ranked if (r[3] or 0) >= TIER1_MCAP and first.get(r[0], old) <= old][:TIER1]
+                cur.execute("SELECT symbol, sector, industry FROM spill_stocks")
+                sec = {r[0]: (r[1], r[2]) for r in cur.fetchall()}
+                known = any(v[0] for v in sec.values())  # helt første kjøring: bransjene er ikke hentet ennå
+                ok = [r for r in ranked if first.get(r[0], old) <= old and not cyclical(r[0], *sec.get(r[0], (None, None))) and (sec.get(r[0], (None, None))[0] or not known)]
+                top = [r[0] for r in ok if (r[3] or 0) >= TIER1_MCAP][:TIER1]
+                top += [r[0] for r in ok if TIER1_MIN <= (r[3] or 0) < TIER1_MCAP][:TIER1 - len(top)]
                 cur.execute("UPDATE spill_stocks SET active = updated_at > now() - interval '14 days', tier = CASE WHEN symbol = ANY(%s) THEN 1 ELSE tier END", (top,))
                 for s, name, turn, mcap in rows:
                     cur.execute(

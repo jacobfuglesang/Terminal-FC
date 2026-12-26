@@ -9,13 +9,14 @@ const p = (v: number) => String(v).replace(".", ",");
 export default async function Regler() {
   await krevInnlogging();
   const R: [string, string][] = [
+    ["Aksjene", "På nivå 1 kan du handle 25 av de mest omsatte aksjene på Oslo Børs. Olje, shipping, laks, metaller og andre sykliske bransjer er holdt utenfor, fordi Compounding Quality unngår dem. De låses opp på nivå 2, og er skjult i listen til du ber om dem."],
     ["Startkapital", `${nf(START_KONTANTER)} fiktive kroner. Porteføljen følger med fra sesong til sesong, bare poengene nullstilles.`],
     ["Kurser", "Ekte kurser fra Yahoo Finance, 15 minutter forsinket. De hentes hvert 15. minutt når børsen er åpen."],
     ["Markedsordre", "Går med en gang når børsen er åpen og kursen er fersk. Ellers går den til første kurs neste handelsdag."],
     ["Limitordre", `Sjekkes mot hver kurs som hentes, og varer i ${LIMIT_DAGER} dager. Har innhentingen stått en dag, brukes dagens høyeste og laveste kurs.`],
     ["Kurtasje", `${p(KURTASJE_PCT)} %, minst ${KURTASJE_MIN} kr, som Nordnet Normal.`],
     ["Spread", "0,1 % for aksjer som omsettes for over 100 millioner om dagen, 0,2 % over 20 millioner, 0,4 % over 5 millioner og 0,8 % under det."],
-    ["Størrelse", `Høyst ${MAKS_VEKT} % av kontoen i én aksje når du kjøper, og høyst ${LIKVIDITET_PCT} % av aksjens normale dagsomsetning per ordre. Ingen belåning eller short.`],
+    ["Størrelse", `Høyst ${MAKS_VEKT} % av kontoen i én aksje når du kjøper. 3–6 % er vanlig hos Compounding Quality. En vinner kan vokse forbi ${MAKS_VEKT} % av seg selv. En ordre kan være høyst ${LIKVIDITET_PCT} % av aksjens normale dagsomsetning. Ingen belåning eller short.`],
     ["Kontanter", `Gir styringsrenten minus ${RENTE_FRADRAG} prosentpoeng, regnet per dag.`],
     ["Utbytte og splitt", "Utbytte settes på kontoen på eks-dagen, uten skatt. Splitt justeres automatisk. Fisjoner og oppkjøp må sjekkes mot børsmeldingen, for der kan gratisdata bomme."],
     ["Referanse", "OSEBX, som er en indeks med utbytte medregnet."],
@@ -39,9 +40,10 @@ export default async function Regler() {
         ["Vurderinger", `Når det kommer en kvartalsrapport eller viktig melding, kursen faller ${KURSFALL_PCT} % eller når grensene i kortet. Du har ${VURDER_FRIST} dager på deg.`],
       ])}</section>
       <section className="g-boks"><h2>Kvalitet og sjekklister</h2>{L([
-        ["Kravene til kvalitet", "Tolv krav til vanlige selskaper og sju til banker: lønnsomhet, kontantstrøm, kapitalbehov, vekst, gjeld og antall aksjer. Grensene er tommelfingerregler fra Compounding Quality."],
+        ["Kravene til kvalitet", "Fjorten krav fra Compounding Quality, like for alle selskaper: lønnsomhet, kontantstrøm, kapitalbehov, vekst, gjeld og antall aksjer. Kan et krav ikke regnes ut, for eksempel bruttomargin i en bank, teller det ikke med."],
+        ["Verdien", "Hovedmetoden er vekstmodellen: vekst i resultat per aksje, utbytte og P/E til slutt gir årlig avkastning, målt mot 10 %. Omvendt DCF viser veksten kursen krever, med 10 % krav og 3 % evig vekst."],
         ["Magisk plass", "Joel Greenblatts formel. Alle selskapene rangeres på driftsresultat av selskapsverdien og på kapitalavkastning, og plassene legges sammen. Finans, eiendom, kraft og selskaper med driftsunderskudd er ikke med."],
-        ["Hva de brukes til", "Å finne selskaper du vil undersøke. De gir ingen poeng, og sensoren trekker ikke for at et selskap bryter dem. Har du kalt selskapet noe det ikke er, for eksempel en rask vokser uten vekst, får du beskjed."],
+        ["Hva de brukes til", "Å finne selskaper du vil undersøke. De gir ingen poeng i seg selv. Bryter selskapet mange krav eller er syklisk, må du skrive hvorfor du likevel ser på det, ellers trekker sensoren."],
       ])}<p className="g-hjelp">Kilder: <a href="https://www.compoundingquality.net" target="_blank" rel="noopener noreferrer">Compounding Quality</a>, <a href="https://openaccess.nhh.no/nhh-xmlui/handle/11250/3052180" target="_blank" rel="noopener noreferrer">NHH-oppgaven om den magiske formelen på Oslo Børs</a> og kapittel 28–36 i kurset.</p></section>
       <section className="g-boks"><h2>Hvorfor spillet er så rolig</h2><p>I en studie av 66 465 husholdninger tjente de som handlet mest 11,4 % i året, mens markedet ga 17,9 %. Et annet forsøk fant at konfetti og merker for handler økte handelen med rundt 5 %. Derfor får du ingen belønning for å handle, og tallene har ikke grønne og røde farger.</p>
         <p className="g-hjelp">Kilder: <a href="https://econpapers.repec.org/RePEc:bla:jfinan:v:55:y:2000:i:2:p:773-806" target="_blank" rel="noopener noreferrer">Barber og Odean (2000)</a>, <a href="https://pubsonline.informs.org/doi/epdf/10.1287/mnsc.2022.02650" target="_blank" rel="noopener noreferrer">Chapkovski mfl., Management Science</a>, <a href="https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html" target="_blank" rel="noopener noreferrer">Odean (1998) om disposisjonseffekten</a> og <a href="https://www.nordnet.no/prisliste" target="_blank" rel="noopener noreferrer">Nordnets prisliste</a>.</p></section>

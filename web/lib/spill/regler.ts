@@ -1,7 +1,7 @@
 // Reglene i aksjespillet samlet på ett sted. Alt annet i spillet leser herfra, også regelsiden.
 
 export const START_KONTANTER = 1_000_000;
-export const MAKS_VEKT = 20; // % av kontoen i én aksje når du kjøper
+export const MAKS_VEKT = 10; // % av kontoen i én aksje når du kjøper. Compounding Quality starter med 3–6 %, og lar vinnere vokse forbi 10 % av seg selv
 export const KURTASJE_PCT = 0.049; // Nordnet Normal
 export const KURTASJE_MIN = 79;
 export const LIKVIDITET_PCT = 5; // en ordre kan være høyst så mye av normal dagsomsetning
@@ -31,11 +31,11 @@ export const kurtasje = (belop: number) => Math.max(KURTASJE_MIN, (belop * KURTA
 export const maksOrdre = (turnover: number | null | undefined) => (turnover ? Math.max(LIKVIDITET_GULV, (turnover * LIKVIDITET_PCT) / 100) : null);
 
 export type SesongRegler = { maksKjopPerMnd: number; minMargin: number; maksVekt: number; strategi: string };
-export const STANDARD_REGLER: SesongRegler = { maksKjopPerMnd: 3, minMargin: 15, maksVekt: 15, strategi: "" };
+export const STANDARD_REGLER: SesongRegler = { maksKjopPerMnd: 4, minMargin: 10, maksVekt: 6, strategi: "" };
 
 export const SALGSGRUNNER = [
   { id: "tese", navn: "Tesen er brutt" },
-  { id: "verdi", navn: "Kursen er over verdien min" },
+  { id: "verdi", navn: "Kursen krever urimelig høy vekst" },
   { id: "bedre", navn: "Jeg har et bedre alternativ" },
   { id: "vekt", navn: "Posisjonen er blitt for stor" },
   { id: "annet", navn: "Annet" },

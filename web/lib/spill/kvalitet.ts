@@ -1,53 +1,43 @@
 // Kvalitet, sjekklister og den magiske formelen (kapittel 28–33 i kurset). Ideene er fra Compounding Quality, Buffett, Lynch og Greenblatt.
-// Et krav er en tommelfingerregel og et filter. Det er aldri et råd, og får derfor ingen grønn eller rød farge.
+// Kravene er fra Compounding Quality og er de samme for alle selskaper. Et krav er et filter og aldri et råd, så det får ingen grønn eller rød farge.
 import { aksjevekst, arligVekst, basis, capex, cfo, div, driftskapital, ebit, ek, epsAv, erBank, erSyklisk, fcf, first, forrige, type Grunnlag, kontanter, n, nb, netto, nettogjeld, type Periode, roe, roic, tilbakekjop, utbetalt } from "./tall";
 
-export type Krav = { id: string; navn: string; verdi: string; krav: string; ok: boolean | null; hvorfor: string; kap: string };
+export type Krav = { id: string; navn: string; verdi: string; krav: string; helst?: string; ok: boolean | null; hvorfor: string; kap: string };
 const p1 = (v: number | null) => (v === null || !Number.isFinite(v) ? "–" : `${nb(v, 1)} %`.replace("-", "−"));
 const x1 = (v: number | null) => (v === null || !Number.isFinite(v) ? "–" : nb(v, 1).replace("-", "−"));
 const sorter = (ar: Periode[]) => [...ar].sort((x, y) => (x.end < y.end ? -1 : 1));
-const rad = (id: string, navn: string, v: number | null, vis: string, krav: string, test: (v: number) => boolean, hvorfor: string, kap: string): Krav => ({ id, navn, verdi: v === null || !Number.isFinite(v) ? "–" : vis, krav, ok: v === null || !Number.isFinite(v) ? null : test(v), hvorfor, kap });
+const rad = (id: string, navn: string, v: number | null, vis: string, krav: string, test: (v: number) => boolean, hvorfor: string, kap: string, helst?: string): Krav => ({ id, navn, verdi: v === null || !Number.isFinite(v) ? "–" : vis, krav, helst, ok: v === null || !Number.isFinite(v) ? null : test(v), hvorfor, kap });
 
-/** De tolv kravene til kvalitet (sju for banker). Der flere år finnes, brukes de. */
+/** De fjorten kravene til kvalitet, like for alle. Tall som ikke finnes for et selskap, står som ukjent og teller ikke med. */
 export function kvalitet(g: Grunnlag): Krav[] {
-  const b = basis(g), p = b.p ?? undefined, ar = sorter(g.ar), f = forrige(ar, b.p), siste = ar.slice(-4);
+  const b = basis(g), p = b.p ?? undefined, ar = sorter(g.ar), f = forrige(ar, b.p), siste = ar.slice(-4), bank = erBank(g);
   const oms = n(p, "TotalRevenue"), vekst = (k: (x?: Periode) => number | null) => arligVekst(ar, k);
-  const aarlig = (k: (x?: Periode, y?: Periode) => number | null) => ar.slice(1).map((x, i) => k(x, ar[i])).filter((v): v is number => v !== null).slice(-4);
-  const hvert = (id: string, navn: string, v: number[], grense: number, hv: string, kap: string): Krav => rad(id, navn, v.length >= 3 ? v.filter((x) => x > grense).length : null, `${v.filter((x) => x > grense).length} av ${v.length} år`, `Over ${grense} % hvert år`, (k) => k === v.length, hv, kap);
+  // Banker har ikke bruttomargin, investert kapital eller fri kontantstrøm i vanlig forstand
+  const ib = (v: number | null) => (bank ? null : v);
+  const aarlig = bank ? [] : ar.slice(1).map((x, i) => roic(x, ar[i])).filter((v): v is number => v !== null).slice(-4);
   // Antall aksjer per år over tid, så én enkelt emisjon ikke avgjør alene
   const nye = g.splitt ? [] : ar.slice(1).map((x, i) => aksjevekst(x, ar[i])).filter((v): v is number => v !== null).slice(-3);
   const utv = nye.length ? nye.reduce((a, v) => a + v, 0) / nye.length : null;
-  const aksjer = rad("aksjer", "Antall aksjer", utv, `${p1(utv)} i året`, "Øker ikke mer enn 0,5 % i året", (v) => v <= 0.5, "Nye aksjer gjør din andel mindre. Går antallet ned, får du mer av selskapet uten å gjøre noe.", "29");
-  const eps = vekst(epsAv);
-  if (erBank(g)) {
-    const r = roe(p, f), ea = div(first(n(p, "TotalEquityGrossMinorityInterest"), ek(p)), n(p, "TotalAssets"), 100), po = (netto(p) ?? 0) > 0 ? div(utbetalt(p), netto(p), 100) : null, iv = vekst((x) => n(x, "TotalRevenue"));
-    return [
-      rad("roe", "Egenkapitalavkastning (ROE)", r, p1(r), "Over 12 %", (v) => v > 12, "Må være høyere enn det egenkapitalen koster, ofte 9–11 % for norske banker.", "21a"),
-      hvert("roear", "ROE år for år", aarlig((x, y) => roe(x, y)), 10, "Stabil lønnsomhet gjennom gode og dårlige år.", "21a"),
-      rad("ea", "Egenkapital av totalkapitalen", ea, p1(ea), "Over 7 %", (v) => v > 7, "Bufferen mot tap. Sjekk også ren kjernekapitaldekning i kvartalsrapporten.", "21a"),
-      rad("oms", "Vekst i inntekter per år, 3 år", iv, p1(iv), "Over 3 %", (v) => v > 3, "Omtrent som økonomien. Svært rask vekst i en bank er et faresignal, ikke et kvalitetstegn.", "21a"),
-      rad("eps", "Vekst i resultat per aksje, 3 år", eps, p1(eps), "Over 5 %", (v) => v > 5, "Det som driver verdien for deg som eier.", "28"),
-      rad("payout", "Utbyttegrad", po, p1(po), "Under 75 %", (v) => v < 75, "Banken må beholde nok til å vokse og dekke kravene til kapital.", "15"),
-      aksjer,
-    ];
-  }
-  const gm = div(n(p, "GrossProfit"), oms, 100), r = roic(p, f), fm = div(fcf(p), oms, 100), co = div(capex(p), oms, 100), cc = (cfo(p) ?? 0) > 0 ? div(capex(p), cfo(p), 100) : null, ov = vekst((x) => n(x, "TotalRevenue"));
-  const par = siste.filter((x) => fcf(x) !== null && netto(x) !== null), sn = par.reduce((s, x) => s + netto(x)!, 0), konv = par.length >= 2 && sn > 0 ? (par.reduce((s, x) => s + fcf(x)!, 0) / sn) * 100 : null;
-  const ng = nettogjeld(p), rk = n(p, "InterestExpense"), utenGjeld = ng !== null && ng <= 0;
-  const rd = ebit(p) !== null && rk ? ebit(p)! / Math.abs(rk) : null, nf = ng === null ? null : utenGjeld ? 0 : (fcf(p) ?? 0) > 0 ? ng / fcf(p)! : 999;
+  const gm = ib(div(n(p, "GrossProfit"), oms, 100)), r = ib(roic(p, f)), re = roe(p, f), fm = ib(div(fcf(p), oms, 100)), co = ib(div(capex(p), oms, 100)), cc = ib((cfo(p) ?? 0) > 0 ? div(capex(p), cfo(p), 100) : null);
+  const ov = vekst((x) => n(x, "TotalRevenue")), eps = vekst(epsAv);
+  const par = siste.filter((x) => fcf(x) !== null && netto(x) !== null), sn = par.reduce((s, x) => s + netto(x)!, 0), konv = ib(par.length >= 2 && sn > 0 ? (par.reduce((s, x) => s + fcf(x)!, 0) / sn) * 100 : null);
+  const ng = ib(nettogjeld(p)), rk = n(p, "InterestExpense"), utenGjeld = ng !== null && ng <= 0, de = (ek(p) ?? 0) > 0 ? div(n(p, "TotalDebt"), ek(p), 100) : null;
+  const rd = ib(ebit(p) !== null && rk ? ebit(p)! / Math.abs(rk) : null), nf = ng === null ? null : utenGjeld ? 0 : (fcf(p) ?? 0) > 0 ? ng / fcf(p)! : 999;
   return [
     rad("gm", "Bruttomargin", gm, p1(gm), "Over 40 %", (v) => v > 40, "Høy og stabil bruttomargin tyder på at selskapet kan bestemme prisen.", "28"),
-    rad("roic", "Avkastning på kapitalen (ROIC)", r, p1(r), "Over 15 %", (v) => v > 15, "Klart over kapitalkostnaden. Da skaper vekst verdi.", "28"),
-    hvert("roicar", "ROIC år for år", aarlig((x, y) => roic(x, y)), 10, "Ett godt år beviser lite. Et varig fortrinn vises over tid.", "28"),
-    rad("fcfm", "FCF-margin", fm, p1(fm), "Over 10 %", (v) => v > 10, "Hvor mye av hver krone i salg som blir til penger for eierne.", "30"),
-    rad("konv", `Fri kontantstrøm av resultatet, ${par.length} år`, konv, p1(konv), "Over 80 %", (v) => v > 80, "Viser om resultatet er ekte penger.", "30"),
+    rad("roic", "Avkastning på kapitalen (ROIC)", r, p1(r), "Over 15 %", (v) => v > 15, "Viser hvor godt ledelsen bruker pengene.", "13", "20 %"),
+    rad("roicar", "ROIC år for år", aarlig.length >= 3 ? aarlig.filter((x) => x > 10).length : null, `${aarlig.filter((x) => x > 10).length} av ${aarlig.length} år`, "Over 10 % hvert år", (k) => k === aarlig.length, "Høy og stabil ROIC er det beste tegnet på en vollgrav.", "28"),
+    rad("roe", "Egenkapitalavkastning (ROE)", re, p1(re), "Over 15 %", (v) => v > 15, "Hva eierne tjener på pengene sine i selskapet. Mye gjeld kan blåse den opp.", "9", "20 %"),
+    rad("fcfm", "FCF-margin", fm, p1(fm), "Over 10 %", (v) => v > 10, "Hvor mye av hver krone i salg som blir til penger.", "8", "15–20 %"),
+    rad("konv", `Fri kontantstrøm av resultatet, ${par.length} år`, konv, p1(konv), "Over 80 %", (v) => v > 80, "Viser om resultatet er ekte penger.", "8", "90 %"),
     rad("capexoms", "Investeringer av omsetningen", co, p1(co), "Under 5 %", (v) => v < 5, "Lite kapitalbehov gir mer til eierne.", "30"),
-    rad("capexcfo", "Investeringer av kontantstrømmen", cc, p1(cc), "Under 25 %", (v) => v < 25, "Hvor mye av pengene som må tilbake i driften.", "30"),
-    rad("oms", "Vekst i omsetning per år, 3 år", ov, p1(ov), "Over 5 %", (v) => v > 5, "Helst av egen kraft og ikke gjennom oppkjøp. Sjekk det i rapporten.", "28"),
+    rad("capexcfo", "Investeringer av kontantstrømmen", cc, p1(cc), "Under 25 %", (v) => v < 25, "Hvor mye av pengene som må tilbake i driften.", "30", "15 %"),
+    rad("oms", "Vekst i omsetning per år, 3 år", ov, p1(ov), "Over 5 %", (v) => v > 5, "Av egen kraft, ikke gjennom oppkjøp. Sjekk det i rapporten.", "28", "7 %"),
     rad("eps", "Vekst i resultat per aksje per år, 3 år", eps, p1(eps), "Over 7 %", (v) => v > 7, "Det som driver kursen over lang tid.", "28"),
-    rad("rente", "Rentedekning", utenGjeld ? 999 : rd, utenGjeld ? "Netto kontanter" : `${x1(rd)} ganger`, "Over 10 ganger", (v) => v > 10, "Hvor mange ganger driftsresultatet dekker rentene.", "30"),
-    rad("gjeld", "Netto gjeld mot fri kontantstrøm", nf, utenGjeld ? "Netto kontanter" : nf === 999 ? "Negativ kontantstrøm" : `${x1(nf)} år`, "Under 4 år", (v) => v < 4, "Hvor lang tid det tar å bli gjeldfri.", "30"),
-    aksjer,
+    rad("rente", "Rentedekning", utenGjeld ? 999 : rd, utenGjeld ? "Netto kontanter" : `${x1(rd)} ganger`, "Over 10 ganger", (v) => v > 10, "Hvor mange ganger driftsresultatet dekker rentene.", "14", "15 ganger"),
+    rad("gjeld", "Netto gjeld mot fri kontantstrøm", nf, utenGjeld ? "Netto kontanter" : nf === 999 ? "Negativ kontantstrøm" : `${x1(nf)} år`, "Under 4 år", (v) => v < 4, "Hvor lang tid det tar å bli gjeldfri.", "14"),
+    rad("de", "Gjeld mot egenkapital", de, p1(de), "Under 80 %", (v) => v < 80, "Lav gjeld gjør at selskapet tåler dårlige år.", "14"),
+    rad("aksjer", "Antall aksjer", utv, `${p1(utv)} i året`, "Øker ikke mer enn 0,5 % i året", (v) => v <= 0.5, "Nye aksjer gjør din andel mindre. Går antallet ned, får du mer av selskapet uten å gjøre noe.", "29"),
   ];
 }
 export const telling = (k: Krav[]) => ({ ok: k.filter((x) => x.ok === true).length, av: k.filter((x) => x.ok !== null).length });
@@ -131,7 +121,7 @@ export const TYPER: { id: Type; navn: string; kort: string }[] = [
   { id: "treg", navn: "Treg vokser", kort: "Stort og modent. Vokser omtrent som økonomien. Se på utbyttet og prisen." },
   { id: "solid", navn: "Solid kjempe", kort: "Vokser rundt 10 % og tåler nedgang. Se på P/E mot eget snitt." },
   { id: "rask", navn: "Rask vokser", kort: "Vokser 20 % eller mer. Se på gjeld og hvor lenge veksten kan vare." },
-  { id: "syklisk", navn: "Syklisk", kort: "Følger økonomien eller en råvarepris. Se på hvor i syklusen du er." },
+  { id: "syklisk", navn: "Syklisk", kort: "Følger økonomien eller en råvarepris. Compounding Quality unngår disse." },
   { id: "snu", navn: "Snuoperasjon", kort: "I trøbbel, men kan komme tilbake. Se på kontanter og plan." },
   { id: "skjult", navn: "Skjult verdi", kort: "Eiendom, kontanter eller rettigheter som ikke synes. Se på hvem som kan få dem ut." },
 ];
@@ -143,6 +133,8 @@ export function forventet(v: { g: number; peNa: number; peSlutt: number; ar: num
   const prising = ((v.peSlutt - v.peNa) / v.peNa / v.ar) * 100;
   return { enkel: v.g + v.utbytte + prising, noyaktig: ((1 + v.g / 100) * (v.peSlutt / v.peNa) ** (1 / v.ar) - 1) * 100 + v.utbytte, prising };
 }
+/** Veksten du kan regne med: anslaget kuttes med 30 %, fordi analytikere oftest er for optimistiske (kapittel 31). */
+export const KUTT = 0.7;
 /** Kontantstrømmen til omvendt DCF: uten lønn i aksjer, og med den delen av investeringene som er vekst. */
 export function justertFcf(p?: Periode): { fcf: number; sbc: number; vekstcapex: number; justert: number } | null {
   const f = fcf(p);

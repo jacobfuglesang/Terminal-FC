@@ -51,9 +51,10 @@ export function prov(t: Tilstand, f: Forslag): Prov {
   if (maksLik && belop > maksLik * 1.001) feil.push(`Ordren er for stor for denne aksjen. Høyst ${kr(maksLik)} (5 % av normal dagsomsetning).`);
   if (kjop) {
     if (!t.aktiv) feil.push("Du må starte en sesong før du kan kjøpe.");
-    if (a.tier > 1 && t.niva < 2) feil.push("Aksjen låses opp på nivå 2.");
     if (!a.active) feil.push("Aksjen er ikke lenger med i spillet.");
     const kort = t.kort.find((x) => x.id === f.kortId && x.symbol === f.symbol);
+    // Har du alt et kort på aksjen eller eier den, låses du ikke ute når nivåene settes på nytt
+    if (a.tier > 1 && t.niva < 2 && !pos && !kort) feil.push("Aksjen låses opp på nivå 2.");
     const kf = kortKanBrukes(t, kort);
     if (kf) feil.push(kf);
     if (belop + fee > ledig) feil.push(`Du har ${kr(Math.max(0, ledig))} ledig, men ordren koster ${kr(belop + fee)}.`);

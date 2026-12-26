@@ -157,14 +157,14 @@
  ],
  "4": [
   {
-   "q": "Risikofri rente 4 %, egenkapitalpremie 5,5 %, beta 0,9. Hva er avkastningskravet etter CAPM?",
+   "q": "Hvilket avkastningskrav bruker hovedmetoden i kurset?",
    "options": [
-    "8,95 %",
-    "9,5 %",
-    "8,5 %",
-    "10,1 %"
+    "10 % for alle selskaper",
+    "CAPM, regnet ut for hvert selskap",
+    "Statsrenten pluss 2 prosentpoeng",
+    "15 % for små selskaper og 8 % for store"
    ],
-   "why": "4 % + 0,9 × 5,5 % = 8,95 %."
+   "why": "Compounding Quality bruker alltid 10 %. Da kan du sammenligne selskaper, og du kan ikke pynte på svaret med en lavere rente."
   },
   {
    "q": "Hvilken risiko kan du fjerne ved å spre pengene på mange aksjer?",
@@ -197,14 +197,14 @@
    "why": "Ved gevinster er folk risikoaverse, men ved tap blir de risikosøkende."
   },
   {
-   "q": "Hvem er marginalinvestoren?",
+   "q": "Et urolig marked trekker en solid aksje ned 30 %. Selskapet er uendret. Hva er det?",
    "options": [
-    "Den som setter prisen i neste handel",
-    "Den største aksjonæren",
-    "Gründeren som aldri selger",
-    "Styreleder"
+    "Svingning, ikke et varig tap",
+    "Et varig tap, siden verdien er borte",
+    "Bevis på at selskapet er blitt dårligere",
+    "Høy beta, og derfor en grunn til å selge"
    ],
-   "why": "Prisen settes av dem som faktisk handler. Den som aldri handler, setter ikke prisen."
+   "why": "Ekte risiko er å tape pengene for godt. Det skjer når selskapet svekkes, når du har betalt for mye, eller når du må selge på bunnen."
   }
  ],
  "5": [
@@ -343,14 +343,14 @@
    "why": "800 + 900 − 600 − 200 = 900."
   },
   {
-   "q": "Hva er investert kapital?",
+   "q": "Hvordan regner kurset ut investert kapital?",
    "options": [
-    "Bokført egenkapital pluss rentebærende gjeld minus kontanter",
-    "Markedsverdien av aksjene",
+    "Eiendeler minus kortsiktig gjeld uten rente",
+    "Markedsverdien av aksjene pluss gjelden",
     "Omsetning minus kostnader",
-    "Totale eiendeler"
+    "Egenkapital minus all gjeld"
    ],
-   "why": "Investert kapital er det som er satt inn i driften, finansiert med egenkapital og gjeld."
+   "why": "Det er alt selskapet eier, minus det leverandørene og staten låner det gratis."
   },
   {
    "q": "Hvorfor bør du være skeptisk til goodwill i balansen?",
@@ -447,24 +447,24 @@
    "why": "Unge selskaper bruker penger i drift og investeringer og henter penger fra investorer."
   },
   {
-   "q": "Årsresultat 800, avskrivninger 200, capex 600, økt arbeidskapital 100, ingen ny gjeld. Hva er FCFE?",
+   "q": "Årsresultat 800, avskrivninger 200, økt arbeidskapital 100 og capex 600. Hva er fri kontantstrøm?",
    "options": [
     "300",
-    "500",
+    "900",
     "400",
-    "1 000"
+    "500"
    ],
-   "why": "800 + 200 − 600 − 100 = 300."
+   "why": "Kontantstrøm fra drift er 800 + 200 − 100 = 900. Minus capex på 600 blir det 300."
   },
   {
-   "q": "Med FCFE på 300 betaler selskapet 400 i utbytte. Hva betyr det?",
+   "q": "Resultatet er 800 og fri kontantstrøm 300. Hva sier kontantkonverteringen?",
    "options": [
-    "Utbyttet må dekkes av kontanter eller ny gjeld",
-    "Utbyttet er godt dekket",
-    "Selskapet sparer 100",
-    "FCFE er ikke relevant for utbytte"
+    "38 %, langt under kravet på 80 %",
+    "38 %, og lavt er bra",
+    "267 %, godt over kravet på 80 %",
+    "63 %, like under kravet på 80 %"
    ],
-   "why": "Selskapet deler ut mer enn det har råd til fra driften det året."
+   "why": "300 / 800 = 38 %. Finn ut om pengene går til lønnsom vekst, eller om resultatet er pyntet."
   }
  ],
  "9": [
@@ -479,14 +479,14 @@
    "why": "Aksjebasert avlønning er en reell kostnad for eierne gjennom utvanning."
   },
   {
-   "q": "Hvorfor regner man ROIC med bokførte verdier?",
+   "q": "EBIT 500, skatt 22 %, eiendeler 4 600 og kortsiktig gjeld uten rente 600. Hva er ROIC?",
    "options": [
-    "Målet er avkastning på det som faktisk er investert",
-    "Markedsverdier finnes ikke",
-    "Bokførte verdier er alltid høyere",
-    "Det gir lavere ROIC"
+    "9,75 %",
+    "12,5 %",
+    "8,5 %",
+    "10,9 %"
    ],
-   "why": "ROIC skal måle hvor godt kapitalen som er satt inn, er brukt."
+   "why": "500 × 0,78 = 390, delt på 4 600 − 600 = 4 000. Kravet er over 15 %, så selskapet består ikke."
   },
   {
    "q": "Hva skjer typisk med driftsmarginen når omsetningen dobles i et selskap med 92 % bruttomargin og 5 % driftsmargin?",
@@ -707,14 +707,14 @@
    "why": "Høy margin tyder på at kundene betaler mer. Høy omløpshastighet tyder på kostnadsledelse."
   },
   {
-   "q": "Markedsandeler 35, 20, 22, 13 og 10 %. Hva er HHI?",
+   "q": "Hva er det tydeligste tegnet på en vollgrav i regnskapet?",
    "options": [
-    "2 378",
-    "1 000",
-    "3 500",
-    "1 650"
+    "Høy ROIC hvert år i mange år",
+    "Rask vekst i omsetningen det siste året",
+    "Mye goodwill i balansen",
+    "En aksjekurs som har steget lenge"
    ],
-   "why": "35² + 20² + 22² + 13² + 10² = 2 378."
+   "why": "Uten et fortrinn ville konkurrentene ha presset avkastningen ned."
   },
   {
    "q": "Hva viser «verdistokken» (the value stick)?",
@@ -781,14 +781,14 @@
  ],
  "12": [
   {
-   "q": "Hva er de tre beslutningene i corporate finance?",
+   "q": "Hva ser Compounding Quality etter først når de vurderer en ledelse?",
    "options": [
-    "Investering, finansiering og utbytte",
-    "Salg, markedsføring og produksjon",
-    "Skatt, regnskap og revisjon",
-    "Kjøp, salg og hold"
+    "At den eier mye av selskapet selv",
+    "At toppsjefen har den høyeste lønnen i bransjen",
+    "At styret har mange medlemmer",
+    "At selskapet betaler høyt utbytte"
    ],
-   "why": "Målet som binder dem sammen er å maksimere verdien av virksomheten."
+   "why": "Den som taper egne penger på en dårlig beslutning, tenker som en eier."
   },
   {
    "q": "Bonus etter vekst i omsetning kan føre til …",
@@ -925,26 +925,26 @@
    "why": "0,15 / 3 = 5 %."
   },
   {
-   "q": "Hva er EVA (økonomisk merverdi)?",
+   "q": "ROIC er 6 % og kapitalkostnaden 10 %. Hva skjer når selskapet vokser?",
    "options": [
-    "(ROIC − WACC) × investert kapital",
-    "Omsetning − kostnader",
-    "Utbytte + tilbakekjøp",
-    "Aksjekurs × antall aksjer"
+    "Det ødelegger verdi",
+    "Det skaper verdi, siden resultatet øker",
+    "Verdien er den samme",
+    "Aksjen blir tryggere"
    ],
-   "why": "EVA måler verdiskaping i kroner for ett år."
+   "why": "Hver ny krone koster mer enn den gir. Vekst er bare bra når ROIC er høyere enn kapitalkostnaden."
   }
  ],
  "14": [
   {
-   "q": "Ugiret beta 0,8, skattesats 22 %, gjeld/egenkapital 50 %. Hva er giret beta?",
+   "q": "Netto gjeld er 1 200 mill. og fri kontantstrøm 400 mill. Er kravet til gjeld oppfylt?",
    "options": [
-    "Ca. 1,11",
-    "0,8",
-    "1,2",
-    "0,56"
+    "Ja, gjelden tilsvarer tre år",
+    "Nei, gjelden tilsvarer tre år, og grensen er to",
+    "Nei, gjelden er tre ganger for høy",
+    "Det kan ikke regnes ut uten EBITDA"
    ],
-   "why": "0,8 × (1 + 0,78 × 0,5) = 1,112."
+   "why": "1 200 / 400 = 3 år. Kravet er under 4 år."
   },
   {
    "q": "Hva er hovedfordelen med gjeld?",
@@ -977,14 +977,14 @@
    "why": "Gjelden bør være i samme valuta som inntektene."
   },
   {
-   "q": "Hva sier Modigliani–Miller?",
+   "q": "Når lønner gjeld seg for eierne?",
    "options": [
-    "I en verden uten skatt og konkurskostnader påvirker ikke gjeld verdien",
-    "Gjeld øker alltid verdien",
-    "Egenkapital er alltid billigst",
-    "Utbytte bestemmer verdien"
+    "Når selskapet tjener mer på pengene enn lånet koster",
+    "Når renten er lavere enn den var i fjor",
+    "Alltid, fordi gjeld er billigere enn egenkapital",
+    "Bare når selskapet betaler utbytte"
    ],
-   "why": "Gjeld betyr noe i praksis fordi skatt og konkurskostnader finnes."
+   "why": "Faller avkastningen under renten, må eierne betale differansen. Derfor er gjeld farligst når resultatet svinger."
   }
  ],
  "15": [
@@ -1009,14 +1009,14 @@
    "why": "Over tid kan ikke et selskap dele ut mer enn det har råd til."
   },
   {
-   "q": "Et selskap betaler ut lite, har mye kontanter og ROE under egenkapitalkostnaden. Hva bør eierne kreve?",
+   "q": "Et selskap har ROIC på 25 % og et marked som vokser. Hva bør pengene gå til først?",
    "options": [
-    "Høyere utbytte eller tilbakekjøp",
-    "At selskapet investerer mer",
-    "At utbyttet kuttes",
-    "Ingenting"
+    "Vekst i egen drift",
+    "Høyere utbytte",
+    "Tilbakekjøp, uansett pris",
+    "En stor kontantbeholdning"
    ],
-   "why": "Penger på bok i et selskap med dårlige prosjekter er bedre i eiernes hender."
+   "why": "Rekkefølgen er vekst i egen drift, så gode oppkjøp og billige tilbakekjøp, og utbytte til slutt."
   },
   {
    "q": "Hva er samlet tilbakeføring?",
@@ -1043,22 +1043,22 @@
   {
    "q": "Hvilke tre tilnærminger finnes til verdsettelse?",
    "options": [
-    "Egenverdi (kontantstrøm), relativ verdsettelse (multipler) og opsjonsverdsettelse",
+    "Kontantstrøm, multipler og eiendeler",
     "Bokført verdi, markedsverdi og pålydende",
     "Teknisk, fundamental og sentiment",
-    "DCF, IRR og NPV"
+    "DCF, internrente og nåverdi"
    ],
-   "why": "Hver passer best for ulike eiendeler."
+   "why": "De passer til ulike selskaper. Opsjoner er en fjerde metode for spesielle tilfeller."
   },
   {
-   "q": "Hvorfor er det feil å diskontere FCFE med WACC?",
+   "q": "Hvilke to regnestykker er hovedmetoden i kurset?",
    "options": [
-    "Kontantstrømmen til eierne skal ha egenkapitalkostnaden; WACC gir for høy verdi",
-    "WACC er alltid for høy",
-    "FCFE er før renter",
-    "Det er riktig"
+    "Vekstmodellen og omvendt DCF",
+    "CAPM og WACC",
+    "Utbyttemodellen og P/B",
+    "Black–Scholes og nåverdi"
    ],
-   "why": "Diskonteringsrenten må passe til kontantstrømmen (konsistensprinsippet)."
+   "why": "Den første viser hva du kan vente å tjene. Den andre viser hvilken vekst kursen krever."
   },
   {
    "q": "Du verdsetter i kroner, men bruker amerikansk statsrente som risikofri rente. Hva er feilen?",
@@ -1103,14 +1103,14 @@
    "why": "Sverige har toppkarakter, så statsrenten kan brukes direkte."
   },
   {
-   "q": "Statsrente 11 %, kredittpåslag for landets rating 2,4 %. Hva er risikofri rente i landets valuta?",
+   "q": "Du bruker 10 % som rente. Hva forteller verdien du får?",
    "options": [
-    "8,6 %",
-    "11 %",
-    "13,4 %",
-    "2,4 %"
+    "Prisen som gir deg 10 % i året",
+    "Kursen om ett år",
+    "Hva markedet kommer til å betale",
+    "Verdien hvis selskapet vokser 10 % i året"
    ],
-   "why": "Trekk fra misligholdspåslaget: 11 − 2,4 = 8,6 %."
+   "why": "Er kursen lavere enn verdien, får du mer enn 10 % hvis forutsetningene holder."
   },
   {
    "q": "Snittbeta 1,20, gjeld/egenkapital 40 %, skatt 25 %. Hva er ugiret beta?",
@@ -1123,14 +1123,14 @@
    "why": "1,20 / (1 + 0,75 × 0,40) = 0,92."
   },
   {
-   "q": "40 % av omsetningen fra et land med 5 % landrisikopremie. Hva er vektet landrisikopremie?",
+   "q": "Når trenger du WACC?",
    "options": [
-    "2 %",
-    "5 %",
-    "0,4 %",
-    "40 %"
+    "Når du vil se om ROIC er høyere enn kapitalkostnaden",
+    "Når du bruker vekstmodellen",
+    "Når du regner ut direkteavkastningen",
+    "Når du sammenligner P/E med eget snitt"
    ],
-   "why": "40 % × 5 % = 2 %."
+   "why": "WACC er snittet av det eiere og långivere krever. I vekstmodellen og omvendt DCF bruker du 10 %."
   },
   {
    "q": "Hvorfor er bottom-up-beta (bransjesnitt) ofte bedre enn regresjonsbeta?",
@@ -1165,14 +1165,14 @@
    "why": "Vekst = reinvesteringsgrad × ROIC."
   },
   {
-   "q": "Et selskap reinvesterer 30 % av årsresultatet og har ROE 15 %. Hva er forventet resultatvekst?",
+   "q": "Analytikerne venter 14 % vekst i året. Hva regner du med etter hovedmetoden?",
    "options": [
-    "4,5 %",
-    "15 %",
-    "30 %",
-    "45 %"
+    "9,8 %",
+    "14 %",
+    "4,2 %",
+    "18,2 %"
    ],
-   "why": "30 % × 15 % = 4,5 %."
+   "why": "Kutt anslaget med 30 %: 14 × 0,7 = 9,8 %. Analytikere er oftest for optimistiske."
   },
   {
    "q": "Omsetningen skal vokse fra 4 000 til 5 000, sales-to-capital er 1,6. Hva er reinvesteringen?",
@@ -1204,7 +1204,7 @@
     "Ingen problem",
     "Evig vekst må være null"
    ],
-   "why": "Selskapet ville til slutt bli større enn økonomien."
+   "why": "Kurset bruker 3 %. Med 6 % ville selskapet til slutt bli større enn økonomien."
   },
   {
    "q": "EBIT(1−t) i år 11 er 500, WACC 9 %, vekst 2,5 %, ROIC 12 %. Hva er terminalverdien?",
@@ -1445,26 +1445,26 @@
    "why": "DCF kan brukes, men da med normaliserte rater gjennom syklusen."
   },
   {
-   "q": "Hva er den effektive grunnrenteskatten på havbruk?",
+   "q": "Hva gjør Compounding Quality med sykliske bransjer som shipping og olje?",
    "options": [
-    "25 %",
-    "56 %",
-    "45 %",
-    "78 %"
+    "Lar dem ligge",
+    "Kjøper når resultatet er på topp",
+    "Bruker P/E i stedet for ROIC",
+    "Krever høyere utbytte"
    ],
-   "why": "Den formelle satsen er 32,1 % fordi selskapsskatten trekkes fra først."
+   "why": "Resultatet følger en pris selskapet ikke styrer. Da holder ikke lønnsomheten seg høy hvert år."
   }
  ],
  "22": [
   {
-   "q": "Utdelingsgrad 50 %, vekst 2 %, egenkapitalkostnad 8 %. Hva er fremoverskuende P/E?",
+   "q": "En aksje har P/E 18, og snittet de siste fem årene er 23. Hva spør du om først?",
    "options": [
-    "Ca. 8,3",
-    "12,5",
-    "6,25",
-    "25"
+    "Hvorfor den er billigere enn før",
+    "Når den er tilbake på 23",
+    "Hvor stort utbyttet var i fjor",
+    "Om konkurrentene også har P/E 18"
    ],
-   "why": "0,50 / (0,08 − 0,02) = 8,3."
+   "why": "Har veksten eller lønnsomheten falt, er det gamle snittet feil målestokk."
   },
   {
    "q": "Bank med ROE 10 %, vekst 3 %, egenkapitalkostnad 10 %. Hva bør P/B være?",
@@ -1685,14 +1685,14 @@
    "why": "Spørsmålet er hva som må være sant for at kursen er riktig."
   },
   {
-   "q": "Hvorfor faller verdien når avkastningen på ny kapital i stabil vekst settes lik WACC?",
+   "q": "Hovedmetoden gir 127 kroner for Fjellvik, og den fulle DCF-en 180. Hva er den viktigste grunnen?",
    "options": [
-    "Vekst som bare tjener kapitalkostnaden skaper ikke verdi",
-    "Fordi skatten øker",
-    "Fordi gjelden øker",
-    "Den faller ikke"
+    "Høyere krav og forsiktigere vekst",
+    "Skatten er regnet feil i DCF-en",
+    "Hovedmetoden glemmer utbyttet",
+    "DCF-en bruker færre aksjer"
    ],
-   "why": "Reinvesteringen spiser opp gevinsten av veksten."
+   "why": "10 % i stedet for 7,7 %, og ingen bedring i marginen. Antakelsene avgjør svaret."
   },
   {
    "q": "Hvorfor kontrollerer man en DCF med multipler?",
@@ -1717,14 +1717,14 @@
  ],
  "25": [
   {
-   "q": "Porteføljen ga 12 % med 18 % standardavvik, indeksen 10 % med 14 %. Risikofri rente 4 %. Hvem har høyest Sharpe?",
+   "q": "Hvordan fordeler Compounding Quality pengene?",
    "options": [
-    "Nesten likt: 0,44 mot 0,43",
-    "Indeksen klart",
-    "Porteføljen klart",
-    "Ingen av dem"
+    "15–20 selskaper med 3–6 % i hver ved kjøp",
+    "5 selskaper med 20 % i hver",
+    "50 selskaper med 2 % i hver",
+    "100 selskaper med lik vekt"
    ],
-   "why": "(12 − 4) / 18 = 0,44 og (10 − 4) / 14 = 0,43."
+   "why": "Mest der kvaliteten er høyest. Vinnere får vokse til over 10 %."
   },
   {
    "q": "Du har en aksje som har falt 30 %. Hvilke to feller er du mest utsatt for?",
@@ -1789,14 +1789,14 @@
    "why": "Mange regler som ser gode ut på historiske data, svikter senere."
   },
   {
-   "q": "Hvilken filosofi bygger dette kurset mest på?",
+   "q": "Hvilken filosofi bygger dette kurset på?",
    "options": [
-    "Fundamental verdiinvestering basert på egenverdi",
+    "Kvalitetsinvestering",
     "Momentumhandel",
     "Teknisk analyse",
-    "Indeksinvestering"
+    "Markedstiming"
    ],
-   "why": "Den forutsetter at markedet av og til priser feil, og at feilen rettes over tid."
+   "why": "Å eie svært gode selskaper lenge, uten å betale for mye. Det forutsetter at markedet undervurderer hvor lenge høy avkastning varer."
   },
   {
    "q": "Hva sier forskningen om momentum?",
@@ -1895,12 +1895,12 @@
   {
    "q": "Et rederi har ROIC på 35 % i år. Hva er den beste tolkningen?",
    "options": [
-    "Ett godt år sier lite. Se på en hel syklus",
+    "Ett godt år sier lite. Se på hvert år",
     "Det er et kvalitetsselskap siden ROIC er over 20 %",
     "Vollgraven er bred og kommer til å vare",
     "ROIC kan ikke brukes på rederier, så tallet er uten verdi"
    ],
-   "why": "Fraktratene svinger. Du må se på snittet over en hel syklus."
+   "why": "Kravet er over 10 % hvert år. Fraktratene svinger, og få rederier klarer det."
   },
   {
    "q": "Hva fant Asness, Frazzini og Pedersen om kvalitetsaksjer?",
@@ -1913,14 +1913,14 @@
    "why": "Funnet gjelder USA og 24 land samlet, og kvalitet har gitt mest etter perioder da den var billig."
   },
   {
-   "q": "Hvorfor passer kravene til kvalitet dårlig på en bank?",
+   "q": "Hvorfor kan ikke ROIC og fri kontantstrøm brukes på en bank?",
    "options": [
-    "Gjeld er råvaren, og fri kontantstrøm gir ikke mening",
+    "Gjeld er råvaren til banken",
     "Banker har aldri vollgrav og bør unngås",
-    "Banker oppgir ikke resultat per aksje, så veksten kan ikke måles",
-    "Banker har alltid ROE under kapitalkostnaden"
+    "Banker har ikke kontanter i balansen",
+    "Banker oppgir ikke resultat per aksje"
    ],
-   "why": "Bruk ROE, kapitaldekning og P/B i stedet (kapittel 21A)."
+   "why": "Bruk kravene som kan regnes ut, som ROE, vekst og antall aksjer. Kapittel 21A har resten."
   }
  ],
  "29": [

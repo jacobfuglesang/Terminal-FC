@@ -12,7 +12,7 @@ function Liste({ krav }: { krav: Krav[] }) {
       <li key={k.id} data-ok={k.ok === null ? "ukjent" : k.ok ? "ja" : "nei"}>
         <span className="g-tegn" aria-hidden="true">{k.ok === null ? "?" : k.ok ? "✓" : "–"}</span>
         <div><b>{k.navn}</b><small>{k.hvorfor} <Kap id={k.kap} kort /></small></div>
-        <div className="g-kv"><span className="m">{k.verdi}</span><small>{k.krav}. {k.ok === null ? "Mangler tall" : k.ok ? "Oppfylt" : "Ikke oppfylt"}</small></div>
+        <div className="g-kv"><span className="m">{k.verdi}</span><small>{k.krav}{k.helst ? `, helst ${k.helst}` : ""}. {k.ok === null ? "Kan ikke regnes ut" : k.ok ? "Oppfylt" : "Ikke oppfylt"}</small></div>
       </li>))}</ul>
   );
 }
@@ -24,8 +24,8 @@ export default function Kvalitet({ d, rang, analytiker }: { d: SelskapData; rang
   return (
     <>
       <section className="g-boks"><h2>Kvalitet: {t.ok} av {t.av} krav er oppfylt</h2>
-        <p className="g-hjelp">Kravene er tommelfingerregler fra Compounding Quality{bank ? ", tilpasset banker og forsikring" : ""}. De finner selskaper som er verdt å undersøke, men sier ikke noe om prisen. <Kap id="28" /></p>
-        {erSyklisk(g) && !bank && <p className="g-merk"><b>Syklisk bransje.</b> Kravene er laget for selskaper med jevn inntjening. Her svinger tallene med råvareprisen eller økonomien, så se på snittet over en hel syklus. <Kap id="21a" kort /></p>}
+        <p className="g-hjelp">Kravene er fra Compounding Quality og er de samme for alle selskaper. {bank ? "En bank har ikke bruttomargin, ROIC eller fri kontantstrøm i vanlig forstand, så de kravene kan ikke regnes ut. " : ""}De finner selskaper som er verdt å undersøke, men sier ikke noe om prisen. <Kap id="28" /></p>
+        {erSyklisk(g) && !bank && <p className="g-merk"><b>Syklisk bransje.</b> Compounding Quality unngår slike selskaper, fordi resultatet følger en pris selskapet ikke styrer. Oppfyller det kravene nå, kan det være fordi året er uvanlig godt. <Kap id="28" kort /></p>}
         <Liste krav={k} /></section>
 
       {br && br.cfo > 0 && <section className="g-boks"><h2>Hvor ble pengene av?</h2>
@@ -38,8 +38,8 @@ export default function Kvalitet({ d, rang, analytiker }: { d: SelskapData; rang
           {rang ? <><p className="g-stort"><b className="m">Nummer {rang.rang}</b> av {rang.av} selskaper</p><dl className="g-dl"><div><dt>Driftsresultat av selskapsverdien</dt><dd className="m">{prosent(rang.ey)} · nr. {rang.rEy}</dd></div><div><dt>Kapitalavkastning</dt><dd className="m">{prosent(rang.roc)} · nr. {rang.rRoc}</dd></div></dl></> : <p>{bank ? "Banker og forsikring er ikke med i formelen." : "Selskapet er ikke med, fordi driften går med underskudd eller tall mangler."}</p>}
           <p className="g-hjelp">Et lavt nummer betyr at selskapet både er billig og tjener godt på kapitalen akkurat nå. Sykliske selskaper havner høyt på toppen av syklusen. På Oslo Børs forsvant det meste av gevinsten etter handelskostnader. <Kap id="32" /></p></section>
         <section className="g-boks"><h2>Hva kan du vente å tjene?</h2>
-          {(tall.pe ?? 0) > 0 ? <Avkastning peNa={tall.pe!} utbytte={tall.dy ?? 0} historisk={tall.epsc ?? null} analytiker={analytiker} krav={9} /> : <p>Regnestykket krever at selskapet går med overskudd.</p>}
-          <p className="g-hjelp">Kravet er satt til 9 %. <Kap id="31" /></p></section>
+          {(tall.pe ?? 0) > 0 ? <Avkastning peNa={tall.pe!} utbytte={tall.dy ?? 0} historisk={tall.epsc ?? null} analytiker={analytiker} krav={10} /> : <p>Regnestykket krever at selskapet går med overskudd.</p>}
+          <p className="g-hjelp">Kravet er alltid 10 %. <Kap id="31" /></p></section>
       </div>
 
       {bu.length > 0 && <details className="g-boks"><summary>Buffett-listen: {tb.ok} av {tb.av} punkter</summary><p className="g-hjelp">Grensene er laget av andre ut fra Buffetts brev og kjøp. Han har ikke gitt ut en slik liste selv. <Kap id="32" /></p><Liste krav={bu} /></details>}

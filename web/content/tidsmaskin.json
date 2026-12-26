@@ -2,6 +2,242 @@
  "om": "Historiske situasjoner til aksjespillet. Regnskapstallene er hentet for hånd fra selskapenes egne rapporter slik de ble publisert den gangen. Kursene hentes av collectors/spill.py og ligger bare i databasen. valg[0] er alltid riktig svar og stokkes før visning.",
  "situasjoner": [
   {
+   "id": "dyr-kvalitet",
+   "versjon": 1,
+   "dato": "2022-02-23",
+   "sjekk12": [
+    -60,
+    10
+   ],
+   "symboler": [
+    {
+     "s": "TOM.OL",
+     "cur": "NOK",
+     "kurs": [
+      370,
+      450
+     ]
+    }
+   ],
+   "regnskapsvaluta": "NOK",
+   "alias": "Et nordisk teknologiselskap",
+   "bransje": "Industriteknologi",
+   "navn": "TOMRA Systems",
+   "kap": [
+    "28",
+    "31",
+    "22"
+   ],
+   "situasjon": "Det er februar 2022. Selskapet er verdensledende i sin nisje, og grønne trender gir medvind i mange år. I dag kom rapporten for 2021 med rekord i omsetning og resultat. Aksjen har falt mye siden toppen i fjor høst, men er fortsatt høyt priset. Ledelsen skriver at mangel på deler og høyere kostnader gjør utsiktene usikre.",
+   "perioder": [
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "tall": [
+    [
+     "Omsetning (mill. kr)",
+     9346,
+     9941,
+     10909
+    ],
+    [
+     "Driftsresultat, EBIT (mill. kr)",
+     1177,
+     1300,
+     1552
+    ],
+    [
+     "Resultat (mill. kr)",
+     858,
+     798,
+     1133
+    ],
+    [
+     "Resultat per aksje (kr)",
+     5.57,
+     5.25,
+     7.39
+    ],
+    [
+     "Kontantstrøm fra drift (mill. kr)",
+     1313,
+     1710,
+     1809
+    ],
+    [
+     "Egenkapitalavkastning (%)",
+     16.2,
+     14.8,
+     19.1
+    ],
+    [
+     "Eiendeler (mill. kr)",
+     10867,
+     10977,
+     11589
+    ]
+   ],
+   "fakta": [
+    "Netto gjeld er bare 0,6 ganger EBITDA, og egenkapitalen er rundt halvparten av eiendelene.",
+    "Styret foreslår 3,30 kroner i vanlig utbytte og 2,70 kroner ekstra.",
+    "Fra 2017 til 2021 vokste resultatet per aksje fra 4,14 til 7,39 kroner, omtrent 16 % i året."
+   ],
+   "regn": {
+    "sporsmal": "Hva er P/E? Del aksjekursen på resultatet per aksje for 2021.",
+    "dele": 7.39,
+    "desimaler": 1,
+    "forklaring": "P/E over 30 er dyrt uten sterk vekst. Her er den over 50. Faller P/E til 25 på ti år, trekker det avkastningen ned med omtrent 8 % i året, så resultatet må vokse rundt 18 % i året for at du skal få 10 %."
+   },
+   "grunn": {
+    "sporsmal": "Hva er den største faren ved å kjøpe her?",
+    "valg": [
+     "Prisen forutsetter mange år med svært høy vekst",
+     "Selskapet har for mye gjeld",
+     "Selskapet tjener ikke penger på driften",
+     "Utbyttet er høyere enn resultatet"
+    ],
+    "hvorfor": "Gjelden er lav, driften gir god kontantstrøm, og utbyttet er dekket. Selskapet består de fleste kravene til kvalitet. Problemet er prisen: selv et godt selskap blir en dårlig investering når du betaler for mye."
+   },
+   "signaler": [
+    "Resultatet per aksje vokste 41 % på ett år, etter et fall året før",
+    "P/E på over 50 for et selskap som har vokst rundt 16 % i året",
+    "Ledelsen varslet dyrere deler og usikre utsikter"
+   ],
+   "fasit": "I 2022 vokste omsetningen til 12,2 milliarder, men marginen falt fordi prisøkningene kom senere enn kostnadene. Driftsresultatet falt fra 1 552 til 1 450 millioner, og kontantstrømmen fra driften falt til 1 150 millioner. Selskapet var fortsatt godt, men aksjen gjorde det svakere enn indeksen da P/E ble lavere.",
+   "laerdom": "Kjøp gode selskaper, men ikke betal for mye. Når P/E er over 50, må nesten alt gå bra bare for at du skal få en vanlig avkastning. Regn alltid baklengs før du kjøper et kvalitetsselskap.",
+   "kilder": [
+    [
+     "TOMRA, årsrapport 2021 (nøkkeltall)",
+     "https://www.tomra.com/-/media/project/tomra/tomra/investor-relations/annual-reports/tomra-annual-report-2021_single-page.pdf"
+    ],
+    [
+     "TOMRA, melding om 4. kvartal 2021",
+     "https://news.cision.com/tomra-systems-asa/r/tomra--4q-2021--record-high-revenues--ebita-and-eps---dividend-of-nok-6-00-per-share,c3512391"
+    ],
+    [
+     "TOMRA, nøkkeltall 2019–2023",
+     "https://tomra.com/da/investor-relations/reports/key-figures"
+    ]
+   ]
+  },
+  {
+   "id": "forhatt-gigant",
+   "versjon": 1,
+   "dato": "2022-10-28",
+   "sjekk12": [
+    120,
+    280
+   ],
+   "symboler": [
+    {
+     "s": "META",
+     "cur": "USD",
+     "kurs": [
+      90,
+      110
+     ]
+    }
+   ],
+   "regnskapsvaluta": "USD",
+   "alias": "Et stort internettselskap",
+   "bransje": "Internett og annonser",
+   "navn": "Meta (Facebook)",
+   "kap": [
+    "28",
+    "29",
+    "31"
+   ],
+   "situasjon": "Det er slutten av oktober 2022. Selskapet har akkurat lagt fram en rapport der resultatet er halvert på ett år. Omsetningen faller for andre kvartal på rad, og ledelsen vil bruke enda mer penger på et stort satsingsområde som ikke gir inntekter ennå. Aksjen falt over 20 % dagen etter, og er ned over 70 % fra toppen i fjor.",
+   "perioder": [
+    "2020",
+    "2021",
+    "Jan–sep 2022"
+   ],
+   "tall": [
+    [
+     "Omsetning (mill. dollar)",
+     85965,
+     117929,
+     84444
+    ],
+    [
+     "Driftsresultat (mill. dollar)",
+     32671,
+     46753,
+     22545
+    ],
+    [
+     "Resultat (mill. dollar)",
+     29146,
+     39370,
+     18547
+    ],
+    [
+     "Resultat per aksje (dollar)",
+     10.09,
+     13.77,
+     6.82
+    ],
+    [
+     "Investeringer, capex (mill. dollar)",
+     15115,
+     18567,
+     22388
+    ],
+    [
+     "Fri kontantstrøm (mill. dollar)",
+     23028,
+     38439,
+     13151
+    ],
+    [
+     "Aksjer til ansatte (mill. dollar)",
+     6536,
+     9164,
+     8984
+    ]
+   ],
+   "fakta": [
+    "Resultatet per aksje i fjerde kvartal 2021 var 3,67 dollar.",
+    "Selskapet har 41,8 milliarder dollar i kontanter og plasseringer, og 9,9 milliarder i langsiktig gjeld.",
+    "Ledelsen venter investeringer på 34–39 milliarder dollar i 2023, men sier at antall ansatte ikke skal øke."
+   ],
+   "regn": {
+    "sporsmal": "Hva er P/E på resultatet for de siste tolv månedene? Legg sammen fjerde kvartal 2021 (3,67) og januar–september 2022 (6,82).",
+    "dele": 10.49,
+    "desimaler": 1,
+    "forklaring": "P/E under 10 er billig, men du må finne ut hvorfor. Her ventet markedet at resultatet skulle falle videre og at pengene skulle sløses bort."
+   },
+   "grunn": {
+    "sporsmal": "Hva avgjør mest om dette blir en god investering?",
+    "valg": [
+     "Om ledelsen begynner å bruke pengene bedre",
+     "Om aksjen kommer tilbake til toppen fra i fjor",
+     "Om selskapet begynner å betale utbytte",
+     "Om dollaren blir sterkere"
+    ],
+    "hvorfor": "Kjernevirksomheten tjente fortsatt svært godt, og balansen var sterk. Investeringene spiste opp kontantstrømmen, så kapitalallokeringen var problemet. Den gamle toppkursen sier ingenting om verdien."
+   },
+   "signaler": [
+    "P/E under 10 for et selskap med netto kontanter og ledende stilling",
+    "Capex vokste fra 18,6 til 22,4 milliarder på bare ni måneder, og fri kontantstrøm ble mer enn halvert",
+    "Antall ansatte skulle slutte å øke: et første tegn på strengere styring"
+   ],
+   "fasit": "To uker senere sa selskapet opp 11 000 ansatte, og ledelsen kalte 2023 «effektivitetens år». Kostnadene ble kuttet, omsetningen begynte å vokse igjen, og resultatet steg kraftig. Aksjen ble nesten tredoblet på ett år.",
+   "laerdom": "Fallende kurs er en gave når forretningen er hel, og en advarsel når den er brutt. Forskjellen ligger i vollgraven, balansen og hva ledelsen gjør med pengene. Men husk at mange selskaper som ser slik ut, ikke kommer tilbake.",
+   "kilder": [
+    [
+     "Meta, rapport 3. kvartal 2022 (SEC)",
+     "https://sec.gov/Archives/edgar/data/1326801/000132680122000105/meta09302022-exhibit991.htm"
+    ],
+    [
+     "Meta, rapport 4. kvartal 2021 (SEC)",
+     "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000015/fb-12312021xexhibit991.htm"
+    ]
+   ]
+  },
+  {
    "id": "bank-i-krise",
    "versjon": 2,
    "dato": "2008-12-30",
@@ -559,7 +795,8 @@
      "Equinor, melding om resultatet for 2019",
      "https://www.equinor.com/news/archive/fourth-quarter-2019-results-and-capital-markets-update-2020"
     ]
-   ]
+   ],
+   "skjult": true
   },
   {
    "id": "rekordrater",
@@ -667,7 +904,8 @@
      "Frontline, pressemelding 20. august 2008",
      "https://www.frontline.bm/fro-second-quarter-and-six-months-2008-results/"
     ]
-   ]
+   ],
+   "skjult": true
   }
  ]
 }

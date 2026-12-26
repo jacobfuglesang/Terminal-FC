@@ -1,3 +1,4 @@
+
 # Aksjeanalyse fra grunnen – et komplett kurs
 
 Fast kunnskapsgrunnlag for analytikeren i Terminal FC, skrevet av Claude (sist oppdatert 26. desember 2026). Case-selskapet Fjellvik Industri ASA og alle tall i det er fiktive. Kurset gir ingen kjøps- eller salgsråd.
@@ -8,6 +9,18 @@ Dette kurset tar deg fra null til en fullstendig aksjeanalyse: fra å forstå hv
 
 Kurset gir ingen kjøps- eller salgsråd. Det lærer deg å gjøre analysen selv, og å se hva som må være sant for at en aksjekurs skal være riktig.
 
+### Når kildene er uenige
+
+**Kurset følger Compounding Quality.** Disse reglene gjelder i alle kapitler og i Aksjespillet:
+
+- **Kravene er like for alle selskaper:** fjorten krav til lønnsomhet, kontantstrøm, vekst og gjeld (kapittel 28).
+- **Avkastningskravet er alltid 10 %** (kapittel 4 og 17).
+- **Verdsettelsen er enkel:** vekstmodellen, omvendt DCF med 3 % evig vekst, og prisen mot selskapets eget snitt (kapittel 16 og 31).
+- **Risiko er varig tap,** ikke svingninger i kursen (kapittel 4).
+- **Porteføljen har 15–20 kvalitetsselskaper,** og sykliske bransjer holdes utenfor (kapittel 25).
+
+Det Damodaran og fagbøkene gjør på en annen måte, står kort under overskriften «Fordypning». Du trenger det for å forstå andres analyser, men ikke for å følge hovedmetoden. Der heftene har rene feil, er feilene rettet og ikke tatt med (se vedlegget).
+
 ### Slik er kurset bygd opp
 
 Kurset følger stegene i en aksjeanalyse, ikke rekkefølgen i Damodarans kurs:
@@ -15,7 +28,7 @@ Kurset følger stegene i en aksjeanalyse, ikke rekkefølgen i Damodarans kurs:
 1. **Del I – Grunnmuren (kap. 1–5A):** hva en bedrift er, tidsverdien av penger, statistikk, risiko og avkastning, renter, inflasjon og valuta, og hvordan aksjemarkedet fungerer i praksis.
 2. **Del II – Regnskapet (kap. 6–10A):** balanse, resultat, kontantstrøm, nøkkeltall, regnskapsjusteringer, regnskapskvalitet og varseltegn, hvordan du henter og leser data, og kvartalsrapporter, emisjoner og oppkjøp.
 3. **Del III – Selskapet og strategien (kap. 11–15):** konkurransefortrinn, makro og bransje ovenfra og ned, eierstyring, ESG, investeringer, gjeld og utbytte. Her vurderer du om ledelsen skaper eller ødelegger verdi.
-4. **Del IV – Verdsettelse (kap. 16–23A):** diskonteringsrente, kontantstrømmer, vekst, terminalverdi, fra driftsverdi til verdi per aksje, utbytte- og restinntektsmodellen, spesielle selskaper og bransjeanalyse, multipler og verdsettelse av hele markedet, opsjoner, og en fullstendig finansiell modell i Excel.
+4. **Del IV – Verdsettelse (kap. 16–23A):** hovedmetoden med vekstmodellen og omvendt DCF, og som fordypning full DCF med diskonteringsrente, kontantstrømmer, vekst og terminalverdi, fra driftsverdi til verdi per aksje, utbytte- og restinntektsmodellen, spesielle selskaper og bransjeanalyse, multipler og verdsettelse av hele markedet, opsjoner, og en fullstendig finansiell modell i Excel.
 5. **Del V – Sette alt sammen (kap. 24–27):** et fullstendig case, porteføljestyring og atferd, investeringsfilosofier og norske forhold.
 6. **Del VI – Kvalitet, sjekklister og verktøykasse (kap. 28–36):** kvalitetsinvestering, kapitalallokering, alle nøkkeltallene samlet, forventet avkastning og omvendt DCF, sjekklistene til Buffett, Lynch og Greenblatt, tidoblere, årsrapporten, risiko og vanlige feil, og økonomien rundt selskapet.
 7. **Vedlegg:** formelsamling, ordliste, rettelser til heftene og kilder.
@@ -270,7 +283,7 @@ I formelen for voksende annuitet er *A* betalingen i dag, så første betaling e
 
 ### Hvor høy kan evig vekst være?
 
-Formelen for voksende evigvarende kontantstrøm bryter sammen hvis *g* er lik eller større enn *r*: verdien blir uendelig eller negativ. Men det er en strengere grense enn det. **Ingen kontantstrøm kan vokse raskere enn økonomien for alltid**, for da ville den til slutt bli større enn hele økonomien. Hvis kontantstrømmene er nominelle (med inflasjon), er taket den nominelle veksten i økonomien. Hvis de er reelle, er taket den reelle veksten. En praktisk tommelfingerregel er at evig vekst ikke bør være høyere enn den risikofrie renten. Denne grensen kommer tilbake i kapittel 19 om terminalverdi.
+Formelen for voksende evigvarende kontantstrøm bryter sammen hvis *g* er lik eller større enn *r*: verdien blir uendelig eller negativ. Men det er en strengere grense enn det. **Ingen kontantstrøm kan vokse raskere enn økonomien for alltid**, for da ville den til slutt bli større enn hele økonomien. Hvis kontantstrømmene er nominelle (med inflasjon), er taket den nominelle veksten i økonomien. Hvis de er reelle, er taket den reelle veksten. Kurset bruker 3 % i alle regnestykker. Er den risikofrie renten lavere enn det, går du ned til renten. Denne grensen kommer tilbake i kapittel 19 om terminalverdi.
 
 ### Obligasjoner: kontraktsfestede krav
 
@@ -453,20 +466,48 @@ I stedet for én prognose kan du gi hver usikker inndata en fordeling (for eksem
 
 ## Kapittel 4: Risiko og avkastning
 
-Investorer krever høyere forventet avkastning for å ta mer risiko, men bare for den risikoen de ikke kan diversifisere bort. Det er hovedbudskapet i moderne finans og grunnlaget for avkastningskravet du bruker i verdsettelse. Dette kapitlet forklarer hvorfor. Kapittel 17 viser hvordan du regner det ut i praksis.
+Risiko er faren for å tape penger for godt. At kursen svinger, er noe annet. Det er synet til Compounding Quality, og det er det kurset bruker. Du tar ned risikoen ved å eie gode selskaper, spre pengene, ha god tid og ikke betale for mye. Avkastningskravet er det samme for alle aksjer: 10 % i året. Finansteorien måler risiko med svingninger og beta. Den står kort til slutt, fordi du møter den i bøker og rapporter.
 
 **Etter dette kapitlet skal du kunne:**
 
+- skille varig tap fra svingninger, og vite hvor varige tap kommer fra
+- forklare hvorfor kravet er 10 %, og hva du gjør i stedet for å heve det
 - forklare risikoaversjon, sikkerhetsekvivalent og tapsaversjon
 - forklare hvorfor diversifisering fjerner selskapsspesifikk risiko, men ikke markedsrisiko
-- bruke CAPM til å beregne avkastningskravet på egenkapital
-- kjenne alternativene til CAPM og svakhetene ved dem
+- forstå beta og CAPM når du møter dem
 
 ### Hva er risiko?
 
-Risiko er ikke bare noe negativt. Det kinesiske ordet for krise, *weiji*, består av tegnene for fare og mulighet, og Damodaran bruker det som definisjon: risiko er både nedside og oppside. Den som unngår all risiko, unngår også all avkastning over risikofri rente.
+Risiko er at det går annerledes enn du ventet, og som regel verre. Du kan tape penger, tjene mindre enn indeksen eller få store svingninger på veien. Høyere mulig avkastning kommer ofte med høyere risiko. Det gjelder ikke andre veien: å ta mer risiko gir deg ingen rett til mer avkastning.
 
-Frank Knight skilte i 1921 mellom **risiko** (usikkerhet du kan måle, som en terning) og **usikkerhet** (det du ikke kan måle, som om en ny teknologi vil lykkes). Risiko er lettere å forsikre seg mot. Men som investor må du bry deg om begge, selv om bare den ene lar seg tallfeste.
+**Svingninger er ikke det samme som risiko.** En aksje som faller 30 % og kommer tilbake, har svingt. Et selskap som går konkurs, gir et varig tap. For en langsiktig eier er det varige tapet den ekte risikoen. Det kommer oftest fra ett av tre steder:
+
+| Hvor tapet kommer fra | Eksempel | Hva du gjør med det |
+| --- | --- | --- |
+| Selskapet | Fortrinnet forsvinner, eller gjelden blir for tung | Krav til ROIC, kontantstrøm og gjeld (kap. 9, 14 og 28) |
+| Prisen | Du betalte 60 ganger overskuddet | Forventet avkastning og omvendt DCF (kap. 31) |
+| Deg selv | Du må selge på bunnen fordi du trenger pengene eller mister roen | Buffer, ingen lån til aksjer og en skrevet plan (kap. 25 og 35) |
+
+Kapittel 35 går gjennom seks typer risiko: marked, kreditt, likviditet, inflasjon, rente og valuta.
+
+Noe usikkerhet kan du måle, som en terning. Annet kan du ikke måle, som om en ny teknologi vil lykkes. Frank Knight skilte mellom de to allerede i 1921. Derfor trenger du sikkerhetsmargin også når regnestykket ser trygt ut.
+
+### Slik tar du ned risikoen
+
+- **Spre pengene.** 15–20 gode selskaper i ulike bransjer gjør at én feil ikke ødelegger alt.
+- **Fordel mellom aksjer, obligasjoner og kontanter** etter når du trenger pengene.
+- **Ha god tid.** Jo lenger du kan vente, jo mindre betyr det siste krakket.
+- **Kjenn deg selv.** Får du ikke sove når markedet faller 30 %, eier du for mye aksjer.
+
+### Avkastningskravet: 10 %
+
+Compounding Quality bruker alltid 10 %. Tallet er ikke regnet ut for hvert selskap. Det er avkastningen du vil ha for jobben med å velge enkeltaksjer. Når du bruker det i et regnestykke, svarer det på ett spørsmål: får jeg 10 % i året til denne prisen?
+
+- **Samme krav for alle** gjør at du kan sammenligne selskaper direkte.
+- **Du kan ikke pynte på svaret** ved å senke renten litt.
+- **Det er strengt.** CAPM gir omtrent 8–9 % for et vanlig norsk selskap (kapittel 17).
+
+Risikoen i det enkelte selskapet tar du hensyn til på en annen måte: med kravene til kvalitet, forsiktig vekst og sikkerhetsmargin. Er selskapet for usikkert, lar du det ligge. Ulempen er at 10 % er et valg og ikke et svar. Blir rentene mye høyere enn i dag, må også kravet opp.
 
 ### Risikoaversjon
 
@@ -496,58 +537,30 @@ Selskapsspesifikk risiko forsvinner i en bred portefølje av to grunner. Hver ak
 
 Damodarans eksempel: aksje 1 har 10 % månedlig standardavvik og aksje 2 har 15 %, med korrelasjon 0,20. En portefølje med halvparten i hver har standardavvik på bare 9,81 %, lavere enn hver av aksjene alene. Effekten avtar etter hvert som du legger til flere aksjer: de første 10–20 aksjene fjerner mesteparten av den selskapsspesifikke risikoen, men ikke markedsrisikoen.
 
-### Marginalinvestoren og markedsporteføljen
+### Fordypning: beta og CAPM
 
-Hvilken risiko som skal prises inn i avkastningskravet, avhenger av hvem som setter prisen. Det er **marginalinvestoren**: den som mest sannsynlig kjøper eller selger i neste handel. Det er som regel store institusjoner som eier mye og handler mye, og de er godt diversifiserte. En gründer som eier 40 % men aldri handler, er ikke marginalinvestoren.
-
-Hvis marginalinvestoren er diversifisert, bryr hun seg bare om den risikoen en aksje tilfører en bred portefølje: markedsrisikoen. Den ytterste formen for diversifisering er å eie alt, i forhold til markedsverdi: **markedsporteføljen**. I teorien holder alle investorer en kombinasjon av risikofrie papirer og markedsporteføljen, og justerer risikoen ved å endre fordelingen mellom dem:
-
-| Ønsket risiko | Fordeling |
-| --- | --- |
-| Ingen | 100 % risikofrie papirer |
-| Noe | 50 % risikofritt, 50 % markedsporteføljen |
-| Mer | 100 % markedsporteføljen |
-| Mye | Låne penger og investere alt i markedsporteføljen |
-
-### Beta og CAPM
-
-Risikoen i en enkeltaksje er da risikoen den tilfører markedsporteføljen. Den måles med **beta**: aksjens kovarians med markedet delt på markedets varians.
+Finansteorien sier at du bare får betalt for risiko du ikke kan spre bort. Prisen settes av **marginalinvestoren**, den som mest sannsynlig kjøper eller selger i neste handel. Det er som regel store fond som eier hele markedet. En gründer som eier 40 % og aldri handler, setter ikke prisen. For de store fondene teller bare hvor mye en aksje svinger i takt med markedet. Det måles med **beta**:
 
 ```latex
 \beta_i = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)}
 ```
 
-Beta 1 betyr at aksjen beveger seg som markedet. Beta 1,5 betyr 50 % mer markedsrisiko, beta 0,6 betyr 40 % mindre. Kapitalverdimodellen (CAPM) sier at forventet avkastning er en rett linje i beta:
+Beta 1 betyr at aksjen beveger seg som markedet. Beta 1,5 betyr 50 % mer markedsrisiko, og beta 0,6 betyr 40 % mindre. Kapitalverdimodellen (CAPM) gjør beta om til et avkastningskrav:
 
 ```latex
 E(R_i) = R_f + \beta_i \times \left[E(R_m) - R_f\right]
 ```
 
-Der *R\_f* er risikofri rente og *E(R\_m) − R\_f* er egenkapitalpremien (equity risk premium, ERP): det investorer krever ekstra for å eie aksjer fremfor risikofrie papirer.
+*R\_f* er risikofri rente, og *E(R\_m) − R\_f* er egenkapitalpremien: det investorer vil ha ekstra for å eie aksjer. **Eksempel:** med 4 % rente, 5 % premie og beta 1,2 blir kravet 4 + 1,2 × 5 = 10 %. Med beta 0,7 blir det 7,5 %.
 
-**Eksempel:** risikofri rente 4 %, egenkapitalpremie 5 % og beta 1,2 gir et avkastningskrav på 4 % + 1,2 × 5 % = 10 %. Et selskap med beta 0,7 får 4 % + 0,7 × 5 % = 7,5 %.
+CAPM er en grov modell. Andre modeller bruker flere kjennetegn, som størrelse, pris og momentum (Fama og French), men de er sjelden bedre til å si noe om fremtiden. Innvendingen fra kvalitetsinvestorer er enklere: beta måler svingninger, ikke faren for varig tap. Et solid selskap får høy beta hvis kursen hopper, og et dårlig selskap kan ha lav beta helt til det går konkurs.
 
-Tallene her er runde eksempler. Kapittel 17 viser hvordan du finner dagens risikofrie rente, egenkapitalpremie og beta, og kapittel 27 hvilke tall som gjelder for norske kroner.
-
-### Alternativene til CAPM
-
-CAPM bygger på sterke forutsetninger: ingen transaksjonskostnader, normalfordelt avkastning og at alle investorer ser det samme. Det finnes tre familier av alternativer:
-
-| Modell | Ide | Svakhet |
-| --- | --- | --- |
-| Arbitrasjeprismodellen (APM) | Flere markedsfaktorer, funnet statistisk | Faktorene har ikke navn og er ustabile |
-| Makro-faktormodeller | Faktorene er makrovariabler: renter, inflasjon, BNP, oljepris | Krever mye data og gir ustabile resultater |
-| Proxy-modeller (f.eks. Fama–French) | Kjennetegn som har gitt høyere avkastning: små selskaper, lav P/B, momentum | Det er ikke sikkert kjennetegnene er risiko. De kan være feilprising som forsvinner |
-
-Damodarans konklusjon er at CAPM er en grov modell, men at alternativene sjelden gir bedre prognoser for fremtiden. Han bruker CAPM, men med bransjebeta og nøye valgte inndata. Det viktigste er ikke hvilken modell du bruker, men at avkastningskravet er konsistent med risikoen og valutaen i kontantstrømmene.
-
-### Hvis marginalinvestoren ikke er diversifisert
-
-I noen selskaper er marginalinvestoren en gründer eller en familie som har det meste av formuen sin i selskapet. Da bryr hun seg om all risiko, også den selskapsspesifikke. Damodaran justerer da beta med å dele på korrelasjonen med markedet («total beta»), som gir et høyere avkastningskrav. Det er mest aktuelt for unoterte selskaper (kapittel 21).
+Har eieren det meste av formuen i ett selskap, som i mange familiebedrifter, bryr hun seg om all risiko. Da deler Damodaran beta på korrelasjonen med markedet («total beta», kapittel 21).
 
 ### Vanlige feil
 
-- Å legge til et ekstra påslag for selskapsspesifikk risiko («dette er et risikabelt selskap») når marginalinvestoren er diversifisert. Slik risiko hører hjemme i kontantstrømmene og scenarioene, ikke i diskonteringsrenten.
+- Å blande sammen svingninger og risiko, og selge et godt selskap fordi kursen har falt.
+- Å senke avkastningskravet til aksjen ser billig ut.
 - Å tro at lav volatilitet betyr lav beta. En aksje kan svinge mye, men av grunner som ikke har noe med markedet å gjøre.
 - Å regne med at historisk avkastning er forventet avkastning.
 
@@ -557,14 +570,16 @@ I noen selskaper er marginalinvestoren en gründer eller en familie som har det 
 2. Hva er tegn på tapsaversjon: å ta en sikker gevinst på 60 fremfor 60 % sjanse for 100, eller å avvise et sikkert tap på 60 for å heller ta 60 % sjanse for å tape 100?
 3. Risikofri rente er 4 %, egenkapitalpremien 5,5 % og beta 0,9. Hva er avkastningskravet på egenkapital?
 4. Hvorfor er en gründer som eier 40 % av aksjene og aldri handler, ikke marginalinvestoren?
+5. En aksje faller 35 % mens selskapet er uendret. En annen faller 35 % fordi den største kunden er borte. Hva er svingning, og hva kan bli et varig tap?
 
 **Fasit:**
   1. B, fordi B har lavere sikkerhetsekvivalent (35 mot 40) for samme spill med forventet verdi 50.
   2. Det andre. Det forventede tapet er det samme i begge tilfeller (60 % × 100 = 60), men du velger risikoen for å slippe et sikkert tap. Ved gevinster er folk risikoaverse, ved tap blir de risikosøkende. Det første er vanlig risikoaversjon.
   3. 4 % + 0,9 × 5,5 % = 8,95 %.
   4. Fordi marginalinvestoren er den som setter prisen i neste handel. Den som ikke handler, setter ikke prisen.
+  5. Det første er svingning. Det andre kan bli et varig tap, fordi selskapet er blitt dårligere.
 
-**Damodaran-materiale:** AB-session4 (hva er risiko) og AB-session5 (måling av risiko) med test og fasit. Corporate Finance økt 6 går gjennom de samme modellene.
+**Materiale:** «Understanding Risk in Investing» og «Reverse DCF» fra Compounding Quality. Damodaran: AB-session4 (hva er risiko) og AB-session5 (måling av risiko) med test og fasit. Corporate Finance økt 6 går gjennom de samme modellene.
 
 ## Kapittel 5: Inflasjon, renter, valuta og markeder
 
@@ -645,6 +660,8 @@ Hva viser forskningen?
 - **Bobler og krakk skjer:** markedet kan være feil i lang tid, og det kan være dyrt å vente på at det retter seg.
 
 Damodarans holdning er praktisk: markedene gjør feil, men det er vanskelig å tjene penger på dem. For å slå markedet må du enten ha bedre informasjon, bedre analyse, lengre tidshorisont eller mer tålmodighet enn de du handler med. Spør alltid: **hvem er på den andre siden av handelen, og hvorfor tar de feil?**
+
+**Hva betyr det for deg?** Compounding Quality gjør det til et valg. Tror du at markedet alltid har rett, kjøper du et billig indeksfond og er ferdig. Tror du at det tar feil av og til, eier du gode selskaper lenge. Kurset følger den andre veien, men måler seg mot den første: klarer du ikke å slå indeksfondet over fem år eller mer, var det den beste løsningen.
 
 ### Handelskostnader og friksjoner
 
@@ -882,8 +899,10 @@ Lærdommen: samme regnskapsregler gir svært ulike balanser. Sammenlign aldri ba
 ```
 
 ```latex
-\text{Investert kapital} = \text{bokført egenkapital} + \text{bokført rentebærende gjeld} - \text{kontanter}
+\text{Investert kapital} = \text{eiendeler} - \text{kortsiktig gjeld uten rente}
 ```
+
+Tenk på det slik: alt selskapet eier, minus det leverandørene og staten låner det gratis. Damodaran regner fra den andre siden, med egenkapital + rentebærende gjeld − kontanter. Da blir tallet lavere, fordi kontantene er trukket fra. Velg én måte og hold deg til den.
 
 ### Vanlige feil
 
@@ -898,13 +917,13 @@ Bruk balansen i eksemplet over.
 
 1. Hva er den ikke-kontante arbeidskapitalen?
 2. Hva er netto rentebærende gjeld, med og uten leieforpliktelser?
-3. Hva er investert kapital (uten leieavtaler)?
+3. Hva er investert kapital?
 4. Hvorfor ville det være feil å si at selskapet er verdt 4 050 mill. kroner?
 
 **Fasit:**
   1. 800 + 900 − 600 − 200 = 900 mill.
   2. Uten leie: 400 + 1 800 − 550 = 1 650 mill. Med leie: 1 650 + 500 = 2 150 mill.
-  3. 4 050 + 2 200 − 550 = 5 700 mill. (Inkludert leieforpliktelser: 6 200 mill.)
+  3. 8 000 − 600 − 200 = 7 200 mill. Damodarans måte gir 4 050 + 2 200 − 550 = 5 700 mill. uten leie og 6 200 mill. med.
   4. Fordi bokført egenkapital er historisk kost og akkumulert overskudd, ikke en verdi. Verdien avhenger av fremtidig kontantstrøm.
 
 **Damodaran-materiale:** Ac-session1 (regnskapets oppbygging), Ac-session3 (balansen) og Ac-session3A (balanser i livssyklusen) med test og fasit.
@@ -1040,7 +1059,7 @@ Kontantstrømoppstillingen forklarer hvorfor kontantbeholdningen endret seg i l�
 
 - lese de tre delene: drift, investering og finansiering
 - forklare hvordan arbeidskapitalen påvirker kontantstrømmen fra driften
-- beregne fri kontantstrøm til egenkapitalen (potensielt utbytte)
+- regne ut fri kontantstrøm, FCF-margin og kontantkonvertering
 - kjenne igjen typiske fortegnsmønstre gjennom livssyklusen
 
 ### De tre delene
@@ -1085,17 +1104,33 @@ Kjøp og salg av likvide, nesten risikofrie papirer behandles i praksis som kont
 | **= Kontantstrøm fra finansiering** | **−100** |
 | **= Endring i kontanter** | **−50** |
 
-### Fri kontantstrøm til egenkapitalen: potensielt utbytte
+### Fri kontantstrøm: pengene som blir igjen
 
-Damodaran bruker kontantstrømoppstillingen til å beregne hvor mye selskapet *kunne* ha betalt til eierne etter alle reinvesteringer og gjeldsbetalinger. Det kalles fri kontantstrøm til egenkapitalen (FCFE) eller potensielt utbytte:
+```latex
+\text{Fri kontantstrøm} = \text{kontantstrøm fra drift} - \text{capex}
+```
+
+I eksemplet er den 700 − 450 = 250 mill. Det er pengene ledelsen kan velge hva den vil gjøre med: vokse, betale ned gjeld, kjøpe andre selskaper, betale utbytte eller kjøpe egne aksjer. Compounding Quality stoler mer på dette tallet enn på resultatet. Resultatet bygger på skjønn, mens kontantene faktisk har gått inn og ut.
+
+| Tall | Formel | Krav | Eksemplet |
+| --- | --- | --- | --- |
+| FCF-margin | Fri kontantstrøm / omsetning | Over 10 %, helst 15–20 % | Avhenger av omsetningen |
+| Kontantkonvertering | Fri kontantstrøm / resultat | Over 80 %, helst 90 % | 250 / 500 = 50 %, for lavt |
+| FCF-avkastning | Fri kontantstrøm / markedsverdi | Over 5 %, og helst høyere enn selskapets eget snitt | Avhenger av kursen |
+
+**Trekk fra aksjer til ansatte.** De ligger inne i kontantstrømmen som om lønnen var gratis. Men eierne betaler, fordi hver andel blir mindre.
+
+**Skill mellom vedlikehold og vekst.** Noen investeringer holder driften i gang, andre får selskapet til å vokse. Avskrivningene er et enkelt mål på vedlikeholdet. I eksemplet er capex 450 og avskrivningene 300, så omtrent 150 er vekst. Fri kontantstrøm er altså lav fordi selskapet vokser, og da må du spørre om veksten er lønnsom (kapittel 13).
+
+### Fordypning: kontantstrøm til eierne (FCFE)
+
+Damodaran går ett steg videre og trekker også fra oppkjøp og netto avdrag. Da får du det selskapet *kunne* ha betalt til eierne:
 
 ```latex
 FCFE = \text{Årsresultat} + \text{avskrivninger} - \text{capex} - \text{oppkjøp} - \Delta\text{arbeidskapital} + (\text{nye lån} - \text{nedbetaling})
 ```
 
-I eksemplet: 500 + 300 − 450 − 200 − 100 + 100 = 150 mill. Selskapet betalte 200 mill. tilbake (150 i utbytte og 50 i tilbakekjøp), altså 50 mill. mer enn det hadde råd til. Forskjellen kom fra kontantbeholdningen, som falt med 50 mill. Gjentar dette seg år etter år, er utbyttet ikke bærekraftig. Kapittel 15 går dypere inn i dette.
-
-Hvis du vil ha kontantstrømmen før gjeld (til hele selskapet, FCFF), må du legge tilbake rentekostnadene etter skatt, fordi de er trukket fra i årsresultatet. Det kommer i kapittel 18.
+I eksemplet: 500 + 300 − 450 − 200 − 100 + 100 = 150 mill. Selskapet betalte 200 mill. til eierne, altså 50 mer enn det hadde råd til. Differansen kom fra kontantbeholdningen. Gjentar det seg år etter år, kan ikke utbyttet vare (kapittel 15). Kontantstrømmen til hele selskapet, før renter, heter FCFF og kommer i kapittel 18.
 
 ### Fortegnsmønstre gjennom livssyklusen
 
@@ -1112,7 +1147,7 @@ Et modent selskap med negativ kontantstrøm fra drift år etter år, eller et se
 
 ### Kvalitetssjekk av resultatet
 
-Et enkelt mål er forholdet mellom kontantstrøm fra drift og årsresultat over flere år. Ligger det stabilt over 1, er resultatet støttet av kontanter. Ligger det stabilt under 1, binder selskapet stadig mer kapital, eller resultatet inneholder poster som aldri blir kontanter. Akademisk forskning (Richard Sloan, 1996) viste at selskaper med stor forskjell mellom resultat og kontantstrøm (høye periodiseringer) i snitt gjorde det dårligere på børs etterpå.
+Del fri kontantstrøm på årsresultatet over flere år. Kravet er over 80 %, helst 90 %. Er forskjellen stor, er enten investeringene høye, arbeidskapitalen økende, eller resultatet pyntet. Se også på kontantstrøm fra drift mot resultatet: ligger den stabilt under 1, inneholder resultatet poster som aldri blir penger. Richard Sloan viste i 1996 at selskaper med stor forskjell mellom resultat og kontantstrøm i snitt gjorde det dårligere på børs etterpå.
 
 ### Vanlige feil
 
@@ -1132,7 +1167,7 @@ Et enkelt mål er forholdet mellom kontantstrøm fra drift og årsresultat over 
   1. Årsresultatet, fordi oppstillingen er laget fra eiernes ståsted.
   2. 400 mill., bare kontantdelen.
   3. Negativ fra drift, negativ fra investering og positiv fra finansiering.
-  4. FCFE = 800 + 200 − 600 − 100 + 0 = 300. Utbyttet på 400 er 100 høyere enn fri kontantstrøm. Det må dekkes av kontanter eller ny gjeld.
+  4. Kontantstrømmen fra drift er 800 + 200 − 100 = 900, så fri kontantstrøm er 900 − 600 = 300. Utbyttet på 400 er 100 høyere og må dekkes av kontanter eller ny gjeld. Konverteringen er bare 300 / 800 = 38 %.
 
 **Damodaran-materiale:** Ac-session4 (kontantstrømoppstillingen) og Ac-session4A (kontantstrøm i livssyklusen) med test og fasit.
 
@@ -1214,34 +1249,37 @@ Samme logikk gjelder annet som bygger verdier over mange år: merkevarereklame, 
 
 ### Nøkkeltall
 
-Når tallene er rettet, skalerer du dem til nøkkeltall. Det gjør det mulig å sammenligne over tid, mellom selskaper og mot referanser.
+Når tallene er rettet, regner du ut nøkkeltallene. Kravene under er fra Compounding Quality, og de er de samme for alle selskaper. Bryter et selskap mange av dem, er det ikke et kvalitetsselskap. Kapittel 28 viser alle kravene samlet, og kapittel 30 har resten av nøkkeltallene.
 
 **1. Marginer: hvor mye av hver krone i omsetning blir igjen?**
 
-| Margin | Formel | Hva den forteller |
-| --- | --- | --- |
-| Bruttomargin | Bruttofortjeneste / omsetning | Lønnsomhet per solgt enhet. Programvare kan ha 80–90 %, dagligvare 20–25 % |
-| EBITDA-margin | EBITDA / omsetning | Kontantgenerering før investeringer og skatt. Brukes av långivere |
-| Driftsmargin | EBIT / omsetning | Lønnsomheten i driften. Det viktigste marginmålet i verdsettelse |
-| Nettomargin | Årsresultat / omsetning | Det eierne sitter igjen med. Påvirket av gjeld, skatt og finansposter |
+| Margin | Formel | Krav | Hva den forteller |
+| --- | --- | --- | --- |
+| Bruttomargin | Bruttofortjeneste / omsetning | Over 40 %, og stabil | Om selskapet kan bestemme prisen. Programvare kan ha 80–90 %, dagligvare 20–25 % |
+| EBITDA-margin | EBITDA / omsetning | Ikke noe krav | Inntjening før investeringer og skatt. Brukes av långivere |
+| Driftsmargin | EBIT / omsetning | Stabil, også i dårlige år | Lønnsomheten i driften |
+| Nettomargin | Årsresultat / omsetning | Over 20 % på Buffett-listen | Det eierne sitter igjen med. Påvirkes av gjeld, skatt og finansposter |
+| FCF-margin | Fri kontantstrøm / omsetning | Over 10 %, helst 15–20 % | Det beste målet på lønnsomhet: hvor mye av salget som blir til penger |
 
-Forskjellen mellom bruttomargin og driftsmargin viser potensielle **stordriftsfordeler**: et selskap med høy bruttomargin og lav driftsmargin vil øke driftsmarginen raskt når det vokser, fordi faste kostnader fordeles på mer omsetning.
+Forskjellen mellom bruttomargin og driftsmargin viser mulige **stordriftsfordeler**: et selskap med høy bruttomargin og lav driftsmargin vil øke driftsmarginen raskt når det vokser, fordi de faste kostnadene fordeles på mer omsetning.
 
-**2. Avkastning: hvor mye tjener selskapet på kapitalen som er investert?**
+**2. Avkastning: hvor mye tjener selskapet på kapitalen?**
 
 ```latex
-ROE = \frac{\text{Årsresultat}}{\text{Bokført egenkapital (ved årets start)}}
+ROIC = \frac{EBIT \times (1 - t)}{\text{Eiendeler} - \text{kortsiktig gjeld uten rente}}
 ```
 
 ```latex
-ROIC = \frac{EBIT \times (1 - t)}{\text{Bokført egenkapital} + \text{bokført gjeld} - \text{kontanter}}
+ROE = \frac{\text{Årsresultat}}{\text{Gjennomsnittlig egenkapital}}
 ```
 
-ROIC er det viktigste nøkkeltallet i hele kurset. Sammenlignet med kapitalkostnaden viser det om selskapet skaper verdi (kapittel 13). Bruk **bokførte verdier**, ikke markedsverdier, fordi målet er å måle avkastning på det som faktisk er investert. Bruk kapitalen ved starten av året eller et snitt. Husk justeringene: med leie og forskning kapitalisert endres både telleren og nevneren.
+ROIC er det viktigste nøkkeltallet i kurset. Den viser hvor godt ledelsen bruker pengene, og er det beste tegnet på en vollgrav når den er høy i mange år (kapittel 11). **Kravet er over 15 %, helst 20 %.** For ROE er kravet det samme, men se på gjelden først, for mye gjeld blåser den opp. Resultat delt på eiendeler (ROA) bør være over 5 %.
 
-**Eksempel:** EBIT 500 mill., skatt 22 % og investert kapital 4 000 mill. gir ROIC = 500 × 0,78 / 4 000 = 9,75 %.
+**Eksempel:** EBIT er 500 mill., skatten 22 %, eiendelene 4 600 mill. og leverandørgjeld og annen rentefri kortsiktig gjeld 600 mill. ROIC = 500 × 0,78 / 4 000 = 9,75 %. Det er under kravet.
 
-ROE kan brytes ned med DuPont-modellen:
+Bruk tallene i balansen, ikke markedsverdier, fordi du vil måle avkastningen på det som faktisk er investert. Ta snittet av start og slutt på året. Noen trekker også fra goodwill og kontanter. Det gir et høyere tall, som viser hvor god selve driften er og hvor lite ny kapital veksten krever. Damodaran trekker bare fra kontantene og bruker egenkapital + gjeld − kontanter. Sammenlign aldri tall som er regnet på ulike måter.
+
+ROE kan deles i tre med DuPont-modellen:
 
 ```latex
 ROE = \underbrace{\frac{\text{Resultat}}{\text{Omsetning}}}_{\text{margin}} \times \underbrace{\frac{\text{Omsetning}}{\text{Eiendeler}}}_{\text{omløpshastighet}} \times \underbrace{\frac{\text{Eiendeler}}{\text{Egenkapital}}}_{\text{gjeldsgrad}}
@@ -1249,29 +1287,31 @@ ROE = \underbrace{\frac{\text{Resultat}}{\text{Omsetning}}}_{\text{margin}} \tim
 
 Høy ROE kan altså komme fra høy margin, effektiv kapitalbruk eller mye gjeld. Bare de to første er tegn på en god forretning.
 
-**3. Effektivitet: hvor mye omsetning gir hver krone investert?**
+**3. Effektivitet og kapitalbehov: hvor mye penger må inn for å drive og vokse?**
 
-- Omsetning / investert kapital (kapitalens omløpshastighet). Brukes i verdsettelse til å beregne hvor mye selskapet må reinvestere for å vokse (kapittel 18).
-- Omsetning / arbeidskapital, omsetning / varelager, omsetning / kundefordringer.
+- **Capex / omsetning.** Kravet er under 5 %.
+- **Capex / kontantstrøm fra drift.** Kravet er under 25 %, helst 15 %.
+- Omsetning / investert kapital (kapitalens omløpshastighet), omsetning / varelager og omsetning / kundefordringer.
 - Kredittid kunder = kundefordringer / omsetning × 365.
 
-Damodaran advarer mot «vekstens mørke side» i økt 6A: selskaper som vokser raskt, binder ofte mer kapital, og effektiviteten faller.
+De beste selskapene trenger lite kapital. Da kan de vokse og samtidig gi penger til eierne. Damodaran advarer mot «vekstens mørke side» i økt 6A: selskaper som vokser raskt, binder ofte mer kapital, og effektiviteten faller.
 
-**4. Gjeld: hvor mye har selskapet lånt?**
+**4. Gjeld: tåler selskapet et dårlig år?**
 
-| Nøkkeltall | Formel | Merknad |
-| --- | --- | --- |
-| Gjeldsandel | Gjeld / (gjeld + egenkapital) | Bruk markedsverdi av egenkapital når du kan |
-| Gjeld / egenkapital | Gjeld / egenkapital | Samme informasjon, annen skala |
-| Netto gjeld / EBITDA | (Gjeld − kontanter) / EBITDA | Det beste målet på konkursrisiko. Over 3–4 er høyt for de fleste bransjer |
+| Nøkkeltall | Formel | Krav | Rødt flagg |
+| --- | --- | --- | --- |
+| Gjeld / egenkapital | Rentebærende gjeld / egenkapital | Under 80 % | Over 200 % |
+| Netto gjeld / fri kontantstrøm | (Gjeld − kontanter) / fri kontantstrøm | Under 4 år | Negativ kontantstrøm |
+| Egenkapitalandel | Egenkapital / eiendeler | 50 % eller mer er sterkt | Under 30 % |
+| Netto gjeld / EBITDA | (Gjeld − kontanter) / EBITDA | Rundt 2,5 eller lavere er sunt | Over 4 |
 
-Tre valg du alltid må ta: hva som er gjeld (bare langsiktig, all rentebærende eller også leie), bokført eller markedsverdi, og brutto eller netto (minus kontanter). Vær konsistent.
+Tre valg må du alltid ta: hva som er gjeld (bare langsiktig, all rentebærende eller også leie), bokført eller markedsverdi, og brutto eller netto. Vær konsistent.
 
 **5. Dekning og likviditet: klarer selskapet å betale?**
 
-- **Rentedekningsgrad** = EBIT / rentekostnader. Brukes til å sette en syntetisk rating (kapittel 17). Er driftsresultatet ustabilt, bruk snitt-EBIT over flere år og årets rentekostnad.
-- **Likviditetsgrad 1** (current ratio) = omløpsmidler / kortsiktig gjeld.
-- **Likviditetsgrad 2** (quick ratio) = (omløpsmidler − varelager) / kortsiktig gjeld.
+- **Rentedekningsgrad** = EBIT / rentekostnader. Kravet er over 10. 4 eller mer er sunt, under 2 er farlig. Er driftsresultatet ustabilt, bruk snittet over flere år.
+- **Likviditetsgrad 1** (current ratio) = omløpsmidler / kortsiktig gjeld. 1,5–2 er sunt, under 1 er et rødt flagg.
+- **Likviditetsgrad 2** (quick ratio) = (omløpsmidler − varelager) / kortsiktig gjeld. 1 eller mer er sterkt.
 
 ### Nøkkeltall gjennom livssyklusen
 
@@ -1287,7 +1327,7 @@ Damodarans konklusjon i økt 6A: nøkkeltall er bare nyttige når du vet hvor se
 ### Vanlige feil
 
 - Å legge til aksjebasert avlønning i kontantstrømmen.
-- Å beregne ROIC med markedsverdier, eller uten å trekke fra kontanter.
+- Å beregne ROIC med markedsverdier, eller å sammenligne ROIC som er regnet ut på ulike måter.
 - Å sammenligne ROE mellom selskaper med svært ulik gjeld.
 - Å bruke gjeldsandel alene. Et selskap med lav gjeldsandel men høy gjeld i forhold til EBITDA er mer utsatt.
 
@@ -1364,7 +1404,7 @@ Under 1,81 er faresonen, over 2,99 er trygg sone, og mellom er en gråsone. Den 
 
 **Piotroski F-score** gir ett poeng for hvert av ni positive tegn: positivt resultat, positiv kontantstrøm, økende avkastning på eiendeler, kontantstrøm større enn resultat, lavere gjeld, bedre likviditet, ingen nye aksjer, økende bruttomargin og økende omløpshastighet. 8–9 poeng er sterkt, 0–2 svakt. Piotroski brukte den til å skille vinnere fra tapere blant billige aksjer (lav P/B).
 
-**Kontantkonvertering:** Kontantstrøm fra drift delt på resultat over flere år. Ligger den stabilt under 80 %, må du forstå hvorfor.
+**Kontantkonvertering:** fri kontantstrøm delt på resultat over flere år. Kravet er over 80 %, helst 90 %. Ligger den lavere, må du vite om pengene går til lønnsom vekst eller om resultatet er pyntet.
 
 ### Revisor, styre og andre signaler
 
@@ -1604,11 +1644,27 @@ Et selskap skaper verdi når avkastningen på investert kapital (ROIC) er høyer
 
 **Etter dette kapitlet skal du kunne:**
 
+- bruke ROIC, bruttomargin og FCF-margin til å se om et fortrinn finnes
 - forklare verdiskaping som ROIC minus WACC, ganget med investert kapital og varighet
 - gjennomføre en bransjeanalyse: bransjekart, profittpott, markedsandeler og Porters fem krefter
 - identifisere kildene til et selskaps konkurransefortrinn med «verdistokken»
 - se i regnskapet om fortrinnet kommer fra differensiering eller kostnadsledelse
 - bruke sjekklisten for bærekraftig verdiskaping
+
+### Slik kjenner du igjen en vollgrav
+
+Compounding Quality stiller to krav før noe kan kalles en vollgrav. Avkastningen på kapitalen må være høyere enn kapitalkostnaden, og den må ha vært høy og jevn i mange år. Begge deler kan du lese i regnskapet:
+
+| Tegn | Krav | Hvorfor |
+| --- | --- | --- |
+| ROIC | Over 15 % nå, og over 10 % hvert år | Konkurrentene har prøvd å ta fortjenesten, og ikke klart det |
+| Bruttomargin | Over 40 %, og stabil | Selskapet kan sette opp prisen uten å miste kundene |
+| FCF-margin | Over 10 % i mange år | Fortrinnet blir til penger, ikke bare til resultat |
+| Markedsandel | Stabil eller stigende | Kundene blir, også når andre er billigere |
+
+Let etter selskaper som **allerede har vunnet**, ikke etter det neste store. Ratingbyråene S&P Global og Moody’s er gode eksempler. Et selskap som skal låne penger i det amerikanske obligasjonsmarkedet, trenger i praksis en rating fra dem. De var størst for femti år siden, og de er størst nå.
+
+Tallene sier at fortrinnet finnes. De sier ikke hvorfor, eller om det varer. Det er jobben i resten av kapitlet.
 
 ### Hvorfor strategi betyr mest for langsiktige investorer
 
@@ -1624,10 +1680,10 @@ Verdiskaping har tre dimensjoner:
 
 To poenger gjør dette viktig for deg som investor:
 
-- **Aksjekursen inneholder allerede forventet verdiskaping.** Mauboussin deler kursen i en «stabil» del (verdien hvis selskapet holder dagens lønnsomhet uten å skape mer verdi) og en del for fremtidig verdiskaping. For S&P 500 fra 1961 til midten av 2024 har den stabile delen i snitt vært to tredjedeler og forventet verdiskaping én tredjedel. Spørsmålet er ikke om selskapet er godt, men om det er bedre enn det kursen allerede forutsetter.
+- **Aksjekursen inneholder allerede forventet verdiskaping.** Mauboussin deler kursen i en «stabil» del (verdien hvis selskapet holder dagens lønnsomhet uten å skape mer verdi) og en del for fremtidig verdiskaping. For S&P 500 fra 1961 til midten av 2024 har den stabile delen i snitt vært to tredjedeler og forventet verdiskaping én tredjedel. Spørsmålet er ikke bare om selskapet er godt, men om det er bedre enn det kursen forutsetter.
 - **Avkastning trekkes mot gjennomsnittet.** Høy ROIC og rask vekst tiltrekker konkurrenter, modne markeder blir et nullsumspill om markedsandeler, og beste praksis sprer seg. ROIC for amerikanske selskaper fra 2013 til 2023 viser sterk tilbakevending mot snittet i alle grupper. Det er basisraten du må forholde deg til.
 
-Likevel finnes det selskaper som holder høy avkastning i mange år. Investorer kaller dem «compounders», og forskning viser at de har gitt høyere risikojustert avkastning enn standardmodellene tilsier, nettopp fordi markedet undervurderer hvor lenge fortrinnet varer.
+Likevel finnes det selskaper som holder høy avkastning i mange år. Investorer kaller dem «compounders», og det er dem kvalitetsinvestorer leter etter. Forskning viser at de har gitt høyere risikojustert avkastning enn standardmodellene tilsier, nettopp fordi markedet undervurderer hvor lenge fortrinnet varer.
 
 **Hva forklarer forskjellene i lønnsomhet?** Studier som deler opp variasjonen i lønnsomhet, finner at selskapsspesifikke forhold betyr mest, deretter bransje og ledelse, og året minst. Modellene forklarer typisk under halvparten. Resten er tilfeldigheter og ukjente faktorer. Variasjonen innenfor en bransje er større enn mellom bransjer: alle bransjer har selskaper som skaper og ødelegger verdi.
 
@@ -1758,9 +1814,9 @@ Forskerne Raynor og Ahmed fant at de få selskapene med varig overlegen lønnsom
 
 ### Sjekklisten for bærekraftig verdiskaping (forkortet)
 
-Mauboussins fullstendige sjekkliste har rundt 80 spørsmål og ligger bakerst i PDF-en. Her er de viktigste:
+Mauboussins fullstendige sjekkliste har rundt 80 spørsmål og ligger bakerst i PDF-en. Her er de viktigste. Den første er skrevet om til kravene fra Compounding Quality:
 
-1. Tjener selskapet ROIC over WACC? Er ROIC stigende, fallende eller stabil, og hvorfor?
+1. Er ROIC over 15 %, og har den vært over 10 % hvert år? Er den stigende, fallende eller stabil, og hvorfor?
 2. Hvor stor del av aksjekursen er forventet fremtidig verdiskaping?
 3. Hva er ROIC for bransjen, og hvor stor er spredningen?
 4. Hvor er profitten i bransjen (profittpotten)?
@@ -1898,7 +1954,7 @@ I teorien skal ledelsen maksimere verdien av selskapet. I praksis har ledelsen, 
 - forklare de tre beslutningene i corporate finance og målet som binder dem sammen
 - identifisere interessekonfliktene mellom ledelse, eiere, långivere og samfunn
 - vurdere styret, eierstrukturen og ledelsens insentiver i et konkret selskap
-- finne marginalinvestoren
+- se om ledelsen har egne penger i selskapet
 
 ### Tre beslutninger og ett mål
 
@@ -1940,6 +1996,17 @@ Når den klassiske modellen svikter, er det tre veier:
 2. **Et annet mål:** maksimere omsetning, markedsandel, resultat eller størrelse. Dette fungerer bare så lenge det samsvarer med langsiktig verdi. Når det ikke gjør det, kan resultatet bli en katastrofe.
 3. **Markedsløsninger:** gjøre ledere og ansatte til eiere, beskytte långivere med lånevilkår (covenants), gi ærlig informasjon, og la aktivister og oppkjøpere disiplinere dårlig ledelse.
 
+### Ledelse med egne penger i selskapet
+
+Compounding Quality ser først etter én ting: taper ledelsen penger når du gjør det? En toppsjef som eier mye av selskapet selv, tenker som en eier. En som bare får lønn, kan leve godt med dårlige beslutninger.
+
+- **Finn eierandelen** i årsrapporten: hvor mange aksjer eier toppsjefen og styret, og hvor mange årslønner tilsvarer det?
+- **Se hvordan aksjene er skaffet.** Kjøpt for egne penger betyr mer enn tildelt som bonus.
+- **Følg meldepliktige handler.** Jevne salg er et dårligere tegn enn ett salg med en god forklaring.
+- **Se på historien.** Har oppkjøpene lønt seg, og holder ledelsen det den lover?
+
+Heftene viser til en rapport fra Credit Suisse der familieeide selskaper ga 3,6 prosentpoeng mer i året enn andre fra 2006. Bruk det som et hint og ikke som et bevis. Selskaper som har gått dårlig, forsvinner fra slike utvalg.
+
 ### Slik vurderer du eierstyringen
 
 In-Practice-webcasten «Corporate Governance» viser hvordan du bruker offentlige data, med Hewlett-Packard som eksempel: styret, årsrapporten og innkallingen til generalforsamling (proxy statement, DEF 14A i USA). For et norsk selskap finner du det samme i årsrapportens kapittel om eierstyring, godtgjørelsesrapporten og innkallingen til generalforsamlingen.
@@ -1973,9 +2040,9 @@ I Norge er tre eiertyper særlig viktige:
 
 Sjekk alltid de 20 største aksjonærene (oppgis på investorsiden) og om det finnes ulike aksjeklasser.
 
-### Hvem er marginalinvestoren?
+### Fordypning: hvem er marginalinvestoren?
 
-Corporate Finance økt 4 ber deg finne marginalinvestoren i ditt selskap: institusjon, privatperson eller innsider? I de fleste store børsselskaper er det institusjoner, og de er diversifiserte. Da er CAPM og bransjebeta riktig utgangspunkt for avkastningskravet (kapittel 17). Hvis en innsider eller familie både eier mye og bestemmer, er det mer usikkert, og selskapsspesifikk risiko kan bli priset.
+Damodaran ber deg også finne marginalinvestoren: institusjon, privatperson eller innsider? I de fleste store børsselskaper er det institusjoner som eier hele markedet. Da kan du bruke CAPM når du vil kontrollere andres avkastningskrav (kapittel 17). Selv bruker du 10 %, uansett hvem som eier selskapet.
 
 ### Vanlige feil
 
@@ -1988,7 +2055,7 @@ Corporate Finance økt 4 ber deg finne marginalinvestoren i ditt selskap: instit
 1. Nevn de tre beslutningene i corporate finance og det overordnede målet.
 2. Et selskap gir ledelsen bonus etter vekst i omsetning. Hvilken konflikt kan det skape?
 3. Hva er forskjellen på eierandel og kontroll i et selskap med A- og B-aksjer?
-4. Finn de 20 største aksjonærene i ditt kurs-selskap. Hvem er marginalinvestoren, og finnes det interessekonflikter?
+4. Finn de 20 største aksjonærene i ditt kurs-selskap. Hvor mye eier ledelsen selv, og finnes det interessekonflikter?
 
 **Fasit:**
   1. Investering, finansiering og utbytte. Målet er å maksimere verdien av virksomheten.
@@ -2131,6 +2198,8 @@ Valutarisiko gir ikke et ekstra påslag når selskapet har prosjekter i mange la
 
 **Valuta endrer ikke svaret.** Gjør du analysen i brasilianske real, må du bruke forventede valutakurser og en realrente som speiler inflasjonsforskjellen. Damodaran viser at NPV i real, omregnet til dollar, blir nøyaktig de samme 3 296 mill. dollar. Dette er konsistensregelen fra kapittel 5.
 
+**Enkeltprosjekt eller hele selskapet?** Skillet over gjelder når selskapet vurderer ett prosjekt. Når du som investor vurderer hele selskapet, bruker du 10 % (kapittel 17).
+
 ### Usikkerhet
 
 Alle inndata kan være feil: inntektene, kostnadene, skatten, rentene og risikopremiene. Damodaran viser fire måter å håndtere det på, fra enkel til avansert:
@@ -2155,22 +2224,32 @@ Et prosjekt kan påvirke resten av selskapet:
 - **Synergier:** Rio-parken kan selge flere Disney-produkter og -filmer.
 - **Opsjoner:** prosjektet kan åpne for nye muligheter senere (kapittel 23).
 
-### Fra prosjekt til hele selskapet: er eksisterende investeringer gode?
+### Fra prosjekt til hele selskapet: er investeringene gode?
 
-Samme logikk brukt på hele selskapet: sammenlign avkastningen på investert kapital med kapitalkostnaden.
+Kapitalallokering er den viktigste jobben til ledelsen, og ROIC er karakteren. Compounding Quality krever over 15 %, helst 20 %, og vil se at den er høy hvert år.
+
+**Vekst skaper bare verdi når ROIC er høyere enn kapitalkostnaden.** Si at to selskaper har 10 % kapitalkostnad, og at begge vil tjene 120 mill. mer i året:
+
+| Selskap | ROIC | Må investere | Kapitalen koster i året | Eierne sitter igjen med |
+| --- | --- | --- | --- | --- |
+| A | 6 % | 2 000 mill. | 200 mill. | −80 mill. |
+| B | 24 % | 500 mill. | 50 mill. | +70 mill. |
+
+Begge vokser like mye. A ødelegger verdi, og B skaper den. Høy ROIC gjør også at selskapet trenger mindre penger for å vokse (kapittel 28).
+
+**Slik regner du kapitalen:** alle eiendeler minus kortsiktig gjeld uten rente, som snitt over året.
+
+- Regn gjerne også uten goodwill og kontanter. Uten goodwill ser du hvor god driften er. Med goodwill ser du om oppkjøpene har lønt seg.
+- Ta med leie og forskning som kapital hvis det er vesentlig (kapittel 9).
+- Bruk samme metode for alle selskapene du sammenligner. Webcasten «Measuring accounting returns» (Walmart) viser hvor mye valgene betyr.
+
+**Fordypning: EVA.** Economic Value Added er det samme regnestykket i kroner:
 
 ```latex
 \text{Avkastningsgap} = ROIC - WACC \qquad EVA = (ROIC - WACC) \times \text{investert kapital}
 ```
 
-Economic Value Added (EVA) var populært på 1990-tallet, men er i bunn og grunn det samme: verdi skapes bare når det er meravkastning. Et selskap med ROIC 12 %, WACC 8 % og 5 000 mill. i investert kapital har EVA på (12 % − 8 %) × 5 000 = 200 mill. i året.
-
-In-Practice-webcasten «Measuring accounting returns» viser hvor vanskelig det er å regne ROIC riktig, med Walmart som eksempel: hva hører med i investert kapital, hvordan behandle goodwill, leie og kontanter, og hvordan rette opp skjevheter i regnskapet. Hovedregelene er de fra kapittel 9:
-
-- Bruk investert kapital ved starten av året (eller snitt).
-- Trekk fra kontanter.
-- Kapitaliser leie og forskning hvis det er vesentlig.
-- Vurder å regne ROIC både med og uten goodwill. Uten goodwill viser hvor god driften er. Med goodwill viser om oppkjøpene har lønt seg.
+Et selskap med ROIC 12 %, WACC 8 % og 5 000 mill. i investert kapital har EVA på (12 % − 8 %) × 5 000 = 200 mill. i året.
 
 ### Det typiske prosjektet
 
@@ -2178,7 +2257,7 @@ In-Practice-webcasten «Identifying a typical project» og Corporate Finance øk
 
 ### Hva du ser etter som investor
 
-- **ROIC over WACC over tid, gjennom en hel syklus.** Ett godt år beviser lite.
+- **ROIC over 15 %, og over 10 % hvert år.** Ett godt år beviser lite.
 - **Avkastning på ny kapital:** hvis investert kapital har økt med 2 mrd. og NOPAT med 100 mill., er avkastningen på den nye kapitalen 5 %, selv om snitt-ROIC er høyere.
 - **Oppkjøp:** har goodwill blitt skrevet ned? Har ROIC inkludert goodwill falt etter store oppkjøp?
 - **Ledelsens mål:** kapitalmarkedsdager oppgir ofte mål for avkastning på kapital (for eksempel ROACE). Sjekk definisjonen og om målene er nådd.
@@ -2189,7 +2268,7 @@ In-Practice-webcasten «Identifying a typical project» og Corporate Finance øk
 2. Et prosjekt koster 2 000 og gir 300 i året i ti år. Kapitalkostnaden er 9 %. Er prosjektet lønnsomt?
 3. Hvorfor bør et konglomerat ikke bruke én felles kapitalkostnad for alle forretningsområdene?
 4. Investert kapital har økt fra 10 til 13 mrd. kroner over tre år, og NOPAT fra 1,2 til 1,35 mrd. Hva er avkastningen på den nye kapitalen?
-5. Regn ut avkastningsgapet (ROIC − WACC) for ditt kurs-selskap det siste året. Bruk en grov WACC på 8 % til du har lært kapittel 17.
+5. Regn ut avkastningsgapet (ROIC − WACC) for ditt kurs-selskap det siste året. Bruk 10 % som kapitalkostnad.
 
 **Fasit:**
   1. Nei. Den er allerede brukt (sunk cost) og påvirkes ikke av beslutningen.
@@ -2202,14 +2281,28 @@ In-Practice-webcasten «Identifying a typical project» og Corporate Finance øk
 
 ## Kapittel 14: Finansiering og gjeld
 
-Gjeld kan øke verdien av et selskap gjennom skattefordelen og disiplinen den pålegger ledelsen, men den øker risikoen for konkurs og reduserer fleksibiliteten. Det finnes en gjeldsandel som gir lavest kapitalkostnad og høyest verdi, og den avhenger av skattesatsen, hvor stabil driften er og hvor mye kontantstrøm selskapet har i forhold til verdien. For investoren er spørsmålene to: har selskapet for mye eller for lite gjeld, og passer gjelden til eiendelene?
+Gjeld gjør gode tider bedre og dårlige tider farligere. Compounding Quality vil ha selskaper med lite gjeld, som kan betale den ned på under fire år med pengene de har til overs. Da overlever de et dårlig år, og kan handle når andre må selge. Damodaran stiller et annet spørsmål: hvilken gjeldsandel gir høyest verdi? Det svaret bygger på skattefordelen ved gjeld, og står som fordypning.
 
 **Etter dette kapitlet skal du kunne:**
 
+- bruke fem krav til å se om et selskap har for mye gjeld
 - vurdere fordelene og ulempene ved gjeld for et konkret selskap
-- forklare Modigliani–Miller og hvorfor gjeld likevel betyr noe
-- bruke kapitalkostnadsmetoden til å finne optimal gjeldsandel
 - vurdere om gjelden har riktig form: løpetid, valuta, fast eller flytende rente
+- forklare Modigliani–Miller og hvordan Damodaran finner optimal gjeldsandel
+
+### Kravene: lite gjeld
+
+| Nøkkeltall | Krav | Rødt flagg |
+| --- | --- | --- |
+| Gjeld / egenkapital | Under 80 % | Over 200 % |
+| Netto gjeld / fri kontantstrøm | Under 4 år | Selskapet har ingen fri kontantstrøm å betale med |
+| Rentedekning (EBIT / renter) | Over 10. 4 eller mer er sunt | Under 2 |
+| Egenkapital / eiendeler | 50 % eller mer er sterkt | Under 30 % |
+| Kontantstrøm fra drift / gjeld | Over 0,4 | Under 0,2 |
+
+Gjeld lønner seg bare når selskapet tjener mer på pengene enn de koster. Et selskap som tjener 12 % på eiendelene og låner til 6 %, øker avkastningen til eierne. Faller avkastningen til 4 %, må eierne betale differansen. Derfor er gjeld farligst i selskaper der resultatet svinger.
+
+Et av heftene skriver at gjeld / EBITDA over 15 er bra. Det er en kopifeil fra rentedekningen. For gjeld / EBITDA er lavt bra.
 
 ### Gjeld eller egenkapital?
 
@@ -2236,11 +2329,13 @@ Damodarans eksempler: Disney (stabil, moden, høy skatt) bør ha mer gjeld enn B
 
 Gjelden følger livssyklusen: unge selskaper finansieres med egenkapital, vekstselskaper med emisjoner og konvertible lån, modne selskaper med obligasjoner og banklån, og selskaper i nedgang betaler ned gjeld og kjøper tilbake aksjer.
 
-### Modigliani–Miller: når gjeld ikke betyr noe
+### Fordypning: Modigliani–Miller, når gjeld ikke betyr noe
 
 I en verden uten skatt, uten konkurskostnader, uten interessekonflikter og med full informasjon er finansieringen likegyldig. Verdien bestemmes av kontantstrømmen fra driften. Mer gjeld gjør egenkapitalen mer risikabel, og egenkapitalkostnaden stiger akkurat nok til at kapitalkostnaden forblir den samme. Teoremet er viktig fordi det viser hvor gevinsten ved gjeld må komme fra: skatt og disiplin. Hvis noen påstår at gjeld skaper verdi «fordi gjeld er billigere enn egenkapital», er det feil. Gjelden gjør egenkapitalen dyrere.
 
-### Kapitalkostnadsmetoden: finne optimal gjeldsandel
+### Fordypning: finn optimal gjeldsandel
+
+Damodaran leter etter gjeldsandelen som gir høyest verdi på papiret. Compounding Quality vil heller ha for lite gjeld enn for mye. Du bruker altså ikke metoden til å kreve mer gjeld i et godt selskap, men den viser hvor fort risikoen stiger når gjelden blir høy.
 
 Den optimale gjeldsandelen er den som gir lavest kapitalkostnad (WACC) og dermed høyest verdi. Damodarans fremgangsmåte:
 
@@ -2344,7 +2439,7 @@ Webcasten «Debt and the cost of debt» (Home Depot) går gjennom tre steg:
 
 ### Hva du ser etter som investor
 
-- **Netto rentebærende gjeld / EBITDA** og **rentedekningsgrad**, også i en nedgang.
+- **Netto gjeld / fri kontantstrøm** under 4 år og **rentedekning** over 10, også i en nedgang. Netto gjeld / EBITDA er tallet långiverne bruker.
 - **Forfallsprofilen:** mye gjeld som forfaller samtidig, gir refinansieringsrisiko, særlig i dårlige markeder.
 - **Lånevilkår (covenants):** brudd kan tvinge frem emisjon på dårlige vilkår.
 - **Valuta og rente:** passer gjelden til inntektene?
@@ -2369,14 +2464,24 @@ Webcasten «Debt and the cost of debt» (Home Depot) går gjennom tre steg:
 
 ## Kapittel 15: Utbytte og tilbakekjøp
 
-Utbyttepolitikk er det siste steget i corporate finance: et selskap som ikke finner investeringer med avkastning over kapitalkostnaden, bør gi pengene tilbake til eierne. Damodarans rammeverk stiller tre spørsmål: hvor mye *kunne* selskapet ha betalt ut, hvor mye *betalte* det faktisk, og kan du stole på at ledelsen bruker resten godt? Svarene forteller deg om utbyttet er bærekraftig, og om pengene som holdes tilbake skaper verdi.
+Et selskap som tjener penger, må velge hva pengene skal brukes til. Compounding Quality har en klar rekkefølge: vekst i egen drift først, så oppkjøp og tilbakekjøp, og utbytte til slutt. Et selskap som kan investere til 20 % avkastning, bør ikke sende pengene til deg. Et selskap som ikke finner gode investeringer, bør gjøre det. Dette kapitlet viser hvordan du ser forskjellen, og om utbyttet kan vare.
 
 **Etter dette kapitlet skal du kunne:**
 
+- rangere hva et selskap bør bruke pengene på
 - måle utbyttepolitikk med utdelingsgrad, direkteavkastning og samlet tilbakeføring
 - forklare argumentene for og mot utbytte og tilbakekjøp
-- beregne fri kontantstrøm til egenkapitalen (FCFE) som mål på hva selskapet har råd til
-- bruke utbyttematrisen til å vurdere et selskaps politikk
+- bruke FCFE og utbyttematrisen til å vurdere om politikken er fornuftig
+
+### Rekkefølgen: hva pengene bør brukes til
+
+| Plass | Bruk | Når det er riktig |
+| --- | --- | --- |
+| 1 | Vekst i egen drift | ROIC er høy, og markedet vokser. Dette er den beste bruken |
+| 2 | Oppkjøp og tilbakekjøp | Oppkjøpet gir høy avkastning på prisen, eller egne aksjer er billige |
+| 3 | Utbytte | Selskapet har ikke bedre bruk for pengene |
+
+Utbytte står sist av to grunner. Pengene skaper ikke ny vekst i selskapet, og du kan måtte betale skatt av dem. På en aksjesparekonto utsettes skatten til du tar ut pengene (kapittel 27), så det andre argumentet er svakere i Norge. Mye utbytte er altså ikke et kvalitetstegn i seg selv. Det kan bety at selskapet har sluttet å vokse.
 
 ### Hva vi vet om utbytte
 
@@ -2393,7 +2498,7 @@ Damodaran viser fem mønstre fra virkeligheten:
 | Mål | Formel | Merknad |
 | --- | --- | --- |
 | Utdelingsgrad | Utbytte / årsresultat | Gir ikke mening ved negativt resultat. Over 100 % er ikke bærekraftig over tid |
-| Direkteavkastning | Utbytte per aksje / aksjekurs | En del av den forventede avkastningen |
+| Direkteavkastning | Utbytte per aksje / aksjekurs | 2–5 % er vanlig. Er den høyere, må du sjekke om utbyttet kan vare |
 | Samlet tilbakeføring | (Utbytte + tilbakekjøp) / FCFE | Det viktigste målet. Viser om selskapet betaler ut mer eller mindre enn det har råd til |
 
 Utdelingsgrad og direkteavkastning følger livssyklusen: selskaper med høy vekst betaler lite, modne selskaper betaler mye.
@@ -2408,7 +2513,7 @@ Utdelingsgrad og direkteavkastning følger livssyklusen: selskaper med høy veks
 
 Damodarans praktiske konklusjon: det avgjørende er ikke utbyttet i seg selv, men hva selskapet gjør med pengene det ikke betaler ut.
 
-### Hvor mye kunne selskapet ha betalt? FCFE
+### Fordypning: hvor mye kunne selskapet ha betalt? FCFE
 
 Fri kontantstrøm til egenkapitalen er det som er igjen etter alle driftskostnader, skatter, reinvesteringer og gjeldsbetalinger:
 
@@ -2428,7 +2533,7 @@ Disney genererte 17,3 mrd. dollar i FCFE før gjeld fra 2008 til 2012, og 27,1 m
 
 **Hva skjer hvis selskapet holder igjen?** Chrysler betalte på slutten av 1980-tallet ut mye mindre enn FCFE og bygde opp en stor kontantbeholdning. Det inviterte til press fra aktivister (Kirk Kerkorian) som ville ha pengene ut. Kontanter som hoper seg opp i et selskap med svak eierstyring, blir ofte brukt på dårlige oppkjøp.
 
-### Utbyttematrisen
+### Fordypning: utbyttematrisen
 
 Sammenlign det selskapet betaler ut med FCFE, og avkastningen på egenkapitalen med egenkapitalkostnaden:
 
@@ -2483,14 +2588,26 @@ Alt du har lært til nå, samles her: regnskapet gir tallene, strategien sier om
 
 ## Kapittel 16: Verdsettelse – oversikt
 
-Det finnes hundrevis av verdsettelsesmodeller, men bare tre tilnærminger: egenverdi (intrinsic value), relativ verdsettelse og opsjonsverdsettelse. De kan gi forskjellige svar for samme selskap på samme dag, og du må forstå alle tre og vite når hver passer. Den viktigste innsikten i dette kapitlet er at **pris og verdi er to forskjellige ting**, og at analysen bare lønner seg hvis markedet tar feil og senere retter seg.
+Verdsettelse skal hjelpe deg med å svare på ett spørsmål: får jeg god nok avkastning til denne prisen? Compounding Quality svarer på det med to enkle regnestykker, og de er hovedmetoden i kurset. Det finnes tre tilnærminger bak alle modeller: kontantstrøm, sammenligning med andre selskaper og verdien av eiendelene. Den viktigste innsikten i kapitlet er at **pris og verdi er to forskjellige ting**.
 
 **Etter dette kapitlet skal du kunne:**
 
+- verdsette et selskap i fire steg etter hovedmetoden
 - forklare de tre tilnærmingene og når hver passer
 - skille mellom verdsettelse av egenkapital og av hele selskapet
 - bruke konsistensprinsippet: diskonteringsrenten må passe til kontantstrømmen
-- beskrive stegene i en kontantstrømverdsettelse fra fortelling til verdi per aksje
+- kjenne stegene i en full kontantstrømverdsettelse
+
+### Slik verdsetter du etter Compounding Quality
+
+Hold det enkelt. Regnestykket skal få plass på en konvolutt. Hjelper ikke det, hjelper sjelden en større modell heller. Hver ny antakelse er et nytt sted å ta feil, og det er bedre å ha omtrent rett enn å ta nøyaktig feil.
+
+1. **Er det et godt selskap?** Gå gjennom kravene til kvalitet (kapittel 28). Er svaret nei, stopper du her.
+2. **Hva kan jeg vente å tjene?** Legg sammen vekst i resultat per aksje, utbytte og endring i P/E. Kravet er 10 % i året (kapittel 31).
+3. **Hvilken vekst krever kursen?** Gjør en omvendt DCF med 10 % krav og 3 % evig vekst. Sammenlign svaret med det selskapet har klart før, og med analytikernes anslag (kapittel 31).
+4. **Er aksjen dyr mot seg selv?** Se om P/E er lavere og FCF-avkastningen høyere enn selskapets eget snitt de siste fem årene (kapittel 22).
+
+Selskapet er viktigere enn prisen, men prisen er ikke likegyldig. Et fantastisk selskap blir en dårlig investering når du betaler for mye. Den fulle DCF-en i kapittel 17–20 er fordypning. Den lærer deg hva som driver verdien, og du trenger den for å forstå andres analyser.
 
 ### Tre myter om verdsettelse
 
@@ -2517,15 +2634,17 @@ For at verdsettelse skal gi avkastning, må to ting være sanne: markedet tar no
 
 ### Tre tilnærminger
 
-| Tilnærming | Hva den gjør | Grunnsyn | Passer best for |
+| Tilnærming | Hva den gjør | Passer best for | Svakhet |
 | --- | --- | --- | --- |
-| Egenverdi (kontantstrøm) | Verdien er nåverdien av forventet kontantstrøm, diskontert for risiko | Alle eiendeler har en egenverdi som kan anslås | Selskaper med kontantstrøm eller utsikter til det |
-| Relativ verdsettelse (multipler) | Verdien settes ut fra hvordan markedet priser lignende eiendeler | Egenverdi er umulig å anslå. Verdien er det markedet vil betale | Selskaper med mange sammenlignbare, børsnoterte konkurrenter |
-| Opsjonsverdsettelse | Eiendeler med betinget kontantstrøm verdsettes som opsjoner | Begrenset nedside og stor oppside gjør usikkerhet til en fordel | Patenter, uutviklede reserver, egenkapital i selskaper med stor gjeld og underskudd |
+| Kontantstrøm (DCF) | Verdien er nåverdien av alle fremtidige kontantstrømmer | Selskaper med kontantstrøm du kan anslå | Svaret er aldri bedre enn antakelsene |
+| Relativ verdsettelse (multipler) | Sammenligner prisen med lignende selskaper | Selskaper med mange like konkurrenter | Hele bransjen kan være feilpriset |
+| Eiendelsbasert | Legger sammen verdien av eiendelene og trekker fra gjelden | Eiendom, skip og investeringsselskaper | Sier lite om selskaper som lever av merkevare, kunnskap eller programvare |
 
-En vanlig påstand er at multipler krever færre forutsetninger enn en kontantstrømmodell. Det stemmer ikke. Du gjør de samme forutsetningene om vekst, risiko og kontantstrøm, men du gjør dem underforstått i stedet for eksplisitt.
+Bruk alltid mer enn én. En vanlig påstand er at multipler krever færre forutsetninger enn en kontantstrømmodell. Det stemmer ikke. Du gjør de samme forutsetningene om vekst, risiko og kontantstrøm, men uten å skrive dem ned.
 
-Egenverdi passer ikke for eiendeler uten kontantstrøm, som gull, kunst og kryptovaluta. De kan bare prises.
+Eiendeler uten kontantstrøm, som gull, kunst og kryptovaluta, kan ikke verdsettes med kontantstrøm. De kan bare prises.
+
+**Fordypning:** Damodaran regner eiendeler som en del av den første metoden, og har opsjoner som sin tredje. De brukes på patenter, uutviklede oljefelt og selskaper med stor gjeld (kapittel 23).
 
 ### Egenverdi: to måter å justere for risiko
 
@@ -2554,7 +2673,7 @@ Damodarans eksempel fra testen: et kjemiselskap verdsetter en kjemidivisjon med 
 
 Firmaverdsettelse er mest brukt fordi den er mindre følsom for endringer i gjeld. Egenkapitalverdsettelse brukes for banker og forsikringsselskaper, der gjeld er råvare (kapittel 21).
 
-### Den generelle kontantstrømmodellen
+### Fordypning: en full kontantstrømverdsettelse
 
 En kontantstrømverdsettelse har fire inndata: kontantstrøm, forventet vekst, diskonteringsrente og hvor lenge veksten varer før selskapet når stabil vekst (terminalverdien).
 
@@ -2565,7 +2684,7 @@ En kontantstrømverdsettelse har fire inndata: kontantstrøm, forventet vekst, d
 Stegene fra fortelling til verdi per aksje, og kapitlene som går gjennom dem:
 
 1. **Fortellingen:** hva slags selskap er dette, og hva skal det bli? (Kapittel 11 og 21)
-2. **Diskonteringsrenten:** risikofri rente, egenkapitalpremie, beta, lånerente og vekter. (Kapittel 17)
+2. **Diskonteringsrenten:** 10 % til eierne, eller WACC når du regner på hele selskapet. (Kapittel 17)
 3. **Kontantstrømmen i dag:** justert driftsresultat, skatt og reinvestering. (Kapittel 18)
 4. **Vekst:** hvor raskt, hvor lenge, og hvor mye må reinvesteres for å få den? (Kapittel 18 og 19)
 5. **Terminalverdien:** stabil vekst, og avkastning og reinvestering som henger sammen med den. (Kapittel 19)
@@ -2601,48 +2720,50 @@ En modell uten fortelling er et regneark der tallene kan være hva som helst. En
 
 ## Kapittel 17: Diskonteringsrenten
 
-Diskonteringsrenten er avkastningskravet til dem som finansierer selskapet: egenkapitalkostnaden for eierne og lånerenten for långiverne, veid sammen til kapitalkostnaden (WACC). Den må passe til kontantstrømmen i type (egenkapital eller hele selskapet), valuta og inflasjon. Damodaran bruker CAPM med tre inndata: risikofri rente, egenkapitalpremie og beta. Kapitlet går gjennom hver av dem og avslutter med et fullt regneeksempel.
+Diskonteringsrenten er avkastningen du krever for å binde pengene og ta risikoen. Kurset følger Compounding Quality og bruker alltid 10 %, for alle selskaper. Da betyr verdien du regner ut, prisen som gir deg 10 % i året. I fagbøker og rapporter regnes kravet ut for hvert selskap, som kapitalkostnaden (WACC). Du må kjenne den metoden for å lese andres analyser, og du trenger WACC når du vurderer om et selskap skaper verdi. Den står som fordypning.
 
 **Etter dette kapitlet skal du kunne:**
 
-- velge riktig risikofri rente for valutaen du verdsetter i
-- forklare historisk og implisitt egenkapitalpremie, og legge til landrisiko
-- beregne en bransjebeta (bottom-up) og gire den for selskapets gjeld
-- beregne lånerente etter skatt og kapitalkostnaden
+- forklare hvorfor hovedmetoden bruker 10 %, og hva svaret da betyr
+- forklare hva WACC er, og når du trenger den
+- velge riktig risikofri rente og forstå egenkapitalpremien
+- regne ut en bransjebeta og en WACC når du vil kontrollere andres tall
 
-### Oversikten
+### Hovedmetoden: alltid 10 %
+
+Bruker du 10 % som diskonteringsrente, svarer regnestykket på det du egentlig lurer på: hva kan jeg betale og likevel få 10 % i året? Er kursen lavere enn verdien, får du mer. Er den høyere, får du mindre.
+
+| Valg | Hovedmetoden | Hvorfor |
+| --- | --- | --- |
+| Krav | 10 % | Avkastningen du vil ha for å eie enkeltaksjer |
+| Evig vekst | 3 % | Omtrent det verdensøkonomien vokser |
+| Kontantstrøm | Fri kontantstrøm til eierne, uten aksjer til ansatte | Pengene som faktisk kan komme deg til gode |
+| Risiko i selskapet | Håndteres med krav til kvalitet, forsiktig vekst og sikkerhetsmargin | Renten skal ikke skrus på |
+
+Fast krav har én stor fordel: du kan ikke lure deg selv. Et prosentpoeng lavere rente gjør nesten enhver aksje billig. Ulempen er at et stabilt selskap og et usikkert selskap får samme krav. Derfor må du være strengere med veksten i det usikre selskapet, eller la det ligge.
+
+### Når du trenger WACC
+
+Kapitalkostnaden er snittet av det eierne og långiverne krever:
 
 ```latex
 WACC = \frac{E}{D+E} \times k_e + \frac{D}{D+E} \times k_d \times (1 - t)
 ```
 
+*E* og *D* er markedsverdiene av egenkapital og gjeld, *k\_e* er eiernes krav, *k\_d* er lånerenten og *t* skattesatsen. Du trenger den til to ting:
+
+- **For å se om selskapet skaper verdi.** ROIC må være høyere enn WACC (kapittel 13). Bruk 10 % hvis du ikke vil regne den ut.
+- **Når du diskonterer kontantstrømmen til hele selskapet** (FCFF), før renter (kapittel 18).
+
+### Fordypning: regn ut eiernes krav med CAPM
+
 ```latex
 k_e = R_f + \beta \times ERP \, (+\, \lambda \times CRP)
 ```
 
-Der *E* og *D* er markedsverdiene av egenkapital og gjeld, *k\_e* egenkapitalkostnaden, *k\_d* lånerenten før skatt, *t* marginal skattesats, *ERP* egenkapitalpremien og *CRP* landrisikopremien med eksponering λ.
+**1. Risikofri rente.** Bruk en tiårig statsobligasjon i samme valuta som kontantstrømmen: norsk statsrente for kroner, amerikansk for dollar, tysk for euro. Har staten selv kredittrisiko, trekker du fra kredittpåslaget. Brasil hadde 9 % statsrente i januar 2013 og 1,75 % påslag, så risikofri rente i real var 7,25 %. Norge har høyeste rating (Aaa), så statsrenten kan brukes direkte. Den har ligget rundt 4 % i 2025 og 2026. Styringsrenten var 4,5 % etter møtet i desember 2026, men det er den tiårige renten du skal bruke.
 
-### 1. Risikofri rente
-
-En investering er risikofri når faktisk avkastning alltid er lik forventet avkastning. Det krever to ting: ingen misligholdsrisiko og ingen reinvesteringsrisiko. I praksis betyr det:
-
-- **Statsobligasjon i samme valuta som kontantstrømmen.** Kroner → norsk statsrente. Dollar → amerikansk statsrente. Euro → tysk statsrente (den laveste i eurosonen).
-- **Lang løpetid for lange kontantstrømmer.** En 10-årig statsobligasjon er standard. Det gir en god tilnærming, selv om det i teorien burde være en egen rente for hvert år.
-- **Hvis staten har misligholdsrisiko,** er statsrenten ikke risikofri. Trekk fra statens kredittpåslag. Damodarans eksempel: brasiliansk 10-årig statsrente var 9 % i januar 2013 med rating Baa2 og kredittpåslag 1,75 %. Risikofri rente i real: 9 % − 1,75 % = 7,25 %.
-
-**For norske kroner:** Norge har høyeste rating (Aaa), så statsrenten kan brukes direkte. Den 10-årige statsrenten har ligget rundt 4 % i 2025 og 2026. Hent dagens rente fra Norges Bank før du verdsetter. Styringsrenten var 4,5 % etter rentemøtet i desember 2026, men det er den 10-årige renten som skal brukes.
-
-### 2. Egenkapitalpremien (ERP)
-
-Egenkapitalpremien er det investorer krever ekstra for å eie et gjennomsnittlig aksjemarked fremfor risikofrie papirer, prisen på én enhet aksjerisiko. Den avhenger av hvor risikoaverse investorene er og hvor mye risiko de ser, og den endrer seg med inflasjon, vekst, frykt for katastrofer og politisk usikkerhet.
-
-**Historisk premie:** hva aksjer har gitt over statsobligasjoner tidligere. Problemene:
-
-- **Stor usikkerhet:** med 80 års data og 20 % standardavvik i årlig avkastning er standardfeilen 20 % / √80 ≈ 2,2 prosentpoeng. Det er nesten halvparten av selve premien.
-- **Overlevelsesskjevhet:** USA var et av de mest vellykkede markedene i det 20. århundre. Historiske data fra USA overvurderer trolig hva aksjer gir i snitt.
-- **Mange valg:** hvor langt tilbake, aritmetisk eller geometrisk snitt, korte eller lange renter. Valgene gir premier fra under 3 % til over 7 %.
-
-**Implisitt premie:** Damodarans foretrukne metode. Den finner den avkastningen som gjør nåverdien av forventet kontantstrøm til eierne av S&P 500 (utbytte pluss tilbakekjøp, med analytikernes vekstanslag i fem år og deretter vekst lik den risikofrie renten) lik dagens indeksnivå. Trekk fra risikofri rente, og du har premien markedet priser inn i dag. Den er fremoverskuende og endrer seg med markedet.
+**2. Egenkapitalpremien (ERP)** er det investorer krever ekstra for å eie aksjer. Den **historiske** premien er hva aksjer har gitt mer enn statsobligasjoner. Den er usikker: med 80 års data er standardfeilen over to prosentpoeng, og USA er et av landene det har gått best med. Damodaran foretrekker den **implisitte** premien, som regnes baklengs fra dagens indeks:
 
 | Tidspunkt | Implisitt ERP (USA) | Kilde |
 | --- | --- | --- |
@@ -2650,77 +2771,21 @@ Egenkapitalpremien er det investorer krever ekstra for å eie et gjennomsnittlig
 | Januar 2026 | 4,23 % | Damodarans historiske tabell |
 | 1. desember 2026 | 4,62 %, med 4,96 % amerikansk statsrente | Damodarans hjemmeside |
 
-**Hvorfor det betyr noe:** i januar 2013 brukte mange banker den historiske premien på 4,2 % (geometrisk snitt 1928–2012) mens den implisitte var 5,78 %. De fikk for høye verdier, og de fleste aksjer så billige ut. Webcasten «Estimating an implied equity risk premium» i Valuation Tools viser beregningen steg for steg, med regneark.
+**3. Landrisiko.** Driver selskapet i land med høy politisk eller økonomisk risiko, legger Damodaran til en landrisikopremie (CRP). Den vektes etter hvor omsetningen kommer fra, ikke etter hvor selskapet er registrert. Embraer var brasiliansk, men fikk bare 3 % av omsetningen der i 2004. Norge har ingen landrisikopremie.
 
-### 3. Landrisiko
-
-Investorer krever mer for å investere i land med høyere politisk og økonomisk risiko. Damodaran legger en landrisikopremie (CRP) til premien for et modent marked. Tre måter å måle den på:
-
-1. **Statens kredittpåslag** fra ratingen (Moody’s eller S&P).
-2. **Kredittpåslaget skalert opp** med hvor mye mer aksjer svinger enn obligasjoner i landet, fordi aksjer er mer risikable enn statsobligasjoner.
-3. **Kredittderivater (CDS)** på statsgjelden.
-
-Damodaran publiserer premier for nesten alle land, oppdatert i januar og juli. **Norge har Aaa-rating og ingen landrisikopremie**, så egenkapitalpremien for Norge er lik premien for et modent marked.
-
-**Hvem er utsatt for landrisiko?** Ikke hvor selskapet er registrert, men hvor det driver:
-
-- **Driftsbasert landrisiko:** vekt premiene etter hvor omsetningen kommer fra. Embraer var registrert i Brasil, men fikk bare 3 % av omsetningen der i 2004.
-- **Lambda (λ):** et selskaps eksponering i forhold til et gjennomsnittsselskap i landet. Embraer: 3 % / 77 % = 0,04. Embratel, med nesten all omsetning i Brasil: 100 % / 77 % = 1,30.
-
-Et norsk selskap med store virksomheter i fremvoksende markeder (for eksempel telekom i Asia eller fornybar energi i Afrika og Latin-Amerika) skal ha landrisiko for de markedene, selv om det er notert på Oslo Børs. Webcasten «Estimating the risk free rate» i In-Practice-listen viser hvordan du bruker ratinger og CDS-priser.
-
-### 4. Beta
-
-**Regresjonsbeta** er standard, men har tre problemer:
-
-1. **Stor standardfeil.** Et anslag på 1,2 kan i virkeligheten være alt fra 0,7 til 1,7.
-2. **Gammel forretningsmiks.** Betaen gjenspeiler selskapet slik det var i perioden, ikke slik det er nå.
-3. **Gammel gjeld.** Betaen gjenspeiler gjeldsnivået i perioden.
-
-I tillegg avhenger regresjonen av hvilken indeks du bruker. Oslo Børs er dominert av få store selskaper og sektorer (energi, sjømat, finans). En regresjonsbeta mot hovedindeksen måler hvor mye aksjen ligner Equinor og DNB, ikke hvor mye markedsrisiko den har for en global, diversifisert investor. Webcasten «Reading a regression beta page» viser hvordan du leser en Bloomberg-betaside (Disney), og hvorfor Damodaran misliker én enkelt historisk måling.
-
-**Hva bestemmer beta?**
-
-| Faktor | Gir høyere beta når |
-| --- | --- |
-| Produktet | Kjøpet kan utsettes (luksus, bil, reiser) fremfor nødvendigheter (mat, strøm) |
-| Driftsgiring | Stor andel faste kostnader |
-| Finansiell giring | Mye gjeld |
-
-**Bransjebeta (bottom-up beta)** er Damodarans foretrukne metode:
-
-1. Finn bransjen eller bransjene selskapet er i.
-2. Finn børsnoterte selskaper i hver bransje, og ta snittet av regresjonsbetaene deres.
-3. Fjern effekten av gjeld («ugir» betaen) med snittet av gjeld/egenkapital i utvalget:
+**4. Beta.** En beta målt mot indeksen (regresjonsbeta) har stor feilmargin, og på Oslo Børs måler den mest hvor mye aksjen ligner Equinor og DNB. Damodaran bruker heller **bransjebeta** (bottom-up beta): snittet for mange selskaper i samme bransje, der virkningen av gjeld tas ut og legges inn igjen med selskapets egen gjeld:
 
 ```latex
 \beta_{\text{ugiret}} = \frac{\beta_{\text{snitt}}}{1 + (1 - t)\,\frac{D}{E}}
 ```
 
-4. Juster for kontanter: bransjebetaen inneholder kontantene selskapene har. Del på (1 − kontanter / selskapsverdi) for å få betaen for driften alene.
-5. Hvis selskapet er i flere bransjer, vekt betaene etter verdien av hver virksomhet.
-6. Gir betaen med selskapets egen gjeld/egenkapital (formelen i kapittel 14).
+Snittet av mange selskaper er mye sikrere enn én måling, og det kan oppdateres når selskapet endrer seg. Beta er høyere når kjøpet kan utsettes (bil, reiser), når de faste kostnadene er store, og når gjelden er høy. Damodaran publiserer bransjebetaer hver januar.
 
-Fordelene: standardfeilen faller med kvadratroten av antall selskaper i utvalget, betaen kan oppdateres når forretningsmiksen eller gjelden endrer seg, og den kan beregnes for selskaper uten kurshistorikk. Damodaran publiserer ugirede bransjebetaer for USA, Europa, fremvoksende markeder og globalt hver januar. Se webcasten «Estimating a bottom up beta» (United Technologies).
+**5. Lånerenten** er risikofri rente pluss et kredittpåslag, som du finner fra ratingen, fra obligasjoner selskapet har ute, eller fra rentedekningen (kapittel 14). Bruk dagens rente, ikke rentekostnad delt på bokført gjeld. Renter gir skattefradrag, så trekk fra 22 % i Norge.
 
-Damodarans eksempel: Embraer i 2004 var den eneste store flyprodusenten i Latin-Amerika. Han brukte alle børsnoterte flyselskaper globalt, fikk en ugiret beta på 0,95 og giret den med Embraers gjeld/egenkapital på 18,95 % og brasiliansk skattesats på 34 %.
+**6. Vektene** skal være markedsverdier. Leieforpliktelser er gjeld.
 
-### 5. Lånerenten
-
-```latex
-k_d = R_f + \text{kredittpåslag} \qquad k_d \text{ etter skatt} = k_d \times (1 - t)
-```
-
-- **Kredittpåslaget** finner du fra selskapets rating, fra obligasjoner det har utestående, eller fra en syntetisk rating basert på rentedekningsgraden (kapittel 14).
-- **Ikke bruk** rentekostnad delt på bokført gjeld. Det er en historisk rente, ikke dagens.
-- **Bruk marginal skattesats** (22 % i Norge), fordi rentefradraget sparer skatt på den siste kronen. Skattefordelen forutsetter at selskapet har skattbart overskudd.
-- **For selskaper i land med landrisiko** kan lånerenten også inneholde et landpåslag.
-
-### 6. Vekter og kapitalkostnad
-
-Bruk **markedsverdier**, ikke bokførte. Markedsverdien av egenkapitalen er antall aksjer ganger kurs. Markedsverdien av gjelden kan du anslå ved å regne gjelden om til en obligasjon: nåverdien av rentene og avdragene diskontert med dagens lånerente. Leieforpliktelser er gjeld. Hvis selskapet er på vei mot en annen gjeldsandel, kan du bruke en målgjeldsandel i fremtidige år.
-
-### Regneeksempel: et norsk industriselskap
+### Fordypning: regneeksempel for et norsk industriselskap
 
 | Inndata | Verdi | Begrunnelse |
 | --- | --- | --- |
@@ -2738,20 +2803,20 @@ Utregning:
 3. Lånerente etter skatt = 5,5 % × 0,78 = 4,29 %
 4. WACC = 80 % × 8,57 % + 20 % × 4,29 % = **7,71 %**
 
-Sammenlign alltid med Damodarans tabell over kapitalkostnad per bransje. Ligger ditt tall langt fra bransjesnittet, må du kunne forklare hvorfor.
+Sammenlign alltid med Damodarans tabell over kapitalkostnad per bransje. Ligger ditt tall langt fra bransjesnittet, må du kunne forklare hvorfor. Med hovedmetoden bruker du 10 % også for dette selskapet.
 
 ### Hvor mye betyr diskonteringsrenten?
 
-Mye, men ofte mindre enn folk tror. For de fleste modne selskaper i utviklede markeder ender kapitalkostnaden i et ganske smalt bånd. Damodaran påpeker at det er bortkastet tid å bruke dager på å finjustere diskonteringsrenten og minutter på vekst, marginer og reinvestering. Bruk tiden på kontantstrømmene og fortellingen.
+Mye, og mest for penger som kommer sent. 100 kroner om ti år er verdt 48 kroner i dag med 7,7 % rente og 39 kroner med 10 %. Et selskap der det meste av verdien ligger langt frem, blir derfor mye dyrere når kravet går opp. Det er en god grunn til å holde renten fast og heller bruke tiden på selskapet: hvor godt det er, hvor fort det kan vokse, og hvor lenge.
 
 ### Vanlige feil
 
+- Å senke kravet til aksjen ser billig ut.
+- Å diskontere kontantstrømmen til eierne med WACC. Da blir verdien for høy.
 - Kronekontantstrøm med dollarrente, eller omvendt.
 - Historisk premie fra USA uten å tenke over om den passer i dag.
 - Regresjonsbeta mot en smal norsk indeks.
-- Ekstra påslag for «selskapsspesifikk risiko» i diskonteringsrenten. Den hører hjemme i kontantstrømmene og scenarioene.
 - Bokførte vekter i stedet for markedsverdier.
-- Landrisiko etter hvor selskapet er registrert i stedet for hvor det driver.
 
 ### Oppgaver
 
@@ -2759,7 +2824,8 @@ Mye, men ofte mindre enn folk tror. For de fleste modne selskaper i utviklede ma
 2. Et lands 10-årige statsrente i egen valuta er 11 %, ratingen er Ba1 og kredittpåslaget for Ba1 er 2,4 %. Hva er risikofri rente i landets valuta?
 3. Snittbetaen i en bransje er 1,20, snitt gjeld/egenkapital 40 % og skattesats 25 %. Hva er den ugirede betaen?
 4. Et norsk selskap får 40 % av omsetningen fra et land med 5 % landrisikopremie og resten fra Norge og EU. Hva er den vektede landrisikopremien?
-5. Regn ut WACC for ditt kurs-selskap.
+5. Regn ut WACC for ditt kurs-selskap. Hvor langt er den fra 10 %?
+6. En venn bruker 7 % som krav på en stabil aksje «fordi den er trygg». Hva svarer du?
 
 **Fasit:**
   1. Svensk 10-årig statsrente (Sverige har Aaa-rating).
@@ -2767,6 +2833,7 @@ Mye, men ofte mindre enn folk tror. For de fleste modne selskaper i utviklede ma
   3. 1,20 / (1 + 0,75 × 0,40) = 1,20 / 1,30 = 0,92.
   4. 40 % × 5 % = 2,0 %.
   5. Ingen fasit.
+  6. Da godtar han 7 % avkastning for å eie en enkeltaksje. Tryggheten skal gi høyere tillit til veksten, ikke lavere krav.
 
 **Damodaran-materiale:** session3 (risikofri rente), session4 (egenkapitalpremie og landrisiko), session5 (beta) og session6 (lånerente og kapitalkostnad) med post class-tester. ACC-session5 til 13. AB-session5 og AB-session8. Valuation Tools: «Estimating an implied equity risk premium». In-Practice: «Estimating the risk free rate», «Reading a regression beta page», «Estimating a bottom up beta» og «Debt and the cost of debt».
 
@@ -2776,10 +2843,31 @@ Kontantstrømmen i en verdsettelse er driftsresultat etter skatt minus det selsk
 
 **Etter dette kapitlet skal du kunne:**
 
+- justere fri kontantstrøm og velge en forsiktig vekst etter hovedmetoden
 - beregne fri kontantstrøm til selskapet (FCFF) og til egenkapitalen (FCFE)
 - normalisere og justere resultatet før du bruker det
 - definere reinvestering bredt, med forskning og oppkjøp
 - anslå vekst fra historikk, analytikere og fundamentale forhold, og vite hvilken du skal stole på
+
+### Hovedmetoden: kontantstrømmen og veksten du bruker
+
+**Kontantstrømmen.** Start med fri kontantstrøm (kapittel 8). Trekk fra aksjer til ansatte, for de er lønn. Legg til investeringene som gir vekst, for uten dem ville pengene vært til overs:
+
+```latex
+\text{Justert FCF} = \text{kontantstrøm fra drift} - \text{capex} - \text{aksjer til ansatte} + (\text{capex} - \text{avskrivninger})
+```
+
+Avskrivningene brukes som mål på vedlikeholdet. Er capex lavere enn avskrivningene, legger du ikke til noe. Pass på at du ikke regner med gratis vekst: legger du til vekstinvesteringene, må du spørre om selskapet kan vokse så fort uten dem.
+
+**Veksten.** Se på tre ting, og velg forsiktig:
+
+1. Hvor fort har resultatet og kontantstrømmen per aksje vokst de siste fem til ti årene?
+2. Hva sier ledelsen om de neste årene?
+3. Hva venter analytikerne? Kutt anslaget med 30 %, fordi de oftest er for optimistiske.
+
+**Sjekk svaret mot reinvesteringen:** andelen av overskuddet som må investeres, er vekst delt på ROIC. Et selskap med ROIC på 20 % som skal vokse 10 % i året, må investere halvparten av overskuddet. Investerer det mye mindre, er veksten for høyt satt.
+
+Resten av kapitlet viser hvordan Damodaran bygger opp den samme kontantstrømmen steg for steg.
 
 ### Definisjonene
 
@@ -2791,7 +2879,7 @@ FCFF = EBIT(1 - t) - (\text{capex} - \text{avskrivninger}) - \Delta\text{arbeids
 FCFE = \text{Årsresultat} - (\text{capex} - \text{avskrivninger}) - \Delta\text{arbeidskapital} - (\text{avdrag} - \text{ny gjeld})
 ```
 
-Reinvestering = netto investeringer (capex minus avskrivninger) pluss økning i arbeidskapital. Reinvesteringsgraden er reinvestering delt på EBIT(1 − t).
+FCFF er pengene til både eiere og långivere, og brukes med WACC. FCFE er pengene til eierne, og brukes med eiernes krav. Reinvestering = netto investeringer (capex minus avskrivninger) pluss økning i arbeidskapital. Reinvesteringsgraden er reinvestering delt på EBIT(1 − t).
 
 ### Steg 1: Få resultatet riktig
 
@@ -2835,7 +2923,7 @@ Det eneste en aksjonær faktisk får, er utbytte (og tilbakekjøp). Men ledelsen
 - Historisk vekst predikerer fremtidig vekst dårlig, særlig for resultat. Omsetningsvekst er mer stabil.
 - Store selskaper kan ikke opprettholde samme prosentvise vekst som da de var små.
 
-**2. Ledelsens og analytikernes anslag.** Ledelsen vet mest, men er partisk. Analytikere er også partiske, og å bruke deres tall betyr at du gir opp ditt eget skjønn. Bruk dem som et sammenligningspunkt.
+**2. Ledelsens og analytikernes anslag.** Ledelsen vet mest, men er partisk. Analytikere er også partiske, og å bruke deres tall betyr at du gir opp ditt eget skjønn. Bruk dem som et sammenligningspunkt, og kutt dem med 30 %. Venter de 12 %, regner du med 8,4 %.
 
 **3. Fundamental vekst.** Vekst må fortjenes. Et selskap kan vokse på to måter: investere mer til en avkastning, eller bruke eksisterende eiendeler mer effektivt.
 
@@ -2931,16 +3019,18 @@ Damodaran bruker stabil vekst. Å bruke en multippel for terminalverdien betyr a
 \text{Terminalverdi}_n = \frac{FCFF_{n+1}}{WACC - g}
 ```
 
-Terminalverdien er verdien ved slutten av år *n*. Den må diskonteres tilbake til i dag med (1 + WACC)ⁿ. Med 8 % og 10 år er diskonteringsfaktoren 0,46: en terminalverdi på 14 000 er verdt 6 485 i dag.
+Terminalverdien er verdien ved slutten av år *n*. Den må diskonteres tilbake til i dag med (1 + WACC)ⁿ. Med 8 % og 10 år er diskonteringsfaktoren 0,46: en terminalverdi på 14 000 er verdt 6 485 i dag. I hovedmetoden er renten 10 % og veksten 3 %, og kontantstrømmen er justert FCF til eierne. Da er faktoren 0,39.
 
 ### Regel 1: Hvor høy kan stabil vekst være?
 
-- **Ikke høyere enn veksten i økonomien,** for da ville selskapet til slutt bli større enn økonomien.
-- **Gjerne lavere:** stabile selskaper vokser ofte saktere enn økonomien, fordi vekstselskapene tar en del av veksten.
-- **Den kan være negativ:** da forutsetter du at selskapet gradvis forsvinner.
-- **Konsistent med valuta og inflasjon:** nominell vekst i kroner for en verdsettelse i kroner.
+**Bruk 3 %.** Det gjør Compounding Quality hver gang, fordi det er omtrent så fort verdensøkonomien vokser. Med 10 % krav blir terminalverdien da 14,7 ganger kontantstrømmen i år 10, for alle selskaper. Det gjør svarene lette å sammenligne.
 
-En enkel tommelfingerregel er å la stabil vekst være lik eller lavere enn den risikofrie renten. Risikofri rente er forventet inflasjon pluss realrente, og nominell vekst i økonomien er forventet inflasjon pluss realvekst. Over tid bør de to være omtrent like.
+Hvorfor ikke høyere?
+
+- **Ikke høyere enn veksten i økonomien,** for da ville selskapet til slutt bli større enn økonomien.
+- **Gjerne lavere:** stabile selskaper vokser ofte saktere enn økonomien. Er selskapet i en bransje som krymper, bruker du 0 eller et negativt tall.
+- **Ikke høyere enn risikofri rente.** Damodaran bruker den som tak, fordi renten og veksten i økonomien følger hverandre over tid. Med norsk statsrente rundt 4 % er 3 % innenfor. Faller renten under 3 %, setter du veksten ned.
+- **Samme valuta og inflasjon:** nominell vekst i kroner for en verdsettelse i kroner.
 
 ### Regel 2: Når når selskapet stabil vekst?
 
@@ -2981,6 +3071,8 @@ To lærdommer:
 - **Når avkastningen er lik kapitalkostnaden, betyr vekstraten ingenting.** 12 500 er det samme som 1 000 / 8 %, uansett vekst. Vekst som bare tjener kapitalkostnaden, skaper ikke verdi.
 - **Den vanligste feilen** er å bruke dagens FCFF ganget med (1 + g) uten å justere reinvesteringen. Det tilsvarer uendelig avkastning på ny kapital og gir her en terminalverdi som er 43 % for høy (20 000 mot 14 000).
 
+Hovedmetoden gjør det enklere: den legger til vekstinvesteringene og regner med 3 % evig vekst uten ny kapital. For et selskap med høy ROIC er feilen liten. For et selskap med lav ROIC blir verdien for høy, og det er enda en grunn til å sjekke kvaliteten først.
+
 ### Kritikk du ikke trenger å bekymre deg for
 
 - **«Terminalverdien er 80 % av verdien, så vekstperioden betyr ingenting.»** Feil. Grunnlaget for terminalverdien (resultat og kontantstrøm i år *n*) bestemmes av vekstperioden. Og det at mesteparten av verdien ligger langt frem, gjenspeiler bare at det meste av aksjeavkastningen kommer som kursstigning.
@@ -2990,7 +3082,7 @@ To lærdommer:
 
 Webcasten «Terminal Value Check» i Valuation Tools har et regneark (terminal value analyzer) for å avsløre problemer, også i andres modeller. Spør:
 
-1. Er stabil vekst lavere enn risikofri rente?
+1. Er stabil vekst 3 % eller lavere, og ikke høyere enn risikofri rente?
 2. Hvilken avkastning på ny kapital forutsetter reinvesteringen? Er den rimelig?
 3. Hvilken multippel tilsvarer terminalverdien (for eksempel terminalverdi / EBITDA i år *n*)? Er den rimelig for et modent selskap i bransjen?
 4. Er diskonteringsrenten i stabil vekst lik den for et modent selskap?
@@ -3004,7 +3096,7 @@ Webcasten «Terminal Value Check» i Valuation Tools har et regneark (terminal v
 4. Terminalverdien i en modell tilsvarer 25 ganger EBITDA i år 10 for et modent industriselskap. Hva bør du sjekke?
 
 **Fasit:**
-  1. 6 % er høyere enn norsk risikofri rente og langsiktig nominell vekst i økonomien. Selskapet ville til slutt bli større enn økonomien.
+  1. Kurset bruker 3 %. 6 % er høyere enn norsk risikofri rente og langsiktig nominell vekst i økonomien. Selskapet ville til slutt bli større enn økonomien.
   2. Reinvesteringsgrad = 2,5 / 12 = 20,8 %. FCFF = 500 × 0,792 = 396. Terminalverdi = 396 / (0,09 − 0,025) = 6 090.
   3. Med ROIC = 9 %: terminalverdi = 500 / 0,09 = 5 556, uansett vekstrate. Med 1 % vekst blir den også 5 556.
   4. Om veksten er for høy, om reinvesteringen mangler, eller om diskonteringsrenten er for lav. 25 ganger EBITDA er uvanlig for et modent industriselskap.
@@ -3246,7 +3338,8 @@ Med ROE 12 %, r 9 % og g 3 %: P/B = 0,09 / 0,06 = 1,5, akkurat som eksemplet ove
 
 | Situasjon | Beste modell |
 | --- | --- |
-| Vanlig industriselskap, stabil kapitalstruktur | FCFF (kapittel 16–20) |
+| Et selskap du vurderer å kjøpe | Vekstmodellen og omvendt DCF (kapittel 31) |
+| Vanlig industriselskap, når du vil regne grundigere | FCFF (kapittel 16–20) |
 | Endringer i gjeld, eller du vil verdsette egenkapitalen direkte | FCFE |
 | Bank og forsikring | DDM eller RI |
 | Moden utbytteaksje med stabil politikk | DDM |
@@ -3394,6 +3487,8 @@ En bank som tjener akkurat egenkapitalkostnaden, er verdt bokført egenkapital (
 
 Kapittel 21 viste hvordan verdsettelsen må tilpasses spesielle selskaper. Dette kapitlet går dypere inn i de fire bransjene som dominerer Oslo Børs. Hver bransje har sine egne nøkkeltall, drivere og fallgruver. Kan du dem, forstår du det meste av den norske børsen.
 
+Compounding Quality unngår sykliske bransjer, og shipping, laks og olje er nettopp det. Kapitlet er derfor fordypning: det hjelper deg å forstå nyhetene, og å vurdere slike aksjer hvis du eier dem fra før. I Aksjespillet er de skjult til du ber om å se dem.
+
 **Etter dette kapitlet skal du kunne:**
 
 - bruke de viktigste nøkkeltallene i hver bransje
@@ -3537,6 +3632,23 @@ De fleste verdsettelser i praksis er relative: Damodaran anslo at rundt 85 % av 
 - forklare hva som driver P/E, EV/EBITDA, P/B og EV/omsetning
 - velge sammenlignbare selskaper og kontrollere for forskjeller
 - bruke multipler som kontroll på en kontantstrømverdsettelse
+
+### Slik bruker du multiplene
+
+Compounding Quality sammenligner først selskapet med seg selv: er P/E lavere, eller FCF-avkastningen høyere, enn snittet de siste fem årene? Deretter ser du på nivået:
+
+| Multippel | Vanlig | Dyrt | Billig, men sjekk hvorfor |
+| --- | --- | --- | --- |
+| P/E | 10–20, opptil 25 for etablerte selskaper | Over 30 uten sterk vekst | Under 10 |
+| P/B | 1–3 | Over 5 | Under 1 |
+| P/S | 1–3 | Over 10 | Under 1 |
+| EV/EBITDA | 6–12 | Over 15 uten sterk vekst | Under 6 |
+| FCF-avkastning | Nær selskapets eget snitt | Lavere enn eget snitt | Over 5 % er attraktivt |
+| Direkteavkastning | 2–5 % | – | Over 5 %: kan utbyttet vare? |
+
+**Eksempel:** en aksje har P/E 18, og snittet de siste fem årene er 23. Den er billigere enn før. Neste spørsmål er alltid hvorfor. Har veksten eller lønnsomheten falt, er det gamle snittet feil målestokk. Er selskapet like godt, har du funnet noe som er verdt å regne på med vekstmodellen (kapittel 31).
+
+Resten av kapitlet er fordypning: Damodarans måte å finne ut hva som *bør* bestemme multippelen.
 
 ### Hvorfor du bør bry deg, selv om du tror på egenverdi
 
@@ -3682,7 +3794,7 @@ Med CAPE på 38 er resultatavkastningen 1 / 38 ≈ 2,6 % realt. Er realrenten p�
 
 ### Hvordan bruke dette i praksis
 
-1. **I verdsettelser:** bruk en risikopremie som er konsistent med markedet i dag (implisitt ERP), eller et langsiktig gjennomsnitt, men vær bevisst på valget. Bruker du en høyere premie enn markedet, vil nesten alle aksjer se dyre ut.
+1. **I verdsettelser:** hovedmetoden bruker fast 10 %. Regner du med CAPM, skal du bruke en risikopremie som er konsistent med markedet i dag (implisitt ERP), eller et langsiktig gjennomsnitt, men vær bevisst på valget. Krever du mer enn markedet, vil mange aksjer se dyre ut. Det gjelder også kravet på 10 %, og det er meningen: du skal bare kjøpe når prisen er god.
 2. **I porteføljen:** høye verdsettelser er et argument for realistiske forventninger, spredning og en buffer, ikke for å selge alt. Markedstiming har svært dårlig historikk (kapittel 25).
 3. **For norske aksjer:** bruk norsk rente og vurder om du trenger et tillegg for landrisiko (Norge har ingen) og valuta (kapittel 5).
 
@@ -3824,7 +3936,7 @@ Tre konsekvenser for deg som investor:
 
 ## Kapittel 23A: Bygge en fullstendig finansiell modell
 
-I kapittel 16–20 regnet vi fri kontantstrøm direkte fra omsetning, margin og kapitalbehov. Profesjonelle analytikere bygger i tillegg en modell der resultatregnskap, balanse og kontantstrøm henger sammen (en «tre-oppstillingsmodell»). Den tvinger deg til å være konsistent: hver krone må komme fra et sted og gå et sted. Til kurset hører Excel-filen **Fjellvik\_modell.xlsx**, som bygger case-selskapet fra kapittel 24 på denne måten og gir samme verdi: 180 kroner per aksje.
+I kapittel 16–20 regnet vi fri kontantstrøm direkte fra omsetning, margin og kapitalbehov. Profesjonelle analytikere bygger i tillegg en modell der resultatregnskap, balanse og kontantstrøm henger sammen (en «tre-oppstillingsmodell»). Den tvinger deg til å være konsistent: hver krone må komme fra et sted og gå et sted. Til kurset hører Excel-filen **Fjellvik\_modell.xlsx**, som bygger case-selskapet fra kapittel 24 på denne måten og gir samme verdi: 180 kroner per aksje. Dette er fordypning. Du trenger ikke en slik modell for å avgjøre om en aksje er interessant.
 
 **Etter dette kapitlet skal du kunne:**
 
@@ -3929,6 +4041,7 @@ Dette kapitlet går gjennom en hel aksjeanalyse av et **fiktivt** norsk industri
 **Etter dette kapitlet skal du kunne:**
 
 - gjennomføre alle stegene i en analyse i riktig rekkefølge
+- svare på om prisen er god med kravene til kvalitet, vekstmodellen og omvendt DCF
 - bygge en tiars kontantstrømmodell med terminalverdi og bro til verdi per aksje
 - teste verdien med følsomhet, scenarioer og multipler
 - regne ut hva markedsprisen forutsetter (omvendt DCF)
@@ -3950,7 +4063,7 @@ Test fortellingen (kapittel 16): er den **mulig** (ja), **sannsynlig** (marginfo
 | EBITDA | 1 600 mill. |  |
 | Skattesats | 22 % | Kapittel 9 |
 | Investert kapital | 6 500 mill. | Kapittel 6 |
-| ROIC | 1 200 × 0,78 / 6 500 = 14,4 % | Kapittel 9 og 13 |
+| ROIC, uten kontanter i kapitalen | 1 200 × 0,78 / 6 500 = 14,4 % | Kapittel 9 og 13 |
 | Kontanter | 1 500 mill. |  |
 | Rentebærende gjeld | 2 000 mill. |  |
 | Leieforpliktelser | 500 mill. | Kapittel 9 |
@@ -3964,13 +4077,48 @@ I en ekte analyse ville du her også sjekket kvaliteten på resultatet (kontants
 
 Med Mauboussins sjekkliste (kapittel 11): byttekostnader og sertifiseringer gir et smalt, men reelt fortrinn. Markedsandelene er stabile. ROIC på 14,4 % mot en kapitalkostnad på 7,7 % viser at selskapet skaper verdi i dag. Spørsmålet er hvor lenge.
 
-Kapitalallokeringen (kapittel 13–15): reinvesteringen gir høy avkastning, gjelden er moderat (netto rentebærende gjeld inkludert leie er 1 000 mill., mindre enn 1 × EBITDA), og selskapet betaler ut omtrent det det har råd til.
+Kapitalallokeringen (kapittel 13–15): reinvesteringen gir god avkastning, gjelden er moderat (netto rentebærende gjeld inkludert leie er 1 000 mill., mindre enn 1 × EBITDA), og selskapet betaler ut omtrent det det har råd til.
 
-### Steg 4: Diskonteringsrenten
+### Hovedmetoden: er 150 kroner en god pris?
+
+Aksjen handles til 150 kroner, og hele selskapet koster 15 000 mill. Vi følger de fire spørsmålene fra kapittel 16. Avskrivningene er 400 mill., capex 700 og økningen i arbeidskapital 100. Med 5,5 % rente på 2 500 mill. i gjeld blir resultatet (1 200 − 138) × 0,78 = 829 mill., eller 8,29 kroner per aksje. Fri kontantstrøm er 829 + 400 − 100 − 700 = 429 mill.
+
+**1. Er det et godt selskap?**
+
+| Krav | Fjellvik | Oppfylt |
+| --- | --- | --- |
+| ROIC over 15 % | 936 / 8 000 = 11,7 %, med kontantene i kapitalen | Nei |
+| FCF-margin over 10 % | 429 / 10 000 = 4,3 % | Nei |
+| Fri kontantstrøm over 80 % av resultatet | 429 / 829 = 52 % | Nei |
+| Capex under 5 % av omsetningen | 7 % | Nei |
+| Vekst i omsetning over 5 % | 5–7 % | Ja |
+| Rentedekning over 10 | 1 200 / 138 = 8,7 | Nei |
+| Netto gjeld under 4 års fri kontantstrøm | 1 000 / 429 = 2,3 år | Ja |
+| Gjeld under 80 % av egenkapitalen | 2 500 / 5 500 = 45 % | Ja |
+
+Tre av åtte. Fjellvik er et ryddig industriselskap, men ikke et kvalitetsselskap. Etter Compounding Quality kunne du stoppet her. Vi regner videre for å vise metoden.
+
+**2. Hva kan jeg vente å tjene?** P/E er 150 / 8,29 = 18,1. Utbyttet er 4,30 kroner, eller 2,9 %.
+
+| Scenario | Vekst i resultat per aksje | P/E om ti år | Avkastning i året | Verdi med 10 % krav |
+| --- | --- | --- | --- | --- |
+| Svak | 3 % | 13 | 3,1 % | 86 kr |
+| Normal | 6 % | 16 | 7,9 % | 127 kr |
+| Sterk | 8 % | 18 | 11,0 % | 163 kr |
+
+**3. Hvilken vekst krever kursen?** Justert kontantstrøm er 429 + (700 − 400) = 729 mill. Omvendt DCF med 10 % krav og 3 % evig vekst sier at den må vokse 8,7 % i året i ti år. Selskapet har vokst 5–7 %.
+
+**4. Er den dyr mot seg selv?** Finn snittet av P/E de siste fem årene i årsrapportene. Er det lavere enn 18, peker også dette svaret på at aksjen er dyr.
+
+**Konklusjon:** bare det sterke scenarioet gir 10 %. Til 150 kroner står vi over. Aksjen blir interessant rundt 125 kroner, eller hvis marginen og kontantstrømmen blir klart bedre.
+
+Resten av kapitlet gjør samme jobb med en full DCF. Den gir 180 kroner, altså det motsatte svaret. En grunn er kravet: med 7,7 % i stedet for 10 % gir vekstmodellen 153 kroner. Resten kommer av at DCF-en regner med høyere margin. Slik ser du hvor mye antakelsene betyr.
+
+### Fordypning, steg 4: Diskonteringsrenten
 
 Fra regneeksempelet i kapittel 17: risikofri rente 4,0 %, egenkapitalpremie 4,5 %, ugiret beta 0,85, gjeld/egenkapital 25 %. Det gir **WACC 7,7 %** i vekstperioden. I stabil vekst går beta mot 1 og WACC til **7,5 %** (litt mer gjeld, og risikoen til et modent selskap).
 
-### Steg 5: Prognosen
+### Fordypning, steg 5: Prognosen
 
 Forutsetninger:
 
@@ -3994,7 +4142,7 @@ Forutsetninger:
 
 Alle beløp i mill. kroner. Nåverdien bruker den akkumulerte diskonteringsfaktoren, fordi WACC endrer seg over tid. Summen av nåverdiene er **6 040 mill.**
 
-### Steg 6: Terminalverdien
+### Fordypning, steg 6: Terminalverdien
 
 - EBIT(1 − t) i år 11: 16 436 × 1,03 × 13 % × 0,78 = 1 717 mill.
 - Stabil vekst 3 % og avkastning på ny kapital 10 % (litt over kapitalkostnaden). Reinvesteringsgrad = 3 / 10 = 30 %.
@@ -4004,7 +4152,7 @@ Alle beløp i mill. kroner. Nåverdien bruker den akkumulerte diskonteringsfakto
 
 Terminalverdien er 68 % av verdien av driften: normalt for et selskap med vekst.
 
-### Steg 7: Broen til verdi per aksje
+### Fordypning, steg 7: Broen til verdi per aksje
 
 | Post | Mill. kroner |
 | --- | --- |
@@ -4020,7 +4168,7 @@ Terminalverdien er 68 % av verdien av driften: normalt for et selskap med vekst.
 | ÷ Aksjer (mill.) | 100 |
 | = **Verdi per aksje** | **180 kroner** |
 
-### Steg 8: Følsomhet og scenarioer
+### Fordypning, steg 8: Følsomhet og scenarioer
 
 Verdien per aksje for ulike målmarginer og kapitalkostnader (±0,5 prosentpoeng):
 
@@ -4039,11 +4187,11 @@ Andre følsomheter, med alt annet som i basis:
 
 Lærdommen: verdien er mest følsom for marginen og kapitalkostnaden, og mindre følsom for veksten, fordi vekst med 15 % avkastning skaper verdi, men ikke enormt mye når kapitalkostnaden er 7,7 %. Et rimelig spenn er 150–210 kroner.
 
-### Steg 9: Kontroll med multipler
+### Fordypning, steg 9: Kontroll med multipler
 
 Verdien av driften (18 829 mill.) delt på dagens EBITDA (1 600 mill.) gir EV/EBITDA på 11,8. Sammenlign med medianen for europeiske industriselskaper med lignende vekst og avkastning (Damodarans datasider). Ligger den mye høyere, er det verdt å spørre om marginforbedringen er for optimistisk. Ligger den lavere, kan markedet være pessimistisk, eller sammenligningsselskapene kan ha dårligere avkastning.
 
-### Steg 10: Hva forutsetter markedsprisen? (omvendt DCF)
+### Fordypning, steg 10: Hva forutsetter markedsprisen i den fulle modellen?
 
 Anta at aksjen handles til 150 kroner. I stedet for å spørre «hva er den verdt?», spør du «hva må være sant for at 150 er riktig?». Med alt annet som i basis:
 
@@ -4056,8 +4204,8 @@ Nå kan du vurdere hvilken fortelling du tror mest på: din (13 % margin og 6 % 
 
 En analyse er ikke ferdig før du har skrevet ned:
 
-1. **Verdien med spenn:** 180 kroner, rimelig spenn 150–210.
-2. **De tre forutsetningene som betyr mest:** målmarginen, kapitalkostnaden og hvor lenge avkastningen holder seg over kapitalkostnaden.
+1. **Svaret:** tre av åtte krav til kvalitet, omtrent 8 % ventet avkastning til 150 kroner, og 127 kroner som pris for 10 %. Den fulle DCF-en ga 180 kroner, med et spenn på 150–210.
+2. **De tre forutsetningene som betyr mest:** avkastningskravet, veksten i resultat per aksje (som avhenger av marginen) og hvor lenge avkastningen holder seg høy.
 3. **Hva som ville fått deg til å endre mening:** for eksempel at marginen faller to kvartaler på rad, at et oppkjøp gjøres til en pris som ikke kan forsvares, eller at en stor kunde går til en konkurrent.
 4. **Datoen og kursen** da du gjorde analysen.
 
@@ -4068,7 +4216,7 @@ Denne journalen er det viktigste verktøyet mot atferdsfellene i kapittel 25: de
 1. Regn ut verdien per aksje hvis stabil vekst er 2 % i stedet for 3 % (bruk samme avkastning på ny kapital, 10 %).
 2. Hvorfor faller verdien når avkastningen på ny kapital i stabil vekst settes lik WACC?
 3. Lag den samme modellen i et regneark for ditt kurs-selskap. Bruk tabellen i steg 5 som mal.
-4. Gjør en omvendt DCF av ditt kurs-selskap: hvilken margin eller vekst forutsetter dagens kurs?
+4. Gjør en omvendt DCF av ditt kurs-selskap: hvilken vekst krever dagens kurs med 10 % krav og 3 % evig vekst?
 
 **Fasit:**
   1. EBIT(1 − t) i år 11 = 16 436 × 1,02 × 0,13 × 0,78 = 1 700. Reinvesteringsgrad 20 %. FCFF = 1 360. Terminalverdi = 1 360 / 0,055 = 24 727. Nåverdi = 11 842. Driftsverdi = 6 040 + 11 842 = 17 882. Egenkapital = 17 882 − 800 = 17 082. Per aksje ≈ 171 kroner.
@@ -4080,12 +4228,12 @@ Denne journalen er det viktigste verktøyet mot atferdsfellene i kapittel 25: de
 
 ## Kapittel 25: Portefølje, risikostyring og atferd
 
-En god analyse av ett selskap er ikke nok. Hvordan du setter sammen aksjene, hvor mye du legger i hver, og hvordan du oppfører deg når kursene svinger, betyr minst like mye for resultatet. Dette kapitlet er ikke i Damodarans fire kurs, men bygger på forskningen han og andre viser til. Det gir prinsipper, ikke råd om hva du skal kjøpe.
+En god analyse av ett selskap er ikke nok. Hvordan du setter sammen aksjene, hvor mye du legger i hver, og hvordan du oppfører deg når kursene svinger, betyr minst like mye for resultatet. Reglene i kapitlet er fra Compounding Quality, og de er kontrollert mot forskning. Det gir prinsipper, ikke råd om hva du skal kjøpe.
 
 **Etter dette kapitlet skal du kunne:**
 
 - forklare hvorfor diversifisering er så viktig for enkeltaksjer
-- vurdere posisjonsstørrelse, valutarisiko og rebalansering
+- bestemme antall aksjer, vekten i hver og når du skal selge
 - kjenne igjen de vanligste atferdsfellene og ha konkrete mottiltak
 - måle resultatene dine mot en relevant referanseindeks
 
@@ -4100,15 +4248,22 @@ Konsekvensen er at en konsentrert portefølje har stor sjanse for å gå glipp a
 
 ### Hvor mange aksjer, og hvor mye i hver?
 
-Det finnes ikke ett riktig svar, men noen prinsipper:
+Slik bygger Compounding Quality porteføljen, og slik er også reglene i Aksjespillet:
 
-| Spørsmål | Prinsipp |
+| Spørsmål | Regel |
 | --- | --- |
-| Antall aksjer | De første 15–20 aksjene i ulike bransjer fjerner mye av den selskapsspesifikke risikoen. Mange bruker et bredt indeksfond som kjerne og enkeltaksjer rundt |
-| Størrelse per aksje | Sett et tak per aksje (for eksempel en fast prosent av porteføljen), slik at én feil ikke ødelegger alt |
-| Overbevisning | Større posisjon der analysen er grundigst og usikkerheten minst. Men husk at overbevisning ikke er det samme som å ha rett |
-| Korrelasjon | Fem aksjer i samme bransje (for eksempel fem rederier eller fem oppdrettere) er ikke fem uavhengige veddemål |
-| Gjeld | Lån til aksjer forsterker både gevinst og tap, og kan tvinge deg til å selge på bunnen |
+| Antall | 15–20 selskaper. Færre gir for stor risiko, og med mange flere eier du ideer du ikke tror så mye på |
+| Startstørrelse | 3–6 % i hver, mest der kvaliteten er høyest |
+| Vinnere | Får vokse til over 10 % av seg selv |
+| Nye kjøp | Jevnlig, og gjerne mer når markedet faller. Store beløp fordeles over tid |
+| Bransjer | Unngå sykliske bransjer som olje, shipping og metaller. Se etter markeder som vokser i mange år |
+| Land | Utviklede markeder over hele verden |
+| Timing | Ingen. Få handler |
+| Forventning | Omtrent hvert tredje valg skuffer. Det må porteføljen tåle |
+
+- **Korrelasjon:** fem aksjer i samme bransje er ikke fem uavhengige veddemål.
+- **Lån** til aksjer forsterker både gevinst og tap, og kan tvinge deg til å selge på bunnen. La være.
+- **Bessembinders funn trekker den andre veien.** Få aksjer gir stor sjanse for å gå glipp av de store vinnerne. Har du ikke tid til å følge 15–20 selskaper, er et bredt indeksfond som kjerne en bedre løsning.
 
 ### Hjemmemarkedsskjevhet og valuta
 
@@ -4116,9 +4271,18 @@ Investorer i alle land eier for mye i sitt eget land. Oslo Børs er en liten del
 
 Utenlandske aksjer gir valutarisiko. En svak krone øker verdien av utenlandske aksjer målt i kroner, og omvendt. Over lang tid jevner noe av dette seg ut, men på kort sikt kan valuta bety mye. Noen fond tilbyr valutasikrede andelsklasser. Valutasikring har en kostnad som avhenger av renteforskjellen mellom valutaene (kapittel 5).
 
-### Rebalansering og disiplin
+### La vinnerne løpe
 
-Når en aksje stiger mye, blir den en større del av porteføljen og risikoen konsentreres. Rebalansering betyr å selge litt av det som har steget og kjøpe litt av det som har falt, tilbake til målvektene. Det tvinger deg til å handle mot flokken. Gjør det etter faste regler (for eksempel én gang i året, eller når en vekt avviker mer enn et bestemt antall prosentpoeng), og husk skatt og kurtasje.
+Kjøper du et middels selskap fordi det er billig, selger du når kursen når verdien. Et kvalitetsselskap kjøpt til en rimelig pris kan du eie så lenge det er godt. Det er den store forskjellen mellom verdiinvestering og kvalitetsinvestering. Selg når
+
+- fortrinnet svekkes, for eksempel når ROIC eller bruttomarginen faller flere år på rad
+- ledelsen bruker pengene dårlig eller mister tilliten din
+- kursen krever en vekst nesten ingen selskaper klarer
+- du trenger plass til noe som er klart bedre.
+
+At kursen har steget mye, er ikke en grunn. At den har falt, er heller ikke det.
+
+**Fordypning: fast rebalansering.** Mange fagbøker anbefaler å selge litt av det som har steget og kjøpe det som har falt, tilbake til faste vekter, for eksempel én gang i året. Det holder risikoen nede og passer godt mellom aksjefond og rentefond. Mellom enkeltaksjer betyr det at du klipper vinnerne. Velger du et tak per aksje, bestem det på forhånd, og husk skatt og kurtasje.
 
 ### Atferdsfellene
 
@@ -4142,7 +4306,7 @@ Damodaran går gjennom risikoaversjon og tapsaversjon i AB-session4 (kapittel 4)
 1. **Investeringsjournal:** før hver handel, skriv ned hvorfor, hvilken verdi du mener aksjen har, hva som må være sant, og hva som ville fått deg til å selge (kapittel 24, steg 11).
 2. **«Pre-mortem»:** se for deg at investeringen har gått dårlig om tre år. Hva var den mest sannsynlige grunnen?
 3. **Sjekkliste** før kjøp, for eksempel Mauboussins spørsmål (kapittel 11) og broen fra driftsverdi (kapittel 20).
-4. **Faste regler** for posisjonsstørrelse og rebalansering, satt mens du er rolig.
+4. **Faste regler** for antall, vekt og salg, satt mens du er rolig.
 
 ### Mål resultatene dine riktig
 
@@ -4163,7 +4327,7 @@ Damodaran går gjennom risikoaversjon og tapsaversjon i AB-session4 (kapittel 4)
 4. Skriv en journalside for ditt kurs-selskap etter malen over.
 
 **Fasit:**
-  1. Konsentrasjonsrisiko og selskapsspesifikk risiko. Relevante prinsipper: tak per aksje, rebalansering, og spørsmålet om du ville kjøpt like mye i dag.
+  1. Konsentrasjonsrisiko og selskapsspesifikk risiko. En vinner kan få vokse til over 10 %, men 40 % er noe helt annet. Spør om du ville kjøpt like mye i dag, og om du tåler at aksjen halveres.
   2. Porteføljen: (12 − 4) / 18 = 0,44. Indeksen: (10 − 4) / 14 = 0,43. Nesten likt: porteføljen tok mer risiko for litt mer avkastning.
   3. Tapsaversjon og ankring (til kjøpskursen). Spør: hvis jeg ikke eide aksjen, ville jeg kjøpt den i dag til denne kursen, basert på en oppdatert analyse?
   4. Ingen fasit.
@@ -4194,6 +4358,7 @@ Tre spørsmål du må kunne svare på:
 
 | Filosofi | Grunnsyn | Typiske strategier | Krever |
 | --- | --- | --- | --- |
+| **Kvalitetsinvestering** (dette kurset) | Markedet undervurderer hvor lenge gode selskaper holder høy avkastning | Eie 15–20 selskaper med høy ROIC og lite gjeld i mange år, uten å betale for mye | Tålmodighet, og evne til å la være å handle |
 | Markedstiming | Hele markedet er feilpriset til tider | Flytte mellom aksjer, renter og kontanter etter verdsettelse eller konjunktur | Rett to ganger: ut og inn |
 | Teknisk analyse | Kursmønstre og investoratferd gjentar seg | Trend, glidende snitt, momentum, støtte og motstand | Disiplin, lave kostnader, kort horisont |
 | Verdiinvestering | Markedet betaler for lite for kjedelige, upopulære eller forsmedde selskaper | Lav P/E og P/B, høyt utbytte, kontrarianisme, aktivisme | Tålmodighet, evne til å stå imot flokken |
@@ -4229,8 +4394,9 @@ Mange kombinerer dem: fundamental analyse for å velge *hva* og teknisk analyse 
 
 | Hvis du ... | ... passer dette trolig bedre |
 | --- | --- |
-| Har lang horisont og tåler å være uenig med markedet lenge | Verdi- eller kvalitetsinvestering |
-| Liker å analysere selskaper og tror på varige fortrinn | Vekst til fornuftig pris |
+| Liker å analysere selskaper, tror på varige fortrinn og vil handle lite | Kvalitetsinvestering |
+| Tåler å eie upopulære selskaper og være uenig med markedet lenge | Verdiinvestering |
+| Vil ha rask vekst og tåler store svingninger | Vekst til fornuftig pris |
 | Har lite tid og vil ha markedets avkastning | Indeksfond |
 | Liker å handle ofte og har strenge regler for tap | Momentum eller teknisk analyse, med små posisjoner |
 | Har god informasjon i en nisje | Informasjonshandel i nisjen |
@@ -4247,7 +4413,7 @@ Damodarans råd er å være ærlig om egen personlighet: en tålmodig filosofi f
 **Fasit:**
   1. Filosofien er en oppfatning om hvilke feil markedet gjør og hvorfor. Strategien er den konkrete måten å utnytte feilen på.
   2. Ble regelen laget med de samme dataene (datamining)? Holder den etter kostnader og skatt? Virker den på andre perioder og markeder?
-  3. Fundamental verdiinvestering basert på egenverdi. Den forutsetter at markedet noen ganger priser feil, og at feilen rettes over tid.
+  3. Kvalitetsinvestering: å eie svært gode selskaper lenge, uten å betale for mye. Den forutsetter at markedet undervurderer hvor lenge høy avkastning kan vare. Fordypningen bygger på Damodarans verdiinvestering.
   4. Ingen fasit.
 
 **Materiale:** ikke i mappen. Damodarans «Investment Philosophies»-kurs (gratis, med lysbilder), StockCharts ChartSchool og S&P Dow Jones Indices’ SPIVA-rapporter (se kildelisten).
@@ -4329,11 +4495,12 @@ Hovedindeksen (OSEBX) er den naturlige referansen for norske aksjer. Den er tung
 
 | Inndata | Verdi eller kilde | Kapittel |
 | --- | --- | --- |
+| Avkastningskrav i hovedmetoden | 10 %, likt for alle selskaper | 4, 17 |
 | Risikofri rente | Norsk 10-årig statsrente, rundt 4 % i 2025–2026 (sjekk Norges Bank) | 17 |
 | Egenkapitalpremie | Moden markedspremie fra Damodaran (Norge har Aaa og ingen landrisikopremie) | 17 |
 | Beta | Bransjebeta fra Damodarans europeiske eller globale tabell, giret med selskapets gjeld | 17 |
 | Skattesats | 22 % (25 % for finans, 78 % marginalt for petroleum på sokkelen, grunnrenteskatt for havbruk og vannkraft) | 9 |
-| Stabil vekst | Ikke over risikofri rente i kroner | 19 |
+| Stabil vekst | 3 %, men aldri over risikofri rente i kroner | 19 |
 | Landrisiko | Etter hvor selskapet har omsetning, ikke at det er norsk | 17 |
 
 Styringsrenten var 4,5 % etter Norges Banks rentemøte i desember 2026. Den påvirker korte renter og kronekursen, men det er den lange renten som skal brukes som risikofri rente.
@@ -4371,7 +4538,7 @@ Kvalitetsinvestering er å eie svært gode selskaper lenge, uten å betale for m
 - forklare hva som gjør et selskap til et kvalitetsselskap, og hvorfor kvalitet kan lønne seg
 - bruke sju kjennetegn og finne dem igjen i regnskapet
 - dele avkastningen til en eier i vekst, utbetaling og endring i prising
-- vite når kvalitetskravene ikke passer, for eksempel for mange selskaper på Oslo Børs
+- bruke de samme fjorten kravene på alle selskaper, og vite hvorfor mange på Oslo Børs stryker
 
 ### Tre setninger som oppsummerer filosofien
 
@@ -4380,7 +4547,7 @@ Den britiske forvalteren Terry Smith beskriver metoden sin med tre råd: kjøp g
 | Råd | Problemet det løser | Verktøyet i kurset |
 | --- | --- | --- |
 | Kjøp gode selskaper | Dårlige selskaper ødelegger verdi mens du venter | ROIC, vollgrav og kontantstrøm (kap. 11, 13, 18) |
-| Ikke betal for mye | Et godt selskap kan være en dårlig investering | DCF, multipler og omvendt DCF (kap. 16–22, 31) |
+| Ikke betal for mye | Et godt selskap kan være en dårlig investering | Vekstmodellen, omvendt DCF og multipler (kap. 22 og 31) |
 | Gjør ingenting | Handel koster penger og gir flere feil | Journal og faste regler (kap. 25, 35) |
 
 Chuck Akre bruker et annet bilde: en krakk med tre bein. Det første er en lønnsom forretning med et varig fortrinn. Det andre er en ledelse som er både dyktig og ærlig. Det tredje er muligheten til å investere overskuddet på nytt til høy avkastning. Mangler ett bein, velter krakken.
@@ -4397,7 +4564,28 @@ Chuck Akre bruker et annet bilde: en krakk med tre bein. Det første er en lønn
 | Jevn vekst | Vokser selskapet av egen kraft? | Omsetning og resultat per aksje over minst fem år | Omsetning over 5–7 %, resultat over 7 % |
 | Medvind | Vokser markedet i mange år til? | Markedsstørrelse, trender | Klart voksende marked |
 
-Tallene er satt opp som spenn fordi heftene bruker ulike grenser. ROIC skal være over 10 % ett sted, over 15 % et annet og helst over 20 % et tredje. Det er tommelfingerregler, ikke naturlover. Spør heller: er ROIC høyere enn kapitalkostnaden, og holder den seg der gjennom en hel konjunktursyklus?
+### De fjorten kravene
+
+Heftene bruker ulike grenser. ROIC skal være over 10 % ett sted, over 15 % et annet og helst over 20 % et tredje. Kurset og Aksjespillet bruker det midterste nivået som krav og viser det strengeste som «helst»:
+
+| Krav | Nivå | Helst |
+| --- | --- | --- |
+| Bruttomargin | Over 40 % |  |
+| ROIC | Over 15 % | 20 % |
+| ROIC år for år | Over 10 % hvert år |  |
+| ROE | Over 15 % | 20 % |
+| FCF-margin | Over 10 % | 15–20 % |
+| Fri kontantstrøm av resultatet | Over 80 % | 90 % |
+| Investeringer (capex) av omsetningen | Under 5 % |  |
+| Investeringer av kontantstrømmen fra drift | Under 25 % | 15 % |
+| Vekst i omsetning per år | Over 5 % | 7 % |
+| Vekst i resultat per aksje per år | Over 7 % |  |
+| Rentedekning | Over 10 ganger | 15 ganger |
+| Netto gjeld mot fri kontantstrøm | Under 4 år |  |
+| Gjeld mot egenkapital | Under 80 % |  |
+| Antall aksjer | Øker høyst 0,5 % i året | Faller |
+
+Spillet kaller et selskap kvalitet når det oppfyller minst to av tre krav. Den grensen er satt av kurset og ikke av heftene. Bruk listen som en sil: den sparer deg for tid på selskaper som ikke holder mål, men den kan ikke fortelle deg om fortrinnet varer.
 
 ### Hvorfor varig høy avkastning betyr så mye
 
@@ -4434,23 +4622,23 @@ Asness, Frazzini og Pedersen undersøkte lønnsomme, voksende og trygge selskape
 
 Compounding Quality oppgir at deres eget utvalg har gitt 18,2 % i året siden 2010. Det tallet skal du ikke legge vekt på. Utvalget er laget i ettertid, det er ikke kontrollert av andre, og selskaper som har gjort det bra, havner lettere på en slik liste. Det samme gjelder kravet om 15 % årlig avkastning siden børsnotering: det sier noe om fortiden, og det gjør at du bare ser på vinnerne.
 
-### Når kravene ikke passer
+### Samme krav for alle
 
-Kravene er laget med amerikanske programvare-, betalings- og helseselskaper i tankene. Oslo Børs ser annerledes ut:
+Kravene er de samme for alle selskaper. På Oslo Børs er det mange som stryker, og det er meningen:
 
-| Type selskap | Hvorfor kravene slår feil | Bruk heller |
+| Type selskap | Hvorfor det ofte stryker | Hva du gjør |
 | --- | --- | --- |
-| Shipping, olje, metaller | Marginer og ROIC svinger med prisen på varen. Ett år sier nesten ingenting | Snitt over en hel syklus, kostnadskurve, gjeld (kap. 21A) |
-| Sjømat | Investerer mye, og prisen svinger | Kostnad per kilo, ROIC over tid, konsesjoner |
-| Bank og forsikring | Gjeld er råvaren, og fri kontantstrøm gir ikke mening | ROE, kapitaldekning, P/B (kap. 21A) |
-| Unge selskaper | Taper penger mens de bygger opp | Veien til lønnsomhet, kontanter igjen (kap. 21) |
+| Olje, shipping, metaller | Resultatet følger en pris selskapet ikke styrer. ROIC er høy ett år og negativ det neste | La det ligge. Compounding Quality unngår sykliske bransjer |
+| Laks | Prisen svinger, og veksten krever mye kapital | Som over |
+| Bank og forsikring | Gjeld er råvaren, så ROIC, bruttomargin og fri kontantstrøm kan ikke regnes ut | Se på kravene som kan regnes ut: ROE, vekst og antall aksjer. Kapittel 21A har resten |
+| Unge selskaper | De taper penger | Vent til de har vunnet |
 
-Et selskap som ikke består kravene, er ikke nødvendigvis dårlig. Det trenger en annen analyse. Og et selskap som består alle, kan fortsatt være for dyrt.
+Et selskap som ikke består, er ikke nødvendigvis dårlig. Det er bare ikke et kvalitetsselskap, og det krever en annen analyse (kapittel 21 og 21A). Pass også på det motsatte: et syklisk selskap kan bestå alt på toppen av syklusen. Se derfor på ROIC **hvert** år, ikke bare i år. Og et selskap som består alle kravene, kan fortsatt være for dyrt.
 
 ### Seks spørsmål før du kaller noe kvalitet
 
 1. Kan jeg forklare med to setninger hvordan selskapet tjener penger? Er svaret nei, er det utenfor kompetansesirkelen min.
-2. Har ROIC vært høyere enn kapitalkostnaden i minst fem av de siste seks årene?
+2. Er ROIC over 15 % nå, og har den vært over 10 % hvert år de siste fem årene?
 3. Kan selskapet sette opp prisen uten å miste kunder? Finn et år da det skjedde.
 4. Hvor ble pengene av? Følg den frie kontantstrømmen til gjeld, oppkjøp, utbytte og tilbakekjøp.
 5. Hva kan ødelegge fortrinnet de neste ti årene?
@@ -4460,7 +4648,7 @@ Et selskap som ikke består kravene, er ikke nødvendigvis dårlig. Det trenger 
 
 - Å kalle et selskap kvalitet fordi kursen har steget.
 - Å tro at en god bedrift alltid er en god aksje. Prisen avgjør.
-- Å bruke faste grenser på sykliske selskaper og banker.
+- Å lage unntak fra kravene fordi du liker selskapet.
 - Å selge en vinner bare fordi den har steget, eller beholde den når fortrinnet er borte.
 
 ### Oppgaver
@@ -4473,7 +4661,7 @@ Et selskap som ikke består kravene, er ikke nødvendigvis dårlig. Det trenger 
 **Fasit:**
   1. 9 / 18 = 50 %.
   2. Omtrent 10 %. Med fallende prising omtrent 8 %.
-  3. Fraktratene svinger, og ett godt år sier lite. Du må se på snittet over en hel syklus og på hvor lav kostnad selskapet har i dårlige år.
+  3. Fraktratene svinger, og ett godt år sier lite. Kravet er over 10 % hvert år, også når ratene er lave. Få rederier klarer det, og derfor lar Compounding Quality bransjen ligge.
   4. Ingen fasit.
 
 **Materiale:** «My Quality Investment Philosophy», «How to find quality stocks», «ROIC», «How to analyze stocks» og «15 Things I Wish I Knew About Investing 20 Years Ago» fra Compounding Quality. Forskning: Asness, Frazzini og Pedersen (2019), «Quality Minus Junk» (se kildelisten).
@@ -4647,15 +4835,15 @@ En lav likviditetsgrad er ikke alltid farlig. Dagligvarekjeder får betalt med e
 
 | Nøkkeltall | Formel | Eksempel | Tommelfingerregel |
 | --- | --- | --- | --- |
-| Gjeld / egenkapital | Rentebærende gjeld / egenkapital | 0,75 | Under 1 er trygt, over 2 er høyt |
-| Egenkapitalandel | Egenkapital / totalkapital | 43 % | Over 40–50 % er solid, under 30 % er svakt |
-| Rentedekning | EBIT / rentekostnader | 6,0 | Over 4 er greit, under 2 er farlig |
+| Gjeld / egenkapital | Rentebærende gjeld / egenkapital | 0,75 | Kravet er under 0,8. Over 2 er et rødt flagg |
+| Egenkapitalandel | Egenkapital / totalkapital | 43 % | 50 % eller mer er solid, under 30 % er svakt |
+| Rentedekning | EBIT / rentekostnader | 6,0 | Kravet er over 10. 4 er sunt, under 2 er farlig |
 | Dekning av faste betalinger | (EBIT + leie) / (renter + leie) | 3,7 | Over 2 er greit |
 | Kontantstrøm / gjeld | Kontantstrøm fra drift / rentebærende gjeld | 0,33 | Over 0,4 er solid, under 0,2 er svakt |
-| Netto gjeld / fri kontantstrøm | (Gjeld − kontanter) / FCF | 4,6 år | Under 4 år er ønsket |
+| Netto gjeld / fri kontantstrøm | (Gjeld − kontanter) / FCF | 4,6 år | Kravet er under 4 år |
 | Gjeldsbetjeningsgrad (DSCR) | Kontantstrøm før renter og avdrag / (renter + avdrag) | Avhenger av avdragene | Over 1,2–1,5. Bankene krever det ofte i låneavtalen |
 
-Heftene er ikke enige med seg selv. Rentedekningen skal være over 4 ett sted, over 10 et annet og over 15 et tredje. Forklaringen er at kravet avhenger av hvor stabil inntjeningen er. Et vannkraftverk med faste kontrakter kan leve med 3. Et rederi bør ha mye mer i et godt år, fordi EBIT kan falle med 70 % i et dårlig.
+Heftene er ikke enige med seg selv om rentedekningen. Den skal være over 4 ett sted, over 10 et annet og over 15 et tredje. Kurset bruker 10 som krav og 15 som «helst». 4 er det laveste sunne nivået, ikke målet. Eksempelselskapet med 6,0 er altså ikke i fare, men det stryker på kravet. Det samme gjelder netto gjeld på 4,6 år.
 
 ### Effektivitet: hvor lenge er pengene bundet?
 
@@ -4676,11 +4864,11 @@ Kontantsyklusen er antall dager fra selskapet betaler for varene, til kunden har
 
 | Mål | Formel | Hva det viser | Ønsket nivå |
 | --- | --- | --- | --- |
-| FCF-margin | FCF / omsetning | Hvor mye av salget som blir til penger | Over 10–15 % |
-| Kontantkonvertering | FCF / årsresultat | Om resultatet er ekte penger | Over 80–90 % |
+| FCF-margin | FCF / omsetning | Hvor mye av salget som blir til penger | Over 10 %, helst 15–20 % |
+| Kontantkonvertering | FCF / årsresultat | Om resultatet er ekte penger | Over 80 %, helst 90 % |
 | FCF-avkastning | FCF / markedsverdi | Hva du får for prisen | Over 5 % regnes som bra |
 | Capex / omsetning | Capex / omsetning | Kapitalbehovet | Under 5 % |
-| Capex / kontantstrøm | Capex / kontantstrøm fra drift | Hvor mye av pengene som må tilbake i driften | Under 25 % |
+| Capex / kontantstrøm | Capex / kontantstrøm fra drift | Hvor mye av pengene som må tilbake i driften | Under 25 %, helst 15 % |
 
 **Tre fallgruver:**
 
@@ -4718,11 +4906,12 @@ Bruk EV når du sammenligner selskaper med ulik gjeld. Den bokførte verdien er 
 | P/B | 1–3 | ROE mot egenkapitalkostnaden |
 | P/S | 1–3 | Marginen på lang sikt |
 | EV/EBITDA | 6–12 | Kapitalbehov og vekst |
+| FCF-avkastning | Over 5 % er attraktivt | Hvor mye kontantstrømmen vokser |
 | EV/omsetning | Ingen fast grense | Marginen. Bruk EV, ikke markedsverdi, når gjelden varierer |
 | P/kontantstrøm | Ingen fast grense | Capex, som ikke er trukket fra |
 | PEG | Rundt 1 | Kvaliteten på veksten (kap. 31) |
 
-Et felles råd er å sammenligne med selskapets eget snitt de siste fem årene. Det er en grei start, men snittet kan være galt hvis renten, veksten eller lønnsomheten har endret seg.
+Sammenlign alltid med selskapets eget snitt de siste fem årene først (kapittel 22). Pass på at snittet kan være galt hvis renten, veksten eller lønnsomheten har endret seg.
 
 ### Segment- og kontantstrømtall fra CFA-arket
 
@@ -4737,7 +4926,7 @@ Faste kostnader virker som gjeld: de forsterker svingningene. Et selskap med oms
 
 ### Vanlige feil
 
-- Å lese en tommelfingerregel som en fasit, uten å se på bransjen.
+- Å lese en tommelfingerregel som en fasit. Et krav som ikke er oppfylt, er et spørsmål du må svare på.
 - Å sammenligne EBITDA og fri kontantstrøm mellom selskaper som leier og selskaper som eier.
 - Å bruke tall fra ett år for sykliske selskaper.
 - Å tro at høy likviditetsgrad alltid er bra. Over 3 kan bety at penger og varer ligger ubrukt.
@@ -4759,7 +4948,7 @@ Faste kostnader virker som gjeld: de forsterker svingningene. Et selskap med oms
 
 ## Kapittel 31: Forventet avkastning og omvendt verdsettelse
 
-En vanlig DCF gir et tall: verdien per aksje. Dette kapitlet snur spørsmålet på to måter. Hvor stor avkastning kan jeg vente til dagens kurs? Og hvilken vekst må til for at kursen skal være riktig? Begge metodene er raske, og de avslører fort om en aksje krever for mye av fremtiden.
+En vanlig DCF gir et tall: verdien per aksje. Dette kapitlet snur spørsmålet på to måter. Hvor stor avkastning kan jeg vente til dagens kurs? Og hvilken vekst må til for at kursen skal være riktig? Begge metodene er raske, og de avslører fort om en aksje krever for mye av fremtiden. Dette er hovedmetoden i kurset, og den Aksjespillet bruker.
 
 **Etter dette kapitlet skal du kunne:**
 
@@ -4788,7 +4977,7 @@ Formelen er en tilnærming. Regner du nøyaktig, med renters rente, blir svaret 
 2. **P/E til slutt.** Bruk aldri en høyere P/E enn i dag. Et selskap som har vokst i ti år, er større og vokser vanligvis saktere, så en lavere P/E er mer realistisk.
 3. **Startåret.** For sykliske selskaper må du bruke et normalt resultat, ellers starter du på toppen.
 
-**Kravet ditt:** sammenlign svaret med egenkapitalkostnaden (kapittel 17). Får du 7 % og krever 9 %, er aksjen for dyr med dine forutsetninger. Det betyr ikke at kursen skal falle i morgen.
+**Kravet ditt er 10 %.** Er svaret 7 %, er aksjen for dyr med dine forutsetninger. Det betyr ikke at kursen skal falle i morgen, bare at du ikke får betalt nok for å eie den. Regn alltid tre ganger: med svak, normal og sterk vekst.
 
 ### 72-regelen
 
@@ -4796,29 +4985,28 @@ Del 72 på avkastningen, så får du omtrent hvor mange år det tar å doble pen
 
 ### Omvendt DCF
 
-I stedet for å gjette veksten, finner du veksten som kursen allerede forutsetter. Fremgangsmåten til Compounding Quality har seks steg:
+I stedet for å gjette veksten, finner du veksten som kursen allerede forutsetter. Compounding Quality regner dette som den beste måten å verdsette et selskap på. Slik gjør du det:
 
-1. Finn markedsverdien og antall aksjer.
-2. Finn fri kontantstrøm for et normalt år.
-3. Juster kontantstrømmen: trekk fra aksjer til ansatte og legg til vekstinvesteringer.
-4. Velg avkastningskrav og evig vekst.
+1. Finn markedsverdien: kurs ganger antall aksjer.
+2. Finn fri kontantstrøm for det neste året, eller for et normalt år.
+3. Juster den: trekk fra aksjer til ansatte og legg til vekstinvesteringer.
+4. Bruk 10 % krav og 3 % evig vekst etter år 10. De to tallene er alltid de samme.
 5. Prøv ulike vekstrater i ti år til nåverdien er lik markedsverdien.
-6. Spør om veksten er rimelig, sammenlignet med historien og anslagene.
+6. Sammenlign veksten med det selskapet har klart før, og med analytikernes anslag. Er kravet høyere, er aksjen dyr.
 
 ```latex
 \text{Justert FCF} = \text{FCF} - \text{aksjer til ansatte} + (\text{capex} - \text{vedlikeholdscapex})
 ```
 
-**Eksempel:** fri kontantstrøm er 1 000 mill., aksjer til ansatte 100, capex 600 og avskrivninger 450. Bruker du avskrivningene som mål på vedlikehold, er 150 av capex vekst. Justert FCF er 1 000 − 100 + 150 = 1 050 mill. Markedsverdien er 30 000 mill. og selskapet har ingen gjeld. Kravet er 10 %.
+**Eksempel:** fri kontantstrøm er 1 000 mill., aksjer til ansatte 100, capex 600 og avskrivninger 450. Bruker du avskrivningene som mål på vedlikehold, er 150 av capex vekst. Justert FCF er 1 000 − 100 + 150 = 1 050 mill. Markedsverdien er 30 000 mill. Kursen krever da **13,7 % vekst i året** i ti år. Har selskapet vokst 9 %, og venter analytikerne 11 %, er aksjen dyr.
 
-| Evig vekst | Vekst kursen krever, samme fart i ti år | Vekst kursen krever de første fem årene, deretter gradvis lavere |
-| --- | --- | --- |
-| 3 % | 12,0 % i året | 15,1 % i året |
-| 2 % | 13,1 % i året | 17,0 % i året |
+Heftet regner på Microsoft med kurs 412 dollar og kommer til 16,6 % i året, mot 12,9 % de siste ti årene. Spillet bruker samme formel og får det samme svaret.
 
-Heftet bruker den første kolonnen og alltid 3 % evig vekst. Vi bruker helst 2 % for norske selskaper, og lar veksten avta. Tabellen viser hvorfor det betyr noe: samme kurs krever 12 % eller 17 % vekst, avhengig av antakelsene. Oppgi alltid hvilke du brukte.
+**Tre ting å passe på:**
 
-**To forbehold.** Legger du til vekstinvesteringer i kontantstrømmen, forutsetter du at selskapet kan vokse uten dem. Bruk derfor justeringen forsiktig, og aldri sammen med høy vekst uten å regne inn nye investeringer senere. Og husk gjelden: har selskapet netto gjeld, skal nåverdien være lik markedsverdien **pluss** gjelden når kontantstrømmen er før renter.
+- **Bruk kontantstrømmen etter renter** når du sammenligner med markedsverdien. Bruker du kontantstrømmen før renter, må du legge netto gjeld til markedsverdien.
+- **Vekstinvesteringene:** legger du dem til, forutsetter du at selskapet kan vokse uten dem. Et selskap som må investere mye for å vokse, ser da billigere ut enn det er.
+- **Antakelsene betyr mye.** Med 2 % evig vekst krever den samme kursen 15,0 %, og med 9 % krav bare 11,0 %. Derfor holder vi dem faste.
 
 ### PEG: P/E mot vekst
 
@@ -4850,16 +5038,17 @@ Tabellen er et utgangspunkt fra dette kurset, ikke fra heftene. Poenget er at ma
 
 | Spørsmål | Metode | Svaret kan sjekkes mot |
 | --- | --- | --- |
-| Hva er aksjen verdt? | DCF (kap. 18–20) | Multipler (kap. 22) |
-| Hva må være sant for at kursen er riktig? | Omvendt DCF | Historisk vekst, markedets størrelse |
-| Hva kan jeg vente å tjene? | Vekstmodellen | Egenkapitalkostnaden |
+| Hva kan jeg vente å tjene? | Vekstmodellen | Kravet på 10 % |
+| Hvilken vekst krever kursen? | Omvendt DCF | Historisk vekst, markedets størrelse |
+| Er aksjen dyr mot seg selv? | Multipler (kap. 22) | Snittet de siste fem årene |
+| Hva er selskapet verdt? (fordypning) | Full DCF (kap. 18–20) | De tre over |
 
-Peker alle tre samme vei, står du sterkere. Spriker de, er det oftest veksten eller startåret du må se på en gang til.
+Peker de tre første samme vei, står du sterkere. Spriker de, er det oftest veksten eller startåret du må se på en gang til.
 
 ### Vanlige feil
 
 - Å legge sammen vekst, utbytte og økt P/E, og kalle summen forsiktig.
-- Å bruke 3 % evig vekst uten å tenke. Det er høyere enn det de fleste modne økonomier vokser reelt.
+- Å bytte krav eller evig vekst fra aksje til aksje. Da kan du få det svaret du ønsker deg.
 - Å regne omvendt DCF på et rekordår i en syklisk bransje. Da ser aksjen billig ut på toppen.
 - Å bruke PEG når resultatet kommer fra et svakt år. Da blir veksten kunstig høy.
 
@@ -5315,7 +5504,7 @@ Har du et stort beløp, er spørsmålet om du skal kjøpe alt i dag eller fordel
 - Unngår sykliske bransjer og regner med at omtrent hvert tredje valg skuffer.
 - Måler seg over minst fem år.
 
-Dette er **ett** oppsett for én person. Med 15–20 aksjer er mye av risikoen fra enkeltselskaper borte, men bare hvis de ikke er i samme bransje. En norsk portefølje uten sykliske aksjer blir nesten umulig å bygge på Oslo Børs alene. Da må du ut i verden, eller eie et bredt fond ved siden av.
+Dette er oppsettet kurset bruker (kapittel 25). Det er laget av én person og passer ikke for alle. Med 15–20 aksjer er mye av risikoen fra enkeltselskaper borte, men bare hvis de ikke er i samme bransje. En norsk portefølje uten sykliske aksjer blir nesten umulig å bygge på Oslo Børs alene. Da må du ut i verden, eller eie et bredt fond ved siden av.
 
 ### Privatøkonomien først
 
@@ -5538,11 +5727,14 @@ Bruk kjeden baklengs når du leser nyheter: hvilket ledd treffer selskapet ditt?
 | Effektiv rente | (1 + r/m)ᵐ − 1 | 2 |
 | Geometrisk snitt | \[(1 + r₁)(1 + r₂)…(1 + rₙ)\]^(1/n) − 1 | 3 |
 | Porteføljerisiko (to aksjer) | σₚ² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂ | 3 |
-| CAPM | kₑ = Rᶠ + β × ERP (+ λ × CRP) | 4, 17 |
+| Avkastningskrav i hovedmetoden | 10 % for alle | 4, 17 |
+| CAPM (fordypning) | kₑ = Rᶠ + β × ERP (+ λ × CRP) | 4, 17 |
 | Reell avkastning | (1 + nominell) / (1 + inflasjon) − 1 | 5 |
 | Renteparitet | Forventet kurs = spot × \[(1 + rₗₒₖₐₗ) / (1 + rₐₗₗₑₙₑ)\]ᵗ | 5 |
 | Ikke-kontant arbeidskapital | Varelager + kundefordringer − leverandørgjeld − annen driftsgjeld | 6 |
-| ROIC | EBIT(1 − t) / (bokført egenkapital + gjeld − kontanter) | 9 |
+| Fri kontantstrøm | Kontantstrøm fra drift − capex | 8 |
+| Investert kapital | Eiendeler − kortsiktig gjeld uten rente | 6, 9 |
+| ROIC | EBIT(1 − t) / investert kapital | 9, 13 |
 | ROE (DuPont) | Margin × omløpshastighet × eiendeler/egenkapital | 9 |
 | TTM | Siste år + hittil i år − samme periode i fjor | 10 |
 | Økonomisk profitt (EVA) | (ROIC − WACC) × investert kapital | 11, 13 |
@@ -5599,6 +5791,7 @@ Bruk kjeden baklengs når du leser nyheter: hvilket ledd treffer selskapet ditt?
 | FCF-margin og kontantkonvertering | FCF / omsetning, og FCF / årsresultat | 30 |
 | Eierresultat | Resultat + avskrivninger og andre kostnader uten utbetaling − nødvendig capex | 30 |
 | Forventet avkastning | Vekst i EPS + direkteavkastning + årlig endring i P/E | 31 |
+| Omvendt DCF | Finn veksten *g* som gjør markedsverdien lik nåverdien av FCF × (1 + g)ᵗ⁻¹ i ti år, med 10 % krav og 3 % vekst etterpå | 31 |
 | Justert FCF til omvendt DCF | FCF − aksjer til ansatte + (capex − vedlikeholdscapex) | 31 |
 | 72-regelen | År til dobling ≈ 72 / avkastning i % | 31 |
 | PEG | P/E / ventet vekst i % | 31 |
@@ -5751,9 +5944,9 @@ Heftene er gode innføringer, men de har noen feil og forenklinger. Dette er de 
 | ETF Investing Course | ETF gir nesten dobbelt så mye som et aktivt fond | Med heftets egne tall omtrent 50 % mer |
 | ETF Investing Course | Historisk avkastning er et av de viktigste målene | Den er indeksens. Se på kostnad og avvik fra indeksen |
 | How to analyze stocks | Eierresultat trekker fra all capex | Buffett trekker bare fra det som trengs for å holde stillingen |
-| Reverse DCF | Alltid 3 % evig vekst | 2 % er tryggere for norske selskaper, og aldri over risikofri rente (kap. 19) |
+| Reverse DCF | Alltid 3 % evig vekst | Greit som fast regel, og kurset bruker den. Men gå ned hvis risikofri rente er under 3 % (kap. 19) |
 | Mergers & Acquisitions 101 | 70 % av oppkjøp ødelegger verdi | Avhenger av målingen. Kjøperens aksje falt i 60 % av tilfellene, i snitt 1,6 % |
-| Flere hefter | Ulike grenser for ROIC, rentedekning og vekst | Grensene er tommelfingerregler. Bransjen avgjør |
+| Flere hefter | Ulike grenser for ROIC, rentedekning og vekst | Kurset bruker det midterste nivået som krav og det strengeste som «helst» (kap. 28) |
 
 ## Kilder
 

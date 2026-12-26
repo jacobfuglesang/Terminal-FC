@@ -89,8 +89,8 @@ export function nivaer(p: { bestatt: Set<string>; rekkefolge: string[]; fasitkor
     return { tekst: navn, ok: ids.length > 0 && n === ids.length, na: `${n} av ${ids.length}` };
   };
   const liste: Niva[] = [
-    { n: 1, navn: "Lærling", gir: "De 25 mest omsatte aksjene på Oslo Børs, markeds- og limitordre", bygget: true, krav: [] },
-    { n: 2, navn: "Analytiker", gir: "Hele Oslo Børs og den utvidede DCF-modellen", bygget: true,
+    { n: 1, navn: "Lærling", gir: "De 25 mest omsatte aksjene på Oslo Børs utenom sykliske bransjer, markeds- og limitordre", bygget: true, krav: [] },
+    { n: 2, navn: "Analytiker", gir: "Hele Oslo Børs, også laks, olje og shipping, og den utvidede DCF-modellen", bygget: true,
       krav: [kurs("15", "Kurskapittel 1–15 bestått"), { tekst: "10 kjøpskort med besvart fasit-runde", ok: p.fasitkort >= 10, na: `${p.fasitkort} av 10` }] },
     { n: 3, navn: "Forvalter", gir: "Aksjer i USA og Europa, med valuta", bygget: false,
       krav: [kurs("24", "Kurskapittel 1–24 bestått"), { tekst: "Brier under 0,22 på minst 10 anslag", ok: p.nAnslag >= 10 && p.brier !== null && p.brier < 0.22, na: p.brier === null ? "ingen anslag avgjort" : `${p.brier.toFixed(3).replace(".", ",")} på ${p.nAnslag}` }] },

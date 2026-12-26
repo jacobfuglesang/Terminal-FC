@@ -6,7 +6,7 @@ import { json, type Row, sdb, type TmRad } from "./base";
 type Regn = { sporsmal: string; dele?: number; gange?: number; konstant?: number; omvendt?: number; fx?: boolean; desimaler?: number; enhet?: string; forklaring: string };
 export type Situasjon = {
   id: string; versjon: number; dato: string; regnskapsvaluta: string; alias: string; bransje: string; navn: string; kap: string[]; situasjon: string; perioder: string[]; tall: [string, ...(number | null)[]][]; fakta: string[];
-  indeksert?: boolean; regn: Regn; grunn: { sporsmal: string; valg: string[]; hvorfor: string }; signaler: string[]; fasit: string; laerdom: string; kilder: [string, string][];
+  indeksert?: boolean; skjult?: boolean; regn: Regn; grunn: { sporsmal: string; valg: string[]; hvorfor: string }; signaler: string[]; fasit: string; laerdom: string; kilder: [string, string][];
 };
 type Data = { symbol: string; valuta: string; kurs: number; fx: number; for: [string, number][]; etter: [string, number][]; indeks: [string, number][]; indeksnavn?: string; resultat: Record<string, number | null> };
 export type TmSvar = { regn: number | null; grunn: string; p: number; valg: "kjøpe" | "stå over"; tekst: string };
@@ -27,10 +27,10 @@ async function data(): Promise<Record<string, Data>> {
   return Object.fromEntries(r.map((x) => [String(x.id), json<Data>(x.data, {} as Data)]));
 }
 
-/** Situasjonene som har kursdata. Uten kurser finnes det ingen fasit, så de vises ikke. */
-export async function liste(): Promise<{ id: string; alias: string; bransje: string; kap: string[] }[]> {
+/** Situasjonene som har kursdata. Uten kurser finnes det ingen fasit, så de vises ikke. Olje og shipping er skjult, unntatt når du alt har svart. */
+export async function liste(svart: Set<string> = new Set()): Promise<{ id: string; alias: string; bransje: string; kap: string[] }[]> {
   const d = await data();
-  return situasjoner().filter((s) => d[s.id]?.resultat?.indeks12 !== undefined && d[s.id].resultat.indeks12 !== null).map((s) => ({ id: s.id, alias: s.alias, bransje: s.bransje, kap: s.kap }));
+  return situasjoner().filter((s) => (!s.skjult || svart.has(s.id)) && d[s.id]?.resultat?.indeks12 !== undefined && d[s.id].resultat.indeks12 !== null).map((s) => ({ id: s.id, alias: s.alias, bransje: s.bransje, kap: s.kap }));
 }
 
 function stokk(id: string, v: string[]): string[] {

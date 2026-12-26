@@ -8,6 +8,9 @@ Filformat:
  "notes": [{"id": "kort-slug", "url": "(valgfri, ellers claude:<id>)", "kind": "begrep|rapport|syntese|...", "topic": "...",
             "title": "...", "body": "...", "source_title": "...", "link": "https://...", "credibility": "A|B|C", "symbols": []}],
  "society": {"week": "2026-48", "text": "markdown"}}
+
+"replace_prefix": "kurs-" betyr at filen er hele samlingen: notater med en id som begynner slik, men som ikke står i filen,
+slettes. Da blir ikke gamle avsnitt liggende når kurset skrives om.
 """
 from __future__ import annotations
 
@@ -37,6 +40,13 @@ def run(folder: str) -> int:
                     "model": model, "checked": 0, "unverified": 0, "credibility": note.get("credibility") or "B",
                 }, conn)
                 n += 1
+            prefix = data.get("replace_prefix")
+            if prefix and len(prefix) >= 4 and data.get("notes"):  # aldri slett på en tom eller nesten tom nøkkel
+                with conn.cursor() as cur:
+                    cur.execute("DELETE FROM knowledge WHERE starts_with(url, %s) AND NOT (url = ANY(%s))",
+                                (f"claude:{prefix}", [x.get("url") or f"claude:{x['id']}" for x in data["notes"]]))
+                    print(f"  {f.name}: {cur.rowcount} gamle notater slettet")
+                    conn.commit()
         soc = data.get("society")
         if soc and soc.get("text") and soc.get("week"):
             with db.connect() as c, c.cursor() as cur:

@@ -1,8 +1,9 @@
 // Verdsettelsesmodellene i kjøpskortet. Alle beløp er i selskapets regnskapsvaluta, og svaret er kroner per aksje.
 // Brukes både i nettleseren (mens du skriver) og på serveren (når kortet leveres), så tallene alltid er like.
 
-export type Metode = "pe" | "evebitda" | "dcf" | "bank" | "utvidet";
+export type Metode = "vekst" | "pe" | "evebitda" | "dcf" | "bank" | "utvidet";
 export const METODER: { id: Metode; navn: string; kort: string; kap: string; niva: number }[] = [
+  { id: "vekst", navn: "Vekstmodellen", kort: "Hovedmetoden. Resultat per aksje, vekst, utbytte og P/E til slutt gir årlig avkastning, som du måler mot 10 %.", kap: "31", niva: 1 },
   { id: "pe", navn: "P/E", kort: "Resultat per aksje × multippel. Enkel og god for stabile selskaper med overskudd.", kap: "22", niva: 1 },
   { id: "evebitda", navn: "EV/EBITDA", kort: "Verdien av hele driften, minus gjeld. God når gjelden varierer mellom selskapene.", kap: "22", niva: 1 },
   { id: "dcf", navn: "Kontantstrøm (DCF)", kort: "Dagens verdi av framtidig fri kontantstrøm. Ti år, der veksten gradvis faller til langsiktig nivå.", kap: "18", niva: 1 },
@@ -15,7 +16,11 @@ export type Felles = {
   metode: Metode; krav: number; langsiktig: number; netto: number; aksjer: number; fx: number;
   start: number; // fri kontantstrøm (dcf), omsetning (utvidet), bokført verdi per aksje (bank)
   marginNa?: number; skatt?: number; salgKapital?: number;
+  ar?: number; utbytte?: number; // vekstmodellen: antall år, og utbytte per aksje i regnskapsvalutaen
 };
+/** Faste valg hos Compounding Quality: 10 % er avkastningen du vil ha, og 3 % er veksten i verdensøkonomien. */
+export const KRAV = 10;
+export const EVIG = 3;
 
 const ok = (v: number | undefined | null): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -56,9 +61,27 @@ export function utvidetDrift(f: Felles, vekst: number, margin: number): { verdi:
   return { verdi: pv + tv, sluttandel: pv + tv ? (tv / (pv + tv)) * 100 : 0, cf: path };
 }
 
+/** Vekstmodellen: hva kan du betale i dag og likevel få r % i året? Kursen til slutt er resultat per aksje ganger P/E, og utbyttet vokser med resultatet. */
+export function vekstVerdi(eps: number, g: number, pe: number, ar: number, utbytte: number, r: number): number {
+  let pv = 0;
+  for (let t = 1; t <= ar; t++) pv += (utbytte * (1 + g / 100) ** t) / (1 + r / 100) ** t;
+  return pv + (eps * (1 + g / 100) ** ar * pe) / (1 + r / 100) ** ar;
+}
+/** Årlig avkastning til en gitt kurs: renten som gjør verdien i vekstmodellen lik kursen. */
+export function vekstAvkastning(f: Felles, s: Scenario, kurs: number | null): number | null {
+  if (!ok(s.vekst) || !ok(s.multippel) || !ok(f.ar) || !(f.ar >= 1) || !(f.start > 0) || !(s.multippel > 0) || !kurs || !(f.fx > 0)) return null;
+  const v = (r: number) => vekstVerdi(f.start, s.vekst!, s.multippel!, Math.round(f.ar!), f.utbytte ?? 0, r) * f.fx - kurs;
+  let lo = -60, hi = 100;
+  if (v(lo) < 0 || v(hi) > 0) return null;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (v(m) > 0) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+
 /** Verdi per aksje i kroner for ett scenario. null når noe mangler. */
 export function verdi(f: Felles, s: Scenario): number | null {
-  if (!ok(f.aksjer) || f.aksjer <= 0 || !ok(f.fx)) return null;
+  if (!ok(f.fx)) return null;
+  if (f.metode === "vekst") return ok(s.vekst) && s.vekst > -100 && ok(s.multippel) && ok(f.krav) && f.krav > -100 && ok(f.start) && ok(f.ar) && f.ar >= 1 && f.ar <= 20 ? Math.max(0, vekstVerdi(f.start, s.vekst, s.multippel, Math.round(f.ar), f.utbytte ?? 0, f.krav)) * f.fx : null;
+  if (!ok(f.aksjer) || f.aksjer <= 0) return null;
   if (f.metode === "pe") return ok(s.tall) && ok(s.multippel) ? s.tall * s.multippel * f.fx : null;
   if (f.metode === "evebitda") return ok(s.tall) && ok(s.multippel) && ok(f.netto) ? ((s.tall * s.multippel - f.netto) / f.aksjer) * f.fx : null;
   if (f.metode === "bank") {
@@ -90,11 +113,13 @@ export function resultat(v: Verdsettelse, kurs: number | null): Resultat {
   return { per, snitt, margin: snitt && kurs ? (1 - kurs / snitt) * 100 : null, oppside: snitt !== null && kurs ? (snitt / kurs - 1) * 100 : null };
 }
 
-/** Omvendt DCF: hvilken årlig vekst de neste fem årene må til for at dagens kurs skal være riktig? */
-export function omvendt(p: { fcf: number; krav: number; langsiktig: number; netto: number; aksjer: number; fx: number; kurs: number }): number | null {
+/** Omvendt DCF slik Compounding Quality gjør den: hvilken årlig vekst i ti år må til for at markedsverdien skal gi deg kravet?
+ *  Kontantstrømmen er etter renter, så den sammenlignes med markedsverdien og ikke med selskapsverdien. */
+export function omvendt(p: { fcf: number; krav: number; langsiktig: number; aksjer: number; fx: number; kurs: number }): number | null {
   if (!(p.fcf > 0) || !(p.aksjer > 0) || !(p.fx > 0) || p.krav <= p.langsiktig) return null;
-  const mal = (p.kurs / p.fx) * p.aksjer + p.netto;
-  const f = (g: number) => dcfDrift(p.fcf, g, p.krav, p.langsiktig)!.verdi - mal;
+  const mal = (p.kurs / p.fx) * p.aksjer, r = p.krav / 100, e = p.langsiktig / 100;
+  // «Fri kontantstrøm år 1» er tallet du starter med, og det vokser med g til år 10
+  const f = (g: number) => { let cf = p.fcf, pv = 0; for (let t = 1; t <= 10; t++) { if (t > 1) cf *= 1 + g / 100; pv += cf / (1 + r) ** t; } return pv + (cf * (1 + e)) / (r - e) / (1 + r) ** 10 - mal; };
   let lo = -40, hi = 80;
   if (f(lo) > 0 || f(hi) < 0) return null;
   for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; }

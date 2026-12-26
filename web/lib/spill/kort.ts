@@ -1,6 +1,7 @@
 // Kjøpskortet: feltene, hva som må være fylt ut, og regelsjekken som finner hull uten KI.
 import { erSyklisk, forventet, type Type, typeNavn } from "./kvalitet";
-import { METODER, resultat, sluttandel, type Verdsettelse } from "./verdi";
+import { EVIG, KRAV, METODER, resultat, sluttandel, vekstAvkastning, type Verdsettelse } from "./verdi";
+import { MAKS_VEKT } from "./regler";
 
 export type KortData = {
   modell?: string;
@@ -28,7 +29,7 @@ export type Snap = {
   dato: string; navn: string; sektor: string | null; bransje: string | null; bank: boolean; valuta: string; fx: number | null; kurs: number | null;
   tall: Record<string, number | null>; varsler: { id: string; navn: string; tekst: string; kap: string }[];
   konkurrent: { symbol: string; navn: string; tall: Record<string, number | null> } | null; verdi: number | null; margin: number | null; historisk: number | null;
-  kvalitet?: { ok: number; av: number }; magisk?: number | null;
+  kvalitet?: { ok: number; av: number }; magisk?: number | null; syklisk?: boolean;
 };
 export type Krit = "forretning" | "regnskap" | "verdi" | "risiko" | "plan";
 export const KRITERIER: { id: Krit; navn: string; sporsmal: string }[] = [
@@ -41,8 +42,8 @@ export const KRITERIER: { id: Krit; navn: string; sporsmal: string }[] = [
 export type Hull = { krit: Krit; tekst: string; kap: string; tung?: boolean };
 export type Sensor = { poeng: Record<Krit, number>; sum: number; hull: Hull[]; bra: string; motargument: string; kilde: "ki" | "regler"; modell?: string; tid: string };
 
-export const TALL_VANLIG = ["omsv", "ebitm", "roic", "fcf", "ngebitda"];
-export const TALL_BANK = ["omsv", "roe", "pb", "ekandel", "payout"];
+export const TALL_VANLIG = ["omsc", "roic", "fcfm", "konv", "de"]; // vekst, kapitalbruk, lønnsomhet, ekte penger og gjeld
+export const TALL_BANK = ["omsc", "roe", "epsc", "ekandel", "payout"];
 export const kortTall = (bank: boolean) => (bank ? TALL_BANK : TALL_VANLIG);
 
 export const MIN = { modell: 80, tall: 20, varsel: 30, verdiTekst: 60, konkurrentTekst: 40, grunn: 40, pTekst: 20, salg: 40, vektTekst: 30, svarMot: 30 } as const;
@@ -69,7 +70,7 @@ export function mangler(d: KortData, o: { bank: boolean; varsler: number; kurs: 
   kort(8, "Salgsregel", d.salg, MIN.salg);
   if (!d.under || (o.kurs && d.under >= o.kurs)) m.push({ steg: 8, tekst: "Skriv en kurs under dagens som gjør at du må vurdere på nytt" });
   if (!d.over || (o.kurs && d.over <= o.kurs)) m.push({ steg: 8, tekst: "Skriv en kurs over dagens som gjør at du må vurdere på nytt" });
-  if (d.vekt === null || d.vekt === undefined || d.vekt < 1 || d.vekt > 20) m.push({ steg: 9, tekst: "Velg størrelse mellom 1 og 20 % av kontoen" });
+  if (d.vekt === null || d.vekt === undefined || d.vekt < 1 || d.vekt > MAKS_VEKT) m.push({ steg: 9, tekst: `Velg størrelse mellom 1 og ${MAKS_VEKT} % av kontoen` });
   kort(9, "Begrunnelse for størrelsen", d.vektTekst, MIN.vektTekst);
   return m;
 }
@@ -87,15 +88,20 @@ export function regelsjekk(d: KortData, s: Snap): Hull[] {
   if (len(d.modell) < 140) add("forretning", "Forretningsmodellen er kort. Hvem er kundene, og hva hindrer konkurrenter i å ta dem?", "11");
   if (!/fortrinn|konkurran|kostnad|merkevare|patent|skala|nettverk|bytte|lisens|markedsandel|monopol|teknolog|kontrakt/i.test(d.modell ?? "")) add("forretning", "Du nevner ikke noe konkurransefortrinn. Skriv hva det er, eller at selskapet ikke har noe.", "11", true);
   // Selskapstypen skal stemme med tallene (Lynch, kapittel 32)
-  if (d.type && erSyklisk(s) && !["syklisk", "snu", "skjult"].includes(d.type)) add("forretning", `Bransjen er syklisk, men du har valgt «${typeNavn(d.type).toLowerCase()}». Hvorfor følger ikke resultatet råvareprisen eller økonomien?`, "32", !/syklus|syklisk|kontrakt|normal/i.test(alt));
+  const syk = s.syklisk ?? erSyklisk(s);
+  if (d.type && syk && !["syklisk", "snu", "skjult"].includes(d.type)) add("forretning", `Bransjen er syklisk, men du har valgt «${typeNavn(d.type).toLowerCase()}». Hvorfor følger ikke resultatet råvareprisen eller økonomien?`, "32", !/syklus|syklisk|kontrakt|normal/i.test(alt));
   if (d.type === "rask" && s.historisk !== null && s.historisk < 10) add("forretning", `Du kaller selskapet en rask vokser, men omsetningen har vokst ${p0(s.historisk)} i året. Hva skal endre seg?`, "32", true);
   if (d.type === "snu" && !/kontant|gjeld|lån|refinans|emisjon|likvid/i.test(alt)) add("risiko", "I en snuoperasjon er det viktigste om pengene rekker. Skriv om kontanter, gjeld og forfall.", "32", true);
+  if (syk && !/syklus|syklisk|unntak|unngå|normalår|normalt år/i.test(alt)) add("forretning", "Compounding Quality unngår sykliske bransjer som olje, shipping og laks. Skriv hvorfor du gjør et unntak her.", "28", true);
+  const q = s.kvalitet;
+  if (q && q.av >= 5 && q.ok / q.av < 2 / 3 - 1e-9 && !/kvalitet|krav|unntak/i.test(alt)) add("forretning", `Selskapet oppfyller ${q.ok} av ${q.av} krav til kvalitet. Skriv hvilke det bryter, og hvorfor du likevel ser på det.`, "28");
   // Regnskap
   const tekst = kortTall(s.bank).map((k) => d.tall?.[k] ?? "").join(" ");
   if (tekst.length < 260) add("regnskap", "Kommentarene til tallene er korte. Skriv hva som er årsaken til tallet, ikke bare om det er høyt eller lavt.", "9");
   if (s.varsler.length >= 2 && len(d.varsel) < 90) add("regnskap", `Selskapet har ${s.varsler.length} varseltegn (${s.varsler.map((x) => x.navn.toLowerCase()).slice(0, 3).join(", ")}). Kommenter hvert av dem.`, "9a", true);
-  const ng = s.tall.ngebitda;
-  if (!s.bank && ng !== null && ng !== undefined && ng > 3 && !/gjeld|lån|obligasjon|forfall|rente/i.test(alt + tekst + (d.varsel ?? ""))) add("regnskap", `Netto gjeld er ${ng.toFixed(1).replace(".", ",")} ganger EBITDA, men du skriver ikke noe om gjelden.`, "14", true);
+  const ng = s.tall.ngebitda ?? null, nf = s.tall.ngfcf ?? null, de = s.tall.de ?? null;
+  const gj = de !== null && de > 80 ? `Gjelden er ${p0(de)} av egenkapitalen` : nf !== null && nf > 4 ? `Netto gjeld er ${nf.toFixed(1).replace(".", ",")} års fri kontantstrøm` : ng !== null && ng > 3 ? `Netto gjeld er ${ng.toFixed(1).replace(".", ",")} ganger EBITDA` : null;
+  if (!s.bank && gj && !/gjeld|lån|obligasjon|forfall|rente/i.test(alt + tekst + (d.varsel ?? ""))) add("regnskap", `${gj}, men du skriver ikke noe om den. Kravene er under 80 % av egenkapitalen og under 4 år.`, "14", true);
   if (s.tall.fcf !== null && s.tall.fcf !== undefined && s.tall.fcf < 0 && !/kontantstrøm|invester|capex/i.test(tekst)) add("regnskap", "Den frie kontantstrømmen er negativ. Forklar hvor pengene går.", "18", true);
   // Verdi
   if (v) {
@@ -106,22 +112,29 @@ export function regelsjekk(d: KortData, s: Snap): Hull[] {
     if (normal !== null && svak !== null && sterk !== null && normal > 0 && (sterk - svak) / normal < 0.25) add("verdi", "De tre scenarioene ligger nesten likt. Framtiden er mer usikker enn det.", "18");
     if (r.margin !== null && r.margin > 60) add("verdi", `En sikkerhetsmargin på ${p0(r.margin)} er uvanlig høy. Sjekk forutsetningene før du tror at markedet tar så mye feil.`, "24");
     if ((v.metode === "dcf" || v.metode === "utvidet")) {
-      if (v.krav < 7) add("verdi", `Et avkastningskrav på ${p1(v.krav)} er lavt for en aksje. 8–10 % er vanlig for store norske selskaper.`, "17", true);
-      if (v.langsiktig > 3) add("verdi", `Evig vekst på ${p1(v.langsiktig)} er høyere enn det økonomien vokser over tid. Bruk 1–2,5 %.`, "19", true);
+      if (v.langsiktig > EVIG) add("verdi", `Evig vekst på ${p1(v.langsiktig)} er høyere enn det verdensøkonomien vokser over tid. Bruk ${EVIG} % eller lavere.`, "19", true);
       const a = sluttandel(v, v.scenarier.normal);
       if (a !== null && a > 75) add("verdi", `${p0(a)} av verdien ligger etter år 10. Da er svaret svært følsomt for vekst og avkastningskrav.`, "19");
       const g = v.scenarier.normal.vekst;
       if (g !== undefined && s.historisk !== null && g > Math.max(5, s.historisk + 8)) add("verdi", `Normalscenarioet har ${p0(g)} vekst i året, mot ${p0(s.historisk)} de siste årene. Hva gjør at det går raskere nå?`, "18", true);
     }
+    if (["vekst", "dcf", "utvidet", "bank"].includes(v.metode) && v.krav < KRAV) add("verdi", `Du krever ${p1(v.krav)} i året. Compounding Quality krever alltid ${KRAV} %. Et lavere krav gjør at aksjen ser billigere ut enn den er.`, "17", v.krav < 8);
+    if (v.metode === "vekst") {
+      const n = v.scenarier.normal, pe = s.tall.pe ?? null, a = vekstAvkastning(v, n, s.kurs), eps = s.tall.epsc ?? s.historisk;
+      if (pe && n.multippel && n.multippel > pe * 1.05) add("verdi", `P/E til slutt er ${String(n.multippel).replace(".", ",")}, men aksjen handles til ${pe.toFixed(1).replace(".", ",")} nå. Da bygger svaret på at andre vil betale mer. Bruk samme P/E eller lavere.`, "31", true);
+      if (n.vekst !== undefined && n.vekst > 15) add("verdi", `${p0(n.vekst)} vekst i året i ${v.ar} år er det svært få selskaper som klarer.`, "31", true);
+      else if (n.vekst !== undefined && eps !== null && n.vekst > Math.max(5, eps + 5)) add("verdi", `Normalscenarioet har ${p0(n.vekst)} vekst i året, mot ${p0(eps)} de siste årene. Hva gjør at det går raskere nå?`, "31", true);
+      if (a !== null && a < 7 && (d.p365 ?? 50) > 55) add("plan", `Med dine egne tall gir aksjen ${p1(a)} i året. Det er lite for en aksje, men du tror likevel at den slår indeksen.`, "31", true);
+    }
     if (v.metode === "pe" && s.tall.pe && v.scenarier.normal.multippel && v.scenarier.normal.multippel > s.tall.pe * 1.4) add("verdi", `Du bruker P/E ${v.scenarier.normal.multippel} i normalscenarioet, mens aksjen handles til ${s.tall.pe.toFixed(1).replace(".", ",")}. Begrunn hvorfor den skal prises høyere.`, "22", true);
     if (v.metode === "bank" && v.scenarier.normal.roe && s.tall.roe && v.scenarier.normal.roe > s.tall.roe + 4) add("verdi", `Du regner med ROE på ${p0(v.scenarier.normal.roe)}, mot ${p0(s.tall.roe)} nå. Hva får den opp?`, "21a", true);
-    if (s.bank && v.metode !== "bank" && v.metode !== "pe") add("verdi", "Dette er en bank eller et finansselskap. DCF og EV/EBITDA passer dårlig. Bruk P/B fra ROE eller P/E.", "21a", true);
+    if (s.bank && !["bank", "pe", "vekst"].includes(v.metode)) add("verdi", "Dette er en bank eller et finansselskap. DCF og EV/EBITDA passer dårlig. Bruk vekstmodellen, P/B fra ROE eller P/E.", "21a", true);
     if (!s.bank && v.metode === "bank") add("verdi", "P/B fra ROE er laget for banker og forsikring. Velg en annen metode.", "22", true);
-    if (/energy|marine|materials|shipping|oil|metal|chemical|farm/i.test(`${s.sektor} ${s.bransje}`) && !/syklus|syklisk|normal|snitt|rate|pris|topp|bunn/i.test(d.verdiTekst ?? "")) add("verdi", "Bransjen er syklisk. Skriv om inntjeningen du bruker, er fra et godt, normalt eller dårlig år.", "21a", true);
+    if (syk && !/syklus|syklisk|normal|snitt|rate|pris|topp|bunn/i.test(d.verdiTekst ?? "")) add("verdi", "Bransjen er syklisk. Skriv om inntjeningen du bruker, er fra et godt, normalt eller dårlig år.", "21a", true);
   }
   // Forventet avkastning, når den er fylt ut
   const pe = s.tall.pe ?? null, fv = d.fv;
-  if (fv?.g !== undefined && fv.pe !== undefined && fv.ar !== undefined && pe) {
+  if (v?.metode !== "vekst" && fv?.g !== undefined && fv.pe !== undefined && fv.ar !== undefined && pe) {
     const f = forventet({ g: fv.g, peNa: pe, peSlutt: fv.pe, ar: fv.ar, utbytte: s.tall.dy ?? 0 });
     if (fv.pe > pe * 1.1) add("verdi", `Du regner med at P/E stiger fra ${pe.toFixed(1).replace(".", ",")} til ${String(fv.pe).replace(".", ",")}. Da kommer deler av avkastningen fra håpet om at andre betaler mer. Prøv med samme P/E som nå.`, "31", true);
     if (fv.g > 15 && (s.historisk === null || fv.g > s.historisk + 8)) add("verdi", `${p0(fv.g)} vekst i året i ${fv.ar} år er det svært få selskaper som klarer.`, "31", true);
@@ -137,7 +150,7 @@ export function regelsjekk(d: KortData, s: Snap): Hull[] {
   if (p >= 80 || p <= 20) add("plan", `${p} % er svært sikkert. Over ett år slår sjelden mer enn seks av ti gode aksjevalg indeksen.`, "25", true);
   if (m !== null && m > 20 && p < 50) add("plan", "Du mener aksjen er billig, men tror ikke den slår indeksen. Forklar hvorfor.", "25", true);
   if (m !== null && m < 0 && p > 55) add("plan", "Verdien din er lavere enn kursen, men du tror at aksjen slår indeksen. Det henger ikke sammen.", "24", true);
-  if ((d.vekt ?? 0) >= 12 && (m === null || m < 20)) add("plan", `${d.vekt} % av kontoen er en stor posisjon med ${m === null ? "ukjent" : p0(m)} sikkerhetsmargin.`, "25", true);
+  if ((d.vekt ?? 0) > 6 && !/kvalitet|sikker|best/i.test(d.vektTekst ?? "")) add("plan", `${d.vekt} % er mer enn de 3–6 % Compounding Quality starter med. Skriv hvorfor denne fortjener mer, eller gjør den mindre.`, "25", true);
   if (!/\d|resultat|margin|rapport|gjeld|markedsandel|kontrakt|utbytte|tese/i.test(d.salg ?? "")) add("plan", "Salgsregelen er vanskelig å sjekke. Skriv hva som må skje i tall eller hendelser.", "25", true);
   return h;
 }

@@ -32,11 +32,11 @@ function rens(d: Record<string, unknown>): KortData {
   const t = (d.tall ?? {}) as Record<string, unknown>;
   out.tall = Object.fromEntries(Object.entries(t).slice(0, 12).filter(([k]) => /^[a-z0-9]{1,12}$/.test(k)).map(([k, v]) => [k, txt(v, 900)]));
   const v = d.verdi as Record<string, unknown> | undefined;
-  if (v && ["pe", "evebitda", "dcf", "bank", "utvidet"].includes(String(v.metode))) {
+  if (v && ["vekst", "pe", "evebitda", "dcf", "bank", "utvidet"].includes(String(v.metode))) {
     const n = (x: unknown) => { const y = Number(x); return x !== "" && x !== null && x !== undefined && Number.isFinite(y) ? y : (undefined as unknown as number); };
     const sc = (x: unknown) => { const y = (x ?? {}) as Record<string, unknown>; return { vekst: n(y.vekst), multippel: n(y.multippel), tall: n(y.tall), margin: n(y.margin), roe: n(y.roe) }; };
     const s = (v.scenarier ?? {}) as Record<string, unknown>, w = (v.vekter ?? {}) as Record<string, unknown>;
-    out.verdi = { metode: v.metode as never, krav: n(v.krav), langsiktig: n(v.langsiktig), netto: n(v.netto), aksjer: n(v.aksjer), fx: n(v.fx), start: n(v.start), marginNa: n(v.marginNa), skatt: n(v.skatt), salgKapital: n(v.salgKapital),
+    out.verdi = { metode: v.metode as never, krav: n(v.krav), langsiktig: n(v.langsiktig), netto: n(v.netto), aksjer: n(v.aksjer), fx: n(v.fx), start: n(v.start), marginNa: n(v.marginNa), skatt: n(v.skatt), salgKapital: n(v.salgKapital), ar: n(v.ar), utbytte: n(v.utbytte),
       scenarier: { svak: sc(s.svak), normal: sc(s.normal), sterk: sc(s.sterk) }, vekter: { svak: n(w.svak) ?? 0, normal: n(w.normal) ?? 0, sterk: n(w.sterk) ?? 0 } };
   }
   return out;
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       case "sesong": {
         const t = await tilstand();
         if (t.aktiv) return feil("Du har alt en sesong i gang.");
-        const r = { maksKjopPerMnd: Math.round(tall(b.maksKjopPerMnd, 1, 10) ?? 3), minMargin: Math.round(tall(b.minMargin, 0, 50) ?? 15), maksVekt: Math.round(tall(b.maksVekt, 5, 20) ?? 15), strategi: txt(b.strategi, 1500).trim() };
+        const r = { maksKjopPerMnd: Math.round(tall(b.maksKjopPerMnd, 1, 10) ?? 4), minMargin: Math.round(tall(b.minMargin, 0, 50) ?? 10), maksVekt: Math.round(tall(b.maksVekt, 3, 10) ?? 6), strategi: txt(b.strategi, 1500).trim() };
         if (r.strategi.length < 60) return feil("Skriv strategien din med minst 60 tegn.");
         await q`INSERT INTO spill_konto (id, start_day, cash0) VALUES (1, ${t.today}, ${START_KONTANTER}) ON CONFLICT (id) DO NOTHING`;
         const nr = (t.sesong?.nr ?? 0) + 1;
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
         const t = await tilstand(), a = t.aksjer[s];
         if (!a) return feil("Ukjent aksje", 404);
         if (!t.aktiv) return feil("Start en sesong først.");
-        if (a.tier > 1 && t.niva < 2) return feil("Aksjen låses opp på nivå 2.");
+        if (a.tier > 1 && t.niva < 2 && !t.konto.positions.some((p) => p.symbol === s)) return feil("Aksjen låses opp på nivå 2.");
         const har = t.kort.find((k) => k.symbol === s && (k.status === "utkast" || (k.status === "levert" && k.levert && osloDay(k.levert) >= addDays(t.today, -30))));
         if (har) return NextResponse.json({ id: har.id });
         const [r] = (await q`INSERT INTO spill_kort (symbol) VALUES (${s}) RETURNING id`) as Row[];
