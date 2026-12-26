@@ -2,13 +2,14 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Graf, { type GrafSerie } from "@/components/spill/Graf";
 import Kap from "@/components/spill/Kap";
+import Kvalitet from "@/components/spill/Kvalitet";
 import OrdrePanel from "@/components/spill/OrdrePanel";
 import SelskapFaner from "@/components/spill/SelskapFaner";
 import { NyttKort, Sammendrag } from "@/components/spill/Smaa";
 import { bransjeNavn, dato, datoTid, endring, FARGE, kr, kurs, nf, prosent, sektorNavn } from "@/components/spill/vis";
 import { SYMBOL, tick } from "@/lib/spill/base";
 import { kortKanBrukes } from "@/lib/spill/handel";
-import { type SelskapData, selskap } from "@/lib/spill/selskap";
+import { magiskRang, type SelskapData, selskap } from "@/lib/spill/selskap";
 import { basis, cfo, ebit, ebitda, ek, fcf, GRUPPER, kontanter, median, netto, nettogjeld, type Periode, siste12, type Tall, vis } from "@/lib/spill/tall";
 import { tilstand } from "@/lib/spill/tilstand";
 
@@ -32,8 +33,9 @@ export default async function Aksje({ params }: { params: Promise<{ symbol: stri
   const symbol = decodeURIComponent((await params).symbol).toUpperCase();
   if (!SYMBOL.test(symbol)) notFound();
   const t = await tilstand();
-  const d = await selskap(symbol);
+  const [d, rang] = await Promise.all([selskap(symbol), magiskRang().catch(() => null)]);
   if (!d) notFound();
+  const vekst = d.g.fund?.eps?.["+1y"]?.growth, analytiker = typeof vekst === "number" && Math.abs(vekst) < 1 ? vekst * 100 : null;
   const b = basis(d.g), info = d.g.fund?.info ?? {}, k = d.kurs;
   const pos = t.konto.positions.find((p) => p.symbol === symbol);
   const laast = d.aksje.tier > 1 && t.niva < 2;
@@ -68,6 +70,7 @@ export default async function Aksje({ params }: { params: Promise<{ symbol: stri
 
       <SelskapFaner faner={[
         { id: "nokkeltall", navn: "Nøkkeltall", innhold: <Nokkeltall d={d} varsler={varsler.length} /> },
+        { id: "kvalitet", navn: "Kvalitet", innhold: <Kvalitet d={d} rang={rang?.[symbol] ?? null} analytiker={analytiker} /> },
         { id: "regnskap", navn: "Regnskap", innhold: <Regnskap ar={d.g.ar} kv={d.g.kv} valuta={b.valuta} bank={b.bank} /> },
         { id: "rapporter", navn: "Kvartalsrapporter", innhold: <Rapporter d={d} neste={neste?.dato ?? null} valuta={b.epsValuta} /> },
         { id: "sammenlign", navn: "Sammenlign", innhold: <Sammenlign d={d} valuta={b.valuta} /> },

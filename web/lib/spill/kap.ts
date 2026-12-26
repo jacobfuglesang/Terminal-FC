@@ -36,5 +36,14 @@ export const KAP: Record<string, string> = {
   "25": "Portefølje, risikostyring og atferd",
   "26": "Investeringsfilosofier og teknisk analyse",
   "27": "Norske forhold",
+  "28": "Kvalitetsinvestering",
+  "29": "Kapitalallokering i praksis",
+  "30": "Nøkkeltallene samlet",
+  "31": "Forventet avkastning og omvendt verdsettelse",
+  "32": "Sjekklister fra Buffett, Lynch og Greenblatt",
+  "33": "Tidoblere, og hvorfor de er vanskelige å finne",
+  "34": "Årsrapporten og de røde flaggene",
+  "35": "Risiko, strategi og vanlige feil",
+  "36": "Økonomien rundt selskapet",
 };
 export const kapLabel = (id: string) => `Kapittel ${id.toUpperCase()}`;

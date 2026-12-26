@@ -1,10 +1,10 @@
 # Aksjeanalyse fra grunnen – et komplett kurs
 
-Fast kunnskapsgrunnlag for analytikeren i Terminal FC, skrevet av Claude (sist oppdatert 20. desember 2026). Case-selskapet Fjellvik Industri ASA og alle tall i det er fiktive. Kurset gir ingen kjøps- eller salgsråd.
+Fast kunnskapsgrunnlag for analytikeren i Terminal FC, skrevet av Claude (sist oppdatert 26. desember 2026). Case-selskapet Fjellvik Industri ASA og alle tall i det er fiktive. Kurset gir ingen kjøps- eller salgsråd.
 
 ## Om kurset
 
-Dette kurset tar deg fra null til en fullstendig aksjeanalyse: fra å forstå hva en bedrift er og hvordan børsen fungerer, via regnskap, strategi og kapitalallokering, til verdsettelse og porteføljevalg. Det bygger på fire gratiskurs fra Aswath Damodaran (NYU Stern), Michael Mauboussins «Measuring the Moat» og Damodarans «Valuation Tools» og «In-Practice»-webcaster. Der materialet har hull, er det fylt ut med det som ellers står i CFA-pensumet og norske finansstudier: markedets virkemåte, statistikk, IFRS og norske årsrapporter, regnskapskvalitet, kvartalsrapporter og selskapshendelser, makro, ESG, utbytte- og restinntektsmodellen, bransjeanalyse, verdsettelse av hele markedet, en fullstendig finansiell modell i Excel, portefølje og atferd, og norske forhold.
+Dette kurset tar deg fra null til en fullstendig aksjeanalyse: fra å forstå hva en bedrift er og hvordan børsen fungerer, via regnskap, strategi og kapitalallokering, til verdsettelse og porteføljevalg. Det bygger på fire gratiskurs fra Aswath Damodaran (NYU Stern), Michael Mauboussins «Measuring the Moat» og Damodarans «Valuation Tools» og «In-Practice»-webcaster. Der materialet har hull, er det fylt ut med det som ellers står i CFA-pensumet og norske finansstudier: markedets virkemåte, statistikk, IFRS og norske årsrapporter, regnskapskvalitet, kvartalsrapporter og selskapshendelser, makro, ESG, utbytte- og restinntektsmodellen, bransjeanalyse, verdsettelse av hele markedet, en fullstendig finansiell modell i Excel, portefølje og atferd, og norske forhold. Del VI bygger på 71 hefter fra Compounding Quality (Pieter Slegers) om kvalitetsinvestering, nøkkeltall og sjekklister, skrevet om med egne ord og kontrollert mot andre kilder.
 
 Kurset gir ingen kjøps- eller salgsråd. Det lærer deg å gjøre analysen selv, og å se hva som må være sant for at en aksjekurs skal være riktig.
 
@@ -17,7 +17,8 @@ Kurset følger stegene i en aksjeanalyse, ikke rekkefølgen i Damodarans kurs:
 3. **Del III – Selskapet og strategien (kap. 11–15):** konkurransefortrinn, makro og bransje ovenfra og ned, eierstyring, ESG, investeringer, gjeld og utbytte. Her vurderer du om ledelsen skaper eller ødelegger verdi.
 4. **Del IV – Verdsettelse (kap. 16–23A):** diskonteringsrente, kontantstrømmer, vekst, terminalverdi, fra driftsverdi til verdi per aksje, utbytte- og restinntektsmodellen, spesielle selskaper og bransjeanalyse, multipler og verdsettelse av hele markedet, opsjoner, og en fullstendig finansiell modell i Excel.
 5. **Del V – Sette alt sammen (kap. 24–27):** et fullstendig case, porteføljestyring og atferd, investeringsfilosofier og norske forhold.
-6. **Vedlegg:** formelsamling, ordliste og kilder.
+6. **Del VI – Kvalitet, sjekklister og verktøykasse (kap. 28–36):** kvalitetsinvestering, kapitalallokering, alle nøkkeltallene samlet, forventet avkastning og omvendt DCF, sjekklistene til Buffett, Lynch og Greenblatt, tidoblere, årsrapporten, risiko og vanlige feil, og økonomien rundt selskapet.
+7. **Vedlegg:** formelsamling, ordliste, rettelser til heftene og kilder.
 
 Hvert kapittel har samme oppbygging: hva du skal kunne etterpå, forklaringen med eksempler og formler, vanlige feil, oppgaver med fasit, og hvilke PDF-er i mappen din som hører til. Kapitler med bokstav (for eksempel 9A) er tillegg som bygger på kapitlet med samme nummer. Til kapittel 23A og 24 hører Excel-filen «Fjellvik\_modell.xlsx».
 
@@ -28,7 +29,7 @@ Hvert kapittel har samme oppbygging: hva du skal kunne etterpå, forklaringen me
 - **Bruk et regneark fra dag én.** Nesten alt i kurset kan regnes i Excel eller Google Sheets. Bygg din egen modell kapittel for kapittel.
 - **Velg ett selskap du følger hele veien.** Når et kapittel ber deg finne et tall, finn det for ditt selskap. Da har du en ferdig analyse når kurset er over.
 
-Med 5–7 timer i uken tar kurset omtrent 25 uker:
+Med 5–7 timer i uken tar kurset omtrent 30 uker:
 
 | Uker | Kapitler | Damodaran-materiale |
 | --- | --- | --- |
@@ -37,8 +38,11 @@ Med 5–7 timer i uken tar kurset omtrent 25 uker:
 | 10–14 | Del III (11–15, med 11A og 12A) | Measuring the Moat, Corporate Finance økt 1–5 og 14–28, In-Practice |
 | 15–23 | Del IV (16–23A) | Verdsettelse økt 1–24 og 19A, Corporate Finance økt 6–13 og 29–35 |
 | 24–25 | Del V (24–27) | Corporate Finance økt 36 og verdsettelse økt 24 |
+| 26–30 | Del VI (28–36) | Ingen. Bruk heftene i mappen «INVESTING» |
 
 ### Kart over filene i mappen
+
+Mappen «INVESTING» har heftene fra Compounding Quality. De hører til del VI, og hvert kapittel der viser hvilke hefter det bygger på.
 
 Mappen «AKSJE VALUATION AND MORE» har fire kurs blandet sammen. Forbokstavene viser hvilket kurs en fil hører til:
 
@@ -4356,6 +4360,1172 @@ Styringsrenten var 4,5 % etter Norges Banks rentemøte i desember 2026. Den påv
 
 **Materiale:** ikke i mappen. Kildene er Skatteetaten, Regjeringen, Norges Bank og Euronext (se kildelisten).
 
+# Del VI – Kvalitet, sjekklister og verktøykasse
+
+## Kapittel 28: Kvalitetsinvestering
+
+Kvalitetsinvestering er å eie svært gode selskaper lenge, uten å betale for mye. Det er filosofien til Compounding Quality, skrevet av belgieren Pieter Slegers, som denne delen av kurset bygger på. Kapitlene 28–36 samler innholdet i 71 hefter derfra, forklart på nytt og kontrollert mot andre kilder. Der heftene er for enkle, sier imot hverandre eller tar feil, står det i teksten.
+
+**Etter dette kapitlet skal du kunne:**
+
+- forklare hva som gjør et selskap til et kvalitetsselskap, og hvorfor kvalitet kan lønne seg
+- bruke sju kjennetegn og finne dem igjen i regnskapet
+- dele avkastningen til en eier i vekst, utbetaling og endring i prising
+- vite når kvalitetskravene ikke passer, for eksempel for mange selskaper på Oslo Børs
+
+### Tre setninger som oppsummerer filosofien
+
+Den britiske forvalteren Terry Smith beskriver metoden sin med tre råd: kjøp gode selskaper, ikke betal for mye, og gjør ingenting. Hvert råd løser et eget problem:
+
+| Råd | Problemet det løser | Verktøyet i kurset |
+| --- | --- | --- |
+| Kjøp gode selskaper | Dårlige selskaper ødelegger verdi mens du venter | ROIC, vollgrav og kontantstrøm (kap. 11, 13, 18) |
+| Ikke betal for mye | Et godt selskap kan være en dårlig investering | DCF, multipler og omvendt DCF (kap. 16–22, 31) |
+| Gjør ingenting | Handel koster penger og gir flere feil | Journal og faste regler (kap. 25, 35) |
+
+Chuck Akre bruker et annet bilde: en krakk med tre bein. Det første er en lønnsom forretning med et varig fortrinn. Det andre er en ledelse som er både dyktig og ærlig. Det tredje er muligheten til å investere overskuddet på nytt til høy avkastning. Mangler ett bein, velter krakken.
+
+### De sju kjennetegnene
+
+| Kjennetegn | Spørsmål | Hvor du ser det | Ønsket nivå hos Compounding Quality |
+| --- | --- | --- | --- |
+| Vollgrav | Hva hindrer andre i å ta kundene? | Høy og stabil bruttomargin og ROIC | Bruttomargin over 40 % |
+| Ledelse med egne aksjer | Taper ledelsen penger når du gjør det? | Årsrapporten, meldepliktige handler | Ledelsen eier mye selv |
+| Lite kapitalbehov | Hvor mye må selskapet bruke på utstyr? | Capex delt på omsetning og på kontantstrøm fra drift | Under 5 % og under 15–25 % |
+| God kapitalallokering | Hva skjer med overskuddet? | ROIC, avkastning på ny kapital (kap. 29) | ROIC over 15 %, helst 20 % |
+| Høy lønnsomhet | Blir salg til penger? | FCF-margin og FCF delt på resultat | Over 10–15 % og over 80–90 % |
+| Jevn vekst | Vokser selskapet av egen kraft? | Omsetning og resultat per aksje over minst fem år | Omsetning over 5–7 %, resultat over 7 % |
+| Medvind | Vokser markedet i mange år til? | Markedsstørrelse, trender | Klart voksende marked |
+
+Tallene er satt opp som spenn fordi heftene bruker ulike grenser. ROIC skal være over 10 % ett sted, over 15 % et annet og helst over 20 % et tredje. Det er tommelfingerregler, ikke naturlover. Spør heller: er ROIC høyere enn kapitalkostnaden, og holder den seg der gjennom en hel konjunktursyklus?
+
+### Hvorfor varig høy avkastning betyr så mye
+
+Hvis et selskap kan investere alt overskuddet på nytt, vokser kapitalen med avkastningen på kapitalen. 10 000 kroner som vokser i 25 år, blir til dette:
+
+| Avkastning på kapitalen | Etter 25 år |
+| --- | --- |
+| 5 % | 33 864 kr |
+| 20 % | 953 962 kr |
+
+Få selskaper kan investere alt til 20 % i 25 år. Derfor er spørsmålet om **hvor mye** som kan reinvesteres, like viktig som avkastningen. Behovet følger av vekstformelen i kapittel 18:
+
+```latex
+\text{Andel av overskuddet som må reinvesteres} = \frac{\text{vekst}}{ROIC}
+```
+
+Et selskap som skal vokse 8 % med ROIC på 20 %, må beholde 40 % av overskuddet og kan betale ut resten. Med ROIC på 10 % må det beholde 80 %. Veksten er den samme, men eierne av det første selskapet får tre ganger så mye penger ut.
+
+### Hvor avkastningen din kommer fra
+
+Over tid kommer avkastningen til en aksjonær fra tre kilder:
+
+```latex
+\text{Avkastning} \approx \text{vekst i FCF per aksje} + \text{utbytte og netto tilbakekjøp i \% av kursen} \pm \text{endring i prisingen}
+```
+
+**Eksempel:** fri kontantstrøm per aksje vokser 8 % i året, utbyttet er 2,5 % av kursen, og prisingen faller fra 20 til 17 ganger kontantstrømmen over ti år. Prisingen trekker ned 1,6 % i året, så avkastningen blir omtrent 8 + 2,5 − 1,6 = 8,9 % i året. Pass på å ikke telle tilbakekjøp to ganger: når du måler veksten **per aksje**, er virkningen av tilbakekjøp allerede med.
+
+På kort sikt er det prisingen som svinger mest. Over 10–20 år er det veksten i kontantstrøm per aksje som avgjør. Det er hele grunnen til at kvalitetsinvestorer bruker tiden på selskapet og ikke på kursen.
+
+### Hva forskningen sier om kvalitet
+
+Asness, Frazzini og Pedersen undersøkte lønnsomme, voksende og trygge selskaper mot det de kaller «søppel». Kvalitetsaksjer hadde høyere risikojustert avkastning i USA og i 24 land samlet. Forskjellen i pris mellom gode og dårlige selskaper var mindre enn forskjellen i kvalitet skulle tilsi. Samme studie viser at **prisen på kvalitet svinger**, og at kvalitet gir best avkastning etter perioder da den har vært billig.
+
+Compounding Quality oppgir at deres eget utvalg har gitt 18,2 % i året siden 2010. Det tallet skal du ikke legge vekt på. Utvalget er laget i ettertid, det er ikke kontrollert av andre, og selskaper som har gjort det bra, havner lettere på en slik liste. Det samme gjelder kravet om 15 % årlig avkastning siden børsnotering: det sier noe om fortiden, og det gjør at du bare ser på vinnerne.
+
+### Når kravene ikke passer
+
+Kravene er laget med amerikanske programvare-, betalings- og helseselskaper i tankene. Oslo Børs ser annerledes ut:
+
+| Type selskap | Hvorfor kravene slår feil | Bruk heller |
+| --- | --- | --- |
+| Shipping, olje, metaller | Marginer og ROIC svinger med prisen på varen. Ett år sier nesten ingenting | Snitt over en hel syklus, kostnadskurve, gjeld (kap. 21A) |
+| Sjømat | Investerer mye, og prisen svinger | Kostnad per kilo, ROIC over tid, konsesjoner |
+| Bank og forsikring | Gjeld er råvaren, og fri kontantstrøm gir ikke mening | ROE, kapitaldekning, P/B (kap. 21A) |
+| Unge selskaper | Taper penger mens de bygger opp | Veien til lønnsomhet, kontanter igjen (kap. 21) |
+
+Et selskap som ikke består kravene, er ikke nødvendigvis dårlig. Det trenger en annen analyse. Og et selskap som består alle, kan fortsatt være for dyrt.
+
+### Seks spørsmål før du kaller noe kvalitet
+
+1. Kan jeg forklare med to setninger hvordan selskapet tjener penger? Er svaret nei, er det utenfor kompetansesirkelen min.
+2. Har ROIC vært høyere enn kapitalkostnaden i minst fem av de siste seks årene?
+3. Kan selskapet sette opp prisen uten å miste kunder? Finn et år da det skjedde.
+4. Hvor ble pengene av? Følg den frie kontantstrømmen til gjeld, oppkjøp, utbytte og tilbakekjøp.
+5. Hva kan ødelegge fortrinnet de neste ti årene?
+6. Hvilken vekst må til for at dagens kurs skal være riktig (kap. 31)?
+
+### Vanlige feil
+
+- Å kalle et selskap kvalitet fordi kursen har steget.
+- Å tro at en god bedrift alltid er en god aksje. Prisen avgjør.
+- Å bruke faste grenser på sykliske selskaper og banker.
+- Å selge en vinner bare fordi den har steget, eller beholde den når fortrinnet er borte.
+
+### Oppgaver
+
+1. Et selskap vil vokse 9 % i året og har ROIC på 18 %. Hvor stor del av overskuddet må det reinvestere?
+2. FCF per aksje vokser 6 % i året, utbyttet er 4 %, og prisingen er uendret. Hva er forventet avkastning? Hva skjer hvis prisingen faller 2 % i året?
+3. Et rederi har ROIC på 35 % i år. Hvorfor er det ikke nok til å kalle det et kvalitetsselskap?
+4. Gå gjennom de sju kjennetegnene for ditt kurs-selskap. Hvor mangler du tall?
+
+**Fasit:**
+  1. 9 / 18 = 50 %.
+  2. Omtrent 10 %. Med fallende prising omtrent 8 %.
+  3. Fraktratene svinger, og ett godt år sier lite. Du må se på snittet over en hel syklus og på hvor lav kostnad selskapet har i dårlige år.
+  4. Ingen fasit.
+
+**Materiale:** «My Quality Investment Philosophy», «How to find quality stocks», «ROIC», «How to analyze stocks» og «15 Things I Wish I Knew About Investing 20 Years Ago» fra Compounding Quality. Forskning: Asness, Frazzini og Pedersen (2019), «Quality Minus Junk» (se kildelisten).
+
+## Kapittel 29: Kapitalallokering i praksis
+
+Kapitalallokering er det ledelsen gjør med pengene. Over ti år kan en toppsjef ha bestemt over et beløp som er like stort som hele selskapet var verdt da hun begynte. Kapittel 13–15 forklarte investeringer, gjeld og utbytte hver for seg. Her setter du dem sammen og gir ledelsen karakter. Kapitlet bygger på Mauboussin og Callahans rapport «Capital Allocation» og på hvordan Warren Buffett og Mark Leonard i Constellation Software arbeider.
+
+**Etter dette kapitlet skal du kunne:**
+
+- følge pengene fra kilde til bruk
+- regne ut avkastningen på ny kapital (ROIIC) og hvor mye en kjøper risikerer i et oppkjøp
+- avgjøre om et tilbakekjøp skaper verdi for deg som blir
+- bruke en sjekkliste til å vurdere ledelsen
+
+### Kildene og bruken
+
+| Hvor pengene kommer fra | Hva de kan brukes til |
+| --- | --- |
+| Kontantstrøm fra driften (den største kilden) | Vekst i egen drift: utstyr, forskning, markedsføring, arbeidskapital |
+| Salg av eiendeler | Oppkjøp |
+| Ny gjeld | Nedbetaling av gjeld |
+| Nye aksjer, også til ansatte | Utbytte og tilbakekjøp |
+
+Vokser selskapet raskere enn avkastningen på kapitalen, må det hente penger utenfra. Det er helt greit så lenge avkastningen er høyere enn kapitalkostnaden. Vokser det saktere, blir det penger til overs. Da er spørsmålet hva ledelsen gjør med dem.
+
+Rekkefølgen kvalitetsinvestorer liker best: først lønnsom vekst i egen drift, så gode oppkjøp eller billige tilbakekjøp, og til slutt utbytte. Den rekkefølgen er et utgangspunkt. Riktig svar er alltid «det kommer an på prisen».
+
+### Avkastning på ny kapital: ROIIC
+
+ROIC viser hva all kapitalen gir. ROIIC viser hva de siste investeringene ga:
+
+```latex
+ROIIC = \frac{NOPAT_{\text{nå}} - NOPAT_{\text{før}}}{\text{investert kapital}_{\text{året før nå}} - \text{investert kapital}_{\text{året før det første året}}}
+```
+
+Kapitalen er forskjøvet ett år, fordi det tar tid før investeringene gir resultat. Mål over tre til fem år, ellers blir tallet mest støy.
+
+**Eksempel:** driftsresultatet etter skatt øker fra 800 til 1 040 mill. mens den investerte kapitalen øker fra 8 000 til 10 000 mill. ROIIC er 240 / 2 000 = 12 %. Var ROIC 18 % fra før, blir hver ny krone brukt dårligere enn de gamle. Det ser du ikke i ROIC før det har gått flere år.
+
+### Oppkjøp: hvem tjener?
+
+Et av heftene hevder at 70 % av alle oppkjøp ødelegger verdi for kjøperen. Bildet er mer sammensatt. Mauboussin viser til 1 267 amerikanske avtaler fra 1995 til 2018. Kjøperens aksje falt da avtalen ble kjent i 60 % av tilfellene, i snitt 1,6 %. Samlet skaper oppkjøp verdi, men selgeren tar normalt mer enn hele gevinsten. Det er oftest bedre å være selger enn kjøper.
+
+| Bedre odds for kjøperen | Dårligere odds for kjøperen |
+| --- | --- |
+| Betaler med kontanter | Betaler med egne aksjer |
+| Mindre kjøp nær dagens virksomhet | Store oppkjøp som skal «forandre alt» |
+| Lav premie over kursen (gode avtaler hadde 27 % i snitt, dårlige 34 %) | Budkrig, der vinneren ofte betaler for mye |
+| Kostnadskutt som gevinst | Økt salg som gevinst, som sjeldnere slår til |
+| Eget fagmiljø som kjøper ofte | Kjøper sjelden og ser mest på resultat per aksje |
+
+Markedets første reaksjon er ofte riktig: 57 % av de positive og 65 % av de negative reaksjonene sto seg ett år senere. Testen for et oppkjøp er enkel: **verdien for kjøperen er nåverdien av synergiene minus premien.** Er premien 1,2 milliarder, må synergiene være verdt mer enn det.
+
+**Hvor mye står på spill?** Del premien på kjøperens markedsverdi. Et selskap verdt 20 milliarder som betaler 1,2 milliarder i premie med kontanter, setter 6 % av verdien sin på spill. Betaler det med aksjer, deler selgerne risikoen, og tallet blir 1,2 / (20 + 5,2) = 4,8 % når selskapet som kjøpes, koster 5,2 milliarder.
+
+**Serieoppkjøpere** som Constellation Software og Danaher er unntaket. De kjøper mange små selskaper, betaler lite og har kjøp som fast yrke. Slik beskriver Compounding Quality Mark Leonards arbeidsmåte: eie for alltid, la selskapene styre seg selv, se på ROIC, kjøpe mest når andre er redde, og la kontantene ligge når prisene er for høye. Risikoen er at det blir vanskeligere å finne nok gode kjøp når selskapet blir stort. Sjekk alltid organisk vekst, altså vekst uten oppkjøp, og ROIC med goodwill.
+
+### Tilbakekjøp: den gylne regelen
+
+Et selskap bør bare kjøpe egne aksjer når kursen er lavere enn verdien, og når det ikke har bedre investeringer. Tilbakekjøp skaper ikke verdi av seg selv. De flytter verdi mellom dem som selger, og dem som blir.
+
+**Eksempel:** et selskap er verdt 10 000 mill. og har 100 mill. aksjer, altså 100 kr per aksje. Det kjøper tilbake for 1 000 mill.
+
+| Kursen da selskapet kjøper | Aksjer kjøpt | Aksjer igjen | Verdi per aksje etterpå | Hvem tjener |
+| --- | --- | --- | --- | --- |
+| 80 kr | 12,5 mill. | 87,5 mill. | 102,86 kr | De som blir |
+| 100 kr | 10 mill. | 90 mill. | 100,00 kr | Ingen |
+| 125 kr | 8 mill. | 92 mill. | 97,83 kr | De som selger |
+
+Sjekk også om antall aksjer faktisk faller. Mange selskaper kjøper bare tilbake det de har gitt til ansatte. Da er tilbakekjøpet i praksis lønn.
+
+### Vedlikehold eller vekst?
+
+Kontantstrømmen etter investeringer sier lite hvis du ikke vet hva investeringene var til for. En vanlig snarvei er å si at vedlikehold er omtrent like stort som avskrivningene, og at resten er vekst. Snarveien er for snill. Forskning som Mauboussin viser til, tyder på at avskrivningene i snitt ligger rundt 20 % for lavt, fordi utstyr blir dyrere og eldes raskere enn regnskapet sier. For kapitaltunge selskaper bør du bruke tallene i rapporten der de finnes, og ellers legge på litt.
+
+### Livssyklusen
+
+| Fase | Typisk bruk av penger | Hva du bør se etter |
+| --- | --- | --- |
+| Oppstart | Henter kapital, bruker mer enn den tjener | Hvor lenge rekker kontantene? |
+| Vekst | Investerer det meste | ROIIC over kapitalkostnaden |
+| Moden | Noe vekst, økende utbytte | Disiplin: stopper de før avkastningen faller? |
+| Omstilling og nedgang | Selger, krymper, betaler tilbake | Vilje til å gi slipp |
+
+### Insentiver
+
+Ledere får ofte bedre betalt i større selskaper. Da kan et dårlig oppkjøp lønne seg for dem og ikke for deg. Buffett har også pekt på at ledere kopierer hverandre. Se etter tre ting i lønnsrapporten: belønnes avkastning på kapital eller bare vekst, er tidshorisonten minst tre år, og eier ledelsen aksjer de har kjøpt for egne penger?
+
+### Fem prinsipper for god kapitalallokering
+
+1. **Start på null.** Hvor mye kapital trenger strategien nå? Fjorårets budsjett er ikke et svar.
+2. **Finansier strategier, ikke enkeltprosjekter.** Et prosjekt kan se bra ut i en strategi som ikke virker.
+3. **Kapital er tilgjengelig, men aldri gratis.** Det gjelder også kontanter i kassen og aksjer til ansatte.
+4. **Ikke godta dårlig vekst.** Avslutt eller selg det som ikke tjener kapitalkostnaden.
+5. **Kjenn verdien, og handle etter den.** Vær like villig til å kjøpe, selge eller la være.
+
+### Sjekkliste: gi ledelsen karakter
+
+| Tema | Spørsmål |
+| --- | --- |
+| Historien | Hvordan er pengene brukt de siste fem til ti årene? Har fordelingen endret seg? Hvordan ble det finansiert? |
+| Resultatet | Hva er ROIC og ROIIC, og hvordan er de mot konkurrentene? |
+| Oppkjøp | Hva ble betalt, og er goodwill skrevet ned senere? |
+| Eierne | Ble aksjer kjøpt tilbake billig eller dyrt? Går antall aksjer ned? |
+| Målet | Sier ledelsen tydelig at målet er verdi per aksje over tid? |
+| Lønn | Kan bonusen økes ved å bli større i stedet for bedre? |
+| Vilje til å snu | Har de solgt eller lagt ned noe som ikke virket? |
+
+### Vanlige feil
+
+- Å tro at tilbakekjøp alltid er bra fordi resultat per aksje øker.
+- Å godta «strategisk viktig» som begrunnelse for et oppkjøp uten tall.
+- Å se på snitt-ROIC og overse at de nye investeringene gir mindre.
+- Å glemme aksjer til ansatte når du regner ut hva eierne får tilbake.
+
+### Oppgaver
+
+1. NOPAT øker fra 500 til 620 mill. på fire år, mens investert kapital øker fra 4 000 til 5 500 mill. Hva er ROIIC, og hva betyr det med en kapitalkostnad på 9 %?
+2. Et selskap verdt 8 milliarder kjøper et annet med kontanter og betaler 1,6 milliarder over kursen. Hvor stor del av verdien settes på spill?
+3. Et selskap brukte 600 mill. på tilbakekjøp, men antall aksjer er uendret. Hva har trolig skjedd?
+4. Bruk sjekklisten på ledelsen i ditt kurs-selskap.
+
+**Fasit:**
+  1. 120 / 1 500 = 8 %. Det er under kapitalkostnaden, så den nye kapitalen har ødelagt verdi så langt.
+  2. 1,6 / 8 = 20 %. Det er svært mye og krever sterke bevis for synergiene.
+  3. Det har delt ut omtrent like mange aksjer til ansatte. Tilbakekjøpet er i praksis en lønnskostnad.
+  4. Ingen fasit.
+
+**Materiale:** «Capital Allocation» (Mauboussin og Callahan, Morgan Stanley), «11 lessons from the world's best capital allocator», «Mergers & Acquisitions 101» og «ROIC».
+
+## Kapittel 30: Nøkkeltallene samlet
+
+Kapittel 9 forklarte de viktigste nøkkeltallene. Dette kapitlet samler resten på ett sted: likviditet, soliditet, effektivitet, kontantstrøm og verdsettelse, med tommelfingerreglene fra Compounding Quality og formelarket til CFA nivå 1. Alle regnes ut på samme selskap, så du ser hvordan de henger sammen.
+
+**Etter dette kapitlet skal du kunne:**
+
+- regne ut og tolke de vanligste forholdstallene for likviditet, soliditet og effektivitet
+- forklare kontantsyklusen
+- bruke eierresultat og fri kontantstrøm riktig, også med leieavtaler etter IFRS 16
+- vite hvilke grenser som bare er tommelfingerregler
+
+### Eksempelselskapet
+
+Tallene er oppdiktede, i millioner kroner:
+
+| Resultat og kontantstrøm |  | Balanse |  |
+| --- | --- | --- | --- |
+| Omsetning | 3 650 | Kontanter | 300 |
+| Varekostnad | 2 190 | Kundefordringer | 450 |
+| Driftsresultat (EBIT) | 420 | Varelager | 400 |
+| Rentekostnader | 70 | Sum omløpsmidler | 1 200 |
+| Leie | 60 | Kortsiktig gjeld (av dette leverandørgjeld 270) | 800 |
+| Kontantstrøm fra drift | 500 | Rentebærende gjeld | 1 500 |
+| Fri kontantstrøm | 260 | Egenkapital / totalkapital | 2 000 / 4 600 |
+
+### Likviditet: klarer selskapet regningene det neste året?
+
+| Nøkkeltall | Formel | Eksempel | Tommelfingerregel |
+| --- | --- | --- | --- |
+| Likviditetsgrad 1 | Omløpsmidler / kortsiktig gjeld | 1,5 | 1,5–2 er sunt, under 1 bør forklares |
+| Likviditetsgrad 2 | (Omløpsmidler − varelager) / kortsiktig gjeld | 1,0 | Over 1 er sterkt |
+| Kontantgrad | Kontanter / kortsiktig gjeld | 0,38 | 0,2–0,5 er vanlig |
+| Kontantstrøm mot kortsiktig gjeld | Kontantstrøm fra drift / kortsiktig gjeld | 0,63 | Over 0,5 er bra |
+| Netto arbeidskapital | Omløpsmidler − kortsiktig gjeld | 400 | Positiv for de fleste |
+| Forsvarsintervall | (Kontanter + fordringer) / daglige utgifter | 94 dager med 8 mill. om dagen | Hvor lenge pengene rekker uten nytt salg |
+
+En lav likviditetsgrad er ikke alltid farlig. Dagligvarekjeder får betalt med en gang og betaler leverandørene senere. De kan ligge under 1 i årevis uten problemer. Det farlige er når tallet **faller** samtidig som kontantstrømmen svekkes.
+
+### Soliditet: tåler selskapet gjelden på lang sikt?
+
+| Nøkkeltall | Formel | Eksempel | Tommelfingerregel |
+| --- | --- | --- | --- |
+| Gjeld / egenkapital | Rentebærende gjeld / egenkapital | 0,75 | Under 1 er trygt, over 2 er høyt |
+| Egenkapitalandel | Egenkapital / totalkapital | 43 % | Over 40–50 % er solid, under 30 % er svakt |
+| Rentedekning | EBIT / rentekostnader | 6,0 | Over 4 er greit, under 2 er farlig |
+| Dekning av faste betalinger | (EBIT + leie) / (renter + leie) | 3,7 | Over 2 er greit |
+| Kontantstrøm / gjeld | Kontantstrøm fra drift / rentebærende gjeld | 0,33 | Over 0,4 er solid, under 0,2 er svakt |
+| Netto gjeld / fri kontantstrøm | (Gjeld − kontanter) / FCF | 4,6 år | Under 4 år er ønsket |
+| Gjeldsbetjeningsgrad (DSCR) | Kontantstrøm før renter og avdrag / (renter + avdrag) | Avhenger av avdragene | Over 1,2–1,5. Bankene krever det ofte i låneavtalen |
+
+Heftene er ikke enige med seg selv. Rentedekningen skal være over 4 ett sted, over 10 et annet og over 15 et tredje. Forklaringen er at kravet avhenger av hvor stabil inntjeningen er. Et vannkraftverk med faste kontrakter kan leve med 3. Et rederi bør ha mye mer i et godt år, fordi EBIT kan falle med 70 % i et dårlig.
+
+### Effektivitet: hvor lenge er pengene bundet?
+
+| Nøkkeltall | Formel | Eksempel |
+| --- | --- | --- |
+| Lagerdager | Varelager / varekostnad × 365 | 67 dager |
+| Kundedager | Kundefordringer / omsetning × 365 | 45 dager |
+| Leverandørdager | Leverandørgjeld / varekostnad × 365 | 45 dager |
+| **Kontantsyklus** | Lagerdager + kundedager − leverandørdager | **67 dager** |
+
+Kontantsyklusen er antall dager fra selskapet betaler for varene, til kunden har betalt. Hver dag kortere frigjør penger. Er tallet negativt, finansierer leverandørene driften. Bruk helst snittet av balansen ved start og slutt av året.
+
+### Fri kontantstrøm og eierresultat
+
+```latex
+\text{Fri kontantstrøm} = \text{kontantstrøm fra drift} - \text{capex}
+```
+
+| Mål | Formel | Hva det viser | Ønsket nivå |
+| --- | --- | --- | --- |
+| FCF-margin | FCF / omsetning | Hvor mye av salget som blir til penger | Over 10–15 % |
+| Kontantkonvertering | FCF / årsresultat | Om resultatet er ekte penger | Over 80–90 % |
+| FCF-avkastning | FCF / markedsverdi | Hva du får for prisen | Over 5 % regnes som bra |
+| Capex / omsetning | Capex / omsetning | Kapitalbehovet | Under 5 % |
+| Capex / kontantstrøm | Capex / kontantstrøm fra drift | Hvor mye av pengene som må tilbake i driften | Under 25 % |
+
+**Tre fallgruver:**
+
+1. **Aksjer til ansatte** ligger inne i kontantstrømmen fra drift som om lønnen var gratis. Trekk dem fra.
+2. **Leie etter IFRS 16.** I norske regnskaper ligger avdragene på leie ofte under finansiering, ikke under drift. Da ser den frie kontantstrømmen for høy ut for butikker, flyselskaper og rederier. Trekk fra leieavdragene.
+3. **Arbeidskapital** kan gi ett kunstig godt år, for eksempel når selskapet venter med å betale leverandørene. Bruk snittet over tre til fem år.
+
+**Eierresultat** (owner earnings) er Buffetts mål fra aksjonærbrevet for 1986: resultatet pluss avskrivninger og andre kostnader uten utbetaling, minus investeringene som trengs for å **beholde** konkurranseposisjonen og volumet. Heftet trekker fra all capex. Det er strengere enn Buffetts egen definisjon, som bare trekker fra det nødvendige. Buffett skriver selv at det siste tallet må anslås.
+
+**Eksempel:** resultat 800, avskrivninger 300, andre kostnader uten utbetaling 50 og nødvendige investeringer 280 gir et eierresultat på 870.
+
+### Fri kontantstrøm til hele selskapet (FCFF)
+
+FCFF er pengene til både långivere og eiere, og brukes med WACC (kapittel 18). Eksempel: EBIT 100, skatt 25 %, avskrivninger 20, capex 30 og økt arbeidskapital 10 gir 75 + 20 − 30 − 10 = 55. FCFE er det som er igjen til eierne etter renter og endring i gjeld, og brukes med egenkapitalkostnaden.
+
+### EBITDA: nyttig, men ikke penger
+
+EBITDA er resultatet før renter, skatt og avskrivninger. Fordelen er at du kan sammenligne selskaper med ulik gjeld og skatt. Ulempene er større: maskiner slites på ordentlig, renter og skatt må betales, og selskapene definerer «justert EBITDA» selv. Under IFRS 16 er leie heller ikke med. Bruk EBITDA til å sammenligne innen samme bransje, og til gjeldsgrad. Bruk aldri EBITDA som kontantstrøm.
+
+### Tre verdier på samme selskap
+
+| Verdi | Formel | Eksempel | Svarer på |
+| --- | --- | --- | --- |
+| Markedsverdi | Kurs × antall aksjer | 20 kr × 50 mill. = 1 000 mill. | Hva koster egenkapitalen på børsen? |
+| Bokført verdi | Eiendeler − gjeld | 700 mill. | Hva er egenkapitalen i regnskapet? |
+| Selskapsverdi (EV) | Markedsverdi + gjeld − kontanter | 1 000 + 400 − 100 = 1 300 mill. | Hva koster hele virksomheten med gjelden? |
+
+Bruk EV når du sammenligner selskaper med ulik gjeld. Den bokførte verdien er ikke det du ville fått ved et salg. Den er historisk kostpris minus avskrivninger.
+
+### Verdsettelse: tommelfingerreglene
+
+| Multippel | «Vanlig» ifølge heftene | Hva som avgjør om den er riktig |
+| --- | --- | --- |
+| P/E | 10–20 (15–25 for etablerte selskaper) | Vekst, risiko og ROE |
+| P/B | 1–3 | ROE mot egenkapitalkostnaden |
+| P/S | 1–3 | Marginen på lang sikt |
+| EV/EBITDA | 6–12 | Kapitalbehov og vekst |
+| EV/omsetning | Ingen fast grense | Marginen. Bruk EV, ikke markedsverdi, når gjelden varierer |
+| P/kontantstrøm | Ingen fast grense | Capex, som ikke er trukket fra |
+| PEG | Rundt 1 | Kvaliteten på veksten (kap. 31) |
+
+Et felles råd er å sammenligne med selskapets eget snitt de siste fem årene. Det er en grei start, men snittet kan være galt hvis renten, veksten eller lønnsomheten har endret seg.
+
+### Segment- og kontantstrømtall fra CFA-arket
+
+- **Segmentmargin** (segmentresultat / segmentinntekt) og **segmentavkastning** (segmentresultat / segmenteiendeler) viser hvilken del av selskapet som tjener pengene. Et godt segment kan skjule et dårlig.
+- **Kontantstrøm / omsetning**, **kontantstrøm / totalkapital** og **kontantstrøm / egenkapital** er de samme målene som margin, ROA og ROE, men med penger i telleren.
+- **Kontantstrøm / utbytte** viser om utbyttet er dekket av penger. **Kontantstrøm / capex** viser om selskapet klarer investeringene selv.
+- **Bærekraftig vekst** = andelen av resultatet som beholdes × ROE (kapittel 20A).
+
+### Driftsgiring og finansiell giring
+
+Faste kostnader virker som gjeld: de forsterker svingningene. Et selskap med omsetning 100, faste kostnader 40 og variable kostnader 40 tjener 20. Øker salget 10 %, blir resultatet 110 − 40 − 44 = 26, altså 30 % mer. Faller salget 10 %, faller resultatet like mye. Høy driftsgiring og høy gjeld samtidig er en farlig blanding.
+
+### Vanlige feil
+
+- Å lese en tommelfingerregel som en fasit, uten å se på bransjen.
+- Å sammenligne EBITDA og fri kontantstrøm mellom selskaper som leier og selskaper som eier.
+- Å bruke tall fra ett år for sykliske selskaper.
+- Å tro at høy likviditetsgrad alltid er bra. Over 3 kan bety at penger og varer ligger ubrukt.
+
+### Oppgaver
+
+1. Et selskap har omløpsmidler 900, varelager 500 og kortsiktig gjeld 600. Regn ut likviditetsgrad 1 og 2. Hva ser du?
+2. Lagerdager 80, kundedager 40 og leverandørdager 70. Hva er kontantsyklusen? Hva skjer hvis leverandørene krever betaling etter 40 dager?
+3. Et selskap har fri kontantstrøm på 400, aksjer til ansatte for 90 og leieavdrag på 120 som er ført under finansiering. Hva er en strengere kontantstrøm?
+4. Regn ut kontantsyklusen for ditt kurs-selskap tre år på rad.
+
+**Fasit:**
+  1. 1,5 og 0,67. Selskapet må selge varelageret for å betale regningene. Da må du vite hvor lett varene er å selge.
+  2. 80 + 40 − 70 = 50 dager. Med 40 leverandørdager blir den 80 dager, og selskapet må finansiere 30 dager til.
+  3. 400 − 90 − 120 = 190, under halvparten av det første tallet.
+  4. Ingen fasit.
+
+**Materiale:** «10 Financial Ratios», «10 Most Important Financial Ratios», «10 Crucial Investing Ratios», «5 Solvability Ratios», «5 Liquidity Ratios», «5 Valuation Metrics», «Basics of Leverage», «Basics of Profitability», «EBITDA 101», «Enterprise Value vs Market Value vs Book Value», «10 Valuation Ratios», «15 Complex Finance Terms», «15 Corporate Finance Terms», «Free Cash Flow to Firm», «What you need to know about free cash flow» og formelarket «CFA Level 1».
+
+## Kapittel 31: Forventet avkastning og omvendt verdsettelse
+
+En vanlig DCF gir et tall: verdien per aksje. Dette kapitlet snur spørsmålet på to måter. Hvor stor avkastning kan jeg vente til dagens kurs? Og hvilken vekst må til for at kursen skal være riktig? Begge metodene er raske, og de avslører fort om en aksje krever for mye av fremtiden.
+
+**Etter dette kapitlet skal du kunne:**
+
+- regne ut forventet årlig avkastning med vekstmodellen for resultat
+- gjøre en omvendt DCF med justert kontantstrøm
+- bruke PEG, 72-regelen og sikkerhetsmargin
+- si hvorfor analytikernes vekst må kuttes
+
+### Vekstmodellen for resultat
+
+```latex
+\text{Forventet avkastning} \approx \text{vekst i resultat per aksje} + \text{direkteavkastning} + \frac{(P/E_{\text{slutt}} - P/E_{\text{nå}}) / P/E_{\text{nå}}}{\text{antall år}}
+```
+
+**Eksempel:** en aksje har P/E 20 og 3 % i utbytte. Du tror resultatet per aksje vokser 8 % i året, og at P/E er 15 om ti år. Prisingen faller 25 % over ti år, altså 2,5 % i året. Forventet avkastning er 8 + 3 − 2,5 = 8,5 %.
+
+Formelen er en tilnærming. Regner du nøyaktig, med renters rente, blir svaret 7,9 %. Over ti år er forskjellen liten, men over fem år blir den større: 6,0 % mot 5,0 %. Bruk den nøyaktige når prisingen endrer seg mye:
+
+```latex
+\text{Kursavkastning} = (1 + g) \times \left(\frac{P/E_{\text{slutt}}}{P/E_{\text{nå}}}\right)^{1/n} - 1
+```
+
+**Tre valg avgjør svaret:**
+
+1. **Veksten.** Compounding Quality kutter analytikernes anslag med 30 %. Det er en fornuftig vane. McKinsey fant at analytikernes anslag på vekst for amerikanske selskaper i snitt har vært nesten dobbelt så høye som veksten ble. Sjekk også veksten mot reinvestering ganger ROIC (kapittel 18).
+2. **P/E til slutt.** Bruk aldri en høyere P/E enn i dag. Et selskap som har vokst i ti år, er større og vokser vanligvis saktere, så en lavere P/E er mer realistisk.
+3. **Startåret.** For sykliske selskaper må du bruke et normalt resultat, ellers starter du på toppen.
+
+**Kravet ditt:** sammenlign svaret med egenkapitalkostnaden (kapittel 17). Får du 7 % og krever 9 %, er aksjen for dyr med dine forutsetninger. Det betyr ikke at kursen skal falle i morgen.
+
+### 72-regelen
+
+Del 72 på avkastningen, så får du omtrent hvor mange år det tar å doble pengene. 9 % i året gir en dobling på 8 år. Den virker best mellom 5 og 15 %. For gjeld virker den mot deg: et forbrukslån med 18 % rente dobler seg på fire år.
+
+### Omvendt DCF
+
+I stedet for å gjette veksten, finner du veksten som kursen allerede forutsetter. Fremgangsmåten til Compounding Quality har seks steg:
+
+1. Finn markedsverdien og antall aksjer.
+2. Finn fri kontantstrøm for et normalt år.
+3. Juster kontantstrømmen: trekk fra aksjer til ansatte og legg til vekstinvesteringer.
+4. Velg avkastningskrav og evig vekst.
+5. Prøv ulike vekstrater i ti år til nåverdien er lik markedsverdien.
+6. Spør om veksten er rimelig, sammenlignet med historien og anslagene.
+
+```latex
+\text{Justert FCF} = \text{FCF} - \text{aksjer til ansatte} + (\text{capex} - \text{vedlikeholdscapex})
+```
+
+**Eksempel:** fri kontantstrøm er 1 000 mill., aksjer til ansatte 100, capex 600 og avskrivninger 450. Bruker du avskrivningene som mål på vedlikehold, er 150 av capex vekst. Justert FCF er 1 000 − 100 + 150 = 1 050 mill. Markedsverdien er 30 000 mill. og selskapet har ingen gjeld. Kravet er 10 %.
+
+| Evig vekst | Vekst kursen krever, samme fart i ti år | Vekst kursen krever de første fem årene, deretter gradvis lavere |
+| --- | --- | --- |
+| 3 % | 12,0 % i året | 15,1 % i året |
+| 2 % | 13,1 % i året | 17,0 % i året |
+
+Heftet bruker den første kolonnen og alltid 3 % evig vekst. Vi bruker helst 2 % for norske selskaper, og lar veksten avta. Tabellen viser hvorfor det betyr noe: samme kurs krever 12 % eller 17 % vekst, avhengig av antakelsene. Oppgi alltid hvilke du brukte.
+
+**To forbehold.** Legger du til vekstinvesteringer i kontantstrømmen, forutsetter du at selskapet kan vokse uten dem. Bruk derfor justeringen forsiktig, og aldri sammen med høy vekst uten å regne inn nye investeringer senere. Og husk gjelden: har selskapet netto gjeld, skal nåverdien være lik markedsverdien **pluss** gjelden når kontantstrømmen er før renter.
+
+### PEG: P/E mot vekst
+
+```latex
+PEG = \frac{P/E}{\text{ventet årlig vekst i resultat per aksje (i \%)}}
+```
+
+Peter Lynch mente at en rimelig priset aksje har P/E omtrent lik veksten, altså PEG på 1. Under 1 er billig, over 2 er dyrt. PEG er en rask sil, men den har tre svakheter: den ser bort fra risiko, den ser bort fra hvor mye kapital veksten krever, og den virker dårlig ved svært lav eller svært høy vekst. Et selskap med P/E 8 og 2 % vekst har PEG 4, men kan være billig hvis det betaler ut hele resultatet. Lynch la derfor til utbyttet:
+
+```latex
+\text{Vekst og utbytte mot pris} = \frac{\text{vekst i \%} + \text{direkteavkastning i \%}}{P/E}
+```
+
+Under 1 er svakt, 1,5 er greit og 2 er det Lynch lette etter. Selskapet over betaler ut hele resultatet, altså 12,5 % av kursen ved P/E 8. Da blir tallet (2 + 12,5) / 8 = 1,8, og aksjen ser helt annerledes ut enn med PEG alene.
+
+### Sikkerhetsmargin
+
+Fremtiden er usikker, og analysen din har feil. Derfor kjøper du ikke til det du tror aksjen er verdt, men under. Hvor mye under avhenger av usikkerheten:
+
+| Selskap | Usikkerhet | Rimelig sikkerhetsmargin |
+| --- | --- | --- |
+| Stabilt, forutsigbart, lite gjeld | Lav | 10–15 % |
+| Vanlig selskap med noe svingning | Middels | 20–30 % |
+| Syklisk, høy gjeld eller snuoperasjon | Høy | 40 % eller mer, eller la være |
+
+Tabellen er et utgangspunkt fra dette kurset, ikke fra heftene. Poenget er at marginen skal være bestemt **før** du ser på kursen.
+
+### Hvordan metodene henger sammen
+
+| Spørsmål | Metode | Svaret kan sjekkes mot |
+| --- | --- | --- |
+| Hva er aksjen verdt? | DCF (kap. 18–20) | Multipler (kap. 22) |
+| Hva må være sant for at kursen er riktig? | Omvendt DCF | Historisk vekst, markedets størrelse |
+| Hva kan jeg vente å tjene? | Vekstmodellen | Egenkapitalkostnaden |
+
+Peker alle tre samme vei, står du sterkere. Spriker de, er det oftest veksten eller startåret du må se på en gang til.
+
+### Vanlige feil
+
+- Å legge sammen vekst, utbytte og økt P/E, og kalle summen forsiktig.
+- Å bruke 3 % evig vekst uten å tenke. Det er høyere enn det de fleste modne økonomier vokser reelt.
+- Å regne omvendt DCF på et rekordår i en syklisk bransje. Da ser aksjen billig ut på toppen.
+- Å bruke PEG når resultatet kommer fra et svakt år. Da blir veksten kunstig høy.
+
+### Oppgaver
+
+1. En aksje har P/E 25 og 1 % utbytte. Du venter 12 % vekst i resultat per aksje og P/E 18 om ti år. Hva er forventet avkastning med tilnærmingen?
+2. Kontantstrømmen er 500, aksjer til ansatte 80, capex 300 og avskrivninger 260. Hva er justert FCF?
+3. En omvendt DCF sier at kursen krever 16 % vekst i ti år. Selskapet har vokst 9 % og markedet vokser 4 %. Hva konkluderer du?
+4. Hvor lang tid tar det å doble pengene med 6 % avkastning?
+5. Gjør begge beregningene for ditt kurs-selskap.
+
+**Fasit:**
+  1. Prisingen faller 28 % på ti år, altså 2,8 % i året. 12 + 1 − 2,8 = 10,2 %.
+  2. 500 − 80 + (300 − 260) = 460.
+  3. Kursen forutsetter mye mer enn selskapet har klart før. Enten vet markedet noe nytt, eller så er aksjen dyr. Du trenger et konkret argument for at veksten nesten dobles.
+  4. 72 / 6 = 12 år.
+  5. Ingen fasit.
+
+**Materiale:** «Earnings Growth Model», «Reverse DCF», «Everything you need to know about valuation», «10 Valuation Ratios» og «The Art of Building a Winning Investment Portfolio». Analytikernes treffsikkerhet: McKinsey, «Equity analysts: Still too bullish» (se kildelisten).
+
+## Kapittel 32: Sjekklister fra Buffett, Lynch og Greenblatt
+
+En sjekkliste gjør at du spør om det samme hver gang, også når du er ivrig. Her får du tre lister med ulik tankegang: varig kvalitet (Buffett), vekst til riktig pris (Lynch) og en ren regel uten skjønn (Greenblatt). De er filtre som finner kandidater. De erstatter ikke analysen.
+
+**Etter dette kapitlet skal du kunne:**
+
+- bruke tallene i Buffett-listen og vite hva de skal avsløre
+- plassere et selskap i en av Lynch sine seks grupper
+- regne ut den magiske formelen og kjenne forskningen fra Oslo Børs
+- lage din egen sjekkliste
+
+### Buffett-listen
+
+Tallene under er tommelfingerregler som andre har laget ut fra Buffetts brev og kjøp. Han har ikke selv gitt ut en slik liste.
+
+| Hvor | Nøkkeltall | Grense | Hva det skal fange opp |
+| --- | --- | --- | --- |
+| Resultat | Bruttomargin | Over 40 % | Prisingsmakt |
+| Resultat | Salg og administrasjon / bruttofortjeneste | Under 30 % | At det ikke koster mye å holde på kundene |
+| Resultat | Forskning / bruttofortjeneste | Under 30 % | At fortrinnet ikke må finnes opp på nytt hele tiden |
+| Resultat | Avskrivninger / bruttofortjeneste | Under 10 % | Lite kapitalbehov |
+| Resultat | Rentekostnader / EBIT | Under 15 % | Lite gjeld |
+| Resultat | Skattekostnad / resultat før skatt | Nær den vanlige satsen | At resultatet er ekte |
+| Resultat | Nettomargin | Over 20 % | Varig fortrinn |
+| Resultat | Resultat per aksje | Voksende | At eierne får del i veksten |
+| Balanse | Kontanter mot gjeld | Mer kontanter enn gjeld | Motstandskraft |
+| Balanse | Gjeld / (egenkapital + egne aksjer) | Under 0,80 | Soliditet |
+| Balanse | Preferanseaksjer | Ingen | At ingen står foran deg i køen |
+| Balanse | Opptjent egenkapital | Vokser jevnt | At overskudd beholdes og brukes |
+| Balanse | Egne aksjer | Finnes | At selskapet har kjøpt tilbake |
+| Kontantstrøm | Capex / resultat | Under 25 % | At pengene ikke må tilbake i driften |
+
+**Slik bruker du den i Norge:** listen passer merkevarer, programvare og tjenester. Et lakseselskap, et rederi eller en bank vil stryke på halvparten. Skattetallet er 22 % for vanlige selskaper, men 78 % for olje og gass på sokkelen. Rederier under tonnasjeskatt betaler nesten ingenting. Og under IFRS viser mange selskaper kostnadene etter type (lønn, varer, avskrivninger) og ikke etter funksjon, så «salg og administrasjon» finnes ikke alltid.
+
+### Lynch: seks typer selskaper
+
+Peter Lynch styrte Magellan-fondet fra 1977 til 1990. Det viktigste rådet hans er å vite **hva slags selskap** du ser på, før du ser på tallene:
+
+| Type | Kjennetegn | Hva du ser etter | Når du selger |
+| --- | --- | --- | --- |
+| Treg vokser | Stor, moden, vokser som økonomien | Trygt utbytte, lav pris | Når utbyttet er i fare |
+| Solid kjempe | 10–12 % vekst, tåler nedgang | P/E under eget snitt | Når prisen er langt over snittet |
+| Rask vokser | 20–25 % vekst, ofte liten | Plass til å vokse, lite gjeld, konsept som kan kopieres | Når veksten stopper opp |
+| Syklisk | Resultatet følger økonomien eller en råvarepris | Hvor i syklusen du er, balansen | Når lagrene bygger seg opp og ny kapasitet kommer |
+| Snuoperasjon | I trøbbel, kan komme tilbake | Kontanter nok til å overleve, konkret plan | Når den er friskmeldt og prisen viser det |
+| Skjult verdi | Eiendom, kontanter eller rettigheter som ikke synes | Hva verdiene er, og hvem som kan få dem ut | Når verdien er frigjort |
+
+P/E leses ulikt i gruppene. For en rask vokser er lav P/E et godt tegn. For en syklisk aksje er lav P/E ofte et faresignal, fordi resultatet er på topp. På Oslo Børs er mange av de største selskapene sykliske.
+
+**Lynch-tallene i heftet:** P/E under 25, P/E på neste års resultat under 15, gjeld mot egenkapital under 35 %, vekst i resultat per aksje over 15 %, PEG under 1,2 og markedsverdi under 5 milliarder dollar. Den siste grensen finnes fordi små selskaper har lettere for å doble seg.
+
+**To-minutters-testen:** før Lynch kjøpte, skulle han kunne holde en to minutters forklaring på hvorfor aksjen var interessant, hva som måtte til for å lykkes, og hva som kunne stoppe den. Klarer du det uten å nevne kursen, har du forstått selskapet.
+
+**Seks spørsmål før kjøp:** Er forretningen enkel? Vokser resultatet jevnt? Tåler balansen et dårlig år? Hva er fortrinnet? Eier ledelsen aksjer? Er prisen rimelig mot veksten?
+
+**Det Lynch unngår:** den hotteste aksjen i den hotteste bransjen, «den neste» versjonen av et kjent selskap, selskaper som kjøper seg inn i ting de ikke kan, og snuoperasjoner uten bevis for at det snur. Opsjoner, terminer og short lot han være.
+
+**Farlige setninger om kurs:**
+
+| Det folk sier | Hvorfor det er galt |
+| --- | --- |
+| «Den har falt så mye at den ikke kan falle mer» | En aksje som har falt 90 %, kan falle 90 % til |
+| «Man merker når den har nådd bunnen» | Ingen ringer i en bjelle |
+| «Den koster bare 3 kroner, hva kan jeg tape?» | Alt. 100 % er 100 % |
+| «De kommer alltid tilbake» | Mange gjør det aldri |
+| «Den har steget så mye at det er for sent» | De beste aksjene har steget mye mange ganger |
+
+### Greenblatt: den magiske formelen
+
+Joel Greenblatt laget en regel uten skjønn. Du rangerer alle selskaper på to tall og legger plasseringene sammen:
+
+```latex
+\text{Resultatavkastning} = \frac{EBIT}{\text{selskapsverdi (EV)}} \qquad \text{Kapitalavkastning} = \frac{EBIT}{\text{netto arbeidskapital} + \text{netto driftsmidler}}
+```
+
+Det første tallet viser om aksjen er billig. Det andre viser om selskapet er godt. Finans og kraft holdes utenfor. Så kjøper du de 20–30 med best samlet plassering, venter et år, og gjør det på nytt.
+
+**Eksempel:** EBIT er 500, markedsverdien 5 000 og netto gjeld 1 000. Arbeidskapitalen er 800 og driftsmidlene 1 700. Resultatavkastningen er 500 / 6 000 = 8,3 % og kapitalavkastningen 500 / 2 500 = 20 %. Er selskapet nummer 30 på den første listen og nummer 12 på den andre, får det 42 poeng. Lavest sum vinner.
+
+**Virker det i Norge?** En masteroppgave ved NHH testet formelen på Oslo Børs fra 2003 til 2022. Før kostnader ga den 0,5 % risikojustert meravkastning i måneden. Etter handelskostnader var resultatet ikke lenger statistisk sikkert på vanlig nivå. En annen NHH-oppgave om hele Norden fant det samme: gevinsten forsvant når kostnadene ble trukket fra. Formelen er altså en god kilde til ideer, men ingen pengemaskin.
+
+Tre grunner til at mange mislykkes med den: den taper mot indeksen i flere år av gangen, folk hopper over de stygge navnene på listen (som ofte er de beste), og de slutter etter det første dårlige året. I tillegg har Oslo Børs få selskaper, så listen blir full av olje, shipping og sjømat på toppen av syklusen.
+
+### Damodarans seks steg gjennom årsrapporten
+
+Et av heftene gjengir metoden til Aswath Damodaran. Den passer sammen med kapittel 10:
+
+1. Hvilken periode og valuta gjelder rapporten?
+2. Hvilke virksomheter og land kommer inntektene fra?
+3. Hent grunntallene: resultat, skatt, investeringer, gjeld, kontanter.
+4. Grav i notene: aksjer til ansatte, forfall på gjeld, leie, rettssaker.
+5. Tell aksjene, også opsjoner og egne aksjer.
+6. Vurder styringen: særrettigheter, nærstående, lønn og eierskap.
+
+### Lag din egen sjekkliste
+
+En god liste har høyst ti punkter, og hvert punkt kan besvares med ja eller nei. Ta med minst ett punkt om hvert av disse: forretningen, regnskapet, ledelsen, prisen og deg selv. Det siste kan være: «Har jeg ventet i 48 timer?» Skriv ned hver feil du gjør, og lag et nytt punkt når den samme feilen kommer to ganger.
+
+### Vanlige feil
+
+- Å kjøpe alt som består en liste. Listen ser bakover.
+- Å blande metoder: kjøpe en syklisk aksje på lav P/E og kalle den en rask vokser.
+- Å endre grensene til favorittaksjen består.
+
+### Oppgaver
+
+1. Hvilken av de seks typene er Equinor, Tomra og et rederi som nettopp har refinansiert gjelden for å unngå konkurs?
+2. Et selskap har EBIT 300, EV 2 400, arbeidskapital 200 og driftsmidler 1 800. Regn ut de to tallene i den magiske formelen.
+3. Hvorfor kan et selskap med P/E 4 være dyrt?
+4. Kjør ditt kurs-selskap gjennom Buffett-listen. Hvilke punkter stryker det på, og er det på grunn av selskapet eller bransjen?
+
+**Fasit:**
+  1. Equinor er syklisk. Tomra har historisk vært nær en rask vokser eller solid kjempe, avhengig av året du ser på. Rederiet er en snuoperasjon i en syklisk bransje.
+  2. 300 / 2 400 = 12,5 % og 300 / 2 000 = 15 %.
+  3. Resultatet kan være på toppen av syklusen eller inneholde en engangsgevinst. Faller det med 80 %, er P/E egentlig 20.
+  4. Ingen fasit.
+
+**Materiale:** «How to analyze stocks like Warren Buffett», «How to pick stocks like Peter Lynch», sammendraget av «One Up On Wall Street», «Magic Formula» og «How to read an annual report». Forskning: Vestre og Wikheim (NHH, 2022) og NHH-oppgaven om mekaniske verdistrategier i Norden (se kildelisten).
+
+## Kapittel 33: Tidoblere, og hvorfor de er vanskelige å finne
+
+En aksje som blir ti ganger så mye verdt, kan redde en hel portefølje. Lynch kalte dem «tenbaggers». Dette kapitlet viser regnestykket bak, kjennetegnene som går igjen, og en advarsel: eksempelet som brukes i ett av heftene, endte med konkurs og bedrageritiltale.
+
+**Etter dette kapitlet skal du kunne:**
+
+- regne ut hvor høy vekst en tidobling krever
+- kjenne igjen trekk som går igjen hos aksjer som har steget mye
+- forklare overlevelsesskjevhet og hvorfor den lurer nesten alle
+- håndtere en vinner i porteføljen
+
+### Regnestykket
+
+| Antall år | Årlig avkastning for 10 ganger pengene | Årlig avkastning for 100 ganger pengene |
+| --- | --- | --- |
+| 5 | 58 % | 151 % |
+| 10 | 26 % | 58 % |
+| 15 | 17 % | 36 % |
+| 20 | 12 % | 26 % |
+| 25 | 10 % | 20 % |
+
+Tid er den letteste veien. En aksje med 12 % i året tidobles på 20 år. For å gjøre det på fem år, må nesten alt gå rett.
+
+En tidobling har nesten alltid to motorer: resultatet vokser, og markedet betaler mer for det. Vokser resultatet per aksje åtte ganger på 15 år, er det 15 % i året. Stiger P/E fra 16 til 20 samtidig, er du på ti ganger. Uten vekst i resultatet må P/E gå fra 10 til 100, og det varer ikke.
+
+### Kjennetegn som går igjen
+
+Heftet om multibaggere har gått gjennom aksjer som har steget mye, og finner disse trekkene:
+
+- **Et varig fortrinn.** 91 % hadde en form for vollgrav, oftest høye etableringshindringer.
+- **Vekst i omsetning av egen kraft.** Oppkjøp kan hjelpe, men organisk vekst bærer lengst.
+- **Bedre marginer over tid.** Når faste kostnader fordeles på mer salg, vokser resultatet raskere enn omsetningen.
+- **Lite gjeld** og god rentedekning, så selskapet overlever dårlige år.
+- **Liten størrelse ved starten**, og en leder som eier mye selv.
+- **Høy P/E var ikke et hinder.** Mange så dyre ut hele veien.
+
+Lynch har en egen liste: enkel forretning, kjedelig navn eller bransje, en nisje ingen vil inn i, produkter folk må kjøpe igjen og igjen, og at få analytikere følger selskapet.
+
+### Overlevelsesskjevheten
+
+Alle studiene over starter med vinnerne og ser bakover. Da ser oppskriften sikker ut. Men mange selskaper hadde **de samme** kjennetegnene og gikk dårlig. De er ikke med i studien. For å vite om en oppskrift virker, må du starte med alle selskaper som oppfylte den på et tidspunkt, og se hva som skjedde etterpå.
+
+Basisraten er hard. Bessembinder fant at flertallet av amerikanske aksjer har gitt mindre enn statskasseveksler over levetiden, og at 4 % av selskapene står for hele nettogevinsten (kapittel 25). Det gir to konklusjoner som trekker hver sin vei: du må eie noen av vinnerne, og du kan ikke regne med å plukke dem ut. Derfor er spredning og tålmodighet viktigere enn teft.
+
+### Zynex: eksempelet som ble en advarsel
+
+Heftet viser frem det amerikanske medisinselskapet Zynex, som steg 9 200 %. Selskapet hadde mye av det listen ber om: gründer med stor eierandel, høy bruttomargin og rask organisk vekst. Slik gikk det videre:
+
+- **Mars 2025:** den største kunden, militærets helseforsikring Tricare, stanset betalingene. Den sto for 20–25 % av omsetningen.
+- **15. desember 2025:** selskapet søkte om konkursbeskyttelse. Aksjen ble tatt av Nasdaq i januar 2026.
+- **21. januar 2026:** den tidligere toppsjefen og driftsdirektøren ble tiltalt for bedrageri mot helseforsikringer og investorer. Selskapet inngikk senere en avtale med påtalemyndigheten. Tiltalen mot de to er ikke det samme som en dom.
+
+Tegnene var synlige for dem som lette: en stor del av inntektene kom fra én betaler, og en undersøkelse fra 2023 viste at faktureringen av elektroder til Tricare hadde vokst fra 1,7 til 90,5 millioner dollar på sju år. **En vollgrav bygget på å sende for høye regninger er ingen vollgrav.** Spør alltid hvem som betaler, og hvorfor de fortsetter.
+
+### Små selskaper: muligheter og feller
+
+Små selskaper har færre analytikere og mer plass til å vokse. Fra 1926 til 2006 ga de minste amerikanske aksjene 14,0 % i året mot 10,3 % for S&P 500, ifølge et av heftene. Men fordelen er blitt mye svakere siden begynnelsen av 1980-tallet. Asness og medforfattere viser at mange små selskaper er av dårlig kvalitet, og at fordelen kommer tydelig frem først når du holder de dårlige utenfor.
+
+På Oslo Børs betyr det: vær ekstra streng med små selskaper uten overskudd, med hyppige emisjoner og lav omsetning i aksjen. Du kan også bli sittende fast. Omsettes aksjen for 200 000 kroner om dagen, kan du ikke selge for en halv million uten å flytte kursen.
+
+### Når du eier en vinner
+
+Det vanskeligste er ikke å finne en tidobler, men å beholde den. På veien opp faller den gjerne 30–50 % flere ganger. Tre regler hjelper:
+
+1. **Følg selskapet, ikke kursen.** Er tesen like sterk, er et fall ikke en grunn til å selge.
+2. **Selg når fortrinnet svekkes**, ikke fordi gevinsten er stor.
+3. **Sett et tak du tåler.** Compounding Quality lar vinnere bli over 10 % av porteføljen. Mange sover bedre med å ta ned til en fast grense. Begge deler er greit, så lenge regelen er bestemt på forhånd.
+
+### Vanlige feil
+
+- Å kjøpe ti små håpefulle selskaper uten å analysere dem, og kalle det strategi.
+- Å selge vinneren tidlig og kjøpe mer av taperen.
+- Å bruke gamle vinnere som bevis på at en metode virker.
+- Å blande sammen «lav kurs i kroner» og «billig».
+
+### Oppgaver
+
+1. Hvor høy årlig avkastning trenger du for å tidoble pengene på 15 år?
+2. Resultatet per aksje femdobles, og P/E går fra 12 til 18. Hvor mye stiger aksjen?
+3. En bok viser at 20 av de 25 beste aksjene siste tiår hadde en gründer som toppsjef. Hva mangler for at du skal kunne bruke det?
+4. Finn et selskap på Oslo Børs med én svært stor kunde. Hvor står det i rapporten?
+
+**Fasit:**
+  1. Omtrent 17 %.
+  2. 5 × 18 / 12 = 7,5 ganger, altså 650 %.
+  3. Hvor stor andel av **alle** selskaper hadde gründer som toppsjef, og hvordan gikk det med de andre gründerselskapene? Uten det vet du ikke om tallet er spesielt.
+  4. Ingen fasit. Se i noten om segmenter eller driftsinntekter: kunder over 10 % av inntektene skal oppgis etter IFRS 8.
+
+**Materiale:** «How to find multibaggers», «One Up On Wall Street» og «How to pick stocks like Peter Lynch». Zynex: det amerikanske justisdepartementet og Insurance Business. Små selskaper: Asness mfl., «Size Matters, If You Control Your Junk». Se kildelisten.
+
+## Kapittel 34: Årsrapporten og de røde flaggene
+
+Kapittel 9A lærte deg målingene som avslører pyntede regnskap, og kapittel 10 viste hvor tallene står. Dette kapitlet er arbeidslisten: hvordan du leser en årsrapport fra start til slutt på noen timer, hva du spør om underveis, og hvilke flagg som bør få deg til å stoppe.
+
+**Etter dette kapitlet skal du kunne:**
+
+- lese en årsrapport i ti steg og oversette fra amerikansk 10-K til norsk rapport
+- stille de riktige spørsmålene til hvert av de tre regnskapene
+- gjenkjenne røde flagg i balanse, resultat og kontantstrøm
+- forklare periodisering, forskudd og lagerprinsipper
+
+### Fra 10-K til norsk årsrapport
+
+De fleste heftene viser den amerikanske årsrapporten, 10-K. Den har fast oppbygging. Norske rapporter er friere, men inneholder det samme:
+
+| I en 10-K | I en norsk årsrapport | Hva du leter etter |
+| --- | --- | --- |
+| Item 1: Business | Om virksomheten, styrets årsberetning | Hvordan selskapet tjener penger, kunder og markeder |
+| Item 1A: Risk factors | Risikokapitlet og risikonoten | Hva som kan ødelegge selskapet, ikke bare et kvartal |
+| Item 3: Legal proceedings | Noten om betingede forpliktelser og tvister | Søksmål og pålegg |
+| Item 7: MD&A | Styrets årsberetning og ledelsens gjennomgang | Forklaringen på tallene: varig endring eller engangs? |
+| Item 8: Financial statements | Konsernregnskapet med noter | Tallene |
+| Proxy statement | Lønnsrapporten og kapitlet om eierstyring | Lønn, bonuskrav og eierskap |
+
+### Ti steg
+
+1. **Skriv ned hva du tror** før du begynner. Ellers finner du bare det du leter etter.
+2. **Les om virksomheten.** Klarer du ikke å forklare den i ett avsnitt etterpå, er det et svar i seg selv.
+3. **Les risikoene som om du skulle investere alt du eier.** Merk de som er spesielle for selskapet. Generelle risikoer står i alle rapporter.
+4. **Sjekk tvistene.** Et stort søksmål kan være verdt flere års resultat.
+5. **Les revisors beretning.** Sentrale forhold ved revisjonen forteller hvor skjønnet er størst.
+6. **Resultatregnskapet:** se på marginene, ikke bare på salget. Salg opp og margin ned betyr ofte hardere konkurranse.
+7. **Balansen:** gjeld, kontanter og hvor mye som er goodwill.
+8. **Kontantstrømmen:** blir resultatet til penger, og hvor går de?
+9. **Ledelsens forklaring:** stemmer historien med tallene? Snakker de mer om «justerte» tall enn før?
+10. **Sammenlign med i fjor, og helst fem år tilbake.** Les også hva ledelsen lovet i fjor. Holdt de det?
+
+Compounding Quality gjengir investoren Jim Rogers, som mener at nesten ingen på Wall Street leser årsrapporten. Tallet er ikke målt, men poenget holder: den som leser notene, vet ofte mer enn den som leser overskriftene.
+
+### Spørsmål til hvert regnskap
+
+| Regnskap | Gode tegn | Dårlige tegn |
+| --- | --- | --- |
+| Balansen (øyeblikksbilde) | Mer kontanter enn kortsiktig gjeld, voksende opptjent egenkapital, tilbakekjøp til fornuftig pris | Mest kortsiktig gjeld, mye goodwill, gjeld som vokser raskere enn eiendelene |
+| Resultatet (film av året) | Jevn vekst, høy og stabil bruttomargin, få engangsposter | Kostnader som vokser raskere enn salget, resultat reddet av gevinster utenfor driften |
+| Kontantstrømmen (film av pengene) | Kontantstrøm fra drift nær eller over resultatet, positiv fri kontantstrøm | Drift som bruker penger, utbytte finansiert med gjeld |
+
+En økning i kontanter er ikke alltid bra, slik et av heftene sier. Selskapet kan ha lånt pengene. Og negativ kontantstrøm fra investeringer er ofte sunt: det betyr at selskapet bygger noe. Se alltid på hvor pengene kom fra.
+
+### Fra resultat til kontantstrøm
+
+```latex
+\text{Kontantstrøm fra drift} = \text{resultat} + \text{kostnader uten utbetaling} - \text{økning i arbeidskapital}
+```
+
+| Endring | Virkning på pengene | Hvorfor |
+| --- | --- | --- |
+| Kundefordringer opp | Ned | Du har solgt, men ikke fått betalt |
+| Varelager opp | Ned | Du har betalt for varer som ikke er solgt |
+| Leverandørgjeld opp | Opp | Leverandørene låner deg penger |
+| Forskudd fra kunder opp | Opp | Kunden har betalt før levering |
+
+### Periodisering og forskudd
+
+- **Opptjent inntekt:** arbeidet er gjort, men pengene kommer senere. Du leverer i desember og får betalt i januar. Inntekten hører til desember.
+- **Forskudd fra kunder (utsatt inntekt):** kunden betaler 1 200 kroner for et årsabonnement i januar. Bare 100 kroner er inntekt den første måneden. Resten er gjeld til kunden og blir inntekt etter hvert.
+- **Påløpt kostnad:** du har brukt strømmen, men ikke fått regningen.
+- **Forskuddsbetalt kostnad:** du har betalt husleien for neste kvartal.
+
+Vokser forskuddene fra kundene raskere enn salget, er det ofte et tidlig tegn på vekst. Faller de, kan det være det første tegnet på at veksten stopper.
+
+### Avskrivninger, goodwill og immaterielle verdier
+
+Driftsmidler slites og avskrives over levetiden. Koster en maskin 500 000 og varer i ti år uten restverdi, er kostnaden 50 000 i året. Tomter avskrives ikke. Immaterielle eiendeler med begrenset levetid, som en lisens på fem år, amortiseres på samme måte.
+
+**Goodwill** er det kjøperen betalte utover verdien av eiendelene i et oppkjøp. Etter IFRS avskrives den ikke. Den testes hvert år, og er verdien for lav, skrives den ned. En stor nedskrivning koster ingen penger nå, men forteller at oppkjøpet var for dyrt.
+
+Mange av de mest verdifulle fortrinnene står ikke i balansen: merkevaren, programvaren selskapet laget selv, kulturen og kundene. Derfor kan markedsverdien være mye høyere enn den bokførte uten at aksjen er dyr. **Materielle eiendeler** er lettere å selge og gir sikkerhet for lån. **Immaterielle** kan vokse uten nye fabrikker, men kan også miste verdien raskt.
+
+### Varelager: tre prinsipper
+
+| Prinsipp | Hva som regnes som solgt først | Når prisene stiger |
+| --- | --- | --- |
+| FIFO | De eldste varene | Lavere varekostnad, høyere resultat |
+| Veid snitt | Et gjennomsnitt | Midt imellom |
+| LIFO | De nyeste varene | Høyere varekostnad, lavere resultat |
+
+LIFO er **ikke tillatt** etter IFRS, så du møter det ikke i norske børsselskaper. Sammenligner du med et amerikansk selskap som bruker LIFO, må du huske forskjellen.
+
+### Røde flagg samlet
+
+| Hvor | Flagg | Hva det kan bety | Hva du gjør |
+| --- | --- | --- | --- |
+| Balanse | Gjeld over to ganger egenkapitalen | Lite å gå på | Sjekk forfall, renter og lånevilkår |
+| Balanse | Likviditetsgrad 1 under 1 | Kan mangle penger det neste året | Sjekk kontantstrømmen og trekkfasiliteten |
+| Balanse | Fordringer vokser raskere enn salget | Kunder betaler sent, eller inntekt er ført for tidlig | Regn ut kundedager |
+| Balanse | Varelager vokser raskere enn salget | Varer som ikke selger | Regn ut lagerdager |
+| Balanse | Goodwill er en stor del av egenkapitalen | Fare for nedskrivning | Les forutsetningene i goodwill-noten |
+| Resultat | Omsetningen faller flere år på rad | Fortrinnet svekkes | Finn ut om det er pris eller volum |
+| Resultat | Marginene faller | Konkurranse eller kostnadsvekst | Sammenlign med konkurrentene |
+| Resultat | Store poster utenfor driften | Resultatet er ikke varig | Lag et justert resultat |
+| Resultat | Kostnadene vokser raskere enn salget | Dårlig styring, eller satsing | Les hva pengene gikk til |
+| Kontantstrøm | Negativ kontantstrøm fra drift | Driften betaler ikke for seg selv | Hvor lenge varer kontantene? |
+| Kontantstrøm | Høy capex uten økt kontantstrøm | Investeringene gir lite igjen | Regn ut ROIIC (kap. 29) |
+| Kontantstrøm | Leverandørgjeld vokser raskere enn salget | Betaler sent for å spare penger | Regn ut leverandørdager |
+| Aksjer | Antall aksjer øker år etter år | Du eier en stadig mindre del | Regn alt per aksje |
+
+Ett flagg er et spørsmål. Tre flagg samtidig er et mønster. Bruk tallene fra kapittel 9A (Sloan, Beneish, Altman og Piotroski) når du vil måle det.
+
+### Ti ting regnskapet ikke sier høyt
+
+1. Omsetning er ikke penger. Den kan stå som fordringer.
+2. Resultatet kan være løftet av engangsgevinster.
+3. Voksende varelager kan være usolgte varer.
+4. Goodwill er en gammel pris, ikke en verdi.
+5. Avskrivninger er ikke utbetalinger, men utstyret må likevel erstattes.
+6. Resultatet kan vokse mens din del krymper, hvis selskapet lager nye aksjer.
+7. Fri kontantstrøm sier ofte mer enn resultatet.
+8. Forpliktelser gjemmer seg i pensjoner, leie og garantier.
+9. Kontantstrømmen fra drift er det første stedet problemer synes.
+10. Notene er en del av regnskapet, ikke et tillegg.
+
+### Vanlige feil
+
+- Å lese presentasjonen i stedet for rapporten. Selskapet velger selv hva som får plass i presentasjonen.
+- Å la ett rødt flagg avgjøre alt, eller å bortforklare fire.
+- Å sammenligne tall fra IFRS og US GAAP uten å justere (kapittel 10).
+
+### Oppgaver
+
+1. Et selskap har resultat 300, avskrivninger 120, økte fordringer 200, økt varelager 60 og økt leverandørgjeld 30. Hva er kontantstrømmen fra drift? Hva spør du om?
+2. Et selskap selger årsabonnementer for 24 mill. den 1. oktober. Hvor mye er inntekt i regnskapet for året?
+3. Omsetningen øker 5 %, fordringene 25 % og leverandørgjelden 30 %. Hvilke to flagg ser du, og hvordan påvirker de kontantstrømmen hver sin vei?
+4. Bruk de ti stegene på årsrapporten til ditt kurs-selskap. Skriv ned de tre viktigste tingene du lærte.
+
+**Fasit:**
+  1. 300 + 120 − 200 − 60 + 30 = 190. Hvorfor vokser fordringene så mye, og hvem er det som ikke har betalt?
+  2. Tre av tolv måneder: 6 mill. De siste 18 mill. er forskudd fra kunder.
+  3. Kundene betaler saktere, og selskapet betaler leverandørene senere. Det første trekker kontantstrømmen ned, det andre holder den kunstig oppe. Samlet kan tallet se normalt ut, og nettopp derfor må du sjekke begge.
+  4. Ingen fasit.
+
+**Materiale:** «How to analyze a 10-K», «How to Read a 10-K in 10 Steps», «10 Things to Notice in a 10-K», «How to analyze a Balance Sheet», «How to analyze an Income Statement», «How to analyze a Cash Flow Statement», «Red flags in financial statements», «10 Financial Statement Secrets», «Accrual vs Deferred», «Amortization vs Depreciation», «Inventory», «Tangible vs Intangible Assets», «Income Statement vs Cash Flow Statement», «Basics of Cash Flow Statement», «Definitive guide to Financial Statements» og «20 Basic Financial Accounting Formulas».
+
+## Kapittel 35: Risiko, strategi og vanlige feil
+
+De fleste taper ikke penger fordi de mangler en formel, men fordi de tar feil slags risiko eller mister roen. Dette kapitlet samler det heftene sier om risiko, aktivaklasser, indeksfond, porteføljen og feilene som går igjen. Det bygger videre på kapittel 25 og 26.
+
+**Etter dette kapitlet skal du kunne:**
+
+- skille risiko fra svingninger
+- kjenne aktivaklassene og åtte vanlige strategier
+- vurdere et indeksfond, og velge mellom engangskjøp og sparing hver måned
+- unngå de ti vanligste feilene
+
+### Seks typer risiko
+
+| Risiko | Hva den er | Eksempel | Hva du kan gjøre |
+| --- | --- | --- | --- |
+| Markedsrisiko | Hele markedet faller | Mars 2020 | Lang tidshorisont |
+| Kredittrisiko | Låntakeren betaler ikke | Obligasjon fra et svakt rederi | Spredning, bedre låntakere |
+| Likviditetsrisiko | Du får ikke solgt uten å tape | Små aksjer, eiendom | Hold deg til likvide aksjer, små poster |
+| Inflasjonsrisiko | Pengene kjøper mindre | Kontanter i mange år | Eie selskaper som kan øke prisene |
+| Renterisiko | Høyere rente gir lavere priser på obligasjoner | Lange statsobligasjoner i 2022 | Kortere løpetid |
+| Valutarisiko | Kursen på kroner endrer seg | Amerikanske aksjer når kronen styrkes | Spredning på flere valutaer |
+
+**Svingninger er ikke det samme som risiko.** En aksje som faller 30 % og kommer tilbake, har svingt. Et selskap som går konkurs, har gitt et varig tap. For deg med lang horisont er varig tap den ekte risikoen. Men svingninger blir til varig tap hvis du må selge, enten fordi du trenger pengene, har lånt, eller får panikk.
+
+### Aktivaklassene
+
+| Klasse | Hva du eier | Avkastningen kommer fra | Risiko |
+| --- | --- | --- | --- |
+| Aksjer | En del av et selskap | Vekst og utbytte | Høy på kort sikt |
+| Obligasjoner | Et lån til stat eller selskap | Renter | Lav til middels |
+| Eiendom | Bygg eller tomter | Leie og prisvekst | Middels, tungt å selge |
+| Råvarer | Gull, olje, korn | Bare prisendring | Høy |
+| Kontanter | Bankinnskudd, korte statspapirer | Renten | Lav, men taper mot inflasjon |
+| Kryptovaluta | Digitale eiendeler | Bare prisendring | Svært høy |
+| Fond og ETF-er | En kurv av det over | Det kurven inneholder | Avhenger av innholdet |
+| Aktive eierfond (private equity) | Unoterte selskaper, ofte med mye gjeld | Bedre drift, gjeld og salg | Høy, bundet i mange år |
+
+Private equity har tre hovedtyper: venture (oppstart), vekst og oppkjøp av modne selskaper. Oppkjøpene betales ofte med mye lån som selskapet selv må betjene (leveraged buyout, LBO). Gebyrene er høye, og pengene er låst. På børsen kan du eie forvalterne, men da eier du et selskap som lever av gebyrer, ikke fondene.
+
+Aksjer har gitt mest over lang tid. Ifølge UBS Global Investment Returns Yearbook 2026 ga amerikanske aksjer 6,6 % i året over inflasjonen fra 1900 til 2025, mot 1,6 % for statsobligasjoner. Ett av heftene sier at pengene dobles hvert tiende år. Det stemmer omtrent med 6,8–7 % **etter** inflasjon, men det er et langt snitt. Det finnes perioder på over ti år uten avkastning, og USA er et av landene det har gått best med.
+
+### Åtte strategier
+
+| Strategi | Ideen | Passer for deg som |
+| --- | --- | --- |
+| Verdi | Kjøpe under det aksjen er verdt | tåler å være uenig med andre |
+| Vekst | Kjøpe selskaper som vokser fort | kan vurdere vekst og tåler store fall |
+| Kvalitet | Eie gode selskaper lenge | er tålmodig |
+| Utbytte | Få jevne utbetalinger | ønsker inntekt og sjekker at utbyttet tåles |
+| Indeks | Eie hele markedet | vil bruke lite tid |
+| Momentum | Kjøpe det som stiger | har strenge regler og lave kostnader |
+| Kontrær | Kjøpe det andre misliker | har is i magen |
+| Fast sparing | Samme beløp hver måned | sparer av lønnen |
+
+Kapittel 26 forklarer hvilke feil i markedet hver av dem forutsetter. Tror du at markedet er helt effisient, er indeksfond det eneste logiske valget. Heftet om effisiente markeder nevner tre former: gamle kurser er priset inn (svak), all offentlig informasjon er priset inn (halvsterk), og selv innsideinformasjon er priset inn (sterk). De fleste studier støtter noe mellom den første og den andre: det er mulig å slå markedet, men svært få gjør det etter kostnader.
+
+### Indeksfond og ETF-er
+
+Et indeksfond eier alle aksjene i en indeks. En ETF er et slikt fond som handles på børs. Det viktigste er kostnaden. Heftet sammenligner et aktivt fond med 3 % kjøpsgebyr og 1,5 % årlig kostnad med en ETF til 0,2 %. Med 10 000 ved start, 200 i måneden, 40 år og 8 % før kostnader blir det omtrent 541 000 mot 812 000. ETF-en gir **50 % mer**, for nøyaktig samme marked. Heftet kaller det «nesten dobbelt så mye», og det er litt for mye sagt.
+
+| Sjekk | Hva du ser etter |
+| --- | --- |
+| Årlig kostnad | Under 0,3 % for brede fond |
+| Hva indeksen inneholder | Hele verden, ett land eller én bransje |
+| Størrelse | Store fond blir sjeldnere lagt ned |
+| Avvik fra indeksen | Hvor tett fondet følger indeksen |
+| Utbytte | Akkumulerende beholder utbyttet, utdelende betaler det ut |
+| Oppbygging | Fysisk eier aksjene. Syntetisk bruker avtaler med en bank |
+
+Heftet kaller historisk avkastning et av de viktigste målene. For et indeksfond er det galt: avkastningen er indeksens, ikke fondets. Kostnad og avvik fra indeksen er det fondet selv kan styre. Merk også at amerikanske ETF-er som regel ikke selges til vanlige kunder i Norge, fordi de mangler nøkkelinformasjon etter EU-reglene. Se etter europeiske fond merket UCITS, eller norske indeksfond.
+
+### Alt på en gang, eller litt hver måned?
+
+Har du et stort beløp, er spørsmålet om du skal kjøpe alt i dag eller fordele det. Vanguard har undersøkt det i flere land: alt på en gang ga best resultat i omtrent to av tre tilfeller, fordi markedet stiger oftere enn det faller. Compounding Quality fordeler likevel over 12–18 måneder for å sove bedre. Begge deler er forsvarlig. Det som ikke er forsvarlig, er å vente på «det riktige tidspunktet». Sparer du av lønnen, er valget enkelt: kjøp hver måned.
+
+### Slik bygger Compounding Quality en portefølje
+
+- 15–20 selskaper, valgt ett og ett.
+- 3–6 % i hver ved kjøp, mest der kvaliteten er høyest. Vinnere kan bli over 10 %.
+- Ingen timing av markedet og få handler. Kjøper heller mer når kursene faller.
+- Unngår sykliske bransjer og regner med at omtrent hvert tredje valg skuffer.
+- Måler seg over minst fem år.
+
+Dette er **ett** oppsett for én person. Med 15–20 aksjer er mye av risikoen fra enkeltselskaper borte, men bare hvis de ikke er i samme bransje. En norsk portefølje uten sykliske aksjer blir nesten umulig å bygge på Oslo Børs alene. Da må du ut i verden, eller eie et bredt fond ved siden av.
+
+### Privatøkonomien først
+
+| Regel | Hva den sier | Merknad |
+| --- | --- | --- |
+| Buffer | 6–12 måneders inntekt i banken | Norske råd er ofte 2–3 måneder, fordi vi har sykepenger og dagpenger. Velg etter hvor trygg inntekten er |
+| 50/30/20 | 50 % nødvendig, 30 % ønsker, 20 % sparing | Vanskelig der boligen er dyr. Bruk den som retning |
+| 40 % | Lån skal koste høyst 40 % av inntekten i måneden | Et tak, ikke et mål |
+| 25 ganger | Du trenger 25 ganger årsforbruket for å leve av formuen | Bygger på 4 % uttak i året og amerikanske tall over 30 år |
+| Nettoformue | Alt du eier minus alt du skylder | Følg den én gang i året. Den viser mer enn lønnen |
+| Gjeldsgrad | Månedlige lånekostnader mot inntekten | I Norge ser banken på samlet gjeld mot årsinntekt, normalt høyst fem ganger |
+
+Eksempel på den siste: bruker du 400 000 kroner i året, trenger du omtrent 10 millioner. Skatt på uttak kommer i tillegg (kapittel 27).
+
+Aldri invester penger du trenger de neste fem årene, og aldri lån for å kjøpe aksjer. Buffett sier det samme i nesten alle brevene sine.
+
+### Ti feil som koster mest
+
+| Feil | Hva du gjør i stedet |
+| --- | --- |
+| Ingen plan | Skriv ned mål, metode og regler for kjøp og salg |
+| Hastverk og lån | Gi tiden jobben. Ingen lån til aksjer |
+| Magefølelse | Bruk en sjekkliste (kap. 32) |
+| Alt i én aksje | Sett et tak per aksje |
+| Tips fra venner | Gjør analysen selv, og spør hva de tjener på det |
+| Glemte kostnader | Regn med kurtasje, spread, valuta og skatt |
+| Jakt på fjorårets vinner | Spør hva kursen forutsetter nå (kap. 31) |
+| Prøve å treffe bunnen | Kjøp etter en plan |
+| Panikk når det faller | Les tesen din, ikke kursen |
+| Beholde tapere av stolthet | Spør om du ville kjøpt den i dag |
+
+### Lærdommer fra Berkshires generalforsamlinger
+
+Heftene fra 2024 og 2025 har rundt 190 punkter. Samlet i temaer sier de dette. Punktene er Compounding Quality sin gjengivelse, ikke ordrette sitater.
+
+- **Eie:** tenk som eier av en bedrift. Den beste tiden å selge et fantastisk selskap er nesten aldri. Noen få store vinnere avgjør.
+- **Pris:** et godt selskap til en rimelig pris er bedre enn et middels selskap til en god pris. Bruk sikkerhetsmargin, for fremtiden er usikker.
+- **Tålmodighet:** vent på det gode kastet. Kontanter gir frihet til å handle når andre må selge.
+- **Kunnskap:** hold deg i kompetansesirkelen. Les mye. Se på konkurrentene. Buffett leser balansen for ti år før han ser på resultatet, fordi den er vanskeligere å pynte.
+- **Kvalitet:** lite kapitalbehov, høy avkastning på kapitalen, prisingsmakt og ledere med integritet.
+- **Ydmykhet:** alle gjør feil. Du er din egen verste fiende. Snu problemet: spør hvordan du kan mislykkes, og unngå det.
+- **Støy:** kvartalstall og spådommer om markedet er mest støy.
+
+### Motsigelser du må løse selv
+
+| Råd | Motsatt råd i samme bunke | Hvordan du løser det |
+| --- | --- | --- |
+| Kutt taperne raskt | Fallende kurs er en gave | Tesen avgjør. Er den brutt, selg. Er den hel, kan du kjøpe mer |
+| Ikke prøv å time markedet | Kjøp mye når markedet krasjer | Kjøp jevnt, og la prisen på hver aksje styre, ikke spådommer |
+| Spre pengene | Sats på de beste ideene | Spre til én feil ikke skader deg. Mer kunnskap gir rom for færre aksjer |
+| Små selskaper gir mest | Unngå det du ikke forstår | Små og gode, ikke små og svake (kap. 33) |
+| Billige aksjer vinner | Kvalitet er verdt en høy pris | Begge har virket. Dyre, dårlige selskaper har gått verst |
+| Ikke kjøp børsnoteringer | Finn selskapene tidlig | Vent til selskapet har levert noen regnskap på børsen |
+
+### Vanlige feil
+
+- Å bruke en regel fordi en kjent investor sa den, uten å vite hvilken situasjon den gjaldt.
+- Å måle seg etter tre måneder.
+- Å blande sammen det du sparer til bolig og det du sparer til pensjon.
+
+### Oppgaver
+
+1. En aksje faller 35 % på en måned fordi hele markedet faller. En annen faller 35 % fordi selskapet mistet sin største kunde. Hvilken risiko ser du i hvert tilfelle?
+2. Du får 200 000 kroner. Hva taler for å kjøpe alt i dag, og hva taler for å fordele det?
+3. En ETF har gitt 14 % i året i fem år. Hva sier det om de neste fem?
+4. Skriv en plan på ti linjer: mål, tidshorisont, metode, tak per aksje, regler for kjøp og salg.
+
+**Fasit:**
+  1. Den første er markedsrisiko og kan være bare svingning. Den andre er et mulig varig tap i selskapet, og tesen må vurderes på nytt.
+  2. Historisk har alt på en gang vunnet i omtrent to av tre tilfeller. Fordeling gir mindre anger hvis markedet faller rett etterpå, og gjør det lettere å holde på planen.
+  3. Svært lite. Tallet er indeksens fortid. Se på pris, bredde og kostnad.
+  4. Ingen fasit.
+
+**Materiale:** «Understanding Risk in Investing», «Types of asset classes», «8 investment strategies», «ETF Investing Course», «Efficient Market Hypothesis 101», «Private Equity 101», «The Art of Building a Winning Investment Portfolio», «10 stupid things you should avoid», «15 Things I Wish I Knew», «Top 10 lessons from Warren Buffett» og notatene fra Berkshires generalforsamlinger i 2024 og 2025. Egne kilder: UBS (2026) og Vanguard (2023 og 2026), se kildelisten.
+
+## Kapittel 36: Økonomien rundt selskapet
+
+Kapittel 11A handlet om konjunkturer og prognoser. Her får du begrepene under: mikroøkonomien som forklarer hvorfor noen selskaper kan bestemme prisen, og makroøkonomien som forklarer renter, vekst og valuta. Hvert begrep har en linje om hva det betyr for en aksje.
+
+**Etter dette kapitlet skal du kunne:**
+
+- bruke elastisitet, stordrift og markedsform til å vurdere prisingsmakt
+- regne ut dekningspunktet
+- forklare BNP, arbeidsledighet, penge- og finanspolitikk
+- følge en renteendring hele veien frem til kursen
+
+### Tilbud, etterspørsel og elastisitet
+
+Prisen settes der tilbud og etterspørsel møtes. Stiger etterspørselen mens tilbudet står fast, stiger prisen. Det forklarer fraktrater og laksepriser: det tar år å bygge skip og laks trenger tid på å vokse, så små endringer i etterspørselen gir store utslag.
+
+**Elastisitet** måler hvor mye etterspørselen endrer seg når prisen endrer seg:
+
+```latex
+\text{Priselastisitet} = \frac{\text{endring i mengde (\%)}}{\text{endring i pris (\%)}}
+```
+
+Øker prisen 10 % og salget faller 3 %, er elastisiteten −0,3. Kundene kjøper nesten like mye. **Lav elastisitet er prisingsmakt i praksis.** Medisiner, strøm og programvare bedriften er avhengig av, har lav elastisitet. Ferier og mote har høy.
+
+### Kostnader og dekningspunkt
+
+- **Faste kostnader** er like store uansett salg: husleie, administrasjon, avskrivninger.
+- **Variable kostnader** følger salget: råvarer, frakt, provisjoner.
+- **Marginalkostnad** er kostnaden for én enhet til. Et selskap øker produksjonen så lenge én enhet til gir mer inntekt enn den koster.
+- **Avtakende utbytte:** den tiende ansatte i samme kjøkken bidrar mindre enn den andre.
+
+```latex
+\text{Dekningspunkt} = \frac{\text{faste kostnader}}{\text{pris} - \text{variabel kostnad per enhet}}
+```
+
+**Eksempel:** faste kostnader er 60 mill., prisen 500 kr og variabel kostnad 300 kr. Selskapet må selge 300 000 enheter for å gå i null. Alt over det gir 200 kr per enhet i resultat.
+
+**Stordriftsfordeler** gjør at kostnaden per enhet faller når volumet øker. **Stordriftsulemper** kommer når selskapet blir så stort at beslutninger tar tid og kontrollen svikter. Oppkjøp begrunnes ofte med det første og ender med det andre.
+
+### Markedsformene og lønnsomheten
+
+| Markedsform | Kjennetegn | Norsk eksempel | Typisk lønnsomhet |
+| --- | --- | --- | --- |
+| Fri konkurranse | Mange selgere, helt like varer | Tørrlast, råvarer | Nær kapitalkostnaden over tid |
+| Monopolistisk konkurranse | Mange selgere, litt ulike varer | Restauranter, klær | Avhenger av merkevaren |
+| Oligopol | Få store aktører | Dagligvare, mobilnett | Ofte over kapitalkostnaden |
+| Monopol | Én selger | Strømnett (regulert) | Høy, men begrenset av staten |
+
+Jo lenger ned i tabellen, jo mer kan selskapet bestemme prisen, og jo større er sjansen for at staten griper inn.
+
+**Prisdiskriminering** er å ta ulik pris fra ulike kunder for samme vare, slik flyselskaper og programvareselskaper gjør. Det øker inntekten uten å øke kostnaden. **Konsumentoverskudd** er forskjellen mellom det kunden ville betalt, og det hun betaler. Stort konsumentoverskudd betyr at selskapet har prisøkninger til gode. **Produsentoverskudd** er det samme for selgeren.
+
+**Alternativkostnad** er det du gir opp. For deg som investor er det indeksfondet. For et selskap er det tilbakekjøp av egne aksjer: et prosjekt må være bedre enn det.
+
+### Når markedet svikter
+
+- **Eksternaliteter** er virkninger på andre som ikke er med i prisen. Forurensning er negativ, utdanning er positiv. Når staten setter en pris på utslipp, blir det en kostnad i regnskapet.
+- **Markedssvikt** kan også komme av monopol eller manglende fellesgoder. Svaret er ofte regulering, skatt eller støtte.
+- **Pristak** under markedsprisen gir mangel. **Prisgulv** over markedsprisen gir overskudd av varer.
+
+For aksjer er spørsmålet alltid: hvilken regel kan flytte verdi fra eierne til andre? Grunnrenteskatten på havbruk er et norsk eksempel.
+
+### BNP: hvor stor økonomien er
+
+BNP er verdien av alle ferdige varer og tjenester laget i et land i løpet av et år. Halvfabrikata telles ikke for seg, ellers ville de blitt talt to ganger. Du kan regne på tre måter og få samme svar: summen av verdiskapingen i hvert ledd, summen av alle inntekter, eller summen av all bruk:
+
+```latex
+BNP = C + I + G + (X - M)
+```
+
+Forbruk, investeringer, offentlig bruk og netto eksport. I heftets eksempel blir 10 + 3 + 4 − 1 = 16 (tusen milliarder dollar).
+
+- **Nominelt BNP** bruker årets priser. **Reelt BNP** trekker fra prisveksten og viser ekte vekst. Forholdet mellom dem er BNP-deflatoren.
+- **BNP per innbygger** sammenligner levestandard, men sier ikke noe om fordeling, miljø eller ulønnet arbeid.
+- **Produktivitet** er produksjon per time. Det er den eneste kilden til varig høyere lønn og resultat.
+
+For Norge bruker analytikere ofte BNP for Fastlands-Norge, fordi oljen får tallene til å svinge.
+
+### Konjunkturer, ledighet og inflasjon
+
+| Begrep | Forklaring | Hva det betyr for aksjer |
+| --- | --- | --- |
+| Resesjon | Økonomien krymper. To kvartaler på rad er en vanlig tommelfingerregel, ikke en offisiell definisjon | Sykliske resultater faller, men kursene snur ofte før økonomien |
+| Arbeidsledighet | Andelen av arbeidsstyrken som søker jobb. De som har gitt opp å lete, telles ikke | Lav ledighet gir høyere lønn og lavere marginer |
+| Okuns lov | Når veksten øker, faller ledigheten, og omvendt | Vekst i BNP viser seg i forbruk og boligmarked |
+| Phillipskurven | På kort sikt gir lav ledighet ofte høyere inflasjon. Sammenhengen er ustabil over tid | Forklarer hvorfor sentralbanken følger lønnsveksten |
+| Inflasjon | Prisene stiger | Bra for dem som kan øke prisene, dårlig for obligasjoner |
+| Deflasjon | Prisene faller | Gjeld blir tyngre å bære, og forbruk utsettes |
+
+### Pengepolitikk og finanspolitikk
+
+**Pengepolitikk** er rentene. Norges Bank setter styringsrenten for å holde inflasjonen nær 2 % over tid. **Finanspolitikk** er skatter og offentlige utgifter. Bruker staten mer enn den tar inn, blir det budsjettunderskudd, og summen av underskuddene er statsgjelden. Norge er spesielt: staten har et stort fond, og handlingsregelen styrer hvor mye av avkastningen som brukes.
+
+**Multiplikatoren:** når staten bruker 100 kroner mer, blir det inntekt for noen, som bruker litt av den videre. Samlet virkning kan bli større enn 100. Hvor stor den blir, er økonomer uenige om.
+
+**IS-LM-modellen** samler dette i ett bilde. IS-kurven viser at lavere rente gir mer investering og høyere produksjon. LM-kurven viser at høyere inntekt gir mer etterspørsel etter penger og høyere rente. Økte offentlige utgifter flytter IS mot høyre: høyere produksjon og høyere rente. Lavere rente fra sentralbanken flytter LM: høyere produksjon og lavere rente. Modellen er forenklet, og i dag setter sentralbanken renten direkte, men den forklarer hvorfor de to politikkene kan trekke hver sin vei.
+
+### Handel og valuta
+
+**Handelsbalansen** er eksport minus import. Norge har stort overskudd på grunn av olje, gass og fisk. **Valutakursen** påvirkes av renteforskjeller, råvarepriser og uro. Svak krone hjelper eksportører som får betalt i dollar og euro, og gjør import dyrere. Toll rammer selskaper som selger over grensene, og kan hjelpe dem som konkurrerer hjemme.
+
+### Fra renteheving til aksjekurs
+
+1. Sentralbanken hever renten fordi inflasjonen er for høy.
+2. Lån blir dyrere. Husholdninger og bedrifter bruker mindre.
+3. Salget faller, først for bolig, bil og varige varer.
+4. Rentekostnadene øker i selskaper med mye gjeld.
+5. Avkastningskravet stiger, så fremtidig resultat er mindre verdt i dag. Selskaper med resultatet langt frem i tid faller mest.
+6. Kronen kan styrke seg. Det demper eksportørenes inntekter målt i kroner.
+7. Banker får ofte bedre rentemargin, men flere tap på lån.
+
+Bruk kjeden baklengs når du leser nyheter: hvilket ledd treffer selskapet ditt?
+
+### Vanlige feil
+
+- Å kjøpe aksjer på en prognose om BNP. Aksjemarkedet ser fremover, og sammenhengen er svak på kort sikt.
+- Å tro at høy vekst i et land gir god avkastning på aksjene der. Prisen du betaler, betyr mer.
+- Å blande nominelle og reelle tall i samme beregning (kapittel 5).
+
+### Oppgaver
+
+1. Et selskap øker prisen 8 % og selger 2 % færre enheter. Hva er elastisiteten, og hva sier den?
+2. Faste kostnader er 24 mill., prisen 120 kr og variabel kostnad 80 kr. Hvor mange enheter må selges for å gå i null?
+3. Hvorfor tjener tørrlastrederier sjelden mer enn kapitalkostnaden over tid?
+4. Nominelt BNP vokser 6 % og prisene 4 %. Hva er den reelle veksten, omtrent?
+5. Følg en renteheving på ett prosentpoeng gjennom de sju leddene for ditt kurs-selskap.
+
+**Fasit:**
+  1. −2 / 8 = −0,25. Lav elastisitet: omsetningen øker omtrent 5,8 %, og selskapet har prisingsmakt.
+  2. 24 000 000 / 40 = 600 000 enheter.
+  3. Skipene er like, det er mange eiere, og gode rater fører til at det bestilles flere skip. Da faller ratene igjen.
+  4. 1,06 / 1,04 − 1 = 1,9 %.
+  5. Ingen fasit.
+
+**Materiale:** «20 Microeconomic Terms», «15 Must-Know Economic Terms», «15 Core Principles of Macroeconomics», «Macroeconomics Cheat Sheet» og «Gross Domestic Product». Kapittel 5 og 11A i dette kurset går videre med renter, valuta og norske makrodrivere.
+
 # Vedlegg
 
 ## Formelsamling
@@ -4413,6 +5583,31 @@ Styringsrenten var 4,5 % etter Norges Banks rentemøte i desember 2026. Den påv
 | Resultatavkastning | E/P = 1 / (P/E) | 22A |
 | Implisitt risikopremie | Avkastningen r som gjør nåverdien av forventet kontantstrøm = indeksnivå, minus risikofri rente | 22A |
 | Trekkfasilitet i modell | max(minimum kontanter − kontanter før trekk; −inngående trekk) | 23A |
+
+**Formler fra del VI:**
+
+| Formel | Uttrykk | Kapittel |
+| --- | --- | --- |
+| Reinvesteringsbehov | Vekst / ROIC | 28 |
+| Avkastning på ny kapital (ROIIC) | Endring i NOPAT / endring i investert kapital, forskjøvet ett år | 29 |
+| Risiko i oppkjøp, kontanter | Premie / kjøperens markedsverdi | 29 |
+| Verdi per aksje etter tilbakekjøp | (Verdi − beløp brukt) / (aksjer − beløp brukt / kurs) | 29 |
+| Likviditetsgrad 1 og 2 | Omløpsmidler / kortsiktig gjeld, og det samme uten varelager | 30 |
+| Kontantgrad | Kontanter / kortsiktig gjeld | 30 |
+| Dekning av faste betalinger | (EBIT + leie) / (renter + leie) | 30 |
+| Kontantsyklus | Lagerdager + kundedager − leverandørdager | 30 |
+| FCF-margin og kontantkonvertering | FCF / omsetning, og FCF / årsresultat | 30 |
+| Eierresultat | Resultat + avskrivninger og andre kostnader uten utbetaling − nødvendig capex | 30 |
+| Forventet avkastning | Vekst i EPS + direkteavkastning + årlig endring i P/E | 31 |
+| Justert FCF til omvendt DCF | FCF − aksjer til ansatte + (capex − vedlikeholdscapex) | 31 |
+| 72-regelen | År til dobling ≈ 72 / avkastning i % | 31 |
+| PEG | P/E / ventet vekst i % | 31 |
+| Magisk formel | EBIT / EV og EBIT / (netto arbeidskapital + netto driftsmidler) | 32 |
+| Tidobling | 10^(1/n) − 1 | 33 |
+| Kontantstrøm fra drift | Resultat + kostnader uten utbetaling − økning i arbeidskapital | 34 |
+| Dekningspunkt | Faste kostnader / (pris − variabel kostnad) | 36 |
+| Priselastisitet | Endring i mengde (%) / endring i pris (%) | 36 |
+| BNP | C + I + G + (X − M) | 36 |
 
 ## Ordliste: norsk og engelsk
 
@@ -4490,6 +5685,76 @@ Styringsrenten var 4,5 % etter Norges Banks rentemøte i desember 2026. Den påv
 | Trekkfasilitet | Revolving credit facility | Kassekreditt som brukes ved behov |
 | Plugg | Plug | Posten som får balansen til å gå opp i en modell |
 
+**Ord fra del VI:**
+
+| Norsk | Engelsk | Forklaring |
+| --- | --- | --- |
+| Kvalitetsinvestering | Quality investing | Eie svært gode selskaper lenge til en fornuftig pris |
+| Kapitalallokering | Capital allocation | Hva ledelsen gjør med pengene |
+| Avkastning på ny kapital | Return on incremental invested capital (ROIIC) | Hva de siste investeringene ga |
+| Skinn i spillet | Skin in the game | Ledelsen eier aksjer for egne penger |
+| Serieoppkjøper | Serial acquirer | Selskap som vokser ved å kjøpe mange små |
+| Organisk vekst | Organic growth | Vekst uten oppkjøp |
+| Eierresultat | Owner earnings | Resultat + avskrivninger − nødvendige investeringer |
+| Vedlikeholdscapex | Maintenance capex | Investeringer som holder driften på samme nivå |
+| Kontantkonvertering | Cash conversion | Hvor mye av resultatet som blir fri kontantstrøm |
+| Kontantsyklus | Cash conversion cycle | Dager fra varer betales til kunden betaler |
+| Kundedager, lagerdager, leverandørdager | DSO, DIO, DPO | Hvor lenge penger er bundet i hvert ledd |
+| Dekning av faste betalinger | Fixed-charge coverage | EBIT og leie mot renter og leie |
+| Utsatt inntekt, forskudd fra kunder | Deferred revenue | Betalt før levering, ført som gjeld |
+| Påløpt kostnad | Accrued expense | Brukt, men ikke betalt |
+| Avsetning | Provision | Satt av til en ventet kostnad |
+| Gjeldsbetjeningsgrad | Debt service coverage ratio (DSCR) | Kontantstrøm mot renter og avdrag |
+| Lånefinansiert oppkjøp | Leveraged buyout (LBO) | Oppkjøp betalt med mye lån i selskapet som kjøpes |
+| Preferanseaksje | Preferred stock | Aksje med førsterett på utbytte |
+| Kredittvurdering | Credit rating | Karakter for evnen til å betale tilbake |
+| Tidobler | Tenbagger | Aksje som blir ti ganger så mye verdt |
+| Overlevelsesskjevhet | Survivorship bias | Bare vinnerne blir med i statistikken |
+| Kompetansesirkel | Circle of competence | Det du forstår godt nok til å vurdere |
+| Sikkerhetsmargin | Margin of safety | Avstanden mellom verdi og pris |
+| Resultatavkastning (Greenblatt) | Earnings yield | EBIT / EV |
+| Snuoperasjon | Turnaround | Selskap i trøbbel som kan komme tilbake |
+| Effisient marked | Efficient market | All kjent informasjon er priset inn |
+| Aktivt eierfond | Private equity | Fond som kjøper hele selskaper, ofte med gjeld |
+| Hedgefond | Hedge fund | Fond med frie rammer, ofte med short og gjeld |
+| Fast sparing | Dollar-cost averaging | Samme beløp til faste tider |
+| Aktivafordeling | Asset allocation | Fordelingen mellom aksjer, renter og annet |
+| Akkumulerende / utdelende fond | Accumulating / distributing | Beholder utbyttet / betaler det ut |
+| Kjøpssideanalytiker / salgssideanalytiker | Buy-side / sell-side analyst | Arbeider for et fond / for et meglerhus |
+| Alfa / beta | Alpha / beta | Meravkastning / hvor mye aksjen følger markedet |
+| Konvertibel obligasjon | Convertible bond | Lån som kan byttes i aksjer |
+| Effektiv rente på obligasjon | Yield to maturity | Avkastning hvis du holder til forfall |
+| Rentekurve | Yield curve | Renten på korte og lange lån i samme bilde |
+| Førstehånds- / annenhåndsmarked | Primary / secondary market | Nye aksjer selges / aksjer handles mellom investorer |
+| Mørk handelsplass | Dark pool | Lukket marked for store ordre |
+| Elastisitet | Elasticity | Hvor mye salget endres når prisen endres |
+| Marginalkostnad | Marginal cost | Kostnaden for én enhet til |
+| Alternativkostnad | Opportunity cost | Det du gir opp ved å velge noe annet |
+| Eksternalitet | Externality | Virkning på andre som ikke er i prisen |
+| Handelsbalanse | Trade balance | Eksport minus import |
+| Budsjettunderskudd | Budget deficit | Staten bruker mer enn den tar inn |
+
+## Rettelser til heftene fra Compounding Quality
+
+Heftene er gode innføringer, men de har noen feil og forenklinger. Dette er de du bør kjenne før du bruker dem:
+
+| Hefte | Det som står | Det riktige |
+| --- | --- | --- |
+| Berkshire AGM 2025 | Berkshire kjøpte See’s Candies for 25 milliarder dollar | 25 **millioner** dollar, i 1972 |
+| 20 Must-Know Investing Terms | Facebook gikk på børs i 2021 | I mai 2012, til 38 dollar |
+| 20 Must-Know Investing Terms | «Bull market» er brukt om både oppgang og nedgang | Nedgang heter «bear market» |
+| 10 Valuation Ratios | EV/omsetning har fått forklaringen og formelen til P/B | EV / omsetning, altså selskapsverdi delt på salget |
+| Basics of Leverage | Forklaringen på gjeld / EBITDA er kopiert fra rentedekning («over 15 er bra») | For gjeld / EBITDA er **lavt** bra, under 2–3 for de fleste |
+| 15 Core Principles of Macroeconomics | Samlet tilbud er forklart som samlet etterspørsel | Samlet tilbud er alt bedriftene vil produsere ved ulike priser |
+| Macroeconomics Cheat Sheet | Arbeidsledighet er forklart med teksten for Okuns lov | Ledighet er andelen av arbeidsstyrken uten jobb som søker arbeid |
+| How to find multibaggers | Zynex som eksempel til etterfølgelse | Selskapet søkte konkursbeskyttelse i desember 2025, og tidligere ledere er tiltalt (kap. 33) |
+| ETF Investing Course | ETF gir nesten dobbelt så mye som et aktivt fond | Med heftets egne tall omtrent 50 % mer |
+| ETF Investing Course | Historisk avkastning er et av de viktigste målene | Den er indeksens. Se på kostnad og avvik fra indeksen |
+| How to analyze stocks | Eierresultat trekker fra all capex | Buffett trekker bare fra det som trengs for å holde stillingen |
+| Reverse DCF | Alltid 3 % evig vekst | 2 % er tryggere for norske selskaper, og aldri over risikofri rente (kap. 19) |
+| Mergers & Acquisitions 101 | 70 % av oppkjøp ødelegger verdi | Avhenger av målingen. Kjøperens aksje falt i 60 % av tilfellene, i snitt 1,6 % |
+| Flere hefter | Ulike grenser for ROIC, rentedekning og vekst | Grensene er tommelfingerregler. Bransjen avgjør |
+
 ## Kilder
 
 **Materiale i mappen din (Damodaran og Mauboussin):**
@@ -4501,6 +5766,23 @@ Styringsrenten var 4,5 % etter Norges Banks rentemøte i desember 2026. Den påv
 - [Damodaran: Corporate Finance Online (ACC)](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastcfonline.htm)
 - [Damodaran: Investment Philosophies](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastinvphil.htm)
 - [Mauboussin og Callahan: Measuring the Moat (Morgan Stanley, 2024)](https://www.morganstanley.com/im/publication/insights/articles/article_measuringthemoat.pdf)
+
+**Del VI – Compounding Quality og kontrollkildene:**
+
+- [Compounding Quality (Pieter Slegers)](https://www.compoundingquality.net)
+- [Mauboussin og Callahan: Capital Allocation (Morgan Stanley, november 2025)](https://www.morganstanley.com/im/en-lu/institutional-investor/insights/consilient-observer/capital-allocation.html)
+- [Mauboussin og Callahan: Capital Allocation, åpen PDF](https://eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_capitalallocation.pdf)
+- [Asness, Frazzini og Pedersen (2019): Quality Minus Junk](https://link.springer.com/10.1007/s11142-018-9470-2)
+- [Asness mfl.: Size Matters, If You Control Your Junk](https://som.yale.edu/publication/size-matters-if-you-control-your-junk)
+- [Vestre og Wikheim (NHH, 2022): den magiske formelen på Oslo Børs](https://openaccess.nhh.no/nhh-xmlui/handle/11250/3052180)
+- [NHH-oppgave: mekaniske verdistrategier i Norden](https://openaccess.nhh.no/nhh-xmlui/handle/11250/3013141)
+- [McKinsey: Equity analysts – Still too bullish](https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/equity-analysts-still-too-bullish)
+- [Vanguard (desember 2026): engangskjøp mot fordeling over tid](https://corporate.vanguard.com/content/dam/corp/research/pdf/lump_sum_vs_cost_averaging.pdf)
+- [UBS Global Investment Returns Yearbook 2026, sammendrag](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf)
+- [Buffetts definisjon av eierresultat fra aksjonærbrevet for 1986](https://en.wikipedia.org/wiki/Owner_earnings)
+- [Zynex: avtalen med påtalemyndigheten (USAs justisdepartement)](https://www.justice.gov/usao-ri/pr/zynex-inc-agrees-criminal-resolution-addressing-claims-millions-dollars-health-care)
+- [Zynex: tiltalen, konkursen og Tricare (Insurance Business)](https://www.insurancebusinessmag.com/us/news/claims/zynex-class-action-alleges-873-million-insurance-overbilling-scheme-566369.aspx)
+- [See’s Candies: kjøpesummen (Yahoo Finance)](https://ca.finance.yahoo.com/news/why-sees-candies-changed-buffetts-164100869.html)
 
 **Damodarans data:**
 

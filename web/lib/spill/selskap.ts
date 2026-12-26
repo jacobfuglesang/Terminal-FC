@@ -6,6 +6,7 @@ import { type Aksje, aksjeRad, INDEKS, iso, json, type Kurs, kursRad, num, type 
 import type { Snap } from "./kort";
 import type { KortData } from "./kort";
 import { addDays, closeAt, type Hendelse, type Serie } from "./motor";
+import { kvalitet, magisk, type Magisk, telling } from "./kvalitet";
 import { type Fund, type Grunnlag, median, nokkeltall, type Periode, type Tall, varseltegn } from "./tall";
 import { resultat } from "./verdi";
 
@@ -40,6 +41,17 @@ export async function grunnlag(symbols: string[]): Promise<{ g: Record<string, G
       utbytte12: utb.length ? utb.reduce((t, r) => t + Number(r.value), 0) : kurs !== null && fund ? 0 : null, splitt: act.some((r) => r.symbol === s && r.kind === "splitt"), turnover: x.turnover };
   }
   return { g, aksjer, kurser, oppdatert };
+}
+
+let mcache: { t: number; m: Record<string, Magisk> } | null = null;
+/** Plassen i den magiske formelen for alle selskapene. Krever regnskapet til alle, så den huskes i en time. */
+export async function magiskRang(): Promise<Record<string, Magisk>> {
+  if (mcache && Date.now() - mcache.t < 36e5) return mcache.m;
+  const q = await sdb();
+  const s = ((await q`SELECT symbol FROM spill_stocks WHERE active`) as Row[]).map((r) => String(r.symbol));
+  const { g } = await grunnlag(s);
+  mcache = { t: Date.now(), m: magisk(Object.values(g)) };
+  return mcache.m;
 }
 
 /** De nærmeste konkurrentene i spillet: samme bransje først, deretter samme sektor, mest lik størrelse først. */
@@ -129,11 +141,11 @@ async function shorts(symbol: string): Promise<{ dag: string; pct: number }[]> {
 }
 
 /** Tallene kortet skal låses med når det leveres. */
-export function lagSnap(d: SelskapData, k: KortData, konk: { symbol: string; navn: string; tall: Record<string, number | null> } | null, dato: string): Snap {
+export function lagSnap(d: SelskapData, k: KortData, konk: { symbol: string; navn: string; tall: Record<string, number | null> } | null, dato: string, rang: number | null = null): Snap {
   const r = k.verdi ? resultat(k.verdi, d.kurs?.price ?? null) : null;
   const m = Object.fromEntries(d.tall.map((t) => [t.id, t.v]));
   return { dato, navn: d.aksje.name, sektor: d.g.sektor, bransje: d.g.bransje, bank: d.tall.every((t) => t.id !== "ebitm"), valuta: String(d.g.fund?.info?.financialCurrency ?? "NOK"), fx: d.g.fx, kurs: d.kurs?.price ?? null, tall: m,
-    varsler: d.varsler.filter((v) => v.status === "se").map((v) => ({ id: v.id, navn: v.navn, tekst: v.tekst, kap: v.kap })), konkurrent: konk, verdi: r?.snitt ?? null, margin: r?.margin ?? null, historisk: m.omsc ?? null };
+    varsler: d.varsler.filter((v) => v.status === "se").map((v) => ({ id: v.id, navn: v.navn, tekst: v.tekst, kap: v.kap })), konkurrent: konk, verdi: r?.snitt ?? null, margin: r?.margin ?? null, historisk: m.omsc ?? null, kvalitet: telling(kvalitet(d.g)), magisk: rang };
 }
 
 // ---------- Sammendrag av en kvartalsrapport ----------

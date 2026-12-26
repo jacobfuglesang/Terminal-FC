@@ -1,6 +1,7 @@
 // Oppdragene. Ingen av dem gir poeng for å handle, bare for analyse, tålmodighet og etterarbeid.
 import type { Kort, TmRad, Vurdering, AnslagRad, HandelRad, Aksje } from "./base";
 import { type Konto, dayDiff, osloDay, type Serie, spredning } from "./motor";
+import { MAGISK_TOPP } from "./kvalitet";
 import { brier } from "./poeng";
 
 export type Oppdrag = { id: string; tittel: string; tekst: string; kap: string };
@@ -20,9 +21,15 @@ export const OPPDRAG: Oppdrag[] = [
   { id: "rolig", tittel: "Tålmodighet", tekst: "Eie minst tre aksjer i 60 dager uten å selge noe.", kap: "25" },
   { id: "tm3", tittel: "Tidsreisende", tekst: "Få minst 6 av 10 poeng i tre situasjoner i tidsmaskinen.", kap: "24" },
   { id: "kalibrert", tittel: "Godt kalibrert", tekst: "Ha minst 10 avgjorte anslag med Brier-poeng under 0,24.", kap: "25" },
+  { id: "kvalitet", tittel: "Kvalitetsjegeren", tekst: "Lever et kort med minst 7 poeng på et selskap som oppfyller minst to av tre krav til kvalitet.", kap: "28" },
+  { id: "typer", tittel: "Fire slags selskaper", tekst: "Lever kort med minst 6 poeng på fire ulike typer selskap: treg, solid, rask, syklisk, snuoperasjon eller skjult verdi.", kap: "32" },
+  { id: "magisk", tittel: "Fra liste til analyse", tekst: `Velg et av de ${MAGISK_TOPP} øverste i den magiske formelen, og finn ut om det er billig av en god grunn. Lever et kort med minst 7 poeng.`, kap: "32" },
+  { id: "avkastning", tittel: "Regn begge veier", tekst: "Lever et kort der du også har regnet ut forventet avkastning, med minst 7 poeng.", kap: "31" },
+  { id: "verktoy", tittel: "Hele verktøykassen", tekst: "Bestå quizene i kapittel 28 til 36.", kap: "28" },
 ];
+const VERKTOY = ["28", "29", "30", "31", "32", "33", "34", "35", "36"];
 
-type Inn = { kort: Kort[]; tm: TmRad[]; vurderinger: Vurdering[]; anslag: AnslagRad[]; handler: HandelRad[]; aksjer: Record<string, Aksje>; closes: Record<string, Serie>; konto: Konto; today: string };
+type Inn = { kort: Kort[]; tm: TmRad[]; vurderinger: Vurdering[]; anslag: AnslagRad[]; handler: HandelRad[]; aksjer: Record<string, Aksje>; closes: Record<string, Serie>; konto: Konto; today: string; bestatt?: Set<string> };
 
 /** Hvilke oppdrag som er fullført, ut fra det som ligger i databasen. */
 export function sjekkOppdrag(L: Inn): { id: string; detalj: string }[] {
@@ -40,6 +47,11 @@ export function sjekkOppdrag(L: Inn): { id: string; detalj: string }[] {
   kort("varsel", (k) => k.snap!.varsler.length >= 2 && (k.data.varsel ?? "").trim().length >= 150);
   kort("billigere", (k) => { const a = t(k, "pe"), b = k.snap!.konkurrent?.tall.pe ?? null; return a !== null && b !== null && b < a && (k.data.konkurrentTekst ?? "").trim().length >= 150; });
   kort("forbedret", (k) => k.forste !== null && k.siste! - k.forste >= 2);
+  kort("kvalitet", (k) => { const q = k.snap!.kvalitet; return k.siste! >= 7 && !!q && q.av >= 5 && q.ok / q.av >= 2 / 3 - 1e-9; });
+  kort("magisk", (k) => k.siste! >= 7 && !!k.snap!.magisk && k.snap!.magisk <= MAGISK_TOPP);
+  kort("avkastning", (k) => { const v = k.data.fv; return k.siste! >= 7 && v?.g !== undefined && v.pe !== undefined && v.ar !== undefined && !!t(k, "pe"); });
+  if (new Set(levert.filter((k) => k.siste! >= 6 && k.data.type).map((k) => k.data.type)).size >= 4) ut.push({ id: "typer", detalj: "" });
+  if (L.bestatt && VERKTOY.every((x) => L.bestatt!.has(x))) ut.push({ id: "verktoy", detalj: "" });
   const f = L.vurderinger.find((v) => v.type === "fasit" && v.svart && (v.svar?.laerdom ?? "").trim().length >= 20);
   if (f) ut.push({ id: "fasit", detalj: f.symbol });
   const r = L.vurderinger.find((v) => v.type === "rapport" && v.svart && dayDiff(v.opened, osloDay(v.svart)) <= 2);

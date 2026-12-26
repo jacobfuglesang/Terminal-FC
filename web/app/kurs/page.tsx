@@ -24,7 +24,7 @@ export default async function KursOversikt() {
     <div className="k-home">
       <section className="k-hero">
         <h1>Aksjeanalyse fra grunnen</h1>
-        <p>36 kapitler fra hva en bedrift er til en fullstendig verdsettelse. Hvert kapittel slutter med en quiz på fem spørsmål. Får du minst {PASS} riktige, låses neste kapittel opp. Fremdriften lagres automatisk og følger deg mellom PC og mobil.</p>
+        <p>{c.order.length} kapitler fra hva en bedrift er til en fullstendig verdsettelse, kvalitetsinvestering og sjekklister. Hvert kapittel slutter med en quiz på fem spørsmål. Får du minst {PASS} riktige, låses neste kapittel opp. Fremdriften lagres automatisk og følger deg mellom PC og mobil.</p>
         <div className="k-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Fremdrift i kurset"><span style={{ width: `${pct}%` }} /></div>
         <div className="k-barlabel">{passed} av {c.order.length} kapitler bestått · {pct} %</div>
         {resume && (

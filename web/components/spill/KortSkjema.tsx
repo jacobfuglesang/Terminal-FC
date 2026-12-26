@@ -3,16 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { KRITERIER, type KortData, mangler, MIN, type Sensor } from "@/lib/spill/kort";
+import { TYPER } from "@/lib/spill/kvalitet";
 import { KORTFORSOK } from "@/lib/spill/regler";
 import type { Tall, Varsel } from "@/lib/spill/tall";
 import { vis } from "@/lib/spill/tall";
 import { type Metode, METODER, type Navn, omvendt, resultat, type Scenario, sluttandel, verdi, type Verdsettelse } from "@/lib/spill/verdi";
 import { feiltekst, send, SpillFeil } from "./api";
+import Avkastning from "./Avkastning";
 import Kap from "./Kap";
 import OrdrePanel from "./OrdrePanel";
 import { kurs as fk, nf, prosent } from "./vis";
 
-export type Grunntall = { eps: number | null; epsNeste: number | null; bvps: number | null; ebitda: number | null; fcf: number | null; omsetning: number | null; netto: number | null; aksjer: number | null; margin: number | null; skatt: number | null; kapital: number | null; roe: number | null; vekst: number | null; valuta: string; fx: number | null };
+export type Grunntall = { eps: number | null; epsNeste: number | null; bvps: number | null; ebitda: number | null; fcf: number | null; omsetning: number | null; netto: number | null; aksjer: number | null; margin: number | null; skatt: number | null; kapital: number | null; roe: number | null; vekst: number | null; valuta: string; fx: number | null; justert: { fcf: number; sbc: number; vekstcapex: number; justert: number } | null; analytiker: number | null };
 type Konk = { symbol: string; navn: string; tall: Record<string, number | null> | null };
 type Props = {
   id: number; symbol: string; navn: string; status: string; start: KortData; kurs: number; bank: boolean; tall: Tall[]; varsler: Varsel[]; g: Grunntall; naere: Konk[]; alle: { symbol: string; navn: string }[];
@@ -112,7 +114,10 @@ export default function KortSkjema(p: Props) {
           <div className="g-frem"><div className="g-fremlinje" role="progressbar" aria-valuemin={0} aria-valuemax={9} aria-valuenow={ferdig.filter(Boolean).length} aria-label="Ferdige deler">{ferdig.map((x, i) => <a key={i} href={`#del-${i + 1}`} className={x ? "ok" : ""} aria-label={`Del ${i + 1}${x ? ", ferdig" : ""}`} />)}</div>
             <span>{ferdig.filter(Boolean).length} av 9 deler ferdig{status === "utkast" ? (lagret === "lagrer" ? " · lagrer …" : lagret === "lagret" ? " · lagret" : lagret === "feil" ? " · ble ikke lagret, prøver igjen når du skriver" : "") : endret ? " · endringene er ikke levert ennå" : ""}</span></div>
 
-          {steg(1, "Forretningsmodell", "11", <Tekst id="modell" navn="Hvordan tjener selskapet penger, og hva er konkurransefortrinnet?" hjelp="Skriv hvem kundene er, hva de betaler for, og hva som hindrer andre i å ta dem. Omtrent tre setninger." v={d.modell} min={MIN.modell} rader={4} last={last} sett={(s) => sett({ modell: s })} />)}
+          {steg(1, "Forretningsmodell", "11", <>
+            <fieldset className="g-typer" disabled={last}><legend>Hva slags selskap er det? <Kap id="32" kort /></legend>
+              <div className="g-metoder">{TYPER.map((x) => <label key={x.id} className={d.type === x.id ? "on" : ""}><input type="radio" name="type" checked={d.type === x.id} onChange={() => sett({ type: x.id })} /><b>{x.navn}</b><span>{x.kort}</span></label>)}</div></fieldset>
+            <Tekst id="modell" navn="Hvordan tjener selskapet penger, og hva er konkurransefortrinnet?" hjelp="Skriv hvem kundene er, hva de betaler for, og hva som hindrer andre i å ta dem. Omtrent tre setninger." v={d.modell} min={MIN.modell} rader={4} last={last} sett={(s) => sett({ modell: s })} /></>)}
 
           {steg(2, "Regnskapet", "9", <>
             <p className="g-hjelp">Tallene er hentet automatisk. Skriv hva de betyr, og hvorfor de er som de er.</p>
@@ -138,6 +143,8 @@ export default function KortSkjema(p: Props) {
               <div><span>Sikkerhetsmargin</span><b className="m">{r.margin === null ? "–" : r.margin < -999 ? "under −999 %" : prosent(r.margin)}</b><small>{r.margin === null ? "Fyll ut scenarioene" : r.margin >= p.regler.minMargin ? `Over regelen din på ${p.regler.minMargin} %` : `Under regelen din på ${p.regler.minMargin} %`}</small></div>
             </div>
             <Ekstra v={v} g={p.g} kurs={p.kurs} bank={p.bank} />
+            {(T("pe")?.v ?? 0) > 0 && <details className="g-ekstra" open={d.fv?.g !== undefined}><summary>Hva kan du vente å tjene? (frivillig) <Kap id="31" kort /></summary>
+              <Avkastning peNa={T("pe")!.v!} utbytte={T("dy")?.v ?? 0} historisk={T("epsc")?.v ?? null} analytiker={p.g.analytiker} krav={v.krav || 9} start={d.fv} last={last} sett={(fv) => sett({ fv })} /></details>}
             <Tekst id="verdiTekst" navn="Hvorfor er forutsetningene rimelige?" hjelp="Sammenlign med historikken, bransjen og hvor i konjunkturen selskapet er." v={d.verdiTekst} min={MIN.verdiTekst} last={last} sett={(s) => sett({ verdiTekst: s })} />
           </>)}
 
@@ -229,6 +236,7 @@ function Scenarioer({ v, g, settS, settV, per }: { v: Verdsettelse; g: Grunntall
 /** Omvendt DCF og følsomhet: hva må være sant, og hvor mye svinger svaret? */
 function Ekstra({ v, g, kurs, bank }: { v: Verdsettelse; g: Grunntall; kurs: number; bank: boolean }) {
   const o = !bank && g.fcf && g.fcf > 0 && g.aksjer && g.netto !== null && g.fx ? omvendt({ fcf: g.fcf, krav: v.krav || 9, langsiktig: v.langsiktig || 2, netto: g.netto, aksjer: g.aksjer, fx: g.fx, kurs }) : null;
+  const j = g.justert, oj = o !== null && j && j.justert > 0 && Math.abs(j.justert - j.fcf) > Math.abs(j.fcf) * 0.02 ? omvendt({ fcf: j.justert, krav: v.krav || 9, langsiktig: v.langsiktig || 2, netto: g.netto!, aksjer: g.aksjer!, fx: g.fx!, kurs }) : null;
   const n = v.scenarier.normal;
   const ta = sluttandel(v, n);
   let tab: { rad: string; kol: string; r: string[]; k: string[]; c: (number | null)[][] } | null = null;
@@ -241,7 +249,8 @@ function Ekstra({ v, g, kurs, bank }: { v: Verdsettelse; g: Grunntall; kurs: num
   if (o === null && !tab) return null;
   return (
     <div className="g-ekstra">
-      {o !== null && <p><b>Regn baklengs:</b> Med {prosent(v.krav || 9)} avkastningskrav må den frie kontantstrømmen vokse {prosent(o)} i året i fem år for at dagens kurs skal være riktig. Er det rimelig?</p>}
+      {o !== null && <p><b>Regn baklengs:</b> Med {prosent(v.krav || 9)} avkastningskrav må den frie kontantstrømmen vokse {prosent(o)} i året i fem år, og så gradvis saktere, for at dagens kurs skal være riktig. Er det rimelig? <Kap id="31" kort /></p>}
+      {oj !== null && j && <p><b>Med justert kontantstrøm: {prosent(oj)}.</b> {j.sbc > 0 ? `Aksjer til ansatte (${nf(j.sbc / 1e6)} mill.) er trukket fra. ` : ""}{j.vekstcapex > 0 ? `Investeringer utover avskrivningene (${nf(j.vekstcapex / 1e6)} mill.) er regnet som vekst og lagt til. ` : ""}Justeringen er omtrentlig.</p>}
       {ny !== null && <p><b>Nye investeringer gir {prosent(ny)} avkastning.</b> {ny < v.krav ? `Det er lavere enn kravet på ${prosent(v.krav)}, så mer vekst gjør aksjen mindre verdt.` : `Det er høyere enn kravet på ${prosent(v.krav)}, så vekst skaper verdi.`} <Kap id="13" kort /></p>}
       {ta !== null && <p><b>{prosent(ta, 0)}</b> av verdien i normalscenarioet ligger etter år 10. <Kap id="19" kort /></p>}
       {tab && <details><summary>Hvor følsomt er normalscenarioet?</summary><div className="g-rull"><table className="g-tab"><thead><tr><th>{tab.rad} \ {tab.kol}</th>{tab.k.map((x, i) => <th key={i} className="t-h">{x}</th>)}</tr></thead><tbody>{tab.c.map((rr, i) => <tr key={i}><td>{tab!.r[i]}</td>{rr.map((x, j) => <td key={j} className={`t-h m${i === 1 && j === 1 ? " midt" : ""}`}>{x === null ? "–" : `${fk(x)} kr`}</td>)}</tr>)}</tbody></table></div></details>}

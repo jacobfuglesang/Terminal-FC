@@ -1870,5 +1870,473 @@
    ],
    "why": "22 % × 1,72 = 37,84 %."
   }
+ ],
+ "28": [
+  {
+   "q": "Et selskap vil vokse 9 % i året og har ROIC på 18 %. Hvor mye av overskuddet må det reinvestere?",
+   "options": [
+    "50 %",
+    "9 %",
+    "18 %",
+    "100 %"
+   ],
+   "why": "Vekst delt på ROIC: 9 / 18 = 50 %."
+  },
+  {
+   "q": "FCF per aksje vokser 8 %, utbyttet er 2,5 %, og prisingen trekker ned 1,6 % i året. Hva er omtrent avkastningen?",
+   "options": [
+    "8,9 % i året",
+    "12,1 % i året",
+    "10,5 % i året",
+    "6,4 % i året"
+   ],
+   "why": "8 + 2,5 − 1,6 = 8,9 %."
+  },
+  {
+   "q": "Et rederi har ROIC på 35 % i år. Hva er den beste tolkningen?",
+   "options": [
+    "Ett godt år sier lite. Se på en hel syklus",
+    "Det er et kvalitetsselskap siden ROIC er over 20 %",
+    "Vollgraven er bred og kommer til å vare",
+    "ROIC kan ikke brukes på rederier, så tallet er uten verdi"
+   ],
+   "why": "Fraktratene svinger. Du må se på snittet over en hel syklus."
+  },
+  {
+   "q": "Hva fant Asness, Frazzini og Pedersen om kvalitetsaksjer?",
+   "options": [
+    "Høyere risikojustert avkastning, og prisen på kvalitet svinger",
+    "Kvalitet gir alltid høyest avkastning, uansett pris",
+    "Kvalitet virket i USA frem til 1980, men har ikke gitt noe siden",
+    "Kvalitetsaksjer er billigere enn dårlige aksjer"
+   ],
+   "why": "Funnet gjelder USA og 24 land samlet, og kvalitet har gitt mest etter perioder da den var billig."
+  },
+  {
+   "q": "Hvorfor passer kravene til kvalitet dårlig på en bank?",
+   "options": [
+    "Gjeld er råvaren, og fri kontantstrøm gir ikke mening",
+    "Banker har aldri vollgrav og bør unngås",
+    "Banker oppgir ikke resultat per aksje, så veksten kan ikke måles",
+    "Banker har alltid ROE under kapitalkostnaden"
+   ],
+   "why": "Bruk ROE, kapitaldekning og P/B i stedet (kapittel 21A)."
+  }
+ ],
+ "29": [
+  {
+   "q": "NOPAT øker fra 500 til 620 mill., og investert kapital fra 4 000 til 5 500 mill. Hva er ROIIC?",
+   "options": [
+    "8 %",
+    "12 %",
+    "11,3 %",
+    "24 %"
+   ],
+   "why": "120 / 1 500 = 8 %. Med kapitalkostnad på 9 % har den nye kapitalen ødelagt verdi så langt."
+  },
+  {
+   "q": "Et selskap verdt 100 kr per aksje kjøper tilbake egne aksjer til 125 kr. Hvem tjener?",
+   "options": [
+    "De som selger",
+    "De som blir",
+    "Alle eierne like mye",
+    "Bare selskapet"
+   ],
+   "why": "Tilbakekjøp over verdien flytter verdi fra dem som blir, til dem som selger."
+  },
+  {
+   "q": "Kjøperen er verdt 20 milliarder og betaler 1,2 milliarder i premie med kontanter. Hvor mye settes på spill?",
+   "options": [
+    "6 % av verdien",
+    "1,2 % av verdien",
+    "24 % av verdien",
+    "Ingenting, siden det er kontanter"
+   ],
+   "why": "1,2 / 20 = 6 %. Det er tapet hvis synergiene uteblir."
+  },
+  {
+   "q": "Hva kjennetegner oppkjøp som i snitt går best for kjøperen?",
+   "options": [
+    "Kontanter, lav premie og nær dagens virksomhet",
+    "Betaling i aksjer og høy premie",
+    "Budkrig med mange interesserte",
+    "Store kjøp betalt med aksjer, som skal forandre hele selskapet"
+   ],
+   "why": "Slike avtaler har bedre basisrater. Vinneren av en budkrig betaler ofte for mye."
+  },
+  {
+   "q": "Selskapet brukte 600 mill. på tilbakekjøp, men antall aksjer er uendret. Hva har trolig skjedd?",
+   "options": [
+    "Like mange nye aksjer er gitt til ansatte",
+    "Aksjene ble kjøpt til for lav kurs",
+    "Tilbakekjøpet er ikke registrert i aksjeboken ennå",
+    "Utbyttet ble betalt i aksjer til alle"
+   ],
+   "why": "Da er tilbakekjøpet i praksis en lønnskostnad."
+  }
+ ],
+ "30": [
+  {
+   "q": "Omløpsmidler 900, varelager 500 og kortsiktig gjeld 600. Hva er likviditetsgrad 2?",
+   "options": [
+    "0,67",
+    "1,50",
+    "0,83",
+    "1,80"
+   ],
+   "why": "(900 − 500) / 600 = 0,67. Likviditetsgrad 1 er 1,5, så selskapet avhenger av å selge lageret."
+  },
+  {
+   "q": "Lagerdager 80, kundedager 40 og leverandørdager 70. Hva er kontantsyklusen?",
+   "options": [
+    "50 dager",
+    "190 dager",
+    "30 dager",
+    "110 dager"
+   ],
+   "why": "80 + 40 − 70 = 50 dager."
+  },
+  {
+   "q": "Hvorfor kan fri kontantstrøm se for høy ut i et norsk regnskap med mye leie?",
+   "options": [
+    "Leieavdrag føres ofte under finansiering etter IFRS 16",
+    "Leie er alltid gratis det første året",
+    "Leie trekkes fra to ganger i driften, både som kostnad og som avdrag",
+    "Leieavtaler står ikke i noe regnskap"
+   ],
+   "why": "Trekk fra leieavdragene for å få et riktigere tall."
+  },
+  {
+   "q": "Hva trekker Buffett fra i sitt mål for eierresultat?",
+   "options": [
+    "Bare investeringene som trengs for å holde posisjonen",
+    "All capex, også til vekst",
+    "Bare utbyttet til aksjonærene",
+    "Investeringene over de siste fem årene, delt på resultatet i år"
+   ],
+   "why": "Definisjonen er fra aksjonærbrevet for 1986. Tallet må anslås."
+  },
+  {
+   "q": "Omsetning 100, faste kostnader 40, variable 40. Salget øker 10 %. Hvor mye øker resultatet?",
+   "options": [
+    "30 %",
+    "10 %",
+    "6 %",
+    "20 %"
+   ],
+   "why": "Resultatet går fra 20 til 26. Det er driftsgiring."
+  }
+ ],
+ "31": [
+  {
+   "q": "P/E 25, utbytte 1 %, vekst 12 % i året, og P/E 18 om ti år. Hva er forventet avkastning med tilnærmingen?",
+   "options": [
+    "10,2 % i året",
+    "13 % i året",
+    "15,8 % i året",
+    "7,2 % i året"
+   ],
+   "why": "12 + 1 − 2,8 = 10,2 %. Prisingen faller 28 % over ti år."
+  },
+  {
+   "q": "Hva svarer en omvendt DCF på?",
+   "options": [
+    "Hvilken vekst kursen forutsetter",
+    "Hva aksjen er verdt i dag",
+    "Når du bør selge aksjen for å slå indeksen",
+    "Hvor mye selskapet kan låne"
+   ],
+   "why": "Du setter verdien lik kursen og finner veksten som må til."
+  },
+  {
+   "q": "FCF 500, aksjer til ansatte 80, capex 300 og vedlikehold 260. Hva er justert FCF?",
+   "options": [
+    "460",
+    "540",
+    "380",
+    "620"
+   ],
+   "why": "500 − 80 + (300 − 260) = 460."
+  },
+  {
+   "q": "Hvorfor bør analytikernes vekst kuttes?",
+   "options": [
+    "Anslagene har i snitt vært nesten dobbelt så høye som veksten ble",
+    "Analytikere må etter reglene oppgi det høyeste anslaget sitt først",
+    "Veksten er alltid null etter fem år",
+    "Anslagene er oppgitt før skatt"
+   ],
+   "why": "Det fant McKinsey for amerikanske selskaper. Et kutt på 30 % er en fornuftig vane."
+  },
+  {
+   "q": "Et syklisk selskap har rekordresultat. Hva skjer med en omvendt DCF på årets kontantstrøm?",
+   "options": [
+    "Aksjen ser billigere ut enn den er",
+    "Aksjen ser dyrere ut enn den er",
+    "Svaret blir likt som i et normalår",
+    "Metoden viser at syklusen er over"
+   ],
+   "why": "Bruk et normalår. På toppen virker kravet til vekst kunstig lavt."
+  }
+ ],
+ "32": [
+  {
+   "q": "EBIT 300, EV 2 400, arbeidskapital 200 og driftsmidler 1 800. Hva er resultatavkastning og kapitalavkastning?",
+   "options": [
+    "12,5 % og 15 %",
+    "15 % og 12,5 %",
+    "8 % og 6,7 %",
+    "12,5 % og 16,7 %"
+   ],
+   "why": "300 / 2 400 = 12,5 % og 300 / 2 000 = 15 %."
+  },
+  {
+   "q": "Hva fant NHH-oppgaven om den magiske formelen på Oslo Børs?",
+   "options": [
+    "Meravkastning før kostnader, men usikker etter kostnader",
+    "Høy og statistisk sikker meravkastning, også etter handelskostnader",
+    "Formelen tapte mot indeksen hvert eneste år",
+    "Formelen kan ikke brukes på norske aksjer"
+   ],
+   "why": "0,5 % i måneden før kostnader fra 2003 til 2022. Etter kostnader var funnet ikke lenger sikkert på vanlig nivå."
+  },
+  {
+   "q": "Hvorfor er lav P/E ofte et faresignal for en syklisk aksje?",
+   "options": [
+    "Resultatet kan være på toppen av syklusen",
+    "Lav P/E betyr alltid at selskapet er konkurs",
+    "Sykliske selskaper regner resultatet per aksje på en annen måte",
+    "Utbyttet er da alltid for lavt"
+   ],
+   "why": "Faller resultatet, er den egentlige P/E-en mye høyere."
+  },
+  {
+   "q": "Hvilken av Lynch sine typer er et rederi som så vidt har unngått konkurs?",
+   "options": [
+    "Snuoperasjon",
+    "Treg vokser",
+    "Solid kjempe",
+    "Rask vokser"
+   ],
+   "why": "Det viktigste er om det har penger nok til å overleve og en konkret plan."
+  },
+  {
+   "q": "Hvem har laget grensene i Buffett-listen?",
+   "options": [
+    "Andre, ut fra brevene og kjøpene hans",
+    "Buffett selv, i brevet for 1986",
+    "Børstilsynet i USA",
+    "Benjamin Graham i 1949"
+   ],
+   "why": "Buffett har ikke gitt ut en slik liste. Grensene er tommelfingerregler."
+  }
+ ],
+ "33": [
+  {
+   "q": "Hvor høy årlig avkastning gir ti ganger pengene på 15 år?",
+   "options": [
+    "Omtrent 17 %",
+    "Omtrent 67 %",
+    "Omtrent 10 %",
+    "Omtrent 26 %"
+   ],
+   "why": "10^(1/15) − 1 = 16,6 %."
+  },
+  {
+   "q": "Resultatet per aksje femdobles, og P/E går fra 12 til 18. Hvor mange ganger mer er aksjen verdt?",
+   "options": [
+    "7,5 ganger",
+    "5 ganger",
+    "6,5 ganger",
+    "11 ganger"
+   ],
+   "why": "5 × 18 / 12 = 7,5."
+  },
+  {
+   "q": "20 av de 25 beste aksjene hadde gründer som toppsjef. Hva mangler?",
+   "options": [
+    "Hvordan det gikk med alle andre gründerselskaper",
+    "Navnene på de 25 selskapene og når de gikk på børs",
+    "Kursmålene til analytikerne",
+    "Alderen på gründerne"
+   ],
+   "why": "Uten taperne ser du bare overlevelsesskjevheten."
+  },
+  {
+   "q": "Hva er lærdommen fra Zynex?",
+   "options": [
+    "Sjekk hvem som betaler, og hvorfor de fortsetter",
+    "Gründerledede selskaper er tryggest",
+    "Høy bruttomargin beviser en vollgrav",
+    "En aksje som har steget 9 200 %, har bevist at metoden virker"
+   ],
+   "why": "Den største betaleren stanset pengene, selskapet søkte konkursbeskyttelse, og tidligere ledere er tiltalt."
+  },
+  {
+   "q": "Hva sier forskningen om små selskaper?",
+   "options": [
+    "Fordelen er svak hvis du tar med de dårlige selskapene",
+    "Små selskaper slår alltid de store, uansett hvor gode de er",
+    "Små selskaper taper alltid mot de store",
+    "Størrelse betyr bare noe i januar i Norge"
+   ],
+   "why": "Fordelen kommer tydelig frem når du holder selskaper av dårlig kvalitet utenfor."
+  }
+ ],
+ "34": [
+  {
+   "q": "Resultat 300, avskrivninger 120, fordringer +200, varelager +60 og leverandørgjeld +30. Hva er kontantstrømmen fra drift?",
+   "options": [
+    "190",
+    "420",
+    "650",
+    "130"
+   ],
+   "why": "300 + 120 − 200 − 60 + 30 = 190."
+  },
+  {
+   "q": "Et selskap selger årsabonnementer for 24 mill. 1. oktober. Hvor mye er inntekt i år?",
+   "options": [
+    "6 mill.",
+    "24 mill.",
+    "18 mill.",
+    "0"
+   ],
+   "why": "Tre av tolv måneder. Resten er forskudd fra kunder, altså gjeld."
+  },
+  {
+   "q": "Hvilket lagerprinsipp er ikke tillatt etter IFRS?",
+   "options": [
+    "LIFO",
+    "FIFO",
+    "Veid snitt",
+    "Alle tre er tillatt"
+   ],
+   "why": "Du møter det bare i noen amerikanske selskaper."
+  },
+  {
+   "q": "Kundefordringene vokser 25 % og salget 5 %. Hva bør du spørre om?",
+   "options": [
+    "Om kundene betaler, og om inntekt er ført for tidlig",
+    "Om selskapet har for lite varelager til å dekke etterspørselen",
+    "Om utbyttet bør økes",
+    "Ingenting, det er et godt tegn"
+   ],
+   "why": "Regn ut kundedager og les noten om fordringer."
+  },
+  {
+   "q": "Leverandørgjelden vokser mye raskere enn salget. Hva kan det bety?",
+   "options": [
+    "Selskapet betaler sent for å holde på pengene",
+    "Selskapet har fått billigere varer og bedre marginer",
+    "Kundene har betalt på forskudd",
+    "Selskapet har kjøpt tilbake aksjer"
+   ],
+   "why": "Kontantstrømmen ser da kunstig god ut."
+  }
+ ],
+ "35": [
+  {
+   "q": "Hva er den ekte risikoen for en langsiktig eier?",
+   "options": [
+    "Varig tap av penger",
+    "At kursen svinger",
+    "At aksjen er kjedelig",
+    "At andre tjener mer i år"
+   ],
+   "why": "Svingninger blir til varig tap hvis du må selge på bunnen."
+  },
+  {
+   "q": "Hva fant Vanguard om å kjøpe alt på en gang mot å fordele kjøpet?",
+   "options": [
+    "Alt på en gang var best i omtrent to av tre tilfeller",
+    "Fordeling var best i omtrent ni av ti tilfeller, også med kostnader",
+    "Det var ingen forskjell i det hele tatt",
+    "Det beste var å vente på et fall"
+   ],
+   "why": "Markedet stiger oftere enn det faller. Fordeling kan likevel gjøre det lettere å holde planen."
+  },
+  {
+   "q": "En ETF har gitt 14 % i året i fem år. Hva sier det om fondet?",
+   "options": [
+    "Mest om indeksen, lite om fondet",
+    "At forvalteren er dyktig",
+    "At de neste fem årene blir like gode",
+    "At kostnaden er lav"
+   ],
+   "why": "Fondet styrer kostnad og avvik fra indeksen, ikke avkastningen til markedet."
+  },
+  {
+   "q": "«Kutt taperne» og «fallende kurs er en gave». Hva avgjør hva du gjør?",
+   "options": [
+    "Om tesen din fortsatt holder",
+    "Hvor mye aksjen har falt",
+    "Hva venner og forum mener",
+    "Hvor lenge du har eid aksjen, og hva du betalte"
+   ],
+   "why": "Er tesen brutt, selg. Er den hel, kan du kjøpe mer."
+  },
+  {
+   "q": "Hva bør være på plass før du kjøper aksjer?",
+   "options": [
+    "En buffer, og penger du ikke trenger på fem år",
+    "Et lån med lav rente, så du kan kjøpe mer når kursene faller",
+    "Et tips fra noen som kjenner bransjen",
+    "Minst 25 ganger årsforbruket"
+   ],
+   "why": "Med buffer slipper du å selge når kursene er lave."
+  }
+ ],
+ "36": [
+  {
+   "q": "Prisen øker 8 % og salget faller 2 %. Hva er elastisiteten?",
+   "options": [
+    "−0,25, altså prisingsmakt",
+    "−4, altså svært prisfølsomt",
+    "0,25, altså stigende salg",
+    "−0,8, altså nær nøytralt"
+   ],
+   "why": "−2 / 8 = −0,25. Omsetningen øker omtrent 5,8 %."
+  },
+  {
+   "q": "Faste kostnader 24 mill., pris 120 kr og variabel kostnad 80 kr. Hvor mange enheter gir null i resultat?",
+   "options": [
+    "600 000",
+    "200 000",
+    "300 000",
+    "120 000"
+   ],
+   "why": "24 mill. / (120 − 80) = 600 000."
+  },
+  {
+   "q": "Hvilken markedsform gir vanligvis lavest lønnsomhet over tid?",
+   "options": [
+    "Fri konkurranse",
+    "Oligopol",
+    "Monopol",
+    "Monopolistisk konkurranse"
+   ],
+   "why": "Like varer og mange selgere presser avkastningen mot kapitalkostnaden."
+  },
+  {
+   "q": "Nominelt BNP vokser 6 % og prisene 4 %. Hva er den reelle veksten?",
+   "options": [
+    "Omtrent 1,9 %",
+    "Omtrent 10 %",
+    "Omtrent 6 %",
+    "Omtrent 1,5 %"
+   ],
+   "why": "1,06 / 1,04 − 1 = 1,9 %."
+  },
+  {
+   "q": "Hvilke selskaper faller ofte mest når avkastningskravet stiger?",
+   "options": [
+    "De med resultatet langt frem i tid",
+    "De med høyt utbytte i dag",
+    "De med netto kontanter og stabil drift",
+    "Forsikringsselskaper med mye penger i korte renter"
+   ],
+   "why": "Penger langt frem blir mindre verdt i dag når renten er høyere."
+  }
  ]
 }

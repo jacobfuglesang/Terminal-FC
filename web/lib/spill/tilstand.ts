@@ -180,7 +180,8 @@ async function gjorOpp(L: Lest): Promise<boolean> {
 
   // 5) Oppdrag
   const ferdig = new Set(L.oppdrag.map((o) => o.id));
-  for (const o of sjekkOppdrag({ ...L, konto })) {
+  const bestatt = ferdig.has("verktoy") ? undefined : new Set(Object.values(await progress()).filter((p) => p.passed).map((p) => p.id));
+  for (const o of sjekkOppdrag({ ...L, konto, bestatt })) {
     if (ferdig.has(o.id)) continue;
     await q`INSERT INTO spill_oppdrag (id, done_at, detalj) VALUES (${o.id}, ${L.now.toISOString()}, ${o.detalj}) ON CONFLICT (id) DO NOTHING`;
     endret = true;

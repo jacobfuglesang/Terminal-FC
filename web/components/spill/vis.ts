@@ -2,7 +2,7 @@
 export const nf = (v: number | null | undefined, d = 0) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : new Intl.NumberFormat("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v).replace("-", "−"));
 export const kr = (v: number | null | undefined, d = 0) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${nf(v, d)} kr`);
 export const kurs = (v: number | null | undefined) => (v === null || v === undefined ? "–" : nf(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) < 1 ? 3 : 2));
-export const prosent = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${nf(v, d)} %`);
+export const prosent = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${nf(v, d)}\u00a0%`);
 export const endring = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${v > 0 ? "+" : ""}${nf(v, d)} %`);
 export const pp = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "–" : `${v > 0 ? "+" : ""}${nf(v, d)}`);
 const D = (o: Intl.DateTimeFormatOptions, t: string) => new Intl.DateTimeFormat("nb-NO", { timeZone: "Europe/Oslo", ...o }).format(new Date(t.length === 10 ? `${t}T12:00:00Z` : t));

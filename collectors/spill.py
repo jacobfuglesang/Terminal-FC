@@ -51,13 +51,15 @@ SEED = [
 
 INC = ["TotalRevenue", "CostOfRevenue", "GrossProfit", "OperatingIncome", "EBIT", "EBITDA", "NormalizedEBITDA", "ReconciledDepreciation", "InterestExpense",
        "NetInterestIncome", "PretaxIncome", "TaxProvision", "TaxRateForCalcs", "NetIncome", "NetIncomeCommonStockholders", "NormalizedIncome",
-       "TotalUnusualItems", "DilutedEPS", "BasicEPS", "DilutedAverageShares", "BasicAverageShares"]
+       "TotalUnusualItems", "DilutedEPS", "BasicEPS", "DilutedAverageShares", "BasicAverageShares", "SellingGeneralAndAdministration", "ResearchAndDevelopment"]
 BAL = ["TotalAssets", "CurrentAssets", "CashAndCashEquivalents", "CashCashEquivalentsAndShortTermInvestments", "AccountsReceivable", "Receivables", "Inventory",
        "Goodwill", "GoodwillAndOtherIntangibleAssets", "NetPPE", "TotalLiabilitiesNetMinorityInterest", "CurrentLiabilities", "TotalDebt", "NetDebt",
        "LongTermDebt", "CurrentDebt", "CapitalLeaseObligations", "StockholdersEquity", "TotalEquityGrossMinorityInterest", "MinorityInterest",
-       "InvestedCapital", "OrdinarySharesNumber", "ShareIssued", "TreasurySharesNumber"]
+       "InvestedCapital", "OrdinarySharesNumber", "ShareIssued", "TreasurySharesNumber", "AccountsPayable", "Payables", "RetainedEarnings", "PreferredStock", "PreferredStockEquity"]
 CF = ["OperatingCashFlow", "CapitalExpenditure", "FreeCashFlow", "InvestingCashFlow", "FinancingCashFlow", "CashDividendsPaid", "CommonStockDividendPaid",
-      "RepurchaseOfCapitalStock", "IssuanceOfCapitalStock", "ChangeInWorkingCapital", "DepreciationAndAmortization", "StockBasedCompensation"]
+      "RepurchaseOfCapitalStock", "IssuanceOfCapitalStock", "ChangeInWorkingCapital", "DepreciationAndAmortization", "StockBasedCompensation",
+      "NetBusinessPurchaseAndSale", "PurchaseOfBusiness", "NetIssuancePaymentsOfDebt", "NetCommonStockIssuance"]
+FELT = 2  # øk når listene over får nye felt, så regnskapene hentes på nytt
 INFO = ["longName", "shortName", "sector", "industry", "country", "website", "currency", "financialCurrency", "fullTimeEmployees", "marketCap", "enterpriseValue",
         "sharesOutstanding", "floatShares", "heldPercentInsiders", "heldPercentInstitutions", "beta", "fiftyTwoWeekHigh", "fiftyTwoWeekLow", "forwardEps",
         "trailingEps", "bookValue", "numberOfAnalystOpinions", "mostRecentQuarter", "lastFiscalYearEnd"]
@@ -557,7 +559,7 @@ def _try(f, default=None):
 def fund_one(conn, s: str) -> dict:
     t = yf.Ticker(s)
     info = _try(lambda: t.info, {}) or {}
-    data: dict = {"hentet": datetime.now(timezone.utc).isoformat(), "info": {k: (info.get(k) if isinstance(info.get(k), str) else num(info.get(k))) for k in INFO}}
+    data: dict = {"hentet": datetime.now(timezone.utc).isoformat(), "felt": FELT, "info": {k: (info.get(k) if isinstance(info.get(k), str) else num(info.get(k))) for k in INFO}}
     summ = info.get("longBusinessSummary")
     data["info"]["summary"] = " ".join(str(summ).split())[:1500] if summ else None
     stmts = {}
@@ -605,9 +607,10 @@ def fund(conn, backfill: bool = False) -> int:
         cur.execute(
             """SELECT s.symbol FROM spill_stocks s LEFT JOIN spill_fund f USING (symbol)
                WHERE s.active AND (f.updated_at IS NULL OR f.updated_at < now() - (CASE WHEN s.tier = 1 THEN interval '3 days' ELSE interval '14 days' END)
+                 OR coalesce((f.data->>'felt')::int, 1) < %s
                  OR EXISTS (SELECT 1 FROM spill_meldinger m WHERE m.symbol = s.symbol AND m.kind = 'Rapport' AND m.published > f.updated_at
                             AND m.published < now() - interval '12 hours'))
-               ORDER BY (f.updated_at IS NULL) DESC, s.tier, f.updated_at NULLS FIRST, s.turnover DESC NULLS LAST""")
+               ORDER BY (f.updated_at IS NULL) DESC, s.tier, f.updated_at NULLS FIRST, s.turnover DESC NULLS LAST""", (FELT,))
         todo = [r[0] for r in cur.fetchall()]
         cur.execute("SELECT value FROM settings WHERE key = 'spill_fund_feil'")
         r = cur.fetchone()
@@ -642,7 +645,25 @@ def fund(conn, backfill: bool = False) -> int:
         except Exception as e:  # noqa: BLE001
             conn.rollback()
             print(f"  ! datakontroll: {type(e).__name__}: {str(e)[:120]}")
+        try:
+            coverage(conn)
+        except Exception as e:  # noqa: BLE001
+            conn.rollback()
+            print(f"  ! feltdekning: {type(e).__name__}: {str(e)[:120]}")
     return n
+
+
+def coverage(conn) -> None:
+    """Hvor mange selskaper som har feltene sjekklistene i spillet bruker. Bare antall, ingen kurser."""
+    keys = ["GrossProfit", "SellingGeneralAndAdministration", "ResearchAndDevelopment", "CurrentAssets", "CurrentLiabilities", "NetPPE", "AccountsPayable", "RetainedEarnings",
+            "StockBasedCompensation", "NetBusinessPurchaseAndSale", "NetIssuancePaymentsOfDebt", "CapitalExpenditure", "OperatingCashFlow", "InterestExpense"]
+    with conn.cursor() as cur:
+        cur.execute("""SELECT count(*) FILTER (WHERE coalesce((f.data->>'felt')::int, 1) >= %s), count(*) FROM spill_fund f JOIN spill_stocks s USING (symbol) WHERE s.active""", (FELT,))
+        ny, alle = cur.fetchone()
+        cur.execute("""SELECT h.data FROM spill_stocks s JOIN LATERAL (SELECT data FROM spill_hist x WHERE x.symbol = s.symbol AND x.freq = 'A' ORDER BY period_end DESC LIMIT 1) h ON true
+                       WHERE s.active AND coalesce(s.sector, '') <> 'Financial Services'""")
+        rows = [r[0] for r in cur.fetchall()]
+    print(f"  Feltdekning: {ny} av {alle} selskaper er hentet med nye felt. Av {len(rows)} uten finans har " + ", ".join(f"{k} {sum(1 for d in rows if d.get(k) is not None)}" for k in keys))
 
 
 def check(conn, tier: int = 1) -> None:

@@ -5,7 +5,8 @@ import { avbryt, avgjor, FORSOK, type Forslag, leggInn, prov } from "@/lib/spill
 import { type KortData, mangler, MIN } from "@/lib/spill/kort";
 import { addDays, osloDay } from "@/lib/spill/motor";
 import { SESONG_DAGER, START_KONTANTER } from "@/lib/spill/regler";
-import { lagSnap, sammendrag, selskap } from "@/lib/spill/selskap";
+import { TYPER } from "@/lib/spill/kvalitet";
+import { lagSnap, magiskRang, sammendrag, selskap } from "@/lib/spill/selskap";
 import { vurder } from "@/lib/spill/sensor";
 import { svar as tmSvar } from "@/lib/spill/tidsmaskin";
 import { tilstand, utfallForKort } from "@/lib/spill/tilstand";
@@ -25,6 +26,9 @@ function rens(d: Record<string, unknown>): KortData {
     modell: txt(d.modell, 2500), varsel: txt(d.varsel, 2500), verdiTekst: txt(d.verdiTekst, 2500), konkurrent: SYMBOL.test(String(d.konkurrent ?? "")) ? String(d.konkurrent) : "", konkurrentTekst: txt(d.konkurrentTekst, 2500),
     grunn1: txt(d.grunn1, 1500), grunn2: txt(d.grunn2, 1500), p91: tall(d.p91, 1, 99), p365: tall(d.p365, 1, 99), pTekst: txt(d.pTekst, 1500), salg: txt(d.salg, 1500), over: tall(d.over, 0, 1e7), under: tall(d.under, 0, 1e7), vekt: tall(d.vekt, 0, 20), vektTekst: txt(d.vektTekst, 1500),
   };
+  out.type = TYPER.find((x) => x.id === d.type)?.id ?? "";
+  const f = (d.fv ?? {}) as Record<string, unknown>;
+  out.fv = { g: tall(f.g, -50, 100) ?? undefined, pe: tall(f.pe, 0.5, 300) ?? undefined, ar: tall(f.ar, 1, 30) ?? undefined };
   const t = (d.tall ?? {}) as Record<string, unknown>;
   out.tall = Object.fromEntries(Object.entries(t).slice(0, 12).filter(([k]) => /^[a-z0-9]{1,12}$/.test(k)).map(([k, v]) => [k, txt(v, 900)]));
   const v = d.verdi as Record<string, unknown> | undefined;
@@ -97,7 +101,8 @@ export async function POST(req: Request) {
         if (d.konkurrent === k.symbol) return feil("Konkurrenten må være et annet selskap.");
         let konk = s.peers.find((p) => p.symbol === d.konkurrent) ?? null;
         if (!konk) { const c = await selskap(d.konkurrent!); if (c) konk = { symbol: c.aksje.symbol, navn: c.aksje.name, bransje: c.aksje.industry, tall: Object.fromEntries(c.tall.map((x) => [x.id, x.v])) }; }
-        const snap = { ...lagSnap(s, d, konk, t.today), bank };
+        const rang = await magiskRang().catch(() => ({}) as Awaited<ReturnType<typeof magiskRang>>);
+        const snap = { ...lagSnap(s, d, konk, t.today, rang[k.symbol]?.rang ?? null), bank };
         const sensor = await vurder(d, snap, s.tall);
         const r = (await q`UPDATE spill_kort SET data = ${JSON.stringify(d)}::jsonb, snap = ${JSON.stringify(snap)}::jsonb, sensor = ${JSON.stringify(sensor)}::jsonb, status = 'levert', levert_at = ${t.now.toISOString()},
           forste = coalesce(forste, ${sensor.sum}), siste = ${sensor.sum}, forsok = forsok + 1, updated_at = now() WHERE id = ${k.id} AND status IN ('utkast', 'levert') AND forsok = ${k.forsok} RETURNING id`) as Row[];

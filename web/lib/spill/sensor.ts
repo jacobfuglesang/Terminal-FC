@@ -2,6 +2,7 @@
 import { chat } from "@/lib/llm";
 import { type Hull, kortTall, type KortData, type Krit, KRITERIER, metodenavn, regelpoeng, regelsjekk, type Sensor, type Snap, sumPoeng } from "./kort";
 import { KAP } from "./kap";
+import { forventet, typeNavn } from "./kvalitet";
 import { median, type Tall, vis } from "./tall";
 import { resultat } from "./verdi";
 
@@ -13,8 +14,8 @@ Faste regler:
 - Skriv på enkel norsk bokmål, i korte setninger. Snakk direkte til eleven med «du».
 - Vær streng, men rettferdig. Tom eller upresis tekst gir 0. Riktig, men uten årsak gir 1. Konkret, begrunnet og koblet til tallene gir 2.
 Fem deler, 0, 1 eller 2 poeng på hver:
-forretning: forstår eleven hvordan selskapet tjener penger, og om konkurransefortrinnet er ekte?
-regnskap: er tallene tolket riktig, med årsak, og er varseltegnene tatt på alvor?
+forretning: forstår eleven hvordan selskapet tjener penger, om konkurransefortrinnet er ekte, og stemmer selskapstypen eleven har valgt (treg vokser, solid kjempe, rask vokser, syklisk, snuoperasjon eller skjult verdi) med tallene?
+regnskap: er tallene tolket riktig, med årsak, og er varseltegnene tatt på alvor? Kravene til kvalitet er tommelfingerregler. Sykliske selskaper og banker skal ikke trekkes for å bryte dem.
 verdi: er metoden riktig for bransjen, og er forutsetningene realistiske og begrunnet?
 risiko: er de to grunnene til at det går galt konkrete, ulike og viktige, og er konkurrenten brukt?
 plan: henger sannsynlighet, sikkerhetsmargin, størrelse og salgsregel sammen, og kan salgsregelen sjekkes?
@@ -36,21 +37,30 @@ export function kortTekst(d: KortData, s: Snap, tall: Tall[]): string {
     return `${n}: ${del}, sannsynlighet ${v.vekter[n]} %, verdi ${r?.per[n] === null || !r ? "?" : r.per[n]!.toFixed(0)} kr`;
   };
   return `Selskap: ${s.navn}. Sektor: ${s.sektor ?? "ukjent"}, bransje: ${s.bransje ?? "ukjent"}. Kurs: ${f1(s.kurs, " kr")}. Regnskapsvaluta: ${s.valuta}.
-TALL FRA REGNSKAPET (automatiske): ${[...new Set([...kortTall(s.bank), "pe", "pb", "evebitda", "fcfy", "omsc", "ekandel", "payout", "rente"])].map((id) => T(id) + hist(id)).filter((x) => !x.endsWith(": –")).join("; ")}
+TALL FRA REGNSKAPET (automatiske): ${[...new Set([...kortTall(s.bank), "pe", "pb", "evebitda", "fcfy", "omsc", "epsc", "fcfm", "capexoms", "roiic", "lg1", "ekandel", "payout", "rente"])].map((id) => T(id) + hist(id)).filter((x) => !x.endsWith(": –")).join("; ")}
 VARSELTEGN: ${s.varsler.length ? s.varsler.map((x) => `${x.navn} – ${x.tekst}`).join(" | ") : "ingen"}
 KONKURRENT: ${s.konkurrent ? `${s.konkurrent.navn}: ${["pe", "pb", "evebitda", "ebitm", "roic", "roe", "omsv", "ngebitda"].filter((id) => s.konkurrent!.tall[id] !== null && s.konkurrent!.tall[id] !== undefined).map((id) => `${tall.find((t) => t.id === id)?.navn ?? id} ${f1(s.konkurrent!.tall[id])}`).join(", ")}` : "ikke valgt"}
+KVALITETSKRAV OPPFYLT: ${s.kvalitet ? `${s.kvalitet.ok} av ${s.kvalitet.av}` : "ukjent"}
 <kort>
+0 Type selskap eleven har valgt: ${typeNavn(d.type)}
 1 Forretningsmodell og fortrinn: ${d.modell}
 2 Kommentarer til tallene: ${kortTall(s.bank).map((id) => `${T(id)} → ${d.tall?.[id]}`).join(" | ")}
 3 Varseltegn: ${d.varsel || "(ingen kommentar)"}
 4 Verdsettelse med ${metodenavn(v?.metode)}: ${sc("svak")}; ${sc("normal")}; ${sc("sterk")}.${v && v.metode !== "pe" && v.metode !== "evebitda" ? ` Avkastningskrav ${v.krav} %, evig vekst ${v.langsiktig} %.` : ""} Vektet verdi ${f1(s.verdi, " kr")}, sikkerhetsmargin ${f1(s.margin, " %")}.
-  Begrunnelse: ${d.verdiTekst}
+  Begrunnelse: ${d.verdiTekst}${fvTekst(d, s)}
 5 Mot konkurrenten: ${d.konkurrentTekst}
 6 Hvorfor det kan gå galt: (a) ${d.grunn1} (b) ${d.grunn2}
 7 Sannsynlighet for å slå OSEBX: 3 måneder ${d.p91} %, 12 måneder ${d.p365} %. Begrunnelse: ${d.pTekst}
 8 Salgsregel: ${d.salg} Vurder på nytt under ${d.under} kr og over ${d.over} kr.
 9 Størrelse: ${d.vekt} % av kontoen. Begrunnelse: ${d.vektTekst}
 </kort>`;
+}
+
+function fvTekst(d: KortData, s: Snap): string {
+  const v = d.fv, pe = s.tall.pe;
+  if (v?.g === undefined || v.pe === undefined || v.ar === undefined || !pe) return "";
+  const f = forventet({ g: v.g, peNa: pe, peSlutt: v.pe, ar: v.ar, utbytte: s.tall.dy ?? 0 });
+  return f ? `\n  Elevens regnestykke for forventet avkastning: vekst ${f1(v.g, " %")} i året, P/E fra ${f1(pe)} til ${f1(v.pe)} om ${v.ar} år, utbytte ${f1(s.tall.dy, " %")}. Gir ${f1(f.noyaktig, " %")} i året.` : "";
 }
 
 // Setninger som ligner på råd eller kursmål fjernes, selv om modellen skulle skrive dem

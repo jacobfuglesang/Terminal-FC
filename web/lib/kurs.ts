@@ -87,6 +87,8 @@ export function render(md: string): string {
     math.push(`<div class="k-math">${html}</div>`);
     return `\n\nKMATH${math.length - 1}KMATH\n\n`;
   });
+  // Tall skal ikke brytes over to linjer på mobil: «3 650», «40 %»
+  src = src.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) (?=%)/g, "$1\u00a0");
   // Fasit: fra «**Fasit:**» til neste avsnitt som starter med fet tekst eller en overskrift
   const fasit: string[] = [];
   src = src.replace(/\*\*Fasit:\*\*\n([\s\S]*?)(?=\n\*\*[^\n]|\n#{1,3} |$)/g, (_, body: string) => {

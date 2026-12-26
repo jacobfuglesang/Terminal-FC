@@ -1,12 +1,15 @@
 // Kjøpskortet: feltene, hva som må være fylt ut, og regelsjekken som finner hull uten KI.
+import { erSyklisk, forventet, type Type, typeNavn } from "./kvalitet";
 import { METODER, resultat, sluttandel, type Verdsettelse } from "./verdi";
 
 export type KortData = {
   modell?: string;
+  type?: Type | "";
   tall?: Record<string, string>;
   varsel?: string;
   verdi?: Verdsettelse;
   verdiTekst?: string;
+  fv?: { g?: number; pe?: number; ar?: number }; // forventet avkastning: vekst, P/E til slutt og antall år
   konkurrent?: string;
   konkurrentTekst?: string;
   grunn1?: string;
@@ -25,6 +28,7 @@ export type Snap = {
   dato: string; navn: string; sektor: string | null; bransje: string | null; bank: boolean; valuta: string; fx: number | null; kurs: number | null;
   tall: Record<string, number | null>; varsler: { id: string; navn: string; tekst: string; kap: string }[];
   konkurrent: { symbol: string; navn: string; tall: Record<string, number | null> } | null; verdi: number | null; margin: number | null; historisk: number | null;
+  kvalitet?: { ok: number; av: number }; magisk?: number | null;
 };
 export type Krit = "forretning" | "regnskap" | "verdi" | "risiko" | "plan";
 export const KRITERIER: { id: Krit; navn: string; sporsmal: string }[] = [
@@ -48,6 +52,7 @@ const len = (s?: string) => (s ?? "").trim().length;
 export function mangler(d: KortData, o: { bank: boolean; varsler: number; kurs: number | null }): { steg: number; tekst: string }[] {
   const m: { steg: number; tekst: string }[] = [];
   const kort = (steg: number, navn: string, s: string | undefined, min: number) => { if (len(s) < min) m.push({ steg, tekst: len(s) ? `${navn}: skriv litt mer (${len(s)} av minst ${min} tegn)` : `${navn} mangler` }); };
+  if (!d.type) m.push({ steg: 1, tekst: "Velg hva slags selskap det er" });
   kort(1, "Forretningsmodell", d.modell, MIN.modell);
   const t = kortTall(o.bank).filter((id) => len(d.tall?.[id]) < MIN.tall).length;
   if (t) m.push({ steg: 2, tekst: `Kommentar til ${t} av 5 tall mangler eller er for kort (minst ${MIN.tall} tegn)` });
@@ -81,6 +86,10 @@ export function regelsjekk(d: KortData, s: Snap): Hull[] {
   // Forretning
   if (len(d.modell) < 140) add("forretning", "Forretningsmodellen er kort. Hvem er kundene, og hva hindrer konkurrenter i å ta dem?", "11");
   if (!/fortrinn|konkurran|kostnad|merkevare|patent|skala|nettverk|bytte|lisens|markedsandel|monopol|teknolog|kontrakt/i.test(d.modell ?? "")) add("forretning", "Du nevner ikke noe konkurransefortrinn. Skriv hva det er, eller at selskapet ikke har noe.", "11", true);
+  // Selskapstypen skal stemme med tallene (Lynch, kapittel 32)
+  if (d.type && erSyklisk(s) && !["syklisk", "snu", "skjult"].includes(d.type)) add("forretning", `Bransjen er syklisk, men du har valgt «${typeNavn(d.type).toLowerCase()}». Hvorfor følger ikke resultatet råvareprisen eller økonomien?`, "32", !/syklus|syklisk|kontrakt|normal/i.test(alt));
+  if (d.type === "rask" && s.historisk !== null && s.historisk < 10) add("forretning", `Du kaller selskapet en rask vokser, men omsetningen har vokst ${p0(s.historisk)} i året. Hva skal endre seg?`, "32", true);
+  if (d.type === "snu" && !/kontant|gjeld|lån|refinans|emisjon|likvid/i.test(alt)) add("risiko", "I en snuoperasjon er det viktigste om pengene rekker. Skriv om kontanter, gjeld og forfall.", "32", true);
   // Regnskap
   const tekst = kortTall(s.bank).map((k) => d.tall?.[k] ?? "").join(" ");
   if (tekst.length < 260) add("regnskap", "Kommentarene til tallene er korte. Skriv hva som er årsaken til tallet, ikke bare om det er høyt eller lavt.", "9");
@@ -109,6 +118,14 @@ export function regelsjekk(d: KortData, s: Snap): Hull[] {
     if (s.bank && v.metode !== "bank" && v.metode !== "pe") add("verdi", "Dette er en bank eller et finansselskap. DCF og EV/EBITDA passer dårlig. Bruk P/B fra ROE eller P/E.", "21a", true);
     if (!s.bank && v.metode === "bank") add("verdi", "P/B fra ROE er laget for banker og forsikring. Velg en annen metode.", "22", true);
     if (/energy|marine|materials|shipping|oil|metal|chemical|farm/i.test(`${s.sektor} ${s.bransje}`) && !/syklus|syklisk|normal|snitt|rate|pris|topp|bunn/i.test(d.verdiTekst ?? "")) add("verdi", "Bransjen er syklisk. Skriv om inntjeningen du bruker, er fra et godt, normalt eller dårlig år.", "21a", true);
+  }
+  // Forventet avkastning, når den er fylt ut
+  const pe = s.tall.pe ?? null, fv = d.fv;
+  if (fv?.g !== undefined && fv.pe !== undefined && fv.ar !== undefined && pe) {
+    const f = forventet({ g: fv.g, peNa: pe, peSlutt: fv.pe, ar: fv.ar, utbytte: s.tall.dy ?? 0 });
+    if (fv.pe > pe * 1.1) add("verdi", `Du regner med at P/E stiger fra ${pe.toFixed(1).replace(".", ",")} til ${String(fv.pe).replace(".", ",")}. Da kommer deler av avkastningen fra håpet om at andre betaler mer. Prøv med samme P/E som nå.`, "31", true);
+    if (fv.g > 15 && (s.historisk === null || fv.g > s.historisk + 8)) add("verdi", `${p0(fv.g)} vekst i året i ${fv.ar} år er det svært få selskaper som klarer.`, "31", true);
+    if (f && f.noyaktig < 7 && (d.p365 ?? 50) > 55) add("plan", `Med dine egne tall gir aksjen ${p1(f.noyaktig)} i året. Det er lite for en aksje, men du tror likevel at den slår indeksen.`, "31", true);
   }
   // Risiko
   const like = (a?: string, b?: string) => { const x = new Set((a ?? "").toLowerCase().match(/[a-zæøå]{5,}/g) ?? []), y = ((b ?? "").toLowerCase().match(/[a-zæøå]{5,}/g) ?? []); return y.length ? y.filter((w) => x.has(w)).length / y.length : 0; };

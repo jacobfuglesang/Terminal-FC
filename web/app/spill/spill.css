@@ -291,13 +291,38 @@ details.g-boks > summary { font-weight: 600; color: var(--text); font-size: 15px
 .g-kalib .x { grid-column: 2; display: flex; justify-content: space-between; padding-top: 7px; }
 .g-kalib i { font-style: normal; }
 
+/* Kvalitet og sjekklister */
+.g-krav2, .g-bruk { list-style: none; padding: 0 !important; }
+.g-krav2 li { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(130px, auto); gap: 12px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line2); }
+.g-krav2 li:first-child, .g-bruk li:first-child { border-top: 0; }
+.g-krav2 b, .g-bruk b { display: block; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.g-krav2 small, .g-bruk small { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.g-tegn { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 50%; font-size: 12px; color: var(--muted); }
+.g-krav2 li[data-ok="ja"] .g-tegn { background: var(--text); color: var(--bg); border-color: var(--text); }
+.g-kv { text-align: right; }
+.g-kv .m { color: var(--text); font-size: 14px; }
+.g-bruk li { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr) 52px; gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line2); }
+.g-bruk .m { text-align: right; font-size: 14px; }
+.g-stolpe { display: block; height: 10px; border-radius: 4px; background: var(--line2); overflow: hidden; }
+.g-stolpe i { display: block; height: 100%; border-radius: 4px; background: #3987e5; }
+.g-merk { border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: var(--muted); max-width: 90ch; }
+.g-merk b { color: var(--text); }
+.g-stort b { font-size: 22px; }
+.g-typer { border: 0; padding: 0; margin: 6px 0 18px; min-width: 0; }
+.g-metoder label { align-content: start; }
+.g-typer legend { padding: 0; margin-bottom: 9px; font-weight: 600; font-size: 14.5px; }
+.g-avk { display: grid; gap: 10px; margin-top: 8px; }
+.g-avk small { display: block; margin-top: 5px; font-size: 12.5px; color: var(--dim); }
+.g-avk p { font-size: 14px; color: var(--muted); }
+.g-avk p b { color: var(--text); font-size: 17px; }
+
 @media (max-width: 860px) {
   .g-to, .g-tallgrid { grid-template-columns: minmax(0, 1fr); }
   .g-tallrad { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 @media (max-width: 640px) {
   .g-topp { flex-wrap: wrap; gap: 0 14px; padding: 8px 16px 0; min-height: 0; }
-  .g-merke { flex: 1; }
+  .g-tegn { flex: 1; }
   .g-meny { order: 3; flex: 1 0 100%; margin: 4px -16px 0; padding: 0 6px; }
   .g-meny a { padding: 9px 11px; }
   .g-main { padding: 18px 14px 40px; }
@@ -337,3 +362,9 @@ details.g-boks > summary { font-weight: 600; color: var(--text); font-size: 15px
   .g-sc .g-sum td { font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) { html:has(.g-app) { scroll-behavior: smooth; } }
+@media (max-width: 640px) {
+  .g-krav2 li { grid-template-columns: 22px minmax(0, 1fr); }
+  .g-kv { grid-column: 2; text-align: left; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .g-bruk li { grid-template-columns: minmax(0, 1fr) 52px; }
+  .g-bruk .g-stolpe { grid-column: 1 / -1; order: 3; }
+}
