@@ -28,12 +28,12 @@ INDEXES = [(INDEX, "OSEBX"), ("^OSEAX", "OSEAX (hele Oslo Børs)"), ("OBX.OL", "
 TIER1 = 25              # de 25 mest omsatte aksjene på Oslo Børs utenom sykliske bransjer, med minst ett års historikk
 TIER1_MCAP = 10e9       # er det for få så store, fylles listen opp med de nest største ned til TIER1_MIN
 TIER1_MIN = 4e9
-TIER_RULE = 4           # økes når regelen over endres, så nivåene settes på nytt én gang
+TIER_RULE = 5           # økes når regelen over endres, så nivåene settes på nytt én gang
 MIN_TURNOVER = 2e6      # kroner per dag i snitt siste tre måneder
 MIN_MCAP = 1e9
 # Bransjer der resultatet følger en råvarepris eller økonomien. Samme regel ligger i web/lib/spill/tall.ts.
 CYCLICAL = re.compile(r"energy|marine|materials|shipping|oil|metal|chemical|farm|alumin|steel|paper|airline", re.I)
-CYCLICAL_EXTRA = {"MOWI", "SALM", "LSG", "AUSS", "BAKKA", "GSF", "MAS", "SALME", "ANDF", "IFISH", "PROXI", "NTS", "AKER", "SNI", "ODF", "WWI", "WWIB", "BELCO", "HAUTO", "WAWI", "CADLR", "NAS"}
+CYCLICAL_EXTRA = {"MOWI", "SALM", "LSG", "AUSS", "BAKKA", "GSF", "MAS", "SALME", "ANDF", "IFISH", "PROXI", "NTS", "AKER", "SNI", "ODF", "WWI", "WWIB", "BELCO", "HAUTO", "WAWI", "CADLR", "NAS", "DOFG", "SEA1", "REACH", "OTL", "AKAST", "AKSO", "SOFF", "EIOF"}
 SCENARIOS = Path(__file__).resolve().parent.parent / "web" / "content" / "tidsmaskin.json"
 
 # Startliste i tilfelle Yahoos liste over hele børsen ikke svarer. (symbol, navn, nivå)
@@ -149,6 +149,8 @@ def universe(conn) -> list[str]:
                         (s, name, 1 if s in top else 2, turn, mcap))
             conn.commit()
             print(f"  Aksjeliste: {len(rows)} aksjer fra Yahoo. Nivå 1: " + ", ".join(s[:-3] for s in top))
+            if new_rule:  # til kontroll: står det et selskap her som egentlig lever av råvarer eller skip, må det inn i CYCLICAL_EXTRA
+                print("  Regnet som ikke sykliske: " + ", ".join(f"{r[0][:-3]} ({sec[r[0]][1]})" for r in ok if r[0] in sec))
         elif not n:
             with conn.cursor() as cur:
                 cur.executemany("INSERT INTO spill_stocks (symbol, name, tier) VALUES (%s,%s,%s) ON CONFLICT (symbol) DO NOTHING", SEED)

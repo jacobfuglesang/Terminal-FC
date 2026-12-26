@@ -80,7 +80,7 @@ function fyll(v: Record<string, number>, y?: Periode): Record<string, number> {
 
 /** Bransjer der resultatet følger en råvarepris eller konjunkturen. Der sier ett år lite. */
 // Noen få selskaper har en bransje hos Yahoo som skjuler at de lever av laks, olje eller skip. Samme liste ligger i collectors/spill.py.
-export const SYKLISK_EKSTRA = ["MOWI", "SALM", "LSG", "AUSS", "BAKKA", "GSF", "MAS", "SALME", "ANDF", "IFISH", "PROXI", "NTS", "AKER", "SNI", "ODF", "WWI", "WWIB", "BELCO", "HAUTO", "WAWI", "CADLR", "NAS"];
+export const SYKLISK_EKSTRA = ["MOWI", "SALM", "LSG", "AUSS", "BAKKA", "GSF", "MAS", "SALME", "ANDF", "IFISH", "PROXI", "NTS", "AKER", "SNI", "ODF", "WWI", "WWIB", "BELCO", "HAUTO", "WAWI", "CADLR", "NAS", "DOFG", "SEA1", "REACH", "OTL", "AKAST", "AKSO", "SOFF", "EIOF"];
 export const erSyklisk = (g: { symbol?: string; sektor: string | null; bransje: string | null }) => /energy|marine|materials|shipping|oil|metal|chemical|farm|alumin|steel|paper|airline/i.test(`${g.sektor} ${g.bransje}`) || (!!g.symbol && SYKLISK_EKSTRA.includes(g.symbol.replace(/\.OL$/, "")));
 export const erBank = (g: Pick<Grunnlag, "sektor" | "bransje">) => g.sektor === "Financial Services" && /bank|insur|capital markets|asset|credit|financial/i.test(g.bransje ?? "bank");
 
