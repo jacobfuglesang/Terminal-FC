@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import TmSkjema from "@/components/spill/TmSkjema";
 import { apen, fasit } from "@/lib/spill/tidsmaskin";
-import { tilstand } from "@/lib/spill/tilstand";
+import { sidetilstand } from "@/lib/spill/tilstand";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tidsmaskin" };
 
 export default async function Situasjon({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const t = await tilstand(), s = await apen(id);
+  const t = await sidetilstand(), s = await apen(id);
   if (!s) notFound();
   return (
     <div className="g-smal">

@@ -1,14 +1,15 @@
 import { nf } from "@/components/spill/vis";
 import { FASIT_DAGER, GOD_BESLUTNING, KORTFORSOK, KURSFALL_PCT, KURTASJE_MIN, KURTASJE_PCT, LIKVIDITET_PCT, LIMIT_DAGER, MAKS_VEKT, RENTE_FRADRAG, START_KONTANTER, VURDER_FRIST } from "@/lib/spill/regler";
-import { krevInnlogging } from "@/lib/spill/tilstand";
+import { slippInn } from "@/lib/spill/opplaring/lager";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Regler" };
 const p = (v: number) => String(v).replace(".", ",");
 
 export default async function Regler() {
-  await krevInnlogging();
+  await slippInn();
   const R: [string, string][] = [
+    ["Opplæringen", `Spillet åpner når du har bestått ni oppdrag. Det siste er et kjøpskort om en ekte aksje med minst ${GOD_BESLUTNING} av 10 poeng. Etterpå kan du ta oppdragene om igjen når du vil, og alt lagres automatisk.`],
     ["Aksjene", "På nivå 1 kan du handle 25 av de mest omsatte aksjene på Oslo Børs. Olje, shipping, laks, metaller og andre sykliske bransjer er holdt utenfor, fordi Compounding Quality unngår dem. De låses opp på nivå 2, og er skjult i listen til du ber om dem."],
     ["Startkapital", `${nf(START_KONTANTER)} fiktive kroner. Porteføljen følger med fra sesong til sesong, bare poengene nullstilles.`],
     ["Kurser", "Ekte kurser fra Yahoo Finance, 15 minutter forsinket. De hentes hvert 15. minutt når børsen er åpen."],

@@ -8,7 +8,7 @@ import { forventet, justertFcf, typeNavn } from "@/lib/spill/kvalitet";
 import { RUTER, type Rute } from "@/lib/spill/poeng";
 import { selskap, type SelskapData } from "@/lib/spill/selskap";
 import { basis, ek, nettogjeld, vis } from "@/lib/spill/tall";
-import { type Tilstand, tilstand, utfallForKort } from "@/lib/spill/tilstand";
+import { type Tilstand, sidetilstand, utfallForKort } from "@/lib/spill/tilstand";
 import { resultat, vekstAvkastning } from "@/lib/spill/verdi";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export const metadata = { title: "Kjøpskort" };
 
 export default async function KortSide({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
-  const t = await tilstand();
+  const t = await sidetilstand("prove");
   const k = t.kort.find((x) => x.id === id);
   if (!k) notFound();
   const d = await selskap(k.symbol);
@@ -32,6 +32,7 @@ export default async function KortSide({ params }: { params: Promise<{ id: strin
         <KortSkjema key={`${k.id}-${k.status}`} id={k.id} symbol={k.symbol} navn={d.aksje.name} status={k.status} start={k.data} kurs={d.kurs!.price} bank={b.bank} tall={d.tall} varsler={d.varsler} tallIds={kortTall(b.bank)} valuta={b.valuta}
           g={{ eps: b.eps, epsNeste: b.epsValuta === b.valuta ? b.epsNeste : null, bvps: b.bvps, ebitda: b.ebitda, fcf: b.fcf, omsetning: b.omsetning, netto: b.netto, aksjer: b.aksjer, margin: b.ebitMargin, skatt: b.skatt, kapital: kapital(b.p), roe: b.roe, vekst: d.tall.find((x) => x.id === "omsc")?.v ?? null, valuta: b.valuta, fx: d.g.fx, justert: justertFcf(b.p ?? undefined), analytiker: analytiker(d.g.fund), dps: d.g.utbytte12 !== null && d.g.fx ? d.g.utbytte12 / d.g.fx : null, pe: d.tall.find((x) => x.id === "pe")?.v ?? null, epsc: d.tall.find((x) => x.id === "epsc")?.v ?? null }}
           naere={d.peers.map((p) => ({ symbol: p.symbol, navn: p.navn, tall: p.tall }))} alle={d.alle.map((a) => ({ symbol: a.symbol, navn: a.navn }))} niva={t.niva} sensor={k.sensor} forsok={k.forsok} forste={k.forste} svarMot={k.svarMot} nav={t.konto.nav} apen={t.apen}
+          modus={t.prove ? "prove" : t.aktiv ? "vanlig" : t.startDag ? "vent" : "bestatt"} hjelp={t.kort.filter((x) => x.id !== k.id && x.forsok > 0).length < 3}
           regler={{ minMargin: t.sesong?.regler.minMargin ?? 10, maksVekt: t.sesong?.regler.maksVekt ?? 6 }} />
       )}
     </div>

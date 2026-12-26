@@ -1,13 +1,13 @@
 import Kap from "@/components/spill/Kap";
 import { dato } from "@/components/spill/vis";
 import { OPPDRAG } from "@/lib/spill/oppdrag";
-import { tilstand } from "@/lib/spill/tilstand";
+import { sidetilstand } from "@/lib/spill/tilstand";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Oppdrag" };
 
 export default async function Oppdrag() {
-  const t = await tilstand(), g = Object.fromEntries(t.oppdrag.map((o) => [o.id, o]));
+  const t = await sidetilstand(), g = Object.fromEntries(t.oppdrag.map((o) => [o.id, o]));
   return (
     <>
       <div className="g-tittel"><h1>Oppdrag</h1><p>Hvert oppdrag gir 3 poeng i sesongen du fullfører det, uansett hvordan kursen går. Ingen av dem krever at du handler mer. De sjekkes automatisk.</p></div>

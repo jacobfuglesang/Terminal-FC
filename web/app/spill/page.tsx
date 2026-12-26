@@ -6,7 +6,7 @@ import { tick } from "@/lib/spill/base";
 import { dayDiff } from "@/lib/spill/motor";
 import { MAKS_VEKT, START_KONTANTER } from "@/lib/spill/regler";
 import { OPPDRAG } from "@/lib/spill/oppdrag";
-import { type Tilstand, tilstand } from "@/lib/spill/tilstand";
+import { type Tilstand, sidetilstand } from "@/lib/spill/tilstand";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,7 @@ export function usikkerhet(s: Tilstand["stat"]): string {
 }
 
 export default async function Oversikt() {
-  const t = await tilstand();
+  const t = await sidetilstand();
   if (!t.startDag || !t.sesong) return <Velkommen />;
   const s = t.sesong, k = t.konto;
   const apne = t.vurderinger.filter((v) => !v.svart), venter = t.ordre.filter((o) => o.status === "venter"), utkast = t.kort.filter((x) => x.status === "utkast"), levert = t.kort.filter((x) => x.status === "levert" && x.levert && dayDiff(x.levert.slice(0, 10), t.today) <= 30);
@@ -104,7 +104,7 @@ function Slutt({ t }: { t: Tilstand }) {
 function Velkommen() {
   return (
     <div className="g-smal">
-      <div className="g-tittel"><h1>Bli en bedre investor</h1><p>Du får {kr(START_KONTANTER)} i fiktive penger og ekte aksjer på Oslo Børs.</p></div>
+      <div className="g-tittel"><h1>Klar for ekte aksjer</h1><p>Opplæringen er bestått. Du får {kr(START_KONTANTER)} i fiktive penger og ekte aksjer på Oslo Børs.</p></div>
       <ol className="g-slik">
         <li><b>Finn et selskap.</b> Alle nøkkeltall, regnskapet og kvartalsrapportene ligger på selskapssiden.</li>
         <li><b>Skriv et kjøpskort.</b> Kjøpsknappen er låst til analysen er ferdig. En AI-sensor gir den 0–10 poeng og finner hullene.</li>

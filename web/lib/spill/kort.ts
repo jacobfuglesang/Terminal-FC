@@ -52,11 +52,11 @@ const len = (s?: string) => (s ?? "").trim().length;
 /** Hva som mangler før kortet kan leveres. Steg er nummeret på delen i skjemaet. */
 export function mangler(d: KortData, o: { bank: boolean; varsler: number; kurs: number | null }): { steg: number; tekst: string }[] {
   const m: { steg: number; tekst: string }[] = [];
-  const kort = (steg: number, navn: string, s: string | undefined, min: number) => { if (len(s) < min) m.push({ steg, tekst: len(s) ? `${navn}: skriv litt mer (${len(s)} av minst ${min} tegn)` : `${navn} mangler` }); };
+  const kort = (steg: number, navn: string, s: string | undefined, min: number) => { if ((s ?? "").includes("…")) m.push({ steg, tekst: `${navn}: bytt ut prikkene (…) med dine egne ord` }); else if (len(s) < min) m.push({ steg, tekst: len(s) ? `${navn}: skriv litt mer (${len(s)} av minst ${min} tegn)` : `${navn} mangler` }); };
   if (!d.type) m.push({ steg: 1, tekst: "Velg hva slags selskap det er" });
   kort(1, "Forretningsmodell", d.modell, MIN.modell);
-  const t = kortTall(o.bank).filter((id) => len(d.tall?.[id]) < MIN.tall).length;
-  if (t) m.push({ steg: 2, tekst: `Kommentar til ${t} av 5 tall mangler eller er for kort (minst ${MIN.tall} tegn)` });
+  const t = kortTall(o.bank).filter((id) => len(d.tall?.[id]) < MIN.tall || d.tall![id].includes("…")).length;
+  if (t) m.push({ steg: 2, tekst: `Kommentar til ${t} av 5 tall mangler, er for kort (minst ${MIN.tall} tegn) eller har prikker (…) igjen fra malen` });
   if (o.varsler) kort(3, "Kommentar til varseltegnene", d.varsel, MIN.varsel);
   const r = d.verdi ? resultat(d.verdi, o.kurs) : null;
   if (!r || r.snitt === null) m.push({ steg: 4, tekst: "Fyll ut alle tallene i de tre scenarioene" });

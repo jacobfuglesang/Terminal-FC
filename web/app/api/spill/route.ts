@@ -4,7 +4,10 @@ import { type Row, sdb, SYMBOL } from "@/lib/spill/base";
 import { avbryt, avgjor, FORSOK, type Forslag, leggInn, prov } from "@/lib/spill/handel";
 import { type KortData, mangler, MIN } from "@/lib/spill/kort";
 import { addDays, osloDay } from "@/lib/spill/motor";
-import { SESONG_DAGER, START_KONTANTER } from "@/lib/spill/regler";
+import { finnOppdrag } from "@/lib/spill/opplaring/alle";
+import { bestaProve, lagreOppdrag, lesTilgang } from "@/lib/spill/opplaring/lager";
+import { tilbakemelding } from "@/lib/spill/opplaring/sensor";
+import { GOD_BESLUTNING, PROVEFORSOK, SESONG_DAGER, START_KONTANTER } from "@/lib/spill/regler";
 import { TYPER } from "@/lib/spill/kvalitet";
 import { lagSnap, magiskRang, sammendrag, selskap } from "@/lib/spill/selskap";
 import { vurder } from "@/lib/spill/sensor";
@@ -15,6 +18,9 @@ import { basis } from "@/lib/spill/tall";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
+
+/** Det du trenger til sluttprøven. Alt annet er låst til opplæringen er bestått. */
+const PROVE_OK = new Set(["nyttkort", "lagre", "slettkort", "lever", "svarmot", "sammendrag"]);
 
 const feil = (error: string, status = 400, mer: Record<string, unknown> = {}) => NextResponse.json({ error, ...mer }, { status });
 const txt = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
@@ -47,7 +53,20 @@ export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const q = await sdb();
   try {
-    switch (b.type) {
+    const o = await lesTilgang(), type = String(b.type ?? "");
+    if (!o.bestatt && !type.startsWith("opplaring-") && !(o.prove && PROVE_OK.has(type))) return feil("Dette er låst til du har bestått opplæringen.", 403, { laast: true });
+    switch (type) {
+      // ---------- Opplæringen ----------
+      case "opplaring-lagre": {
+        const r = await lagreOppdrag(String(b.id ?? ""), { svar: b.svar, steg: b.steg, nytt: b.nytt === true });
+        return "feil" in r ? feil(r.feil, r.status) : NextResponse.json(r);
+      }
+      case "opplaring-ki": {
+        const s = finnOppdrag(String(b.id ?? ""))?.steg.find((x) => x.id === b.steg);
+        if (!s || s.t !== "skriv") return feil("Fant ikke oppgaven.", 404);
+        const r = await tilbakemelding(s, txt(b.tekst, 2500));
+        return "error" in r ? feil(r.error, r.status) : NextResponse.json(r);
+      }
       // ---------- Sesong ----------
       case "sesong": {
         const t = await tilstand();
@@ -71,7 +90,7 @@ export async function POST(req: Request) {
         const s = String(b.symbol ?? "");
         const t = await tilstand(), a = t.aksjer[s];
         if (!a) return feil("Ukjent aksje", 404);
-        if (!t.aktiv) return feil("Start en sesong først.");
+        if (!t.aktiv && !o.prove) return feil("Start en sesong først.");
         if (a.tier > 1 && t.niva < 2 && !t.konto.positions.some((p) => p.symbol === s)) return feil("Aksjen låses opp på nivå 2.");
         const har = t.kort.find((k) => k.symbol === s && (k.status === "utkast" || (k.status === "levert" && k.levert && osloDay(k.levert) >= addDays(t.today, -30))));
         if (har) return NextResponse.json({ id: har.id });
@@ -90,7 +109,8 @@ export async function POST(req: Request) {
         const t = await tilstand(), k = t.kort.find((x) => x.id === Number(b.id));
         if (!k) return feil("Fant ikke kortet", 404);
         if (k.status !== "utkast" && k.status !== "levert") return feil("Kortet er låst.", 409);
-        if (k.forsok >= FORSOK) return feil(`Du har brukt alle ${FORSOK} forsøkene. Bestem deg nå: kjøp eller stå over.`, 409);
+        const maks = o.prove ? PROVEFORSOK : FORSOK;
+        if (k.forsok >= maks) return feil(o.prove ? `Du har brukt alle ${maks} forsøkene på dette kortet. Lag et kort om en annen aksje.` : `Du har brukt alle ${maks} forsøkene. Bestem deg nå: kjøp eller stå over.`, 409);
         const d = rens((b.data ?? k.data) as Record<string, unknown>);
         if (d.verdi?.metode === "utvidet" && t.niva < 2) return feil("Den utvidede DCF-modellen låses opp på nivå 2.");
         const s = await selskap(k.symbol);
@@ -107,7 +127,9 @@ export async function POST(req: Request) {
         const r = (await q`UPDATE spill_kort SET data = ${JSON.stringify(d)}::jsonb, snap = ${JSON.stringify(snap)}::jsonb, sensor = ${JSON.stringify(sensor)}::jsonb, status = 'levert', levert_at = ${t.now.toISOString()},
           forste = coalesce(forste, ${sensor.sum}), siste = ${sensor.sum}, forsok = forsok + 1, updated_at = now() WHERE id = ${k.id} AND status IN ('utkast', 'levert') AND forsok = ${k.forsok} RETURNING id`) as Row[];
         if (!r.length) return feil("Kortet ble endret i en annen fane. Last siden på nytt.", 409);
-        return NextResponse.json({ ok: true, sensor, snap, forsok: k.forsok + 1 });
+        const bestatt = o.prove && sensor.sum >= GOD_BESLUTNING;
+        if (bestatt) await bestaProve(k.id, sensor.sum);
+        return NextResponse.json({ ok: true, sensor, snap, forsok: k.forsok + 1, bestatt });
       }
       case "svarmot": {
         const s = txt(b.tekst, 2000).trim();

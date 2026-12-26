@@ -4,13 +4,17 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { KRITERIER, type KortData, mangler, MIN, type Sensor } from "@/lib/spill/kort";
 import { KUTT, TYPER } from "@/lib/spill/kvalitet";
-import { KORTFORSOK, MAKS_VEKT } from "@/lib/spill/regler";
+import { GOD_BESLUTNING, KORTFORSOK, MAKS_VEKT, PROVEFORSOK } from "@/lib/spill/regler";
 import type { Tall, Varsel } from "@/lib/spill/tall";
 import { vis } from "@/lib/spill/tall";
 import { EVIG, KRAV, type Metode, METODER, type Navn, omvendt, resultat, type Scenario, sluttandel, vekstAvkastning, verdi, type Verdsettelse } from "@/lib/spill/verdi";
 import { feiltekst, send, SpillFeil } from "./api";
 import Avkastning from "./Avkastning";
+import Link from "next/link";
+import { MAL, TALLORD } from "@/lib/spill/opplaring/hjelp";
 import Kap from "./Kap";
+import Hjelp from "./opplaring/Hjelp";
+import { Ord } from "./opplaring/Rik";
 import OrdrePanel from "./OrdrePanel";
 import { kurs as fk, nf, prosent } from "./vis";
 
@@ -19,6 +23,7 @@ type Konk = { symbol: string; navn: string; tall: Record<string, number | null> 
 type Props = {
   id: number; symbol: string; navn: string; status: string; start: KortData; kurs: number; bank: boolean; tall: Tall[]; varsler: Varsel[]; g: Grunntall; naere: Konk[]; alle: { symbol: string; navn: string }[];
   niva: number; sensor: Sensor | null; forsok: number; forste: number | null; svarMot: string | null; nav: number; apen: boolean; regler: { minMargin: number; maksVekt: number }; valuta: string; tallIds: string[];
+  modus: "vanlig" | "prove" | "bestatt" | "vent"; hjelp: boolean; // prove: sluttprøven i opplæringen. bestatt: rett etterpå. vent: mellom to sesonger
 };
 const SC: { id: Navn; navn: string }[] = [{ id: "svak", navn: "Svak" }, { id: "normal", navn: "Normal" }, { id: "sterk", navn: "Sterk" }];
 const les = (s: string): number | undefined => { const v = Number(s.replace(/\s/g, "").replace("−", "-").replace(",", ".")); return s.trim() === "" || !Number.isFinite(v) ? undefined : v; };
@@ -32,13 +37,13 @@ function Tallfelt({ v, sett, navn, enhet, bred }: { v: number | undefined | null
   return <span className={`g-tall${bred ? " bred" : ""}`}><input aria-label={navn} inputMode="decimal" value={t} onChange={(e) => { setT(e.target.value); const n = les(e.target.value); sist.current = n; sett(n); }} />{enhet && <em>{enhet}</em>}</span>;
 }
 
-function Tekst({ id, navn, v, sett, min, rader = 3, hjelp, last }: { id: string; navn: string; v?: string; sett: (s: string) => void; min: number; rader?: number; hjelp?: string; last?: boolean }) {
-  const n = (v ?? "").trim().length;
+function Tekst({ id, navn, v, sett, min, rader = 3, hjelp, last, mal }: { id: string; navn: string; v?: string; sett: (s: string) => void; min: number; rader?: number; hjelp?: string; last?: boolean; mal?: string }) {
+  const n = (v ?? "").trim().length, prikker = (v ?? "").includes("…");
   return (
     <label className="g-blokk" htmlFor={id}>{navn}
       {hjelp && <small>{hjelp}</small>}
       <textarea id={id} rows={rader} value={v ?? ""} disabled={last} onChange={(e) => sett(e.target.value)} />
-      <span className={`g-teller${n >= min ? " ok" : ""}`}>{n >= min ? "✓" : `${n} av minst ${min} tegn`}</span>
+      <span className={`g-teller${n >= min && !prikker ? " ok" : ""}`}>{mal && !n && !last && <button type="button" className="g-lenke g-mal" onClick={(e) => { e.preventDefault(); sett(mal); }}>Sett inn en mal</button>}{prikker ? "Bytt ut prikkene (…) med dine egne ord" : n >= min ? "✓" : `${n} av minst ${min} tegn`}</span>
     </label>
   );
 }
@@ -79,7 +84,7 @@ export default function KortSkjema(p: Props) {
   const m = useMemo(() => mangler(d, { bank: p.bank, varsler: varsler.length, kurs: p.kurs }), [d, p.bank, p.kurs, varsler.length]);
   const r = resultat(v, p.kurs);
   const ferdig = Array.from({ length: 9 }, (_, i) => !m.some((x) => x.steg === i + 1));
-  const klar = m.length === 0;
+  const klar = m.length === 0, forsteTomme = ferdig.indexOf(false) + 1, maks = p.modus === "prove" ? PROVEFORSOK : KORTFORSOK;
   const last = sender;
 
   async function lever() {
@@ -88,8 +93,8 @@ export default function KortSkjema(p: Props) {
     setSender(true);
     try {
       if (venter.current) { clearTimeout(venter.current); venter.current = null; }
-      const x = await send<{ sensor: Sensor; forsok: number }>({ type: "lever", id: p.id, data: d });
-      setSensor(x.sensor); setForsok(x.forsok); setStatus("levert"); setEndret(false);
+      const x = await send<{ sensor: Sensor; forsok: number; bestatt?: boolean }>({ type: "lever", id: p.id, data: d });
+      setSensor(x.sensor); setForsok(x.forsok); setStatus("levert"); setEndret(false); if (x.bestatt) router.refresh(); // låser opp menyen
       topp.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       const mg = e instanceof SpillFeil && Array.isArray(e.data.mangler) ? (e.data.mangler as { tekst: string }[]).map((x) => x.tekst).join(". ") : "";
@@ -102,6 +107,7 @@ export default function KortSkjema(p: Props) {
   const steg = (n: number, tittel: string, kap: string, barn: React.ReactNode) => (
     <section className="g-steg" id={`del-${n}`} aria-labelledby={`del-${n}-t`}>
       <header><span className={`g-nr${ferdig[n - 1] ? " ok" : ""}`} aria-hidden="true">{ferdig[n - 1] ? "✓" : n}</span><h2 id={`del-${n}-t`}>{tittel}</h2><Kap id={kap} kort /></header>
+      <Hjelp steg={n} bank={p.bank} apen={p.hjelp && n === forsteTomme} />
       {barn}
     </section>
   );
@@ -109,7 +115,7 @@ export default function KortSkjema(p: Props) {
   return (
     <div ref={topp} className="g-kortside">
       {status === "levert" && sensor && <Resultatpanel {...p} sensor={sensor} forsok={forsok} vekt={d.vekt ?? 5} endret={endret} onFerdig={() => router.refresh()} />}
-      {status === "levert" && forsok >= KORTFORSOK ? null : (
+      {status === "levert" && forsok >= maks ? null : (
         <>
           <div className="g-frem"><div className="g-fremlinje" role="progressbar" aria-valuemin={0} aria-valuemax={9} aria-valuenow={ferdig.filter(Boolean).length} aria-label="Ferdige deler">{ferdig.map((x, i) => <a key={i} href={`#del-${i + 1}`} className={x ? "ok" : ""} aria-label={`Del ${i + 1}${x ? ", ferdig" : ""}`} />)}</div>
             <span>{ferdig.filter(Boolean).length} av 9 deler ferdig{status === "utkast" ? (lagret === "lagrer" ? " · lagrer …" : lagret === "lagret" ? " · lagret" : lagret === "feil" ? " · ble ikke lagret, prøver igjen når du skriver" : "") : endret ? " · endringene er ikke levert ennå" : ""}</span></div>
@@ -117,20 +123,20 @@ export default function KortSkjema(p: Props) {
           {steg(1, "Forretningsmodell", "11", <>
             <fieldset className="g-typer" disabled={last}><legend>Hva slags selskap er det? <Kap id="32" kort /></legend>
               <div className="g-metoder">{TYPER.map((x) => <label key={x.id} className={d.type === x.id ? "on" : ""}><input type="radio" name="type" checked={d.type === x.id} onChange={() => sett({ type: x.id })} /><b>{x.navn}</b><span>{x.kort}</span></label>)}</div></fieldset>
-            <Tekst id="modell" navn="Hvordan tjener selskapet penger, og hva er konkurransefortrinnet?" hjelp="Skriv hvem kundene er, hva de betaler for, og hva som hindrer andre i å ta dem. Omtrent tre setninger." v={d.modell} min={MIN.modell} rader={4} last={last} sett={(s) => sett({ modell: s })} /></>)}
+            <Tekst id="modell" mal={MAL.modell} navn="Hvordan tjener selskapet penger, og hva er konkurransefortrinnet?" hjelp="Skriv hvem kundene er, hva de betaler for, og hva som hindrer andre i å ta dem. Omtrent tre setninger." v={d.modell} min={MIN.modell} rader={4} last={last} sett={(s) => sett({ modell: s })} /></>)}
 
           {steg(2, "Regnskapet", "9", <>
             <p className="g-hjelp">Tallene er hentet automatisk. Skriv hva de betyr, og hvorfor de er som de er.</p>
             {p.tallIds.map((id) => { const t = T(id); return (
               <div key={id} className="g-tallrad">
-                <div><b>{t?.navn ?? id}</b><span className="m">{t ? vis(t.v, t.enhet, p.valuta) : "–"}</span>{t && t.hist.length > 1 && <small>{t.hist.slice(-4).map((h) => `${h.p}: ${vis(h.v, t.enhet, p.valuta)}`).join(" · ")}</small>}{t && <small>{t.les}</small>}</div>
-                <Tekst id={`tall-${id}`} navn={`Kommentar til ${(t?.navn ?? id).replace(/^(Omsetning|Avkastning|Fri|Netto|Egenkapital|Utbytte|Gjeld|Vekst)/, (x) => x.toLowerCase())}`} v={d.tall?.[id]} min={MIN.tall} rader={2} last={last} sett={(s) => sett({ tall: { ...d.tall, [id]: s } })} />
+                <div><b>{TALLORD[id] ? <Ord id={TALLORD[id]} tekst={t?.navn ?? id} /> : t?.navn ?? id}</b><span className="m">{t ? vis(t.v, t.enhet, p.valuta) : "–"}</span>{t && t.hist.length > 1 && <small>{t.hist.slice(-4).map((h) => `${h.p}: ${vis(h.v, t.enhet, p.valuta)}`).join(" · ")}</small>}{t && <small>{t.les}</small>}</div>
+                <Tekst id={`tall-${id}`} mal={MAL.tall} navn={`Kommentar til ${(t?.navn ?? id).replace(/^(Omsetning|Avkastning|Fri|Netto|Egenkapital|Utbytte|Gjeld|Vekst)/, (x) => x.toLowerCase())}`} v={d.tall?.[id]} min={MIN.tall} rader={2} last={last} sett={(s) => sett({ tall: { ...d.tall, [id]: s } })} />
               </div>); })}
           </>)}
 
           {steg(3, "Varseltegn", "9a", varsler.length ? <>
             <ul className="g-varsler">{varsler.map((x) => <li key={x.id}><b>{x.navn}</b> {x.tekst} <Kap id={x.kap} kort /></li>)}</ul>
-            <Tekst id="varsel" navn="Hva er forklaringen på disse?" hjelp="Kommenter hvert varseltegn. Finner du ikke svaret i rapporten, skriv det." v={d.varsel} min={MIN.varsel} last={last} sett={(s) => sett({ varsel: s })} />
+            <Tekst id="varsel" mal={MAL.varsel} navn="Hva er forklaringen på disse?" hjelp="Kommenter hvert varseltegn. Finner du ikke svaret i rapporten, skriv det." v={d.varsel} min={MIN.varsel} last={last} sett={(s) => sett({ varsel: s })} />
           </> : <p className="g-hjelp">Den automatiske sjekken fant ingen varseltegn. Det betyr ikke at det ikke finnes noen, så se gjennom rapporten likevel.</p>)}
 
           {steg(4, "Verdien", "31", <>
@@ -145,7 +151,7 @@ export default function KortSkjema(p: Props) {
             <Ekstra v={v} g={p.g} kurs={p.kurs} bank={p.bank} />
             {v.metode !== "vekst" && (T("pe")?.v ?? 0) > 0 && <details className="g-ekstra" open={d.fv?.g !== undefined}><summary>Hva kan du vente å tjene? (frivillig) <Kap id="31" kort /></summary>
               <Avkastning peNa={T("pe")!.v!} utbytte={T("dy")?.v ?? 0} historisk={T("epsc")?.v ?? null} analytiker={p.g.analytiker} krav={v.krav || KRAV} start={d.fv} last={last} sett={(fv) => sett({ fv })} /></details>}
-            <Tekst id="verdiTekst" navn="Hvorfor er forutsetningene rimelige?" hjelp="Sammenlign med det selskapet har klart før, hva ledelsen sier, og analytikernes anslag med 30 % kutt." v={d.verdiTekst} min={MIN.verdiTekst} last={last} sett={(s) => sett({ verdiTekst: s })} />
+            <Tekst id="verdiTekst" mal={MAL.verdiTekst} navn="Hvorfor er forutsetningene rimelige?" hjelp="Sammenlign med det selskapet har klart før, hva ledelsen sier, og analytikernes anslag med 30 % kutt." v={d.verdiTekst} min={MIN.verdiTekst} last={last} sett={(s) => sett({ verdiTekst: s })} />
           </>)}
 
           {steg(5, "Sammenligning", "22", <>
@@ -155,13 +161,13 @@ export default function KortSkjema(p: Props) {
                 <optgroup label="Alle andre">{p.alle.filter((x) => x.symbol !== p.symbol && !p.naere.some((y) => y.symbol === x.symbol)).map((x) => <option key={x.symbol} value={x.symbol}>{x.navn}</option>)}</optgroup></select></label>
             {konk && <div className="g-rull"><table className="g-tab"><thead><tr><th>Nøkkeltall</th><th className="t-h">{p.navn}</th><th className="t-h">{p.naere.find((x) => x.symbol === d.konkurrent)?.navn}</th></tr></thead><tbody>{(p.bank ? ["pe", "pb", "roe", "ekandel", "omsv", "dy"] : ["pe", "evebitda", "ebitm", "roic", "omsv", "ngebitda"]).map((id) => { const t = T(id); return t ? <tr key={id}><td>{t.navn}</td><td className="t-h m">{vis(t.v, t.enhet)}</td><td className="t-h m">{vis(konk[id] ?? null, t.enhet)}</td></tr> : null; })}</tbody></table></div>}
             {d.konkurrent && !konk && <p className="g-hjelp">Se tallene på <a href={`/spill/aksje/${d.konkurrent}`} target="_blank" rel="noopener">selskapssiden</a>.</p>}
-            <Tekst id="konkurrentTekst" navn="Hvorfor er de priset ulikt?" v={d.konkurrentTekst} min={MIN.konkurrentTekst} last={last} sett={(s) => sett({ konkurrentTekst: s })} />
+            <Tekst id="konkurrentTekst" mal={MAL.konkurrentTekst} navn="Hvorfor er de priset ulikt?" v={d.konkurrentTekst} min={MIN.konkurrentTekst} last={last} sett={(s) => sett({ konkurrentTekst: s })} />
           </>)}
 
           {steg(6, "Hva kan gå galt?", "25", <>
             <p className="g-hjelp">Tenk deg at det har gått ett år, og aksjen har falt 40 %. Hva skjedde?</p>
-            <Tekst id="grunn1" navn="Den mest sannsynlige grunnen" v={d.grunn1} min={MIN.grunn} rader={2} last={last} sett={(s) => sett({ grunn1: s })} />
-            <Tekst id="grunn2" navn="En helt annen grunn" v={d.grunn2} min={MIN.grunn} rader={2} last={last} sett={(s) => sett({ grunn2: s })} />
+            <Tekst id="grunn1" mal={MAL.grunn1} navn="Den mest sannsynlige grunnen" v={d.grunn1} min={MIN.grunn} rader={2} last={last} sett={(s) => sett({ grunn1: s })} />
+            <Tekst id="grunn2" mal={MAL.grunn2} navn="En helt annen grunn" v={d.grunn2} min={MIN.grunn} rader={2} last={last} sett={(s) => sett({ grunn2: s })} />
           </>)}
 
           {steg(7, "Sannsynlighet", "25", <>
@@ -169,11 +175,11 @@ export default function KortSkjema(p: Props) {
             {([["p91", "De neste 3 månedene"], ["p365", "De neste 12 månedene"]] as const).map(([k, n]) => (
               <label key={k} className="g-skyv" htmlFor={k}>{n}<input id={k} type="range" min={1} max={99} value={d[k] ?? 50} disabled={last} onChange={(e) => sett({ [k]: Number(e.target.value) })} /><b className="m">{d[k] ? `${d[k]} %` : "–"}</b></label>
             ))}
-            <Tekst id="pTekst" navn="Hvorfor akkurat disse tallene?" v={d.pTekst} min={MIN.pTekst} rader={2} last={last} sett={(s) => sett({ pTekst: s })} />
+            <Tekst id="pTekst" mal={MAL.pTekst} navn="Hvorfor akkurat disse tallene?" v={d.pTekst} min={MIN.pTekst} rader={2} last={last} sett={(s) => sett({ pTekst: s })} />
           </>)}
 
           {steg(8, "Salgsregel", "25", <>
-            <Tekst id="salg" navn="Når selger du?" hjelp="Skriv noe som kan sjekkes i selskapet: at ROIC eller marginen faller, at fortrinnet svekkes, eller at kursen krever urimelig høy vekst. At kursen har steget, er ikke en grunn." v={d.salg} min={MIN.salg} rader={2} last={last} sett={(s) => sett({ salg: s })} />
+            <Tekst id="salg" mal={MAL.salg} navn="Når selger du?" hjelp="Skriv noe som kan sjekkes i selskapet: at ROIC eller marginen faller, at fortrinnet svekkes, eller at kursen krever urimelig høy vekst. At kursen har steget, er ikke en grunn." v={d.salg} min={MIN.salg} rader={2} last={last} sett={(s) => sett({ salg: s })} />
             <div className="g-felter"><label>Vurder på nytt under (kr)<Tallfelt navn="Vurder på nytt under, kroner" v={d.under} sett={(x) => sett({ under: x ?? null })} /></label><label>Vurder på nytt over (kr)<Tallfelt navn="Vurder på nytt over, kroner" v={d.over} sett={(x) => sett({ over: x ?? null })} /></label></div>
             <p className="g-hjelp">Kursen er {fk(p.kurs)} kr nå. Når den når en av grensene, spør spillet deg hva du vil gjøre. Det selger aldri for deg.</p>
           </>)}
@@ -182,14 +188,14 @@ export default function KortSkjema(p: Props) {
             <label className="g-skyv" htmlFor="vekt">Andel av kontoen<input id="vekt" type="range" min={1} max={MAKS_VEKT} value={d.vekt ?? 5} disabled={last} onChange={(e) => sett({ vekt: Number(e.target.value) })} /><b className="m">{d.vekt ? `${d.vekt} %` : "–"}</b></label>
             <p className="g-hjelp">Compounding Quality starter med 3–6 %, mest der kvaliteten er høyest. Vinnere får vokse videre av seg selv.</p>
             {(d.vekt ?? 0) > p.regler.maksVekt && <p className="g-advarsel">Over regelen din på {p.regler.maksVekt} %.</p>}
-            <Tekst id="vektTekst" navn="Hvorfor denne størrelsen?" v={d.vektTekst} min={MIN.vektTekst} rader={2} last={last} sett={(s) => sett({ vektTekst: s })} />
+            <Tekst id="vektTekst" mal={MAL.vektTekst} navn="Hvorfor denne størrelsen?" v={d.vektTekst} min={MIN.vektTekst} rader={2} last={last} sett={(s) => sett({ vektTekst: s })} />
           </>)}
 
           <div className="g-lever">
             {vismangler && !klar && <div className="g-advarsel" role="alert"><b>Dette mangler</b><ul>{m.map((x, i) => <li key={i}><a href={`#del-${x.steg}`}>Del {x.steg}</a>: {x.tekst}</li>)}</ul></div>}
             {feil && <p className="g-feil" role="alert">{feil}</p>}
-            <button type="button" className="g-knapp stor" disabled={sender} onClick={lever}>{sender ? "Sensoren leser kortet …" : status === "levert" ? `Lever på nytt (forsøk ${forsok + 1} av ${KORTFORSOK})` : "Lever til sensoren"}</button>
-            <p className="g-hjelp">{klar ? "Kortet er klart." : `${m.length} ting gjenstår.`} Du kan levere høyst {KORTFORSOK} ganger. Kortet låses når du kjøper eller står over.</p>
+            <button type="button" className="g-knapp stor" disabled={sender} onClick={lever}>{sender ? "Sensoren leser kortet …" : status === "levert" ? `Lever på nytt (forsøk ${forsok + 1} av ${maks})` : "Lever til sensoren"}</button>
+            <p className="g-hjelp">{klar ? "Kortet er klart." : `${m.length} ting gjenstår.`} Du kan levere høyst {maks} ganger. {p.modus === "prove" ? `Du trenger ${GOD_BESLUTNING} av 10 poeng for å bestå.` : "Kortet låses når du kjøper eller står over."}</p>
           </div>
         </>
       )}
@@ -283,7 +289,10 @@ function Resultatpanel(p: Props & { vekt: number; endret: boolean; onFerdig: () 
           <Tekst id="svarmot" navn="Hva svarer du?" v={svar} min={MIN.svarMot} rader={2} sett={setSvar} />
           <button type="button" className="g-knapp to" disabled={opptatt || svar.trim().length < MIN.svarMot} onClick={() => gjor(async () => { await send({ type: "svarmot", id: p.id, tekst: svar }); setSvart(true); })}>Lagre svaret</button></>}
       </div>
-      {svart && (
+      {p.modus === "prove" && (s.sum >= GOD_BESLUTNING ? <div className="g-bestem"><h3>Du har bestått sluttprøven</h3><p>Resten av spillet er åpent.</p><p><Link className="g-knapp" href="/spill">Gå til spillet</Link></p></div>
+        : <div className="g-bestem"><h3>Du mangler {GOD_BESLUTNING - s.sum} poeng</h3><p>Start med delene som fikk 0 poeng, og svar på hullene sensoren fant. Du har {PROVEFORSOK - p.forsok} forsøk igjen på dette kortet.</p><p><a className="g-knapp" href="#del-1">Rett kortet</a></p></div>)}
+      {(p.modus === "vent" || p.modus === "bestatt") && <div className="g-bestem"><h3>{p.modus === "bestatt" ? "Sluttprøven er bestått" : "Ingen sesong er i gang"}</h3><p>{p.modus === "bestatt" ? "Hele spillet er åpent. " : ""}Start sesongen, så kan du kjøpe eller stå over med dette kortet.</p><p><Link className="g-knapp" href="/spill">Gå til sesongen</Link></p></div>}
+      {svart && p.modus === "vanlig" && (
         <div className="g-bestem"><h3>Bestem deg</h3>
           {p.endret && <p className="g-advarsel">Du har endret kortet etter at det ble levert. Lever på nytt hvis endringene skal telle.</p>}
           <div className="g-knapper"><button type="button" className={`g-knapp${valg === "kjøp" ? "" : " to"}`} aria-pressed={valg === "kjøp"} onClick={() => setValg("kjøp")}>Kjøp</button><button type="button" className={`g-knapp${valg === "stå over" ? "" : " to"}`} aria-pressed={valg === "stå over"} onClick={() => setValg("stå over")}>Stå over</button>{p.forsok < KORTFORSOK && <a className="g-knapp to" href="#del-1">Forbedre kortet</a>}</div>

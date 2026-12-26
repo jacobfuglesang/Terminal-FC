@@ -7,14 +7,14 @@ import { tick } from "@/lib/spill/base";
 import { spredning } from "@/lib/spill/motor";
 import { type Boks, brier, kalibrering, RUTER, type Rute } from "@/lib/spill/poeng";
 import { SALGSGRUNNER, spreadPct } from "@/lib/spill/regler";
-import { regnSesong, tilstand } from "@/lib/spill/tilstand";
+import { regnSesong, sidetilstand } from "@/lib/spill/tilstand";
 import { usikkerhet } from "../page";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Rapport" };
 
 export default async function Rapport() {
-  const t = await tilstand();
+  const t = await sidetilstand();
   if (!t.sesong) return <p className="g-tom">Rapporten fylles når du har startet en sesong. <Link href="/spill">Start her</Link>.</p>;
   const k = t.konto, r = regnSesong(t.L, k, t.sesong), sp = spredning(k.positions, t.closes);
   const alle = [...t.anslag.filter((a) => a.utfall !== null).map((a) => ({ p: a.p, outcome: a.utfall! })), ...t.tm.map((x) => ({ p: x.p, outcome: x.utfall }))];

@@ -3,6 +3,8 @@ import type { Kort, TmRad, Vurdering, AnslagRad, HandelRad, Aksje } from "./base
 import { type Konto, dayDiff, osloDay, type Serie } from "./motor";
 import { MAGISK_TOPP } from "./kvalitet";
 import { brier } from "./poeng";
+import { EKSTRA, REKKER } from "./opplaring/alle";
+import type { Fremdrift } from "./opplaring/typer";
 
 export type Oppdrag = { id: string; tittel: string; tekst: string; kap: string };
 export const OPPDRAG: Oppdrag[] = [
@@ -26,10 +28,14 @@ export const OPPDRAG: Oppdrag[] = [
   { id: "magisk", tittel: "Fra liste til analyse", tekst: `Velg et av de ${MAGISK_TOPP} øverste i den magiske formelen, og finn ut om det er billig av en god grunn. Lever et kort med minst 7 poeng.`, kap: "32" },
   { id: "avkastning", tittel: "Hva kan jeg vente å tjene?", tekst: "Lever et kort med vekstmodellen og 10 % krav, med minst 7 poeng.", kap: "31" },
   { id: "verktoy", tittel: "Hele verktøykassen", tekst: "Bestå quizene i kapittel 28 til 36.", kap: "28" },
+  { id: "rekke-bank", tittel: "Bankrekken", tekst: "Fullfør de tre oppdragene om banker under Opplæring.", kap: "21a" },
+  { id: "rekke-rapport", tittel: "Rapportrekken", tekst: "Fullfør de tre oppdragene om årsrapporten under Opplæring.", kap: "34" },
+  { id: "rekke-portefolje", tittel: "Porteføljerekken", tekst: "Fullfør de tre oppdragene om porteføljen under Opplæring.", kap: "25" },
+  { id: "rekke-verdsettelse", tittel: "Verdsettelsesrekken", tekst: "Fullfør de tre oppdragene om verdsettelse under Opplæring.", kap: "31" },
 ];
 const VERKTOY = ["28", "29", "30", "31", "32", "33", "34", "35", "36"];
 
-type Inn = { kort: Kort[]; tm: TmRad[]; vurderinger: Vurdering[]; anslag: AnslagRad[]; handler: HandelRad[]; aksjer: Record<string, Aksje>; closes: Record<string, Serie>; konto: Konto; today: string; bestatt?: Set<string> };
+type Inn = { kort: Kort[]; tm: TmRad[]; vurderinger: Vurdering[]; anslag: AnslagRad[]; handler: HandelRad[]; aksjer: Record<string, Aksje>; closes: Record<string, Serie>; konto: Konto; today: string; bestatt?: Set<string>; kurs?: Record<string, Fremdrift | undefined> };
 
 /** Hvilke oppdrag som er fullført, ut fra det som ligger i databasen. */
 export function sjekkOppdrag(L: Inn): { id: string; detalj: string }[] {
@@ -52,6 +58,7 @@ export function sjekkOppdrag(L: Inn): { id: string; detalj: string }[] {
   kort("avkastning", (k) => k.siste! >= 7 && k.data.verdi?.metode === "vekst" && k.data.verdi.krav >= 10);
   if (new Set(levert.filter((k) => k.siste! >= 6 && k.data.type && k.data.type !== "syklisk").map((k) => k.data.type)).size >= 3) ut.push({ id: "typer", detalj: "" });
   if (L.bestatt && VERKTOY.every((x) => L.bestatt!.has(x))) ut.push({ id: "verktoy", detalj: "" });
+  for (const r of REKKER) if (L.kurs && EKSTRA.filter((x) => x.rekke === r.id).every((x) => L.kurs![x.id]?.ferdig)) ut.push({ id: `rekke-${r.id}`, detalj: "" });
   const f = L.vurderinger.find((v) => v.type === "fasit" && v.svart && (v.svar?.laerdom ?? "").trim().length >= 20);
   if (f) ut.push({ id: "fasit", detalj: f.symbol });
   const r = L.vurderinger.find((v) => v.type === "rapport" && v.svart && dayDiff(v.opened, osloDay(v.svart)) <= 2);

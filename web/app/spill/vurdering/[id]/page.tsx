@@ -6,7 +6,7 @@ import { tick } from "@/lib/spill/base";
 import { addDays } from "@/lib/spill/motor";
 import { RUTER, type Rute } from "@/lib/spill/poeng";
 import { GOD_BESLUTNING } from "@/lib/spill/regler";
-import { tilstand, utfallForKort } from "@/lib/spill/tilstand";
+import { sidetilstand, utfallForKort } from "@/lib/spill/tilstand";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Vurdering" };
@@ -15,7 +15,7 @@ const JA = { ja: "Ja", delvis: "Delvis", nei: "Nei" } as Record<string, string>,
 
 export default async function VurderingSide({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
-  const t = await tilstand();
+  const t = await sidetilstand();
   const v = t.vurderinger.find((x) => x.id === id);
   if (!v) notFound();
   const k = t.kort.find((x) => x.id === v.kort_id) ?? null, navn = t.aksjer[v.symbol]?.name ?? tick(v.symbol), pos = t.konto.positions.find((p) => p.symbol === v.symbol);

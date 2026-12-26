@@ -14,6 +14,7 @@ export const FASIT_DAGER = [30, 91, 365] as const;
 export const ANSLAG_DAGER = [91, 365] as const;
 export const LIMIT_DAGER = 30;
 export const GOD_BESLUTNING = 6; // kjøpskort med minst så mange poeng regnes som en god beslutning
+export const PROVEFORSOK = 12; // sluttprøven i opplæringen: nok forsøk til at du kan rette hullene og lære av dem
 export const KORTFORSOK = 3; // så mange ganger kan ett kort sendes til AI-sensoren
 
 /** Halve spreaden i prosent, etter hvor mye aksjen omsettes for per dag. */

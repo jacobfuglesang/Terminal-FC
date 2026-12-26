@@ -2,13 +2,13 @@ import Link from "next/link";
 import { nf } from "@/components/spill/vis";
 import { brier } from "@/lib/spill/poeng";
 import { liste, situasjoner } from "@/lib/spill/tidsmaskin";
-import { tilstand } from "@/lib/spill/tilstand";
+import { sidetilstand } from "@/lib/spill/tilstand";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tidsmaskin" };
 
 export default async function Tidsmaskin() {
-  const t = await tilstand(), l = await liste(new Set(t.tm.map((x) => x.id)));
+  const t = await sidetilstand(), l = await liste(new Set(t.tm.map((x) => x.id)));
   const svart = Object.fromEntries(t.tm.map((x) => [x.id, x])), navn = Object.fromEntries(situasjoner().map((s) => [s.id, s.navn]));
   const b = brier(t.tm.map((x) => ({ p: x.p, outcome: x.utfall })));
   return (

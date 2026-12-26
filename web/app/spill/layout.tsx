@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import AutoLock from "@/components/AutoLock";
 import Meny from "@/components/spill/Meny";
 import { COOKIE, idleMinutes, verifySession } from "@/lib/session";
+import { tilgang } from "@/lib/spill/opplaring/lager";
 import "./spill.css";
 
 // Aksjespillet: egen layout som kurset, så det kan legges på hjemskjermen som en egen app.
@@ -20,13 +21,14 @@ export const dynamic = "force-dynamic";
 export default async function SpillLayout({ children }: { children: React.ReactNode }) {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!(await verifySession(token))) redirect("/login?neste=/spill");
+  const t = await tilgang().catch(() => null);
   return (
     <div className="g-app">
       <AutoLock idleMinutes={idleMinutes()} />
       <header className="g-topp">
         <Link href="/spill" className="g-merke">Aksjespillet</Link>
-        <Meny />
-        <span className="g-hoyre"><Link href="/kurs">Kurset</Link><Link href="/">Terminal FC</Link></span>
+        <Meny bestatt={!!t?.bestatt} prove={!!t?.prove} />
+        <span className="g-hoyre"><Link href="/kurs">Hele kurset</Link><Link href="/">Terminal FC</Link></span>
       </header>
       <main className="g-main">{children}</main>
       <footer className="g-fot">Fiktive penger, ekte kurser fra Yahoo Finance med 15 minutters forsinkelse. Spillet er et læringsverktøy og gir ikke investeringsråd.</footer>

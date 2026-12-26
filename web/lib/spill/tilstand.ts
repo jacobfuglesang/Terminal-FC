@@ -7,6 +7,7 @@ import { authed } from "@/lib/notes";
 import { type Aksje, aksjeRad, type AnslagRad, type HandelRad, INDEKS, iso, json, type Kort, kortRad, type Kurs, kursRad, num, type OrdreRad, type Row, sdb, type Sesong, type SesongResultat, tick, type TmRad, type Utfall, type Vurdering } from "./base";
 import { addDays, closeAt, type Dag, dayDiff, type Handel, type Hendelse, isOpen, type Konto, osloDay, type Serie, simulate, splitFactor, type Stat, stats, type Tick, type Bar, totalReturn, tryFill } from "./motor";
 import { sjekkOppdrag } from "./oppdrag";
+import { lesTilgang, slippInn } from "./opplaring/lager";
 import { brier, type Niva, nivaer, type Poeng, poeng, rute, type Trekk } from "./poeng";
 import { ANSLAG_DAGER, FASIT_DAGER, GOD_BESLUTNING, KURSFALL_PCT, kurtasje, RENTE_FRADRAG, type SesongRegler, spreadPct, STANDARD_REGLER, VURDER_FRIST } from "./regler";
 
@@ -181,7 +182,8 @@ async function gjorOpp(L: Lest): Promise<boolean> {
   // 5) Oppdrag
   const ferdig = new Set(L.oppdrag.map((o) => o.id));
   const bestatt = ferdig.has("verktoy") ? undefined : new Set(Object.values(await progress()).filter((p) => p.passed).map((p) => p.id));
-  for (const o of sjekkOppdrag({ ...L, konto, bestatt })) {
+  const kurs = (await lesTilgang()).alle;
+  for (const o of sjekkOppdrag({ ...L, konto, bestatt, kurs })) {
     if (ferdig.has(o.id)) continue;
     await q`INSERT INTO spill_oppdrag (id, done_at, detalj) VALUES (${o.id}, ${L.now.toISOString()}, ${o.detalj}) ON CONFLICT (id) DO NOTHING`;
     endret = true;
@@ -244,6 +246,12 @@ export function regnSesong(L: Lest, konto: Konto, s: Sesong) {
   return { dager, stat, kort, anslag, handler: handler.length, trekk, oms, disp, poeng: poeng({ stat, kortpoeng: kort.map((k) => k.siste!), oppdrag, anslag, trekk }) };
 }
 const dato = (d: string) => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}.`;
+
+/** Tilstanden for en side i spillet. Er opplæringen ikke bestått, sendes du dit i stedet. */
+export async function sidetilstand(krav: "full" | "prove" = "full") {
+  const o = await slippInn(krav);
+  return Object.assign(await tilstand(), { prove: o.prove, opplaring: o });
+}
 
 /** Innloggingen sjekkes i hver side, ikke bare i layouten, siden Next kan hente en side uten å kjøre layouten på nytt. */
 export async function krevInnlogging() {

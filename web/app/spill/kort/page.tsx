@@ -3,13 +3,13 @@ import { SlettKort } from "@/components/spill/Smaa";
 import { dato, endring, prosent } from "@/components/spill/vis";
 import { tick } from "@/lib/spill/base";
 import { RUTER, type Rute } from "@/lib/spill/poeng";
-import { tilstand, utfallForKort } from "@/lib/spill/tilstand";
+import { sidetilstand, utfallForKort } from "@/lib/spill/tilstand";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Kjøpskort" };
 
 export default async function KortListe() {
-  const t = await tilstand();
+  const t = await sidetilstand("prove");
   const st = { utkast: "Utkast", levert: "Levert, ikke bestemt", handlet: "Kjøpt", "stå over": "Stod over" } as const;
   return (
     <>

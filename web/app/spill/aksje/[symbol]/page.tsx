@@ -11,7 +11,7 @@ import { SYMBOL, tick } from "@/lib/spill/base";
 import { kortKanBrukes } from "@/lib/spill/handel";
 import { magiskRang, type SelskapData, selskap } from "@/lib/spill/selskap";
 import { basis, cfo, ebit, ebitda, ek, fcf, GRUPPER, kontanter, median, netto, nettogjeld, type Periode, siste12, type Tall, vis } from "@/lib/spill/tall";
-import { tilstand } from "@/lib/spill/tilstand";
+import { sidetilstand } from "@/lib/spill/tilstand";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ symbol: string }> }) { return { title: tick(decodeURIComponent((await params).symbol)) }; }
@@ -32,7 +32,7 @@ function rart(t: Tall): boolean {
 export default async function Aksje({ params }: { params: Promise<{ symbol: string }> }) {
   const symbol = decodeURIComponent((await params).symbol).toUpperCase();
   if (!SYMBOL.test(symbol)) notFound();
-  const t = await tilstand();
+  const t = await sidetilstand("prove");
   const [d, rang] = await Promise.all([selskap(symbol), magiskRang().catch(() => null)]);
   if (!d) notFound();
   const vekst = d.g.fund?.eps?.["+1y"]?.growth, analytiker = typeof vekst === "number" && Math.abs(vekst) < 1 ? vekst * 100 : null;
@@ -55,7 +55,7 @@ export default async function Aksje({ params }: { params: Promise<{ symbol: stri
         <div><p className="g-sti"><Link href="/spill/aksjer">Aksjer</Link> / {bransjeNavn(d.aksje.industry) || sektorNavn(d.aksje.sector)}</p><h1>{d.aksje.name} <small>{tick(symbol)}</small></h1>
           {k ? <p className="g-kurs"><b className="m">{kurs(k.price)} kr</b> <span className="m">{endring(k.prev ? (k.price / k.prev - 1) * 100 : null, 2)} i dag</span> <small>Kurs fra {datoTid(k.time)}, 15 minutter forsinket</small></p> : <p>Kursen mangler akkurat nå.</p>}</div>
         <div className="g-handlinger">
-          {laast ? <p className="g-hjelp">Låses opp på nivå 2. Du kan lese alt, men ikke lage kort ennå.</p> : !t.aktiv ? <Link className="g-knapp" href="/spill">Start en sesong først</Link>
+          {laast ? <p className="g-hjelp">Låses opp på nivå 2. Du kan lese alt, men ikke lage kort ennå.</p> : !t.aktiv && !t.prove ? <Link className="g-knapp" href="/spill">Start en sesong først</Link>
             : mitt ? <Link className="g-knapp" href={`/spill/kort/${mitt.id}`}>{mitt.status === "utkast" ? "Fortsett på kjøpskortet" : "Se kjøpskortet og bestem deg"}</Link> : <NyttKort symbol={symbol} tekst={pos ? "Lag nytt kjøpskort" : "Lag kjøpskort"} to={!!pos} />}
           {pos && <a className="g-knapp to" href="#selg">Selg</a>}
         </div>
