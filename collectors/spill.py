@@ -27,7 +27,7 @@ INDEX = "OSEBX.OL"
 INDEXES = [(INDEX, "OSEBX"), ("^OSEAX", "OSEAX (hele Oslo Børs)"), ("OBX.OL", "OBX (de 25 mest omsatte)")]  # reserve for eldre situasjoner i tidsmaskinen
 TIER1 = 25              # samme prinsipp som OBX: de 25 mest omsatte aksjene på Oslo Børs, men bare store selskaper med minst ett års historikk
 TIER1_MCAP = 10e9
-TIER_RULE = 2           # økes når regelen over endres, så nivåene settes på nytt én gang
+TIER_RULE = 3           # økes når regelen over endres, så nivåene settes på nytt én gang
 MIN_TURNOVER = 2e6      # kroner per dag i snitt siste tre måneder
 MIN_MCAP = 1e9
 SCENARIOS = Path(__file__).resolve().parent.parent / "web" / "content" / "tidsmaskin.json"
@@ -108,7 +108,14 @@ def universe(conn) -> list[str]:
         except Exception as e:  # noqa: BLE001
             print(f"  ! aksjelisten fra Yahoo feilet: {type(e).__name__}: {str(e)[:120]}")
         if len(rows) >= 40:
-            rows.sort(key=lambda r: -r[2])
+            # Yahoo utelater av og til enkelte aksjer. De beholdes med tallene fra sist, og tas ut først når de har manglet i 14 dager
+            seen = {r[0] for r in rows}
+            with conn.cursor() as cur:
+                cur.execute("SELECT symbol, name, turnover, mcap FROM spill_stocks WHERE turnover IS NOT NULL AND updated_at > now() - interval '14 days'")
+                kept = [r for r in cur.fetchall() if r[0] not in seen]
+            if kept:
+                print("  Mangler i Yahoos liste i dag, beholdes: " + ", ".join(r[0][:-3] for r in kept))
+            ranked = sorted(rows + kept, key=lambda r: -r[2])
             with conn.cursor() as cur:
                 if new_rule:
                     cur.execute("UPDATE spill_stocks SET tier = 2")
@@ -117,8 +124,8 @@ def universe(conn) -> list[str]:
                 cur.execute("SELECT symbol, min(day) FROM spill_daily GROUP BY symbol")
                 first = dict(cur.fetchall())
                 old = date.today() - timedelta(days=365)
-                top = [r[0] for r in rows if r[3] >= TIER1_MCAP and first.get(r[0], old) <= old][:TIER1]
-                cur.execute("UPDATE spill_stocks SET active = false")
+                top = [r[0] for r in ranked if (r[3] or 0) >= TIER1_MCAP and first.get(r[0], old) <= old][:TIER1]
+                cur.execute("UPDATE spill_stocks SET active = updated_at > now() - interval '14 days', tier = CASE WHEN symbol = ANY(%s) THEN 1 ELSE tier END", (top,))
                 for s, name, turn, mcap in rows:
                     cur.execute(
                         """INSERT INTO spill_stocks (symbol, name, tier, turnover, mcap, active, updated_at) VALUES (%s,%s,%s,%s,%s,true,now())
@@ -134,6 +141,13 @@ def universe(conn) -> list[str]:
             print(f"  Aksjeliste: bruker startlisten med {len(SEED)} aksjer")
     with conn.cursor() as cur:
         cur.execute("SELECT symbol FROM spill_stocks WHERE active ORDER BY tier, turnover DESC NULLS LAST")
+        return [r[0] for r in cur.fetchall()]
+
+
+def tracked(conn) -> list[str]:
+    """Alle aksjer som har vært med, også de som er tatt ut. En aksje du alt eier i spillet, må fortsatt få kurs."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT symbol FROM spill_stocks ORDER BY active DESC, tier, turnover DESC NULLS LAST")
         return [r[0] for r in cur.fetchall()]
 
 
@@ -657,11 +671,12 @@ def check(conn, tier: int = 1) -> None:
 # ---------------------------------------------------------------- jobben som kjøres hvert 15. minutt
 def run(conn, backfill: bool = False) -> int:
     symbols = universe(conn)
-    n = quotes(conn, symbols)
+    every = tracked(conn)
+    n = quotes(conn, every)
     print(f"  Kurser: {n} aksjer")
     steps = [
         ("historikk", lambda: history(conn, symbols, 200 if backfill else 12, 420 if backfill else 60)),
-        ("dagskurser", lambda: daily(conn, symbols)),
+        ("dagskurser", lambda: daily(conn, every)),
         ("styringsrente", lambda: rates(conn)),
         ("børsmeldinger", lambda: messages(conn, symbols, 200 if backfill else 3, 360 if backfill else 45)),
         ("tidsmaskin", lambda: timemachine(conn)),
