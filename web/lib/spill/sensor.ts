@@ -91,7 +91,7 @@ export async function vurder(d: KortData, s: Snap, tall: Tall[]): Promise<Sensor
   const tid = new Date().toISOString();
   const rp = regelpoeng(regel);
   const kunRegler = (): Sensor => ({ poeng: rp, sum: Math.min(8, sumPoeng(rp)), hull: regel.slice(0, 7), bra: "", motargument: regelmot(d, s, regel), kilde: "regler", tid });
-  const r = await chat(SYSTEM, kortTekst(d, s, tall), 1400);
+  const r = await chat(SYSTEM, kortTekst(d, s, tall), 2600);
   if ("error" in r) return kunRegler();
   const ki = tolk(r.text);
   if (!ki) return kunRegler();

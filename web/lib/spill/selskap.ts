@@ -149,7 +149,7 @@ export async function sammendrag(id: number): Promise<Sammendrag | { error: stri
   const [m] = (await q`SELECT title, body FROM spill_meldinger WHERE id = ${id}`) as Row[];
   const body = String(m?.body ?? "");
   if (body.length < 200) return { error: "Meldingen har for lite tekst til et sammendrag. Åpne rapporten i stedet.", status: 422 };
-  const r = await chat(SUM, `Tittel: ${m.title}\n\n${body.slice(0, 14000)}`, 900);
+  const r = await chat(SUM, `Tittel: ${m.title}\n\n${body.slice(0, 14000)}`, 1600);
   if ("error" in r) return r;
   // Hvert tall må finnes i meldingen, ellers fjernes punktet
   const kjent = new Set(tallI(body)), norm = [...kjent].map((x) => x.replace(/\./g, ""));

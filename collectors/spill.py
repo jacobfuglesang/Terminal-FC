@@ -92,7 +92,10 @@ def universe(conn) -> list[str]:
     with conn.cursor() as cur:
         cur.execute("SELECT count(*), max(updated_at) FROM spill_stocks")
         n, last = cur.fetchone()
-    if not n or n < 20 or last < datetime.now(timezone.utc) - timedelta(hours=20):
+        cur.execute("SELECT value->>'regel' FROM settings WHERE key = 'spill_nivaa'")
+        r = cur.fetchone()
+        new_rule = not r or r[0] != str(TIER_RULE)
+    if not n or n < 20 or new_rule or last < datetime.now(timezone.utc) - timedelta(hours=20):
         rows = []
         try:
             for x in _screen():
@@ -107,9 +110,7 @@ def universe(conn) -> list[str]:
         if len(rows) >= 40:
             rows.sort(key=lambda r: -r[2])
             with conn.cursor() as cur:
-                cur.execute("SELECT value->>'regel' FROM settings WHERE key = 'spill_nivaa'")
-                r = cur.fetchone()
-                if not r or r[0] != str(TIER_RULE):
+                if new_rule:
                     cur.execute("UPDATE spill_stocks SET tier = 2")
                     cur.execute("INSERT INTO settings (key, value) VALUES ('spill_nivaa', %s) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()",
                                 (json.dumps({"regel": str(TIER_RULE)}),))
@@ -234,7 +235,7 @@ def _store_days(conn, s: str, d: pd.DataFrame) -> tuple[int, bool]:
 def history(conn, symbols: list[str], limit: int, budget_s: int) -> int:
     """Full historikk (inntil ti år) for aksjer som mangler den, eller som nettopp har hatt en splitt."""
     with conn.cursor() as cur:
-        cur.execute("SELECT symbol FROM spill_daily GROUP BY symbol HAVING count(*) > 60")
+        cur.execute("SELECT symbol FROM spill_daily GROUP BY symbol HAVING count(*) > 60 OR min(day) < current_date - 10")  # nye børsnoteringer har kort historikk
         have = {r[0] for r in cur.fetchall()}
     t0, n = time.time(), 0
     for s in [x for x in [INDEX] + symbols if x not in have][:limit]:
@@ -621,9 +622,9 @@ def fund(conn, backfill: bool = False) -> int:
                     (json.dumps(failed),))
     conn.commit()
     print(f"  Regnskap: {n} oppdatert, {max(0, len(todo) - n)} igjen i køen")
-    if n:
+    if n and backfill:  # bare når koden er endret, og bare nivå 1, så den offentlige loggen ikke fylles med kursdata
         try:
-            check(conn, 2 if backfill else 1)
+            check(conn)
         except Exception as e:  # noqa: BLE001
             conn.rollback()
             print(f"  ! datakontroll: {type(e).__name__}: {str(e)[:120]}")
