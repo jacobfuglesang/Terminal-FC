@@ -1,10 +1,11 @@
 """Starter innsamlerne.
 
 Bruk: python run.py <jobb>[,<jobb>...] [--backfill]
-Jobber: prices, announcements, news, world, shorts, fundamentals, freight, portwatch, ais, reports, alerts, brief, knowledge
+Jobber: prices, term, makro, innside, announcements, news, world, shorts, fundamentals, freight, portwatch, ais, reports, alerts, brief, knowledge
 Grupper: market (kurser, børsmeldinger, nyheter, AIS, varsler), daily (short, nøkkeltall, frakt, sund, AIS, varsler),
          morning (som daily + analytikerrapport), all (alt)
 """
+import logging
 import os
 import sys
 import traceback
@@ -33,6 +34,12 @@ import company_ai
 import portfolio_ai
 import follow
 import spill
+import marked
+import makro
+import innside
+
+# Loggen er offentlig. yfinance skriver tickeren til aksjer den ikke finner, og det kan være dine
+logging.getLogger("yfinance").setLevel(logging.CRITICAL)
 
 JOBS = {
     "prices": ("Yahoo Finance (kurser og fraktfutures)", lambda c, bf: prices.run(c, backfill=bf)),
@@ -58,18 +65,22 @@ JOBS = {
     # Aksjespillet (/spill): kurser hvert 15. minutt, regnskap for noen selskaper per døgnkjøring
     "spill": ("Aksjespillet (kurser, historikk og børsmeldinger)", lambda c, bf: spill.run(c, bf)),
     "spillfund": ("Aksjespillet (regnskap og nøkkeltall)", lambda c, bf: spill.fund(c, bf)),
+    # Panelene i terminalen (kommandolinjen)
+    "term": ("Verdensindekser, valuta og råvarer (Yahoo Finance)", lambda c, bf: marked.run(c, bf, quick=QUICK)),
+    "makro": ("Renter, land, kalender og odds", lambda c, bf: makro.run(c, bf)),
+    "innside": ("Innsidehandel (lest fra Newsweb)", lambda c, bf: innside.run(c, bf, quick=QUICK)),
     # Egen arbeidsflyt (kunnskap.yml): lokal KI leser i KNOWLEDGE_MINUTES minutter
     "storage": ("Lagring (databasestørrelse)", lambda c, bf: storage.run(c)),
     "export": ("Eksport av datagrunnlag til Claude", lambda c, bf: export.run(c, os.environ.get("KB_DATA_DIR", "../kb-data"))),
     "knowledge": ("Kunnskapsbank (lokal KI)", lambda c, bf: knowledge.run(c, minutes=float(os.environ.get("KNOWLEDGE_MINUTES", "30")))),
 }
 GROUPS = {
-    "market": ["prices", "spill", "announcements", "companies", "portfolio", "news", "world", "ais", "weather", "alerts", "reports", "brokers"],
-    "daily": ["prices", "spill", "shorts", "fundamentals", "companies", "portfolio", "freight", "portwatch", "ports", "bunkers", "weather", "ais", "alerts", "spillfund", "storage"],
+    "market": ["prices", "term", "spill", "announcements", "innside", "makro", "companies", "portfolio", "news", "world", "ais", "weather", "alerts", "reports", "brokers"],
+    "daily": ["prices", "term", "spill", "innside", "makro", "shorts", "fundamentals", "companies", "portfolio", "freight", "portwatch", "ports", "bunkers", "weather", "ais", "alerts", "spillfund", "storage"],
     # Morgenrapporten skrives før rapportleseren, så den alltid får den beste KI-modellen
-    "morning": ["prices", "spill", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+    "morning": ["prices", "term", "spill", "announcements", "innside", "makro", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
                 "alerts", "brief", "reports", "brokers", "spillfund", "storage"],
-    "all": ["prices", "spill", "spillfund", "announcements", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
+    "all": ["prices", "term", "spill", "spillfund", "announcements", "innside", "makro", "shorts", "fundamentals", "companies", "portfolio", "news", "world", "freight", "portwatch", "ports", "bunkers", "weather", "ais",
             "alerts", "brief", "reports", "brokers", "storage"],
 }
 # Jobber som bare trengs når sektorpakken Shipping er slått på
@@ -78,7 +89,7 @@ QUICK = False  # markedskjøringer hvert 15. minutt: korte KI-jobber, så kjøri
 
 # I markedskjøringene (hvert 15. minutt) trengs ikke alt hver gang. Minutter mellom hver gang jobben kjøres der.
 # Morgen- og dagskjøringene kjører alt som før.
-THROTTLE_MIN = {"world": 55, "ais": 55, "weather": 55, "brokers": 175}
+THROTTLE_MIN = {"makro": 50, "world": 55, "ais": 55, "weather": 55, "brokers": 175}
 
 SOFT = (ais.MissingKey, brief.MissingKey, reports.MissingKey, brokers.MissingKey, knowledge.ai.MissingKey, weather.SourceDown)
 

@@ -36,6 +36,46 @@ def push(items: list[tuple[str, str, int]]):
             print(f"  ! ntfy: {e}")
 
 
+def _nb(v: float, d: int = 0) -> str:
+    return f"{v:,.{d}f}".replace(",", " ").replace(".", ",")
+
+
+def innsidetekst(cur, ider: list[int]) -> dict[int, str]:
+    """«Daglig leder kjøpte 10 000 aksjer til 45,30 kr» i stedet for overskriften, når meldingen er lest."""
+    if not ider:
+        return {}
+    gjort = {"kjøp": "kjøpte", "salg": "solgte", "tildeling": "fikk tildelt", "tegning": "tegnet", "innløsning": "innløste", "overføring": "overførte"}
+    cur.execute("SELECT id, hvem, rolle, type, slag, antall, kurs, valuta FROM term_innside WHERE id = ANY(%s) AND lest ORDER BY id, nr", (ider,))
+    ut: dict[int, list[str]] = {}
+    for mid, hvem, rolle, typ, slag, antall, kurs, valuta in cur.fetchall():
+        ut.setdefault(mid, []).append(f"{hvem or 'Innsider'}{f' ({rolle.lower()})' if rolle else ''} {gjort.get(typ, 'handlet')} {_nb(antall)} {slag}" + (f" til {_nb(kurs, 2)} {valuta}" if kurs else ""))
+    return {k: ". ".join(v[:3]) + (f", og {len(v) - 3} til" if len(v) > 3 else "") for k, v in ut.items()}
+
+
+def egne_varsler(cur, new: list) -> None:
+    """Varsler laget med kommandoen ALRT. Kursvarsler slås av når de har slått ut, prosentvarsler gjelder hver dag."""
+    cur.execute("""SELECT v.id, v.symbol, coalesce(v.navn, v.symbol), v.type, v.verdi, coalesce(v.notat, ''),
+                          coalesce(s.price, q.price, t.pris)::float, coalesce(s.prev_close, q.prev_close, t.forrige)::float,
+                          coalesce(s.market_time, q.market_time, t.tid)
+                   FROM term_varsel v LEFT JOIN spill_quotes s ON s.symbol = v.symbol LEFT JOIN quotes q ON q.symbol = v.symbol LEFT JOIN term_kurs t ON t.symbol = v.symbol
+                   WHERE v.aktiv""")
+    for vid, sym, navn, typ, verdi, notat, pris, forrige, tid in cur.fetchall():
+        if pris is None:
+            continue
+        d = 2 if pris < 1000 else 0
+        if (typ == "over" and pris >= verdi) or (typ == "under" and pris <= verdi):
+            t = f"{navn} er {typ} {_nb(verdi, d)}"
+            if add(cur, f"egen:{vid}", "Eget varsel", t, f"Kurs {_nb(pris, d)}. {notat}".strip(), sym, f"/?k={sym}%20GP", 2):
+                new.append((t, notat, 2))
+            cur.execute("UPDATE term_varsel SET aktiv = false, utlost = now() WHERE id = %s", (vid,))
+        elif typ == "dag" and forrige and tid and tid.date() == date.today() and abs(pris / forrige - 1) * 100 >= verdi:
+            ch = (pris / forrige - 1) * 100
+            t = f"{navn} {'opp' if ch > 0 else 'ned'} {_nb(abs(ch), 1)} % i dag"
+            if add(cur, f"egen:{vid}:{date.today()}", "Eget varsel", t, notat, sym, f"/?k={sym}%20GP", 2):
+                new.append((t, notat, 2))
+                cur.execute("UPDATE term_varsel SET utlost = now() WHERE id = %s", (vid,))
+
+
 def run(conn) -> int:
     import follow
 
@@ -50,9 +90,12 @@ def run(conn) -> int:
         # 1) Rapporter, trading updates, utbytte og innsidehandel siste døgn
         cur.execute("""SELECT id, symbol, title, kind FROM announcements WHERE published > now() - interval '1 day'
                        AND kind IN ('Rapport','Trading update','Utbytte','Innsidehandel','Innsideinformasjon')""")
-        for aid, sym, title, k in cur.fetchall():
+        meldinger = cur.fetchall()
+        handler = innsidetekst(cur, [m[0] for m in meldinger if m[3] == "Innsidehandel"])
+        for aid, sym, title, k in meldinger:
             if sym not in names:
                 continue
+            title = handler.get(aid, title)
             level = 2 if k in ("Rapport", "Trading update", "Innsideinformasjon") else 1
             t = f"{names[sym]}: {k.lower()}"
             if add(cur, f"ann:{aid}", k, t, title, sym, f"/melding/{aid}", level):
@@ -88,6 +131,9 @@ def run(conn) -> int:
                     t = f"{f['name']} har nådd kursmålet ditt på {tp:g} {cur_of.get(sym) or ''}".replace(".", ",").strip()
                     if add(cur, f"tg:{sym}:{tp:g}:{date.today()}", "Kursmål", t, tg.get("note") or "", sym, link(sym), 2):
                         new.append((t, "", 2))
+
+        # 2b2) Varsler du har laget i terminalen
+        egne_varsler(cur, new)
 
         # 2c) Kvartalsrapport om to dager eller mindre (fra Yahoo-kalenderen)
         cur.execute("SELECT symbol, data->'next_report'->>'date' FROM fundamentals WHERE data->'next_report'->>'date' IS NOT NULL")

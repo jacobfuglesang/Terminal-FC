@@ -282,3 +282,14 @@ CREATE TABLE IF NOT EXISTS spill_meldinger (id BIGINT PRIMARY KEY, symbol TEXT N
   body TEXT, files JSONB NOT NULL DEFAULT '[]', created_at TIMESTAMPTZ NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS spill_meldinger_sym_idx ON spill_meldinger (symbol, published DESC);
 CREATE TABLE IF NOT EXISTS spill_tmdata (id TEXT PRIMARY KEY, version INT NOT NULL, data JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+
+-- Panelene i terminalen (kommandolinjen): indekser, valuta og råvarer fra Yahoo, makrotall som JSON, innsidehandel lest fra Newsweb og egne varsler
+CREATE TABLE IF NOT EXISTS term_kurs (symbol TEXT PRIMARY KEY, gruppe TEXT NOT NULL, kode TEXT NOT NULL, navn TEXT NOT NULL, enhet TEXT, desimaler INT NOT NULL DEFAULT 2, rekke INT NOT NULL DEFAULT 0,
+  pris DOUBLE PRECISION, forrige DOUBLE PRECISION, hoy DOUBLE PRECISION, lav DOUBLE PRECISION, valuta TEXT, sone TEXT, tid TIMESTAMPTZ, oppdatert TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS term_dag (symbol TEXT NOT NULL, dag DATE NOT NULL, aapen REAL, hoy REAL, lav REAL, slutt REAL NOT NULL, volum BIGINT, PRIMARY KEY (symbol, dag));
+CREATE TABLE IF NOT EXISTS term_data (nokkel TEXT PRIMARY KEY, data JSONB NOT NULL, merknad TEXT, hentet TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS term_innside (id BIGINT NOT NULL, nr INT NOT NULL, symbol TEXT NOT NULL, tid TIMESTAMPTZ NOT NULL, tittel TEXT, hvem TEXT, rolle TEXT, naer BOOLEAN NOT NULL DEFAULT false,
+  type TEXT, slag TEXT, antall BIGINT, kurs DOUBLE PRECISION, valuta TEXT, verdi DOUBLE PRECISION, lest BOOLEAN NOT NULL DEFAULT false, PRIMARY KEY (id, nr));
+CREATE INDEX IF NOT EXISTS term_innside_symbol ON term_innside (symbol, tid DESC);
+CREATE TABLE IF NOT EXISTS term_varsel (id SERIAL PRIMARY KEY, symbol TEXT NOT NULL, navn TEXT, type TEXT NOT NULL, verdi DOUBLE PRECISION NOT NULL, notat TEXT, aktiv BOOLEAN NOT NULL DEFAULT true,
+  utlost TIMESTAMPTZ, laget TIMESTAMPTZ NOT NULL DEFAULT now());
