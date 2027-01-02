@@ -64,7 +64,12 @@ function ferdig(symbol: string, navn: string, valuta: string, d: Row[], n: Naa):
   const bars: Bar[] = d.map((r) => { const c = Number(r.close); return [sek(String(r.day)), num(r.open) ?? c, num(r.high) ?? c, num(r.low) ?? c, c, num(r.volume)]; });
   // Kursen nå kan være nyere enn siste dagskurs
   const s = bars[bars.length - 1], dag = n.tid ? sek(n.tid.slice(0, 10)) : 0;
-  if (n.pris !== null && s && dag >= s[0]) {
+  // Valuta får kurs også i helgen, og en indeks kan få en ny dato på en fridag uten at noe er handlet. Ingen av delene er en egen handelsdag
+  const helg = [0, 6].includes(new Date(dag * 1000).getUTCDay());
+  const stille = n.pris !== null && !!s && Math.abs(n.pris / s[4] - 1) <= 1e-5 && (n.hoy ?? n.pris) - (n.lav ?? n.pris) <= n.pris * 2e-5;
+  if (n.pris !== null && s && dag > s[0] && (helg || stille)) {
+    if (helg) bars[bars.length - 1] = [s[0], s[1], Math.max(s[2], n.pris), Math.min(s[3], n.pris), n.pris, s[5]];
+  } else if (n.pris !== null && s && dag >= s[0]) {
     const o = dag === s[0] ? s[1] : n.aapen ?? n.forrige ?? n.pris;
     const b: Bar = [dag, o, Math.max(n.hoy ?? n.pris, n.pris, o), Math.min(n.lav ?? n.pris, n.pris, o), n.pris, n.vol ?? (dag === s[0] ? s[5] : null)];
     if (dag === s[0]) bars[bars.length - 1] = b; else bars.push(b);
