@@ -1,0 +1,129 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2027-01-02",
+ "notes": [
+  {
+   "id": "sektor-forsvar-slik-tjener-de",
+   "kind": "begrep",
+   "topic": "sektorer",
+   "title": "Sektor forsvar: slik tjener forsvarsselskapene penger",
+   "body": "Forsvarsselskaper selger våpen, systemer og tjenester til stater. Kunden er nesten alltid et forsvarsdepartement, og pengene kommer fra statsbudsjetter. Derfor styres sektoren mer av politikk og budsjetter enn av konjunkturene.\n- Etterspørselen: NATO-landene avtalte i Haag i juni 2025 å bruke 5 prosent av BNP på forsvar og sikkerhet innen 2035: minst 3,5 prosent på kjerneforsvar og opptil 1,5 prosent på blant annet infrastruktur, beredskap og forsvarsindustri. Planen skal vurderes i 2029.\n- Kontraktene er lange, ofte 3–10 år, med forskudd fra kunden. Ordrereserven gir god synlighet for omsetningen de neste årene.\n- Marginene er ofte moderate sammenlignet med for eksempel programvare, men risikoen er lav når kontrakten først er signert. Fastpriskontrakter kan gi tap ved forsinkelser eller kostnadsøkninger.\n- Vekst krever kapasitet: nye fabrikker, folk og underleverandører. Flaskehalser kan forsinke leveranser og inntektsføring.\n- Eksport krever lisens fra staten. Politikk i både kjøper- og selgerland avgjør hvem du kan selge til.\n- Norske eksempler: Kongsberg Gruppen (missiler, luftvern, våpenstasjoner, pluss maritim teknologi) og Nammo (ikke børsnotert). Europeiske: Rheinmetall, Saab, Leonardo, BAE Systems, Thales.\nBetydning for deg som aksjeinvestor: Forsvarsaksjer følger budsjettene og politikken. Høye budsjetter er kjent for alle og ofte priset inn. Kursen reagerer mest på nye ordrer, leveringstakt og endringer i politikken.",
+   "source_title": "NATO: The Hague Summit Declaration (25.06.2025)",
+   "link": "https://www.nato.int/cps/en/natohq/official_texts_236705.htm",
+   "credibility": "A",
+   "symbols": [
+    "KOG.OL",
+    "RHM.DE",
+    "SAAB-B.ST",
+    "LDO.MI",
+    "BA.L"
+   ]
+  },
+  {
+   "id": "sektor-forsvar-nokkeltall",
+   "kind": "metode",
+   "topic": "sektorer",
+   "title": "Sektor forsvar: nøkkeltallene analytikerne ser på",
+   "body": "I forsvar ser analytikerne mer på ordrer og kontantstrøm enn på kvartalsresultatet. Tallene under gjør det lettere å lese en rapport fra Kongsberg, Saab eller Rheinmetall.\n- Ordreinngang: nye kontrakter i perioden. Svinger mye fra kvartal til kvartal fordi store kontrakter kommer sjelden.\n- Ordrereserve: kontrakter som er signert, men ikke levert. Kongsberg hadde 174,2 milliarder kroner etter tredje kvartal 2026. Sjekk om rammeavtaler er med (Rheinmetalls 78 milliarder euro inkluderer signerte rammeavtaler).\n- Book-to-bill: ordreinngang ÷ omsetning. Over 1 betyr voksende ordrereserve. Kongsberg hadde 2,06 i tredje kvartal.\n- Ordrereserve ÷ årsomsetning: hvor mange års omsetning som ligger i boken. Høy verdi gir synlighet, men sier ikke noe om marginen.\n- Fri kontantstrøm og forskudd: store forskudd fra kunder gir god kontantstrøm tidlig. Når forskuddene faller eller lageret bygges opp, kan kontantstrømmen bli negativ selv med god vekst (Rheinmetall: −1,7 milliarder euro i driftskontantstrøm etter tre kvartaler 2026).\n- Driftsmargin per segment: forsvar, sivil luftfart og maritim har ulik lønnsomhet.\n- Verdsettelse: P/E og EV/EBIT mot vekst. Etter mange år med oppgang handles mange forsvarsaksjer til høye multipler, så vekst må komme som ventet.\nBetydning for deg som aksjeinvestor: Ordrereserven forteller om etterspørselen, kontantstrømmen om kvaliteten. Se på begge. En stor ordrebok med svak kontantstrøm og utsatte leveranser er et faresignal.",
+   "source_title": "KONGSBERG: Q3 2026 – record-high order backlog",
+   "link": "https://www.kongsberg.com/news/news-archive/2026/q3-2026-kongsberg-delivers-a-strong-third-quarter-with-a-record-high-order-backlog/",
+   "credibility": "A",
+   "symbols": [
+    "KOG.OL",
+    "RHM.DE",
+    "SAAB-B.ST"
+   ]
+  },
+  {
+   "id": "sektor-forsvar-risiko-2026",
+   "kind": "syntese",
+   "topic": "sektorer",
+   "title": "Sektor forsvar: syklus og risiko – forventningene løp foran leveransene i 2026",
+   "body": "Forsvarsaksjene i Europa steg mye etter 2022, men høsten 2026 viste at forventningene kan løpe foran leveransene. Rheinmetall kuttet omsetningsveiledningen for 2026 5. november på grunn av forsinkede kontrakter og leveranser av ammunisjon, og aksjene ble solgt kraftig ned (Saxo).\n- Rheinmetall: veiledning kuttet til rundt 13,2 milliarder euro fra 13,7–14,2. Salget steg likevel 38 prosent og driftsresultatet 68 prosent de første ni månedene.\n- Politisk risiko: demokratenes seier i mellomvalget i USA skapte spørsmål om amerikanske forsvarsbudsjetter og om europeiske selskaper med mye salg til USA (BAE Systems).\n- Fredsrisiko: en fredsavtale i Ukraina kan svekke forventningene på kort sikt, men NATO-målet på 5 prosent innen 2035 ligger fast.\n- Teknologirisiko: billige droner og autonome systemer kan endre hvem som vinner kontraktene.\n- Budsjettrisiko: stram statsøkonomi (for eksempel i Frankrike) kan bremse innkjøp.\n- Leonardo hevet samtidig målet for nye ordrer for 2026 til 29,5 milliarder euro. Sektoren delte seg: selskaper som leverer, og selskaper som sliter med kapasitet.\n- Oslo Børs: Kongsberg steg rundt 60 prosent i 2026 (NTB) og leverte sterkt i tredje kvartal.\nBetydning for deg som aksjeinvestor: Forsvar er ikke lenger en «sikker» sektor bare fordi budsjettene øker. Kursen avhenger av at selskapene klarer å levere og gjøre ordrene om til kontanter. Vær forberedt på store utslag ved ordre- og veiledningsnyheter.",
+   "source_title": "Saxo: European defence stocks under fire",
+   "link": "https://www.home.saxo/content/articles/equities/european-defence-09112026",
+   "credibility": "C",
+   "symbols": [
+    "RHM.DE",
+    "LDO.MI",
+    "BA.L",
+    "KOG.OL"
+   ]
+  },
+  {
+   "id": "kongsberg-q3-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Kongsberg Gruppen Q3 2026: 50 prosent vekst og rekordhøy ordrereserve",
+   "body": "Kongsberg Gruppen økte omsetningen med 50 prosent til 11,3 milliarder kroner i tredje kvartal 2026. Driftsresultatet (EBIT) steg 66 prosent. Finansavisen skrev at tallene var bedre enn ventet.\n- Ordreinngang: 23,3 milliarder kroner, mot 9,5 milliarder året før.\n- Book-to-bill: 2,06.\n- Ordrereserve: 174,2 milliarder kroner, opp 16,7 milliarder i kvartalet (bekreftet av Metal Supply: 174 milliarder).\n- Konsernsjefen: fokus på å levere på ordrereserven, som gir «et solid grunnlag for videre vekst». Ingen tallfestet veiledning.\n- Kildeavvik: oppsummeringen på Kongsbergs nettside har andre tall for ordreinngang (8,3) og ordrereserve (159,2) enn brødteksten. Brødteksten stemmer med book-to-bill (23,3 ÷ 11,3 ≈ 2,06) og med Metal Supply, så vi bruker den. Sjekk hele rapporten før du bruker tallene.\n- Aksjen steg rundt 60 prosent i 2026 (NTB).\n- Neste rapport: fjerde kvartal i februar 2027 (sjekk finanskalenderen på Newsweb).\nBetydning for deg som aksjeinvestor: Kongsberg har stor synlighet i ordreboken. Spørsmålet for kursen er om marginene holder seg når leveransene øker, og hvor mye av veksten som allerede er priset inn etter årets oppgang.",
+   "source_title": "KONGSBERG: Q3 2026 – record-high order backlog",
+   "link": "https://www.kongsberg.com/news/news-archive/2026/q3-2026-kongsberg-delivers-a-strong-third-quarter-with-a-record-high-order-backlog/",
+   "credibility": "A",
+   "symbols": [
+    "KOG.OL"
+   ]
+  },
+  {
+   "id": "regnskap-forskudd-og-ordrer",
+   "kind": "begrep",
+   "topic": "regnskap",
+   "title": "Regnskap: forskudd, kontraktseiendeler og ordrereserve – når inntekt og kontanter ikke følger hverandre",
+   "body": "I bransjer med lange kontrakter (forsvar, verft, bygg, olje-service) kommer kontantene ofte på andre tidspunkter enn inntektene i regnskapet. Etter IFRS 15 føres inntekt etter hvert som arbeidet utføres, mens kunden betaler etter en avtalt plan.\n- Forskudd fra kunder (kontraktsforpliktelse): kunden har betalt før arbeidet er gjort. Gir god kontantstrøm tidlig, men er en gjeld i balansen.\n- Kontraktseiendel: arbeidet er utført og inntektsført, men ikke fakturert. Vokser den raskt, venter selskapet på pengene.\n- Når forskuddene går ned eller lageret bygges opp, faller kontantstrømmen selv om resultatet er godt. Rheinmetall hadde negativ driftskontantstrøm på 1,7 milliarder euro etter tre kvartaler 2026, delvis på grunn av lageroppbygging og lavere forskudd (Saxo).\n- Ordrereserven står ikke i balansen. Den er selskapets egen oppgave og kan inneholde rammeavtaler som ikke er bindende bestillinger.\n- Sjekk: sammenlign driftskontantstrømmen med driftsresultatet over flere år, og følg kontraktseiendeler og forskudd i notene.\nBetydning for deg som aksjeinvestor: I kontraktsbransjer kan resultatet se bra ut lenge før pengene kommer. Se alltid på kontantstrømmen og arbeidskapitalen, særlig når et selskap vokser raskt.",
+   "source_title": "Saxo: European defence stocks under fire",
+   "link": "https://www.home.saxo/content/articles/equities/european-defence-09112026",
+   "credibility": "C",
+   "symbols": [
+    "RHM.DE",
+    "KOG.OL"
+   ]
+  },
+  {
+   "id": "sektor-helse-slik-tjener-de",
+   "kind": "begrep",
+   "topic": "sektorer",
+   "title": "Sektor helse: slik tjener legemiddelselskapene – patenter, pipeline og patentstupet",
+   "body": "Store legemiddelselskaper tjener mest på patentbeskyttede medisiner. Mens patentet gjelder, kan prisen være høy og marginene svært gode. Når patentet går ut, kommer kopier (generika eller biotilsvarende) og salget faller raskt. Derfor handler analysen av helse om pipeline og patentutløp.\n- Patentstupet: legemidler med over 400 milliarder dollar i årlig salg mister patentbeskyttelsen innen 2031 (Schwab, oktober 2026). Merck sin Keytruda (nesten 32 milliarder dollar i fjor) mister beskyttelsen i 2028, det samme gjør Eliquis i USA (over 14 milliarder).\n- Erstatning: selskapene kjøper nye produkter. Legemiddelsektoren brukte 114 milliarder dollar på oppkjøp i andre kvartal 2026, mest siden 2019 (LSEG via Schwab).\n- GLP-1 (fedme og diabetes) er den største vekstdriveren: rundt 16 millioner brukere i USA, ventet 30–35 millioner i 2030 (BCG via Schwab).\n- Priser: myndighetene i USA presser prisene ned (forhandlede Medicare-priser fra januar 2026, «most favored nation»-avtaler).\n- Undergrupper: store legemiddelselskaper (stabile), bioteknologi (binære utfall, ofte uten overskudd), medisinsk utstyr, helseforsikring og tjenester.\n- Helse var opp 17 prosent i S&P 500 til 22. oktober 2026, tredje beste sektor (Schwab).\nBetydning for deg som aksjeinvestor: En legemiddelaksje er en portefølje av patenter med utløpsdato. Se på hvor stor del av salget som mister beskyttelsen de neste fem årene, og hva som skal erstatte det.",
+   "source_title": "Schwab: Q3 Health Care Earnings – Pharma Patent Cliffs",
+   "link": "https://www.schwab.com/learn/story/q3-health-care-earnings-pharma-patent-cliffs",
+   "credibility": "B",
+   "symbols": [
+    "MRK",
+    "BMY",
+    "PFE",
+    "LLY",
+    "NOVO-B.CO"
+   ]
+  },
+  {
+   "id": "sektor-helse-nokkeltall-risiko",
+   "kind": "metode",
+   "topic": "sektorer",
+   "title": "Sektor helse: nøkkeltall og risiko – binære studier, priser og pipeline",
+   "body": "Helseaksjer beveger seg ofte på enkeltnyheter: resultater fra kliniske studier, godkjenninger fra myndighetene og prisregler. Moderna steg 767,7 prosent i 2026 etter én studie (Investing.com), mens Novo Nordisk falt rundt 17 prosent på én dag i februar på en svak veiledning (Euronews).\n- Pipeline: hvor mange produkter er i fase 1, 2 og 3, og hvor stort er markedet for hvert? Sannsynligheten for godkjenning øker mye fra fase 1 til fase 3.\n- Binære hendelser: studieresultater og godkjenninger kan gi ±50 prosent på én dag for små bioteknologiselskaper. Sjekk kalenderen for slike hendelser.\n- Kontantrullebane for bioteknologi uten inntekter: kontanter ÷ forbruk per kvartal. Kort rullebane betyr ny emisjon.\n- For store legemiddelselskaper: vekst per produkt, andel av salget med patentutløp innen fem år, brutto- og driftsmargin, forskningskostnad i prosent av salget og fri kontantstrøm.\n- Prisrisiko: prisforhandlinger i USA og konkurranse fra billigere kopier (som sammensatt semaglutid) kan kutte priser raskt.\n- Verdsettelse: P/E og fri kontantstrøm for store selskaper. For bioteknologi: risikojustert nåverdi av pipeline (verdi ganger sannsynlighet for godkjenning).\nBetydning for deg som aksjeinvestor: Helse er ikke bare en «defensiv» sektor. Enkeltaksjer har binær risiko. Hold små posisjoner i selskaper der én studie avgjør mye, og se på patentutløp i de store.",
+   "source_title": "Schwab: Q3 Health Care Earnings – Pharma Patent Cliffs",
+   "link": "https://www.schwab.com/learn/story/q3-health-care-earnings-pharma-patent-cliffs",
+   "credibility": "B",
+   "symbols": [
+    "MRNA",
+    "NOVO-B.CO",
+    "LLY",
+    "MRK"
+   ]
+  },
+  {
+   "id": "novo-nordisk-2026",
+   "kind": "rapport",
+   "topic": "selskap",
+   "title": "Novo Nordisk 2026: fra Europas mest verdifulle selskap til prispress og kutt",
+   "body": "Novo Nordisk ventet i februar 2026 at både salg og driftsresultat skulle falle 5–13 prosent i 2026, langt under analytikernes forventninger. Aksjen falt rundt 17 prosent samme morgen i København (Euronews, 4. februar 2026).\n- Årsaker: prisnedsettelser på GLP-1-legemidler i USA, konkurranse fra Eli Lilly og billigere sammensatte kopier, og patentutløp i flere land utenfor USA.\n- Lyspunkt: ny Wegovy i tablettform hadde sterk tidlig etterspørsel i USA.\n- 2025: aksjen falt nesten 50 prosent, verste år i selskapets historie. I juli 2025 falt den over 20 prosent på én dag etter kutt i veiledningen.\n- Patent: Novos amerikanske patent på semaglutid går ut i 2032, Lillys i 2036. Patentene har alt gått ut i India, Canada og Brasil (Schwab).\n- Medicare begynte å dekke GLP-1 mot fedme i juli 2026 med 50 dollar egenandel (Schwab).\n- Vi har ikke sjekket sluttkursen for 2026 mot en A- eller B-kilde.\nBetydning for deg som aksjeinvestor: Novo viser at selv et selskap med et svært populært produkt kan falle mye når prisene presses og konkurransen øker. Høy vekst var priset inn, og markedet straffet hvert kutt i veiledningen hardt.",
+   "source_title": "Euronews: Novo Nordisk stock sinks by 17% after bleak 2026 forecast",
+   "link": "https://www.euronews.com/2026/02/04/novo-nordisk-stock-sinks-by-17-after-bleak-2026-forecast",
+   "credibility": "B",
+   "symbols": [
+    "NOVO-B.CO",
+    "NVO",
+    "LLY"
+   ]
+  }
+ ]
+}

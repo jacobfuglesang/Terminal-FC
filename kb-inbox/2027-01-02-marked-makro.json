@@ -1,0 +1,164 @@
+{
+ "model": "claude-opus-5-5",
+ "date": "2027-01-02",
+ "notes": [
+  {
+   "id": "oslo-bors-2026-arsoppsummering",
+   "kind": "hendelser",
+   "topic": "aksjemarked",
+   "title": "Oslo Børs 2026: nesten 30 prosent opp – beste år siden 2009",
+   "body": "Hovedindeksen (OSEBX) endte 2026 rundt 2 190 poeng, nesten 30 prosent høyere enn ved inngangen til året ifølge DN (gjengitt av NTB). Det er det beste børsåret siden 2009. Energi og forsvar trakk mest.\n- Siste handelsdag (30. desember): hovedindeksen rundt 2 190,5, ned 0,06 prosent (NTB). Terminalens egne data: 2 190, +1,6 prosent siste uke og +4,0 prosent siste måned.\n- Årets store vinnere blant de største selskapene: Equinor +72 prosent og Kongsberg Gruppen +60 prosent (NTB).\n- Hvorfor: krigen med Iran holdt oljeprisen høy hele året (Brent opp rundt 48 prosent), og høyere forsvarsbudsjetter i Europa løftet forsvarsaksjer. Bankene tjente godt på høye renter.\n- Oslo Børs gjorde det langt bedre enn USA (S&P 500 +6,1 prosent) og bedre enn Europa (STOXX 600 +11,9 prosent). Årsaken er sammensetningen: mye energi, lite teknologi.\n- Dato på siste handelsdag: NTB-saken nevner både tirsdag og onsdag. Oslo Børs holder normalt stengt nyttårsaften, så 30. desember var trolig siste dag.\n- Kildekvalitet: årsavkastningen er fra DN via NTB (B). Vi har ikke funnet Euronexts egen årsstatistikk ennå.\nBetydning for deg som aksjeinvestor: Et år der indeksen stiger 30 prosent fordi to sektorer går svært godt, gjør porteføljen følsom for de samme to driverne (olje og forsvar). Sjekk hvor mye av din egen avkastning som kom fra disse, og hva som skjer hvis oljeprisen faller mot 80 dollar slik IEA venter overskudd i 2027.",
+   "source_title": "Dagsavisen/NTB: Beste børsår siden 2009 (30.12.2026)",
+   "link": "https://www.dagsavisen.no/notice/10705087",
+   "credibility": "B",
+   "symbols": [
+    "EQNR.OL",
+    "KOG.OL",
+    "OSEBX.OL"
+   ]
+  },
+  {
+   "id": "usa-aksjer-2026-arsoppsummering",
+   "kind": "hendelser",
+   "topic": "aksjemarked",
+   "title": "USA 2026: S&P 500 +6,1 prosent – svakeste år siden 2022",
+   "body": "S&P 500 endte 2026 på 7 265,61 (−0,90 prosent siste dag), opp 6,1 prosent for året. Indeksen falt fire dager på rad i romjulen og fire måneder på rad fra september til desember. Nasdaq steg 5,3 prosent og Dow 3 prosent (Yahoo Finance).\n- Sluttkurser 31. desember: Dow 49 520,78 (−0,88 prosent), Nasdaq 24 493,17 (−0,96 prosent).\n- Siste dag: oljen steg rundt 6 prosent etter at New York Times meldte at Trump vurderer nye store angrep på Iran.\n- Tiårsrenten endte rundt 5,20 prosent, opp 104 rentepunkter i løpet av året (Yahoo Finance). Høyere rente presser verdsettelsen.\n- KI-handelen stod for mesteparten av fallet i fjerde kvartal (Investing.com). Nvidia er ikke lenger størst og endte som nummer fire.\n- Tesla falt over 13 prosent i 2026 etter at fusjonssamtalene med SpaceX ble avblåst i desember.\n- Resultatene steg mye mer enn kursene: FactSet ventet 29,4 prosent resultatvekst i fjerde kvartal, og fremtidig P/E falt til 16,6 (11. desember). Se notatet om multippelkompresjon.\nBetydning for deg som aksjeinvestor: 2026 viser at sterk resultatvekst ikke gir kursoppgang når renten stiger. Rentesensitive vekstaksjer er mest utsatt hvis tiårsrenten blir over 5 prosent.",
+   "source_title": "Yahoo Finance: Stock market today 31.12.2026",
+   "link": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html",
+   "credibility": "B",
+   "symbols": [
+    "^GSPC",
+    "^IXIC",
+    "NVDA",
+    "TSLA"
+   ]
+  },
+  {
+   "id": "europa-aksjer-2026-arsoppsummering",
+   "kind": "hendelser",
+   "topic": "aksjemarked",
+   "title": "Europa 2026: STOXX 600 +11,9 prosent – slo USA for andre år på rad",
+   "body": "STOXX 600 steg 11,9 prosent i 2026 og endte på 662,73. Det er fjerde år på rad med oppgang, og andre år på rad at Europa slo S&P 500, noe som bare har skjedd fire ganger på 40 år (Reuters).\n- Energi var beste sektor med +40,8 prosent. Bil var verst (kostnader til elbiler, amerikansk toll og kinesisk konkurranse).\n- Frankrike skilte seg ut negativt: CAC 40 −2,8 prosent. Franske lånekostnader steg nesten 120 rentepunkter, og presidentvalget i 2027 skaper usikkerhet.\n- Siste dag steg råvaresektoren 2,2 prosent da kobber hoppet rundt 8 prosent etter en amerikansk tollkunngjøring.\n- Drivere: penger flyttet fra dyre amerikanske teknologiaksjer, og Europa har lite teknologi. Krigen med Iran løftet oljeprisen og fikk store sentralbanker til å heve rentene.\n- Sluttkurser: FTSE 100 10 960,29, CAC 40 8 377,92, DAX 26 585,06 (30. desember).\nBetydning for deg som aksjeinvestor: Sammensetningen av indeksen avgjorde mest i 2026. Europeiske og norske indekser med mye energi og bank, og lite teknologi, tjente på olje og renter. Det kan snu hvis oljen faller og rentene topper ut.",
+   "source_title": "Reuters via Business Recorder: European shares end 2026 with fourth straight annual gain",
+   "link": "https://www.brecorder.com/news/40456196/european-shares-end-2026-with-fourth-straight-annual-gain",
+   "credibility": "B",
+   "symbols": [
+    "^STOXX"
+   ]
+  },
+  {
+   "id": "sp500-vinnere-tapere-2026",
+   "kind": "hendelser",
+   "topic": "selskap",
+   "title": "Årets vinnere og tapere i S&P 500: Moderna +768 prosent, Fair Isaac −65 prosent",
+   "body": "Moderna var klart beste aksje i S&P 500 i 2026, med +767,7 prosent ifølge Investing.com (Yahoo Finance oppgir 765 prosent). Listen viser hvor mye én nyhet kan flytte en aksje, både opp og ned.\n- Vinnere: Moderna (kreftvaksinen intismeran sammen med Keytruda kuttet risikoen for tilbakefall eller død med 42 prosent mot Keytruda alene ved høyrisiko føflekkreft, august), Okta +187,9 (identitet for KI-agenter), Dell +184,1 (KI-servere), Sandisk +182,3 (minne til datasentre, mest i første halvår), Palo Alto Networks +179,1.\n- Tapere: Fair Isaac −64,6 (myndighetene vil bryte opp FICO-monopolet, ingen veiledning), Fidelity National Information Services −63,9 (kuttet veiledning og byttet finansdirektør), Intuit −58,5 (frykt for KI-konkurranse), Coinbase −58,2 (kryptofall), Reddit −54,4 (2 prosent færre daglige brukere i USA).\n- Mønster: flere tapere ble rammet av regulering eller av frykt for at KI erstatter forretningsmodellen. Flere vinnere hadde ett stort binært utfall (en studie, en stor kontrakt).\n- Sandisk viser syklusen: mesteparten av gevinsten kom før markedet begynte å frykte at minneprisene hadde toppet.\nBetydning for deg som aksjeinvestor: Enkeltaksjer kan stige eller falle 50–80 prosent på ett år, selv i store indekser. Det er derfor posisjonsstørrelse og spredning betyr mer enn å finne årets vinner.",
+   "source_title": "Investing.com: Moderna easily the best S&P 500 stock performer of 2026",
+   "link": "https://au.investing.com/news/stock-market-news/moderna-easily-the-best-sp-500-stock-performer-of-2026-fair-isaac-tops-losers-4860214",
+   "credibility": "C",
+   "symbols": [
+    "MRNA",
+    "OKTA",
+    "DELL",
+    "SNDK",
+    "PANW",
+    "FICO",
+    "FIS",
+    "INTU",
+    "COIN",
+    "RDDT"
+   ]
+  },
+  {
+   "id": "fed-referat-desember-2026",
+   "kind": "rapport",
+   "topic": "makro",
+   "title": "Fed-referatet fra desember: nesten alle venter flere renteøkninger",
+   "body": "Referatet fra Feds møte 8.–9. desember, publisert 30. desember, viser at «nesten alle» deltakerne mener flere renteøkninger trolig blir riktig. Noen så fordeler med en økning på 0,5 prosentpoeng, men valgte 0,25 (Yahoo Finance).\n- Renten ble hevet til 4,00–4,25 prosent 9. desember.\n- Prikkplottet viser to til tre økninger i 2027. Et par deltakere sa at mer enn 0,25 om gangen kan bli aktuelt hvis inflasjonen ikke faller.\n- De fleste mente at fremgangen mot lavere inflasjon har «stoppet opp», og flere sa at prispresset er blitt bredere.\n- Fed knytter prisveksten i tjenester til energi, toll og bygging av KI-datasentre.\n- Neste møte: 27. januar. Før det kommer jobbtall for desember og KPI for desember.\nBetydning for deg som aksjeinvestor: En Fed som hever i stedet for å kutte holder de lange rentene høye. Det presser verdsettelsen av vekstaksjer og gjør lån dyrere for selskaper med mye gjeld, mens banker ofte tjener på høyere renter.",
+   "source_title": "Yahoo Finance: Fed officials see gradual rate hikes, but jumbo hikes are on the table for 2027",
+   "link": "https://finance.yahoo.com/economy/article/fed-officials-see-gradual-rate-hikes-but-jumbo-hikes-are-on-the-table-for-2027-195613350.html",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "olje-gull-krone-2026-arsslutt",
+   "kind": "hendelser",
+   "topic": "råvarer",
+   "title": "Olje, gull og krone ved årsskiftet: Brent +48 prosent i 2026, gull ned",
+   "body": "Brent endte 2026 rundt 90 dollar fatet, opp rundt 48 prosent for året. Det er den største årlige oppgangen på fem år. Kildene oppgir litt ulike tall: Forbes 89,97 dollar og +47,58 prosent, Yahoo Finance 90,09 dollar og +48,3 prosent. Forskjellen kommer trolig av ulike tidspunkter; vi bruker «rundt 90 dollar».\n- Drivere: krigen mellom USA og Iran fra mars, angrep på skip og anlegg og amerikansk blokade av iranske havner. Brent var rundt 120 dollar i mai, men gikk sidelengs i fjerde kvartal da eksport gikk andre veier.\n- Siste dag steg oljen rundt 6 prosent i løpet av dagen etter meldinger om at Trump vurderer nye angrep.\n- 2027: IEA venter et overskudd på 2,5 millioner fat per dag. OPEC venter høyere etterspørsel enn IEA (Forbes).\n- Terminalens data viser Brent 84,99 dollar (−4,9 prosent siste dag). Det skyldes trolig skifte til neste terminkontrakt ved årsskiftet, ikke et reelt fall på 5 prosent. Sjekk før du tolker tallet.\n- Gull: terminalen viser 3 548 dollar, ned 1,9 prosent siste uke. Gull falt mye i 2026 (rundt 16 prosent til 24. desember ifølge Admiral Markets, C-kilde) på grunn av renteøkninger og sterk dollar.\n- Krone: USD/NOK 10,04 og EUR/NOK 10,59 (terminalens data). Dollaren ble sterkere mot kronen i desember.\nBetydning for deg som aksjeinvestor: Olje er fortsatt den viktigste enkeltprisen for Oslo Børs. Når alle venter overskudd i 2027, er det krigsnyheter som holder prisen oppe. En varig løsning med Iran kan gi et raskt fall i oljeaksjene.",
+   "source_title": "Forbes: Oil Futures End 2026 Up 47% In London",
+   "link": "https://www.forbes.com/sites/gauravsharma/2026/12/31/oil-futures-end-2026-up-47-in-london-whats-in-store-for-2027/",
+   "credibility": "B",
+   "symbols": [
+    "BZ=F",
+    "GC=F",
+    "NOK=X",
+    "EQNR.OL",
+    "AKRBP.OL"
+   ]
+  },
+  {
+   "id": "iran-hormuz-uke53-2026",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Iran uke 53: Trump vurderer nye angrep, desember verste måned for skipsfarten",
+   "body": "New York Times meldte 30. desember at Trump «seriøst vurderer» å gjenoppta store militære angrep på Iran. 31. desember sa Trump til Axios: «Vi har ikke tatt noen beslutning.» Irans utenriksminister Araghchi sa at faren for ny opptrapping nå er større enn sjansen for forhandlinger (The War Zone).\n- Bakgrunn: USA startet angrepene 28. februar. En skjør våpenhvile kom på våren. Angrep på skip i Hormuz har fortsatt.\n- JMIC/UKMTO: 22 skip truffet i Hormuz siden 1. desember. Desember var den verste måneden siden krigen startet (Maritime Executive).\n- 31. desember og 1. januar påsto Iran at ni tankskip tok fyr etter miner og angrep. De fleste påstandene er ikke bekreftet. UKMTO bekreftet ett angrep nord for Sohar i Oman.\n- Sent 31. desember ble det meldt om eksplosjoner i Bandar Abbas og på Qeshm. En amerikansk tjenesteperson sa at det ikke var amerikanske angrep.\n- Markedet: oljen steg rundt 6 prosent i løpet av nyttårsaften på meldingene (Yahoo Finance, Forbes).\n- Kildekvalitet: NYT-saken er gjengitt av flere (Bloomberg, The Hill), men vi har lest den via The War Zone (C). Tallene for skip er fra JMIC/UKMTO via Maritime Executive.\nBetydning for deg som aksjeinvestor: Iran er den viktigste enkeltrisikoen for oljeprisen og dermed for Oslo Børs inn i januar. Nye angrep kan løfte olje- og forsvarsaksjer og presse resten av markedet via renter. Vær forsiktig med store posisjoner over helger.",
+   "source_title": "The War Zone: Trump mulls new Iran strikes",
+   "link": "https://twz.com/news-features/trump-mulls-new-iran-strikes-while-pentagon-reworks-contingency-plans-for-a-retaliation-from-cuba",
+   "credibility": "C",
+   "symbols": [
+    "BZ=F",
+    "EQNR.OL"
+   ]
+  },
+  {
+   "id": "cuba-angrep-2026-12",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "USA angrep Cuba 28. desember – første gang i moderne tid",
+   "body": "USA angrep mål i Havanna natt til mandag 28. desember. Ifølge amerikanske myndigheter var målene fire lagerbygninger med militære droner. Angrepet ble utført med F-35-fly under Southern Command. Trump sa at 32 styrte bomber ble sluppet (CBS News).\n- Begrunnelse: Cuba skal ha bygget og testet droner som kan true USA (Hegseth).\n- Cubas president Díaz-Canel kalte det et «begrenset, men helt uberettiget angrep». Én person ble skadet ifølge Cuba.\n- 30. desember ba Pentagon militæret om å oppdatere planer i tilfelle Cuba svarer mot Guantánamo (NBC News, gjengitt av The War Zone).\n- Luftrommet over østlige Cuba var stengt for amerikanske fly til 1. januar.\n- Markedet: vi har ikke funnet tegn til at angrepet flyttet olje eller aksjer.\nBetydning for deg som aksjeinvestor: Angrepet har liten direkte betydning for aksjene, men viser at USA er villig til å bruke militær makt flere steder samtidig. Det øker den generelle geopolitiske risikoen og kan gi større svingninger i olje og forsvar.",
+   "source_title": "CBS News: U.S. military launches strikes against Cuba",
+   "link": "https://www.cbsnews.com/news/cuba-us-military-strikes/",
+   "credibility": "B",
+   "symbols": []
+  },
+  {
+   "id": "ukraina-nyttarsvapenhvile-2026",
+   "kind": "hendelser",
+   "topic": "geopolitikk",
+   "title": "Ukraina: 48 timers nyttårsvåpenhvile – begge sider melder brudd",
+   "body": "En våpenhvile på 48 timer startet nyttårsaften kl. 21.01 GMT og varer til kl. 21.01 GMT 2. januar. Den ble avtalt etter Trumps telefonsamtaler med Putin og Zelenskyj 11. desember (Anadolu).\n- Under julevåpenhvilen stanset de store langdistanseangrepene, men Russland påsto 5 924 brudd og Ukraina 7 383. Påstandene kan ikke sjekkes uavhengig.\n- En tredje våpenhvile er varslet rundt ortodoks jul (6.–8. januar ifølge AP, omtalt i forrige uke).\n- Ingen fredsavtale er på plass. Begge sider angrep hverandre timene før nyttårsvåpenhvilen.\nBetydning for deg som aksjeinvestor: En varig fred i Ukraina kan senke gassprisen i Europa og gjøre forsvarsaksjer mindre etterspurt på kort sikt. Korte våpenhviler har hittil ikke flyttet markedet mye.",
+   "source_title": "Anadolu: New Year's ceasefire between Russia, Ukraine goes into effect",
+   "link": "https://aa.com.tr/en/russia-ukraine-war/new-years-ceasefire-between-russia-ukraine-goes-into-effect/4176306",
+   "credibility": "C",
+   "symbols": []
+  },
+  {
+   "id": "brikkelov-trump-lar-bli-lov-2026-12",
+   "kind": "hendelser",
+   "topic": "regulering og miljø",
+   "title": "Brikkeloven: Trump signerer ikke, men lar den bli lov",
+   "body": "Trump snudde og sa rundt 27. desember at han ikke vil signere loven som forbyr salg av de mest avanserte KI-brikkene til Kina, men at han lar den bli lov uten signatur (CNBC og NBC News, overskrifter). Han kalte loven skadelig for forholdet til Kina.\n- Loven ble vedtatt enstemmig i Senatet og 331–0 i Representantenes hus i desember.\n- Etter amerikansk grunnlov blir et lovforslag lov hvis presidenten ikke signerer eller legger ned veto innen ti dager (utenom søndager) mens Kongressen er samlet.\n- Kina advarte 25. desember om «kaos» hvis loven ble signert (Axios).\n- Vi har bare sett overskriftene, ikke hele sakene. Detaljer om når loven trer i kraft er ikke bekreftet.\nBetydning for deg som aksjeinvestor: Brikkeloven er den største trusselen mot handelsfreden mellom USA og Kina, som ble forlenget til 10. juli 2027. Halvlederselskaper med mye salg til Kina og selskaper som trenger sjeldne jordarter er mest utsatt hvis Kina svarer.",
+   "source_title": "CNBC: Trump says he will let export control bill become law without his signature",
+   "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "credibility": "B",
+   "symbols": [
+    "NVDA",
+    "AMD",
+    "ASML"
+   ]
+  },
+  {
+   "id": "rapportsesong-q4-2026-factset",
+   "kind": "rapport",
+   "topic": "aksjemarked",
+   "title": "Rapportsesongen for fjerde kvartal: analytikerne venter 29 prosent resultatvekst",
+   "body": "FactSet (11. desember) viser at analytikerne venter 29,4 prosent resultatvekst og 14,6 prosent omsetningsvekst for S&P 500 i fjerde kvartal 2026. For hele 2027 ventes 16,3 prosent resultatvekst. Bankene starter sesongen i midten av januar.\n- Veiledning: 57 selskaper har gitt positiv og 53 negativ veiledning for kvartalet (FactSet har også 56 av 108 et annet sted i rapporten).\n- Fremtidig P/E: 16,6, under femårssnittet på 19,7 og tiårssnittet på 19,1.\n- Analytikernes samlede kursmål for indeksen var 28,4 prosent over kursen 10. desember. Slike samlede kursmål har historisk vært for optimistiske.\n- Høye forventninger betyr at selskapene må slå et høyt tall. Husk at estimatene ofte justeres ned mot rapporten slik at de fleste selskaper slår dem.\n- Oslo Børs: de store norske selskapene rapporterer fra slutten av januar til midten av februar.\nBetydning for deg som aksjeinvestor: Forventningene er høye, men multiplene er lave. Det gjør veiledningen for 2027 til det viktigste i rapportene. Sjekk datoen for neste rapport for hver aksje du eier.",
+   "source_title": "FactSet Earnings Insight 11.12.2026",
+   "link": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
+   "credibility": "B",
+   "symbols": [
+    "^GSPC"
+   ]
+  }
+ ]
+}
