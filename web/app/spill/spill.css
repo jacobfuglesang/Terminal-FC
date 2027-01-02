@@ -92,10 +92,10 @@ p.g-tom { display: block; }
 .g-valg label:hover, .g-metoder label:hover { border-color: rgba(232, 238, 245, .35); }
 .g-valg label.on, .g-metoder label.on { border-color: var(--accent); background: rgba(232, 238, 245, .06); }
 .g-valg.stabel { flex-direction: column; }
-.g-app input[type=radio], .g-app input[type=checkbox] { accent-color: #e8eef5; margin: 0; flex: none; width: 16px; height: 16px; }
+.g-app input[type=radio], .g-app input[type=checkbox] { accent-color: var(--accent); margin: 0; flex: none; width: 16px; height: 16px; }
 .g-sjekk { display: flex; gap: 9px; align-items: center; font-size: 14px; }
 .g-skyv { display: grid; grid-template-columns: minmax(150px, 1fr) 2fr 56px; gap: 14px; align-items: center; font-size: 14.5px; }
-.g-skyv input { width: 100%; accent-color: #e8eef5; height: 28px; }
+.g-skyv input { width: 100%; accent-color: var(--accent); height: 28px; }
 .g-skyv b { text-align: right; }
 
 /* Kjøpskortet */

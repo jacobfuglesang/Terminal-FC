@@ -8,6 +8,7 @@ export const COMPANIES = UNIVERSE;
 // Min terminal: det som gjelder aksjene dine, uansett sektor
 export const MINE: MenuItem[] = [
   { href: "/", label: "Oversikt", sub: "Markedet, aksjene dine, porteføljen og varsler på én side", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
+  // «/oversikt» ligger ikke i menyen i det gamle utseendet, der den er forsiden
   { href: "/watchlist", label: "Watchlist", sub: "Aksjene du følger og eier, med KI-sider som oppdateres flere ganger om dagen", icon: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6" },
   { href: "/portefolje", label: "Portefølje", sub: "Posisjoner, KI-oppsummering, risiko, felles drivere og stresstest", icon: "M4 7h16v12H4zM9 7V5h6v2M4 12h16" },
   { href: "/kalender", label: "Kalender", sub: "Rapporter og utbytte for aksjene dine, og faste datautgivelser", icon: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" },
@@ -59,6 +60,7 @@ export function findPage(pathname: string): { label: string; sub: string } {
   if (soc) return { label: soc.href === "/samfunn" ? "Samfunnssituasjon" : `Samfunnssituasjon · ${soc.label}`, sub: soc.sub };
   const hit = all.find((m) => m.href === pathname);
   if (hit) return hit;
+  if (pathname === "/oversikt") return { label: "Gammel forside", sub: "Oversikten slik den var før" };
   if (pathname.startsWith("/aksje/")) return { label: decodeURIComponent(pathname.slice(7)), sub: "KI-selskapsside: drivere, posisjon, hva kan skje, innsidehandel og kursmål" };
   if (pathname.startsWith("/nyheter/")) return { label: "Nyheter", sub: "Hele saken" };
   if (pathname.startsWith("/melding/")) return { label: "Børsmelding", sub: "Fra Oslo Børs Newsweb" };

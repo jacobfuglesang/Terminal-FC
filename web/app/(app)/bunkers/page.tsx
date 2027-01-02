@@ -91,7 +91,7 @@ export default async function Bunkers() {
 
       <section className="panel" aria-labelledby="h-arb">
         <div className="ph"><h2 id="h-arb">Arbitrasjevinduer og marginer</h2><span className="src">Beregnet fra terminpriser hos Yahoo Finance (front-måned)</span></div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))", gap: 16 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(380px, 100%), 1fr))", gap: 16 }}>
           {spreads.map((s) => {
             const last = s.pts.at(-1);
             const w = change(s.pts, 7), m = change(s.pts, 30);

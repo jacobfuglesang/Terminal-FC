@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { fdb } from "@/lib/follow";
 import { authed, deny } from "@/lib/notes";
+import { lagreUtseende } from "@/lib/term/oppsett";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,6 +12,10 @@ const PACKS = ["shipping"];
 export async function POST(req: Request) {
   if (!(await authed())) return deny();
   const b = await req.json().catch(() => ({}));
+  if (b?.utseende === "ny" || b?.utseende === "gammel") {
+    await lagreUtseende(b.utseende);
+    return NextResponse.json({ utseende: b.utseende });
+  }
   const packs = Object.fromEntries(PACKS.filter((k) => typeof b?.packs?.[k] === "boolean").map((k) => [k, b.packs[k] as boolean]));
   const q = await fdb();
   const cur = (await q`SELECT value FROM settings WHERE key = 'sector_packs'`) as Record<string, unknown>[];

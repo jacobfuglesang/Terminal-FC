@@ -77,7 +77,7 @@
 .k-opt { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; margin: 0 0 6px 34px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; line-height: 1.4; }
 .k-opt:hover { border-color: rgba(232, 238, 245, .35); }
 .k-opt.on { border-color: var(--accent); background: rgba(232, 238, 245, .06); }
-.k-opt input { margin-top: 3px; accent-color: #e8eef5; }
+.k-opt input { margin-top: 3px; accent-color: var(--accent); }
 .k-btn, .k-btn2 { display: inline-block; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid var(--accent); }
 .k-btn { background: var(--accent); color: #0b0d10 !important; }
 .k-btn:disabled { opacity: .45; cursor: default; }

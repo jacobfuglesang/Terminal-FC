@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import AutoLock from "@/components/AutoLock";
 import { COOKIE, idleMinutes, verifySession } from "@/lib/session";
+import { getUtseende } from "@/lib/term/oppsett";
 import "katex/dist/katex.min.css";
 import "./kurs.css";
 
@@ -21,7 +22,7 @@ export default async function KursLayout({ children }: { children: React.ReactNo
   const token = (await cookies()).get(COOKIE)?.value;
   if (!(await verifySession(token))) redirect("/login?neste=/kurs");
   return (
-    <div className="k-app">
+    <div className="k-app" data-farge={await getUtseende()}>
       <AutoLock idleMinutes={idleMinutes()} />
       <header className="k-top">
         <Link href="/kurs" className="k-brand">

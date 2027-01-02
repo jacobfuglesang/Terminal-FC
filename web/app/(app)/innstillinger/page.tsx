@@ -1,13 +1,19 @@
 import PackToggle from "@/components/PackToggle";
+import UtseendeValg from "@/components/UtseendeValg";
 import { getFollowed, getPacks } from "@/lib/follow";
+import { getUtseende } from "@/lib/term/oppsett";
 
 export const dynamic = "force-dynamic";
 
 export default async function Innstillinger() {
-  const [packs, fol] = await Promise.all([getPacks(), getFollowed()]);
+  const [packs, fol, utseende] = await Promise.all([getPacks(), getFollowed(), getUtseende()]);
   const owned = fol.filter((f) => f.owned).length;
   return (
     <>
+      <section className="panel" aria-labelledby="h-utseende">
+        <div className="ph"><h2 id="h-utseende">Utseende</h2><span className="src">Gjelder på alle enhetene dine</span></div>
+        <UtseendeValg valg={utseende} />
+      </section>
       <section className="panel" aria-labelledby="h-pak">
         <div className="ph"><h2 id="h-pak">Sektorpakker</h2><span className="src">Ekstra sider og data for én sektor</span></div>
         <p className="src" style={{ marginTop: 0, fontSize: 13, lineHeight: 1.55 }}>

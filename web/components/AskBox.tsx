@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const EXAMPLES = [
   "Hva har drevet aksjene mine den siste uken?",
@@ -13,7 +13,8 @@ const EXAMPLES = [
 type Tall = { selskaper: { ticker: string; navn: string; kurs: string; regnskap: string }[]; tabell: string };
 type QA = { q: string; a: string; model?: string; notes?: string[]; tall?: Tall | null };
 
-export default function AskBox() {
+/** «start» kommer fra kommandolinjen: spørsmålet stilles én gang når det er nytt. */
+export default function AskBox({ start }: { start?: { tekst: string; n: number } | null } = {}) {
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -37,6 +38,9 @@ export default function AskBox() {
       setBusy(false);
     }
   }
+
+  const sist = useRef(0);
+  useEffect(() => { if (start && start.n !== sist.current && Date.now() - start.n < 15_000) { sist.current = start.n; void ask(start.tekst); } }, [start]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div>
