@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { bookingLines } from "@/lib/bookingdata";
+import { hentTall } from "@/lib/analytiker/hent";
+import { pakk } from "@/lib/analytiker/tabell";
 import { relevantSections } from "@/lib/foundation";
 import { courseSections } from "@/lib/course";
 import { sql } from "@/lib/db";
@@ -12,6 +14,8 @@ import { authed, deny } from "@/lib/notes";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
+// Tegn bakgrunn per spørsmål. Gratisplanen hos Groq tåler 8 000 tokens i minuttet, og svaret skal også ha plass.
+const TAK = 13500;
 
 const PREF = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b", "llama-3.3-70b-versatile"];
 
@@ -76,18 +80,25 @@ export async function POST(req: Request) {
   const noteText = notes.map((n) => `### ${n.title} (${n.source || n.kind}) [${CRED[n.credibility]?.label ?? "ukjent kilde"}]\n${n.body.slice(0, 900)}`).join("\n\n").slice(0, course.text ? 3000 : 4500);
   // Morgenrapportens datagrunnlag har egne avsnitt for bookinger og kunnskap; de hentes ferskt over, så de kuttes her
   const snapText = snap ? snap.snapshot.replace(/\n## (Bookinger|Bakgrunn fra kunnskapsbanken)[\s\S]*?(?=\n## |$)/g, "") : "";
-  const context = [
-    ship && (() => { const f = relevantSections(question, 3000); return f ? `Fra fundamentet (fast grunnlag om trading i shipping):\n${f}\n` : ""; })(),
-    course.text ? `Fra aksjekurset «Aksjeanalyse fra grunnen» (fast grunnlag om aksjeanalyse og verdsettelse; Fjellvik Industri er et fiktivt eksempel):\n${course.text}\n` : "",
-    soc[0] ? `Ukens samfunnssituasjon (uke ${soc[0].week}, skrevet lørdag):\n${soc[0].text.slice(0, 2500)}` : "",
-    noteText ? `\nFra kunnskapsbanken (bakgrunn lest tidligere, ikke dagens tall):\n${noteText}` : "",
-    books.length ? `\nBookinger og anslått inntjening (grovt anslag fra kvartalsrapportene, resten av dagene antatt til samme rate):\n${books.join("\n")}` : "",
-    snap ? `\nDatagrunnlag fra ${snap.day}:\n${snapText}` : "Ingen morgenrapport ennå.",
-    "\nSiste kurser:\n" + quotes.map((q) => `- ${q.name} (${q.symbol}): ${q.price} (${q.change_pct === null ? "–" : q.change_pct.toFixed(2)} % i dag)`).join("\n"),
-    repText ? `\nSiste kvartalsrapporter (lest av KI):\n${repText}` : "",
-    news.length ? "\nShippingnyheter siste 3 dager:\n" + news.map((n) => `- ${n.title} (${n.source}): ${(n.s ?? "").trim()}`).join("\n") : "",
-    world.length ? "\nNyheter fra verden, finans og Norge siste 3 dager (bare titler):\n" + world.map((n) => `- ${n.title} (${n.source})`).join("\n") : "",
-  ].filter(Boolean).join("\n").slice(0, 20500);
+  // Nøkkeltall for selskapene i spørsmålet (kurs og regnskap fra databasen)
+  const tall = await hentTall(question);
+  const fundament = ship ? relevantSections(question, 3000) : "";
+  // Nevner spørsmålet et selskap, går tallene foran, og den lange kurslisten kuttes til selskapene du følger
+  const kursliste = tall ? quotes.filter((q) => mine.has(q.symbol)) : quotes;
+  const del = (tekst: string, maks: number) => ({ tekst, maks });
+  const context = pakk([
+    del(tall ? `FERSKE NØKKELTALL for selskapene i spørsmålet (samme regning som i aksjespillet; «–» betyr at tallet mangler eller ikke gir mening):\n${tall.tekst}\n` : "", 9000),
+    del(fundament ? `Fra fundamentet (fast grunnlag om trading i shipping):\n${fundament}\n` : "", 3000),
+    del(snapText ? `\nDatagrunnlag fra ${snap!.day}:\n${snapText}` : "Ingen morgenrapport ennå.", tall ? 2500 : 4000),
+    del(kursliste.length ? "\nSiste kurser:\n" + kursliste.map((q) => `- ${q.name} (${q.symbol}): ${q.price} (${q.change_pct === null ? "–" : q.change_pct.toFixed(2)} % i dag)`).join("\n") : "", 2500),
+    del(noteText ? `\nFra kunnskapsbanken (bakgrunn lest tidligere, ikke dagens tall):\n${noteText}` : "", tall ? 1800 : 3000),
+    del(course.text ? `\nFra aksjekurset «Aksjeanalyse fra grunnen» (fast grunnlag om aksjeanalyse og verdsettelse; Fjellvik Industri er et fiktivt eksempel):\n${course.text}\n` : "", tall ? 1500 : 3500),
+    del(repText ? `\nSiste kvartalsrapporter (lest av KI):\n${repText}` : "", 2000),
+    del(books.length ? `\nBookinger og anslått inntjening (grovt anslag fra kvartalsrapportene, resten av dagene antatt til samme rate):\n${books.join("\n")}` : "", 1500),
+    del(news.length ? "\nShippingnyheter siste 3 dager:\n" + news.map((n) => `- ${n.title} (${n.source}): ${(n.s ?? "").trim()}`).join("\n") : "", 2000),
+    del(soc[0] ? `\nUkens samfunnssituasjon (uke ${soc[0].week}, skrevet lørdag):\n${soc[0].text}` : "", 1500),
+    del(world.length ? "\nNyheter fra verden, finans og Norge siste 3 dager (bare titler):\n" + world.map((n) => `- ${n.title} (${n.source})`).join("\n") : "", 1500),
+  ], TAK);
 
   const system =
     "Du er analytiker i en privat aksjeterminal. Dataene viser markedet, aksjene brukeren følger og eier (porteføljen som andeler i prosent)" + (ship ? " og shipping" : "") + ". Svar på norsk bokmål, kort og konkret, ut fra dataene du får. " +
@@ -97,7 +108,8 @@ export async function POST(req: Request) {
     (ship ? "Fundamentet gjelder shipping; bruk det bare for shippingspørsmål. Bookinganslagene er grove; si det når du bruker dem. BWET og BDRY er kursen på fond som følger fraktfutures, ikke fraktrater. " : "") +
     "Bruk aksjekurset til å forklare metoder, formler og begreper (verdsettelse, regnskap, nøkkeltall, risiko, bransjer), og si fra når svaret bygger på kurset. Tallene i kursets eksempler er ikke dagens markedstall. " +
     "Bruk kunnskapsbanken til å forklare begreper og mønstre, og si fra når noe bygger på den. Notater merket [Egen beregning] er terminalens egne utregninger, ikke offisielle tall. " +
-    "Hvis et tall er merket som gammelt, si hvor gammelt det er.";
+    "Hvis et tall er merket som gammelt, si hvor gammelt det er." +
+    (tall ? " Spørsmålet gjelder selskaper du har fått FERSKE NØKKELTALL for. Bruk tallene derfra først, skriv dem nøyaktig slik de står, si hvor ferske kursen og regnskapet er, og si «mangler» når det står «–». Ikke regn ut nye tall." : "");
 
   for (const model of await models(key)) {
     const payload: Record<string, unknown> = {
@@ -111,7 +123,7 @@ export async function POST(req: Request) {
     if (!r.ok) continue;
     const js = await r.json();
     const text = String(js.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-    if (text) return NextResponse.json({ answer: text, model, basis: snap?.day ?? null, notes: notes.map((n) => n.title).concat(course.titles.map((t) => `Kurs: ${t}`)) });
+    if (text) return NextResponse.json({ answer: text, model, basis: snap?.day ?? null, tall: tall ? { selskaper: tall.brukt, tabell: tall.tekst } : null, notes: notes.map((n) => n.title).concat(course.titles.map((t) => `Kurs: ${t}`)) });
   }
   // Reserve: Mistral (hvis MISTRAL_API_KEY er lagt inn i Vercel), når Groq er tom for kvote eller ikke svarer
   const mkey = (process.env.MISTRAL_API_KEY ?? "").trim();
@@ -124,7 +136,7 @@ export async function POST(req: Request) {
       if (!r.ok) continue;
       const js = await r.json();
       const text = String(js.choices?.[0]?.message?.content ?? "").trim();
-      if (text) return NextResponse.json({ answer: text, model: `mistral/${model}`, basis: snap?.day ?? null, notes: notes.map((n) => n.title).concat(course.titles.map((t) => `Kurs: ${t}`)) });
+      if (text) return NextResponse.json({ answer: text, model: `mistral/${model}`, basis: snap?.day ?? null, tall: tall ? { selskaper: tall.brukt, tabell: tall.tekst } : null, notes: notes.map((n) => n.title).concat(course.titles.map((t) => `Kurs: ${t}`)) });
     }
   }
   return NextResponse.json({ error: "Fikk ikke svar fra KI-leverandørene. Prøv igjen om litt." }, { status: 502 });

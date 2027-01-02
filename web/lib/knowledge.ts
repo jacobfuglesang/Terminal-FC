@@ -37,7 +37,7 @@ export async function searchKnowledge(text: string, limit = 6, kind?: string): P
   try {
     const rows = q
       ? await sql()`SELECT k.*, ts_rank_cd(k.tsv, q) AS rank FROM knowledge k, to_tsquery('norwegian', ${q}) q
-          WHERE k.tsv @@ q AND (${kind ?? null}::text IS NULL OR k.kind = ${kind ?? null}) ORDER BY rank * CASE k.credibility WHEN 'A' THEN 1.6 WHEN 'B' THEN 1.25 WHEN 'E' THEN 1.25 ELSE 1 END DESC, k.created_at DESC LIMIT ${limit}`
+          WHERE k.tsv @@ q AND (${kind ?? null}::text IS NULL OR k.kind = ${kind ?? null}) ORDER BY ts_rank_cd(k.tsv, q) * CASE k.credibility WHEN 'A' THEN 1.6 WHEN 'B' THEN 1.25 WHEN 'E' THEN 1.25 ELSE 1 END DESC, k.created_at DESC LIMIT ${limit}`
       : await sql()`SELECT * FROM knowledge WHERE (${kind ?? null}::text IS NULL OR kind = ${kind ?? null}) ORDER BY created_at DESC LIMIT ${limit}`;
     return (rows as Row[]).map(toNote);
   } catch {

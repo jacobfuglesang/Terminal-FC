@@ -6,10 +6,12 @@ const EXAMPLES = [
   "Hva har drevet aksjene mine den siste uken?",
   "Hvilke rapporter kommer de neste to ukene, og hva venter analytikerne?",
   "Hva betyr høyere renter for porteføljen min?",
+  "Sammenlign gjelden og lønnsomheten i Telenor og Orkla.",
   "Forklar forskjellen på P/E og EV/EBITDA.",
 ];
 
-type QA = { q: string; a: string; model?: string; notes?: string[] };
+type Tall = { selskaper: { ticker: string; navn: string; kurs: string; regnskap: string }[]; tabell: string };
+type QA = { q: string; a: string; model?: string; notes?: string[]; tall?: Tall | null };
 
 export default function AskBox() {
   const [q, setQ] = useState("");
@@ -27,7 +29,7 @@ export default function AskBox() {
       if (r.status === 401) { window.location.href = "/login"; return; }
       const js = await r.json();
       if (!r.ok) throw new Error(js.error || `Feil ${r.status}`);
-      setLog((l) => [{ q: question, a: js.answer, model: js.model, notes: js.notes }, ...l]);
+      setLog((l) => [{ q: question, a: js.answer, model: js.model, notes: js.notes, tall: js.tall }, ...l]);
       setQ("");
     } catch (e) {
       setErr((e as Error).message);
@@ -53,6 +55,14 @@ export default function AskBox() {
             <div className="src" style={{ marginBottom: 4 }}>Du spurte: {x.q}</div>
             <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, color: "#D5D9DF" }}>{x.a}</div>
             {x.model && <div className="src" style={{ marginTop: 4 }}>Svar fra {x.model}. Kan inneholde feil; sjekk tallene i terminalen.</div>}
+            {x.tall && (
+              <div className="src" style={{ marginTop: 6 }}>
+                {x.tall.selskaper.map((s) => <div key={s.ticker}><b>{s.navn}</b>: kurs {s.kurs}. Regnskap: {s.regnskap}.</div>)}
+                <details style={{ marginTop: 4 }}><summary style={{ cursor: "pointer" }}>Vis tallene som ble brukt</summary>
+                  <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, lineHeight: 1.5, background: "var(--inset)", borderRadius: 6, padding: "10px 12px", marginTop: 6, overflowX: "auto" }}>{x.tall.tabell}</pre>
+                </details>
+              </div>
+            )}
             {x.notes && x.notes.length > 0 && <div className="src" style={{ marginTop: 2 }}>Brukte fra kunnskapsbanken og kurset: {x.notes.join(" · ")}</div>}
           </div>
         ))}
